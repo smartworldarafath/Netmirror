@@ -5007,7 +5007,14 @@
           }
         });
       }
-          if (!release || !release.tag_name) {
+
+      // Keep simple GET without custom Cache-Control headers so api.github.com CORS never preflights/blocks
+      fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases?per_page=15&_t=' + nowTs)
+        .then(function (r) {
+          if (!r.ok) throw new Error('http_' + r.status);
+          return r.json();
+        })
+        .then(function (releases) {
             renderUpdateError('Unable to check updates (Offline or rate limit).');
             return;
           }
