@@ -4326,7 +4326,7 @@
               </div>
             </div>
             <div class="nm-preview-scene">
-              <div style="font-size:11px;font-weight:700;letter-spacing:1.2px;color:rgba(255,255,255,0.72);">LIVE PREVIEW</div>
+              <div style="font-size:10.5px;font-weight:700;letter-spacing:1.1px;color:rgba(255,255,255,0.82);">LIVE PREVIEW</div>
               <div class="nm-preview-n">N</div>
               <div>
                 <div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:6px;">Media Window</div>
@@ -4341,6 +4341,9 @@
               <div class="nm-preview-row active">▶ Off</div>
               <div class="nm-preview-row">English</div>
               <div class="nm-preview-row">Hindi</div>
+            </div>
+          </div>
+        </div>
             </div>
           </div>
         </div>
