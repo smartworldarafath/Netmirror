@@ -4380,6 +4380,14 @@
               <div class="nm-demo-posters">
                 <div class="nm-demo-card c2"><span class="nm-demo-tag">NEW</span><span class="nm-demo-name">Horizon</span></div>
                 <div class="nm-demo-card c1"><span class="nm-demo-tag">TOP 10</span><span class="nm-demo-name">Crimson</span></div>
+                <div class="nm-demo-card c3"><span class="nm-demo-tag">FILM</span><span class="nm-demo-name">Solaris</span></div>
+              </div>
+            </div>
+            <div class="nm-dock-preview-el" id="nm-dock-preview-el">
+              <div class="nm-dp-ambient"></div>
+              <div class="nm-dp-top-ref"></div>
+              <div class="nm-dp-bar"></div>
+              <div class="nm-dp-item active">
             </div>
           </div>
         </div>
