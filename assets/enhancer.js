@@ -4372,6 +4372,14 @@
               <button type="button" class="nm-reset-btn" id="nm-dock-trans-reset-btn">Reset</button>
             </div>
           </div>
+
+          <input type="range" class="nm-range-input" id="nm-dock-trans-slider" min="0" max="100" step="1" value="${getDockTransparencyPct()}">
+
+          <div class="nm-dock-preview-box" id="nm-dock-preview-box">
+            <div class="nm-preview-demo-feed">
+              <div class="nm-demo-posters">
+                <div class="nm-demo-card c2"><span class="nm-demo-tag">NEW</span><span class="nm-demo-name">Horizon</span></div>
+                <div class="nm-demo-card c1"><span class="nm-demo-tag">TOP 10</span><span class="nm-demo-name">Crimson</span></div>
             </div>
           </div>
         </div>
