@@ -3782,14 +3782,6 @@
               <div class="nm-item-subtitle">Appearance, Themes &amp; Video Quality</div>
             </div>
             <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
-        </div>
-
-        <div class="nm-section-title" data-sec="streaming">Streaming Quality</div>
-        <div class="nm-card-group" data-sec="streaming">
-          <div class="nm-item" id="nm-1080p-row">
-            <div class="nm-item-icon sq" style="background: linear-gradient(135deg, #e50914, #ff3b4e); font-weight:800; font-size:14px; letter-spacing:0.3px;">HD</div>
-            <div class="nm-item-vsep"></div>
             <div class="nm-item-text">
               <div class="nm-item-title">1080p Full HD Streaming</div>
               <div class="nm-item-subtitle" id="nm-hd-status">${isHdOn ? 'High-bitrate 1080p active' : 'Standard definition streaming'}</div>
