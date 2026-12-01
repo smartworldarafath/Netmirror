@@ -5157,6 +5157,13 @@
   }
 
   function setRatingActionIcon(btn, svgMarkup) {
+    if (!btn) return;
+    const iconHolder = btn.querySelector('span.btn:first-child, .btn:first-child');
+    if (iconHolder) {
+      iconHolder.innerHTML = svgMarkup;
+      return;
+    }
+    const rawIcon = btn.querySelector('svg, img, i');
   function syncModalMyListState(animateTarget) {
     const modal = document.getElementById('exampleModalScrollable');
     if (!modal) return;
