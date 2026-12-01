@@ -4664,10 +4664,15 @@
     const dockBlurSlider = document.getElementById('nm-dock-blur-slider');
     const dockBlurBadge = document.getElementById('nm-dock-blur-val-badge');
     const dockBlurResetBtn = document.getElementById('nm-dock-blur-reset-btn');
+    const dockTransSlider = document.getElementById('nm-dock-trans-slider');
+    const dockTransBadge = document.getElementById('nm-dock-trans-val-badge');
+    const dockTransResetBtn = document.getElementById('nm-dock-trans-reset-btn');
     const liquidCb = document.getElementById('nm-liquid-glass-checkbox');
     function syncIntensityUI() {
       const px = applyBlurIntensity();
       const pct = applyTransparencyIntensity();
+      const dpx = applyDockBlurIntensity();
+      const dpct = applyDockTransparencyIntensity();
       if (blurSlider) blurSlider.value = String(px);
       if (blurBadge) blurBadge.textContent = px + 'px';
       if (transSlider) transSlider.value = String(pct);
