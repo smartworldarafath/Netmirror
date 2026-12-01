@@ -5728,6 +5728,14 @@
       return '';
     }
 
+    function syncSpotlightSaveBtn() {
+      const btn = document.querySelector('.spotlight .btn-mylist');
+      if (!btn) return;
+      const pid = getSpotlightPostId();
+      const saved = pid ? NMLibrary.isSaved(pid) : false;
+      const lbl = btn.querySelector('.btn, span');
+      if (lbl) lbl.textContent = saved ? 'Saved' : 'Save';
+      btn.classList.toggle('nm-spot-saved', saved);
     // Capture spotlight My List button as well
     document.addEventListener('click', function (e) {
       const spotMyList = e.target.closest('.spotlight .btn-mylist[data-post]');
