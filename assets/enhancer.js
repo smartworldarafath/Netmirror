@@ -1030,9 +1030,15 @@
       .spotlight .ion-align-items-center {
         max-width: 520px !important;
         margin-left: auto !important;
-        padding-right: 32% !important;
+        margin-right: auto !important;
+      }
+      .tray-container, .main-container {
+        padding: 0 28px !important;
       }
       .tray-item, .card, .poster {
+        min-width: 190px !important;
+      }
+      #exampleModalScrollable {
         min-width: 180px !important;
       }
     }
