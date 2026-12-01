@@ -4976,7 +4976,14 @@
           return;
         }
 
-        .then(function (r) { return r.json(); })
+        const releaseName = release.name || latestTag;
+        let apkAsset = null;
+        if (release.assets && release.assets.length > 0) {
+          apkAsset = release.assets.find(function (a) { return a.name && a.name.toLowerCase().endsWith('.apk'); }) || release.assets[0];
+        }
+        const downloadUrl = apkAsset ? apkAsset.browser_download_url : release.html_url;
+        const assetSizeText = (apkAsset && apkAsset.size) ? ' (' + (apkAsset.size / (1024 * 1024)).toFixed(1) + ' MB)' : '';
+
         .then(function (release) {
           if (!release || !release.tag_name) {
             renderUpdateError('Unable to check updates (Offline or rate limit).');
