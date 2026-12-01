@@ -1014,6 +1014,14 @@
         margin: 0 auto !important;
         left: 0 !important;
         right: 0 !important;
+        bottom: 6px !important;
+      }
+      .spotlight .info h1 {
+        font-size: clamp(26px, 3vw, 38px) !important;
+        margin: 8px auto !important;
+      }
+      .spotlight .info .desc {
+        max-width: 680px !important;
         padding-right: 32% !important;
       }
       .tray-item, .card, .poster {
