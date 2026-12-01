@@ -4396,6 +4396,14 @@
                 <span>Series</span>
               </div>
               <div class="nm-dp-n-wrap">
+                <svg viewBox="0 0 100 110" width="32" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="nmPrevLeftGrad" x1="18" y1="12" x2="38" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF3B1F"/><stop offset="50%" stop-color="#E61414"/><stop offset="100%" stop-color="#9A050A"/></linearGradient>
+                    <linearGradient id="nmPrevRightGrad" x1="72" y1="10" x2="76" y2="96" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#9319E8"/><stop offset="28%" stop-color="#D91686"/><stop offset="65%" stop-color="#FF1E38"/><stop offset="100%" stop-color="#FF2E1F"/></linearGradient>
+                    <linearGradient id="nmPrevDiagGrad" x1="25" y1="12" x2="78" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF381C"/><stop offset="45%" stop-color="#FF1E1E"/><stop offset="85%" stop-color="#E60B19"/><stop offset="100%" stop-color="#FF3B1F"/></linearGradient>
+                  </defs>
+                  <circle cx="50" cy="55" r="39" fill="url(#nmPrevLeftGrad)" opacity="0.16" />
+                  <path d="M18 32 C18 16, 26 12, 39 12 L39 98 C27 98, 18 93, 18 82 Z" fill="url(#nmPrevLeftGrad)" />
             </div>
           </div>
         </div>
