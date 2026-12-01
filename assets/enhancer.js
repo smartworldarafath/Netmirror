@@ -5479,14 +5479,6 @@
         }
       }, true);
     }
-    // 3: Reports — intentional no-op (future feature)
-    if (btns[3]) {
-      btns[3].addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-      }, true);
-    }
 
     // Sliding selection pill on Episodes / More Like This / More Details
     const tabsRow = modal.querySelector('.model-morethis .model-row');
