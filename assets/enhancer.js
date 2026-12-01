@@ -3734,6 +3734,7 @@
     document.querySelectorAll('#nm-vq-tabs .nm-capsule-opt').forEach(function (el) {
       el.classList.toggle('active', el.getAttribute('data-q') === q);
     });
+    syncCapsulePill('#nm-vq-tabs', '.nm-capsule-opt', instant !== false);
     const sub = document.getElementById('nm-vq-main-sub');
     if (sub) {
       sub.textContent = 'Default playback: ' + q.charAt(0).toUpperCase() + q.slice(1);
@@ -3773,7 +3774,7 @@
             <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
 
-          <div class="nm-item" id="nm-btn-appearance-hub" data-keywords="appearance playback theme dark mode light amoled follow system video quality">
+          <div class="nm-item" id="nm-btn-appearance-hub" data-keywords="appearance playback theme dark mode light amoled follow system video quality 1080p full hd streaming">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">${ICONS.appearanceHub}</div>
             <div class="nm-item-vsep"></div>
             <div class="nm-item-text">
