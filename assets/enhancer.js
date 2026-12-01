@@ -4654,13 +4654,16 @@
     });
     syncBetaUI();
 
-    // System Intensity (Blur + Transparency Sliders + Reset + Shared Live Preview + Liquid Glass lock)
+    // System Intensity (Media Blur/Transparency + Home Floating Bar Blur/Transparency + Live Previews + Liquid Glass lock)
     const blurSlider = document.getElementById('nm-blur-slider');
     const blurBadge = document.getElementById('nm-blur-val-badge');
     const blurResetBtn = document.getElementById('nm-blur-reset-btn');
     const transSlider = document.getElementById('nm-trans-slider');
     const transBadge = document.getElementById('nm-trans-val-badge');
     const transResetBtn = document.getElementById('nm-trans-reset-btn');
+    const dockBlurSlider = document.getElementById('nm-dock-blur-slider');
+    const dockBlurBadge = document.getElementById('nm-dock-blur-val-badge');
+    const dockBlurResetBtn = document.getElementById('nm-dock-blur-reset-btn');
     const liquidCb = document.getElementById('nm-liquid-glass-checkbox');
     function syncIntensityUI() {
       const px = applyBlurIntensity();
