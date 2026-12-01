@@ -1454,6 +1454,9 @@
       from { opacity: 0; transform: translate3d(38px, 0, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
+    @keyframes nm-slide-in-left {
+      from { opacity: 0; transform: translate3d(-38px, 0, 0); }
+    }
 
     /* App Info Hero & Specs */
     .nm-info-hero {
