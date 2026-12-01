@@ -1058,7 +1058,14 @@
         overflow-x: hidden !important;
         border: 1px solid var(--nm-border) !important;
         box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78) !important;
-        min-width: 180px !important;
+      }
+      #exampleModalScrollable .modal-header {
+        height: 340px !important;
+        max-height: 360px !important;
+      }
+      body.nm-player-landscape #player #jw-jw-settings-menu.jw-settings-menu {
+        width: 38% !important;
+        max-width: 390px !important;
       }
     }
 
