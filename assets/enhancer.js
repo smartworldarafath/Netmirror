@@ -3005,6 +3005,14 @@
       position: absolute;
       top: 0; left: calc(10% - 20px);
       width: 44px; height: 1.5px;
+      background: radial-gradient(ellipse at center, rgba(255, 50, 35, 0.55) 0%, rgba(255, 50, 35, 0) 75%);
+      pointer-events: none;
+    }
+    .nm-dp-bar {
+      position: absolute;
+      bottom: 1px; left: calc(10% - 14px);
+      width: 30px; height: 2.5px;
+      border-radius: 999px;
     }
     @keyframes nm-shake {
       0%, 100% { transform: translateX(0); }
