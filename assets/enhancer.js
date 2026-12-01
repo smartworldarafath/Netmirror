@@ -3279,8 +3279,12 @@
 
       if (attempts >= 12) {
         clearInterval(poller);
-        location.reload();
+        const lbl = document.getElementById('nm-loader-text');
+        if (lbl) lbl.textContent = 'Session handshake timed out. Tap back or reopen.';
       }
+    }
+
+    setTimeout(function () {
     }, 2000);
   }
 
