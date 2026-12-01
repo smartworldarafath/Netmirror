@@ -850,6 +850,11 @@
     html.nm-theme-light .spotlight .info .btn-play .btn {
       color: inherit !important;
     }
+    .spotlight .info .btn-play.btn-mylist.nm-spot-saved {
+      background: rgba(229, 9, 20, 0.88) !important;
+      border-color: #e50914 !important;
+      color: #ffffff !important;
+    }
     html.nm-theme-light .ott-list .ott-img {
       background: #ffffff !important;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12) !important;
