@@ -5176,11 +5176,12 @@
     const modal = document.getElementById('exampleModalScrollable');
     if (!modal) return;
     const id = modal.getAttribute('data-post') || '';
-    const btns = modal.querySelectorAll('.model-rating-box .btn-main');
+    const btns = getModalRatingButtons(modal);
 
     // 0: Save / Saved
     const saveBtn = btns[0] || modal.querySelector('.btn-mylist2');
     if (saveBtn) {
+      saveBtn.classList.add('btn-mylist2');
       const saved = id ? NMLibrary.isSaved(id) : false;
       saveBtn.classList.toggle('nm-saved-on', saved);
       const iconSpan = saveBtn.querySelector('span.btn:first-child');
