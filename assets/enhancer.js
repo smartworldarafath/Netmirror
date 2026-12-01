@@ -3021,6 +3021,10 @@
       position: relative; z-index: 2;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
+      color: #8c9bae; font-size: 10px; font-weight: 600;
+      gap: 3px;
+    }
+    .nm-dp-item.active {
     }
     @keyframes nm-shake {
       0%, 100% { transform: translateX(0); }
