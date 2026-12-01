@@ -944,7 +944,8 @@
       .tray-item, .card, .poster {
         min-width: 165px !important;
       }
-      .bottom-navigation-container {
+      #nm-floating-dock {
+        max-width: 440px;
         padding-left: 20% !important;
         padding-right: 20% !important;
       }
