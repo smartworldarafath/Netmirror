@@ -2825,8 +2825,13 @@
       flex-direction: column;
       justify-content: space-between;
       background:
-        radial-gradient(circle at 22% 38%, rgba(229, 9, 20, 0.85) 0%, rgba(160, 15, 25, 0.35) 36%, transparent 65%),
-        radial-gradient(circle at 72% 28%, rgba(56, 189, 248, 0.55) 0%, transparent 55%),
+        radial-gradient(circle at 18% 24%, rgba(229, 9, 20, 0.78) 0%, transparent 48%),
+        radial-gradient(circle at 76% 32%, rgba(56, 189, 248, 0.72) 0%, transparent 50%),
+        radial-gradient(circle at 64% 85%, rgba(245, 158, 11, 0.65) 0%, transparent 50%),
+        linear-gradient(135deg, #1b2234 0%, #0f1320 55%, #190d16 100%);
+      pointer-events: none;
+    }
+    .nm-demo-posters {
         radial-gradient(circle at 60% 82%, rgba(168, 85, 247, 0.45) 0%, transparent 55%),
         linear-gradient(135deg, #16181f 0%, #090a0f 100%);
       display: flex;
