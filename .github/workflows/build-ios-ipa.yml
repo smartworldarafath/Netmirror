@@ -69,6 +69,11 @@ jobs:
           zip -qry "../NetMirror_v3.6.5-beta.3.8-iOS.ipa" Payload
           cd ..
           ls -lh NetMirror_v3.6.5-beta.3.8-iOS.ipa
+          unzip -l NetMirror_v3.6.5-beta.3.8-iOS.ipa
+          unzip -l NetMirror_v3.6.5-beta.3.8-iOS.ipa | grep -q "Payload/NetMirror.app/WebAssets/enhancer.js"
+          unzip -l NetMirror_v3.6.5-beta.3.8-iOS.ipa | grep -q "Payload/NetMirror.app/WebAssets/offline.html"
+          unzip -l NetMirror_v3.6.5-beta.3.8-iOS.ipa | grep -q "Payload/NetMirror.app/WebAssets/hls.min.js"
+          unzip -l NetMirror_v3.6.5-beta.3.8-iOS.ipa | grep -q "Payload/NetMirror.app/Assets.car"
 
       - name: Upload Unsigned IPA Artifact
         uses: actions/upload-artifact@v4

@@ -26,7 +26,6 @@ targets:
       - path: Sources/App
         excludes:
           - Info.plist
-    resources:
       - path: Resources/Assets.xcassets
       - path: Resources/WebAssets
         type: folder
