@@ -3429,8 +3429,9 @@
     const pb = parseSemver(b);
     const keys = ['major', 'minor', 'patch'];
     for (let i = 0; i < keys.length; i++) {
-      if (pa[i] > pb[i]) return 1;
-      if (pa[i] < pb[i]) return -1;
+      const k = keys[i];
+      if (pa[k] > pb[k]) return 1;
+      if (pa[k] < pb[k]) return -1;
     }
     return 0;
   }
