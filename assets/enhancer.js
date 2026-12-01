@@ -1047,6 +1047,13 @@
       #exampleModalScrollable::-webkit-scrollbar {
         display: none !important;
       }
+      #exampleModalScrollable .modal-dialog {
+        max-width: 820px !important;
+        width: 88% !important;
+        margin: 20px auto !important;
+      }
+      #exampleModalScrollable .modal-content {
+        border-radius: 24px !important;
         min-width: 180px !important;
       }
     }
