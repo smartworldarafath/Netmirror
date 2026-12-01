@@ -5705,12 +5705,17 @@
       if (!postEl) return;
       const postId = postEl.getAttribute('data-post');
       if (!postId || typeof window.set_model_post !== 'function') return;
+      const last = window.__NM_LAST_MODAL_POST__;
+      if (last && last.id === String(postId) && (Date.now() - last.ts) < 900) return;
       const modal = document.getElementById('exampleModalScrollable');
       if (!modal || !modal.classList.contains('show') || modal.getAttribute('data-post') !== postId) {
         window.set_model_post(postId);
       }
     });
 
+    // Capture & normalize spotlight Save (My List) button
+    function getSpotlightPostId() {
+      const btn = document.querySelector('.spotlight .btn-mylist');
     // Capture spotlight My List button as well
     document.addEventListener('click', function (e) {
       const spotMyList = e.target.closest('.spotlight .btn-mylist[data-post]');
