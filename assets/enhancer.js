@@ -3602,12 +3602,16 @@
     el.classList.remove('nm-tab-anim-right', 'nm-tab-anim-left');
     void el.offsetWidth;
     el.classList.add(dir > 0 ? 'nm-tab-anim-right' : 'nm-tab-anim-left');
-  function renderLikesGrid(cat) {
+  }
+
+  function renderLikesGrid(cat, animateDir) {
+    const prevTab = window.__NM_LIKES_TAB__ || 'series';
     window.__NM_LIKES_TAB__ = cat || 'series';
     const tab = window.__NM_LIKES_TAB__;
     document.querySelectorAll('#nm-likes-tabs .nm-capsule-opt').forEach(function (el) {
       el.classList.toggle('active', el.getAttribute('data-cat') === tab);
     });
+    syncCapsulePill('#nm-likes-tabs', '.nm-capsule-opt', !animateDir);
     const list = NMLibrary.getLikes(tab);
     renderCategoryGrid(
       'nm-likes-grid',
