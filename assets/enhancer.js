@@ -5027,14 +5027,7 @@
           }
           valid.sort(function (a, b) {
             const cmp = compareSemver(b.tag_name || b.name, a.tag_name || a.name);
-              </div>
-              <div id="nm-upd-notes" class="nm-item-subtitle" style="margin-top:8px; max-height:130px; overflow-y:auto; white-space:pre-line; width:100%;"></div>
-              <div style="margin-top:14px; width:100%;">
-                <button type="button" id="nm-download-update-btn" style="width:100%; padding:12px; background:#10b981; color:#fff; border:none; border-radius:999px; font-weight:700; cursor:pointer;">
-                  Download &amp; Install Update
-                </button>
-              </div>
-            </div>
+            if (cmp !== 0) return cmp;
           `;
           document.getElementById('nm-upd-notes').textContent = release.body || 'No release notes provided.';
           document.getElementById('nm-download-update-btn').addEventListener('click', function () {
