@@ -4069,6 +4069,10 @@
         </div>
 
         <div class="nm-section-title">Streaming Quality</div>
+        <div class="nm-card-group">
+          <div class="nm-item" id="nm-1080p-row">
+            <div class="nm-item-icon sq" style="background: linear-gradient(135deg, #e50914, #ff3b4e); font-weight:800; font-size:14px; letter-spacing:0.3px;">HD</div>
+            <div class="nm-item-vsep"></div>
           </div>
         </div>
       </div>
