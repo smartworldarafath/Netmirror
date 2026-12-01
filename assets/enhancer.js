@@ -2867,8 +2867,11 @@
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
     .nm-preview-scene {
-      flex: 1;
-      padding: 14px;
+      position: relative;
+      z-index: 1;
+      width: 44%;
+      height: 100%;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
