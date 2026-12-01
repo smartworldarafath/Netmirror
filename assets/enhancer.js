@@ -6426,6 +6426,13 @@
       if (rafPending) return;
       rafPending = true;
       requestAnimationFrame(function () {
+        rafPending = false;
+        createSettingsDOM();
+        createFloatingDock();
+        if (typeof window.__NM_SYNC_SPOTLIGHT__ === 'function') window.__NM_SYNC_SPOTLIGHT__();
+        const modal = document.getElementById('exampleModalScrollable');
+        if (modal && modal.classList.contains('show')) {
+          enhanceModalUI();
   window.__NM_REASSERT__ = function () {
     applyThemeClasses(false);
     applyBlurIntensity(getBlurIntensityPx());
