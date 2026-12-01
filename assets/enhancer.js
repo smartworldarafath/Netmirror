@@ -3572,6 +3572,13 @@
     if (!pill) {
       pill = document.createElement('div');
       pill.className = 'nm-capsule-pill';
+      bar.insertBefore(pill, bar.firstChild);
+    }
+    bar.classList.add('nm-has-pill');
+    const active = bar.querySelector((optSelector || '.nm-capsule-opt') + '.active');
+    if (!active || active.offsetWidth <= 0) {
+      pill.style.opacity = '0';
+      return;
   function renderLikesGrid(cat) {
     window.__NM_LIKES_TAB__ = cat || 'series';
     const tab = window.__NM_LIKES_TAB__;
