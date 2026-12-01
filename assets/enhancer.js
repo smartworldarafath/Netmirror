@@ -5969,6 +5969,13 @@
   }
 
   function createFloatingDock() {
+    if (!document.body) return;
+    const isUnverifiedGate = document.body.hasAttribute('data-addhash') &&
+      !document.querySelector('.tray-container, .bottom-navigation-container');
+    if (isUnverifiedGate) return;
+
+    const existing = document.getElementById('nm-floating-dock');
+    if (existing) {
     if (!document.body || document.getElementById('nm-floating-dock')) return;
     if (!document.querySelector('.bottom-navigation-container')) return;
 
