@@ -2937,10 +2937,14 @@
       color: rgba(255, 255, 255, 0.90);
     }
     .nm-preview-row.active {
-      background: rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.12);
       border-left: 3px solid #e50914;
       color: #46d369;
       font-weight: 700;
+    }
+
+    /* Home Floating Bar Live Preview Box */
+    #nm-blur-preview-box .nm-preview-demo-feed {
     }
     @keyframes nm-shake {
       0%, 100% { transform: translateX(0); }
