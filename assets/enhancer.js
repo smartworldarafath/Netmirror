@@ -3620,6 +3620,9 @@
       'Tap "Like" inside any movie or series to add it here.',
       false
     );
+    if (animateDir && prevTab !== tab) {
+      animateTabStage('nm-likes-grid', animateDir);
+    }
   }
 
   function renderSavedGrid(cat) {
