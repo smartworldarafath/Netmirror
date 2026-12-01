@@ -987,7 +987,13 @@
       }
       .spotlight .header-poster {
         width: 100% !important;
-      .bottom-navigation-container {
+        height: 100% !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        background-size: cover !important;
         padding-left: 32% !important;
         padding-right: 32% !important;
       }
