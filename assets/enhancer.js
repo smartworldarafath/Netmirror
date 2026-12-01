@@ -3285,7 +3285,9 @@
     }
 
     setTimeout(function () {
-    }, 2000);
+      pollVerify();
+      poller = setInterval(pollVerify, 2600);
+    }, 1800);
   }
 
   // ==========================================
@@ -3397,6 +3399,9 @@
   // 7. SETTINGS SCREENS CREATION & LOGIC
   // ==========================================
   function parseSemver(tag) {
+    const s = String(tag || '').trim().replace(/^v/i, '');
+    const m = s.match(/(\d+)\.(\d+)(?:\.(\d+))?/);
+    if (!m) return { major: 0, minor: 0, patch: 0, isPre: false, preRank: 0, preNum: 0 };
     const m = String(tag || '').replace(/^v/i, '').match(/(\d+)\.(\d+)\.(\d+)/);
     if (!m) return [0, 0, 0];
     return [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10)];
