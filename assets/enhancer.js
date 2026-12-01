@@ -5015,7 +5015,14 @@
           return r.json();
         })
         .then(function (releases) {
-            renderUpdateError('Unable to check updates (Offline or rate limit).');
+          if (!Array.isArray(releases) || releases.length === 0) {
+            return fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases/latest?_t=' + nowTs)
+              .then(function (r2) { return r2.json(); })
+              .then(processRelease);
+          }
+          const valid = releases.filter(function (rel) { return rel && !rel.draft; });
+          if (!valid.length) {
+            renderUpdateError('No published releases found on GitHub.');
             return;
           }
           const latestTag = release.tag_name;
