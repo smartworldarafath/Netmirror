@@ -2981,6 +2981,14 @@
       padding: 0 8px;
       z-index: 3;
       background: linear-gradient(180deg, rgba(22, 26, 30, var(--nm-dock-top-alpha, 0.91)) 0%, rgba(13, 16, 20, var(--nm-dock-bot-alpha, 0.95)) 100%);
+      backdrop-filter: blur(var(--nm-dock-blur-px, 22px)) saturate(140%);
+      -webkit-backdrop-filter: blur(var(--nm-dock-blur-px, 22px)) saturate(140%);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+    }
+    html.nm-theme-amoled .nm-dock-preview-el {
+      background: linear-gradient(180deg, rgba(16, 18, 22, var(--nm-dock-top-alpha, 0.93)) 0%, rgba(6, 7, 10, var(--nm-dock-bot-alpha, 0.97)) 100%);
+    }
     }
     @keyframes nm-shake {
       0%, 100% { transform: translateX(0); }
