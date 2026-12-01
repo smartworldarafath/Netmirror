@@ -4677,6 +4677,10 @@
       if (blurBadge) blurBadge.textContent = px + 'px';
       if (transSlider) transSlider.value = String(pct);
       if (transBadge) transBadge.textContent = pct + '%';
+      if (dockBlurSlider) dockBlurSlider.value = String(dpx);
+      if (dockBlurBadge) dockBlurBadge.textContent = dpx + 'px';
+      if (dockTransSlider) dockTransSlider.value = String(dpct);
+      if (dockTransBadge) dockTransBadge.textContent = dpct + '%';
       if (liquidCb) liquidCb.checked = false;
     }
     if (blurSlider) {
@@ -4707,6 +4711,9 @@
         localStorage.setItem('nm_transparency_pct', String(DEFAULT_TRANSPARENCY_PCT));
         syncIntensityUI();
         showToast('Transparency reset to default (' + DEFAULT_TRANSPARENCY_PCT + '%)');
+      });
+    }
+    if (dockBlurSlider) {
       });
     }
     function handleLiquidGlassAttempt(e) {
