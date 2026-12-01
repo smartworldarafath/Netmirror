@@ -2841,6 +2841,14 @@
       border-radius: 10px;
       padding: 8px;
       display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+    .nm-demo-card.c1 { background: linear-gradient(155deg, #e11d48 0%, #7f1d1d 55%, #111827 100%); }
+    .nm-demo-card.c2 { background: linear-gradient(155deg, #0284c7 0%, #4338ca 55%, #0f172a 100%); }
+    .nm-demo-card.c3 { background: linear-gradient(155deg, #f59e0b 0%, #b45309 55%, #1e1b4b 100%); }
       align-items: stretch;
     }
     .nm-preview-scene {
