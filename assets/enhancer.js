@@ -5030,7 +5030,11 @@
             if (cmp !== 0) return cmp;
             return new Date(b.published_at || b.created_at || 0).getTime() - new Date(a.published_at || a.created_at || 0).getTime();
           });
+          processRelease(valid[0]);
         })
+        .catch(function (err) {
+          fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases/latest?_t=' + nowTs)
+            .then(function (r) {
         .catch(function () {
           renderUpdateError('Unable to check updates (Offline or rate limit).');
         });
