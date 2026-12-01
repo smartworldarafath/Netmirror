@@ -2832,8 +2832,14 @@
       pointer-events: none;
     }
     .nm-demo-posters {
-        radial-gradient(circle at 60% 82%, rgba(168, 85, 247, 0.45) 0%, transparent 55%),
-        linear-gradient(135deg, #16181f 0%, #090a0f 100%);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .nm-demo-card {
+      height: 92px;
+      border-radius: 10px;
+      padding: 8px;
       display: flex;
       align-items: stretch;
     }
