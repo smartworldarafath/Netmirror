@@ -3131,7 +3131,10 @@
       target.appendChild(styleEl);
     }
   }
-  (document.head || document.documentElement).appendChild(styleEl);
+  mountStyleEl();
+  if (!document.head && !document.documentElement) {
+    document.addEventListener('DOMContentLoaded', mountStyleEl, { once: true });
+  }
 
   // ==========================================
   // 3. TOAST NOTIFICATION HELPER
@@ -3215,7 +3218,7 @@
           <path d="M26 15V85L74 15V85" stroke="#E50914" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div class="nm-progress-bar"><div class="nm-progress-fill"></div></div>
-        <div class="nm-loader-text">Loading NetMirror v${NM_VERSION}</div>
+        <div class="nm-loader-text" id="nm-loader-text">Loading NetMirror v${NM_VERSION}</div>
       `;
       document.body.appendChild(loader);
     }
