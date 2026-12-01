@@ -1006,7 +1006,14 @@
       }
       html.nm-theme-light .spotlight .gradient {
         background: linear-gradient(180deg, rgba(244, 245, 247, 0.12) 0%, rgba(244, 245, 247, 0.62) 68%, #f4f5f7 100%) !important;
-        padding-left: 32% !important;
+      }
+      .spotlight .info {
+        background: transparent !important;
+        padding: 64px 40px 18px 40px !important;
+        max-width: 880px !important;
+        margin: 0 auto !important;
+        left: 0 !important;
+        right: 0 !important;
         padding-right: 32% !important;
       }
       .tray-item, .card, .poster {
