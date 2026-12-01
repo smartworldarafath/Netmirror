@@ -4344,6 +4344,14 @@
             </div>
           </div>
         </div>
+
+        <div class="nm-section-title">Home Floating Bar</div>
+        <div class="nm-card-group" style="padding:18px 16px;">
+          <div class="nm-intensity-head">
+            <div>
+              <div class="nm-item-title" style="margin-bottom:2px;">Floating Bar Blur</div>
+              <div class="nm-item-subtitle">Adjust backdrop blur behind the home navigation dock</div>
+            </div>
             </div>
           </div>
         </div>
