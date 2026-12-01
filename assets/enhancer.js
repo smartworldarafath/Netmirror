@@ -2899,8 +2899,12 @@
       background: #e50914;
     }
     .nm-blur-preview-panel {
-      width: 54%;
-      height: 100%;
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 56%;
+      z-index: 2;
       background: rgba(24, 24, 28, var(--nm-glass-alpha, 0.46));
       backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
       -webkit-backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
