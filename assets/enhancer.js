@@ -998,6 +998,14 @@
       }
       .spotlight .gradient {
         background: linear-gradient(180deg, rgba(18, 18, 20, 0.16) 0%, rgba(18, 18, 20, 0.56) 66%, #121214 100%),
+                    linear-gradient(90deg, rgba(18, 18, 20, 0.65) 0%, transparent 18%, transparent 82%, rgba(18, 18, 20, 0.65) 100%) !important;
+      }
+      html.nm-theme-amoled .spotlight .gradient {
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.62) 66%, #000000 100%),
+                    linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, transparent 18%, transparent 82%, rgba(0, 0, 0, 0.72) 100%) !important;
+      }
+      html.nm-theme-light .spotlight .gradient {
+        background: linear-gradient(180deg, rgba(244, 245, 247, 0.12) 0%, rgba(244, 245, 247, 0.62) 68%, #f4f5f7 100%) !important;
         padding-left: 32% !important;
         padding-right: 32% !important;
       }
