@@ -5477,13 +5477,6 @@
           e.stopPropagation();
           e.stopImmediatePropagation();
         }
-    }
-    // 2: Share
-    if (btns[2]) {
-      btns[2].addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        const item = getModalCurrentItem();
         const shareMsg = item
           ? 'Watch "' + item.title + '" on NetMirror: https://net52.cc/mobile/home'
           : 'Watch on NetMirror: https://net52.cc/mobile/home';
