@@ -4783,9 +4783,14 @@
       el.addEventListener('click', function () {
         const target = el.getAttribute('data-cat');
         const prev = window.__NM_LIKES_TAB__ || 'series';
-      el.addEventListener('click', function () { renderLikesGrid(el.getAttribute('data-cat')); });
+        if (target === prev) return;
+        renderLikesGrid(target, target === 'movie' ? 1 : -1);
+      });
     });
     document.querySelectorAll('#nm-saved-tabs .nm-capsule-opt').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const target = el.getAttribute('data-cat');
+        const prev = window.__NM_SAVED_TAB__ || 'series';
       el.addEventListener('click', function () { renderSavedGrid(el.getAttribute('data-cat')); });
     });
 
