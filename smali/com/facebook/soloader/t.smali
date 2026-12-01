@@ -10,15 +10,15 @@
 
 .field private static final c:I
 
-.field private static volatile d:Z = false
+.field private static volatile d:Z
 
-.field private static e:[B = null
+.field private static e:[B
 
-.field private static f:Ljava/util/List; = null
+.field private static f:Ljava/util/List;
 
-.field private static g:Ljava/util/Map; = null
+.field private static g:Ljava/util/Map;
 
-.field private static volatile h:Z = false
+.field private static volatile h:Z
 
 .field private static final i:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
 
