@@ -2849,6 +2849,14 @@
     .nm-demo-card.c1 { background: linear-gradient(155deg, #e11d48 0%, #7f1d1d 55%, #111827 100%); }
     .nm-demo-card.c2 { background: linear-gradient(155deg, #0284c7 0%, #4338ca 55%, #0f172a 100%); }
     .nm-demo-card.c3 { background: linear-gradient(155deg, #f59e0b 0%, #b45309 55%, #1e1b4b 100%); }
+    .nm-demo-tag {
+      align-self: flex-start;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
       align-items: stretch;
     }
     .nm-preview-scene {
