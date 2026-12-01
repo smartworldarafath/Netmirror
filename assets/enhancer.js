@@ -5026,14 +5026,6 @@
             return;
           }
           valid.sort(function (a, b) {
-            `;
-            return;
-          }
-
-          const releaseName = release.name || latestTag;
-          let apkAsset = null;
-          if (release.assets && release.assets.length > 0) {
-            apkAsset = release.assets.find(function (a) { return a.name && a.name.endsWith('.apk'); }) || release.assets[0];
           }
           const downloadUrl = apkAsset ? apkAsset.browser_download_url : release.html_url;
 
