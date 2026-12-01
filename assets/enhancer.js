@@ -6478,6 +6478,7 @@
     setupPlayerNavSync();
     setupSiteIntegrations();
     setupSystemThemeWatcher();
+    setupDockObserver();
   }
 
   installBackHandler();
@@ -6490,6 +6491,9 @@
 
   window.addEventListener('load', function () {
     init();
+    setTimeout(function () {
+      createSettingsDOM();
+      createFloatingDock();
     setTimeout(installBackHandler, 400);
     setTimeout(installBackHandler, 1500);
   });
