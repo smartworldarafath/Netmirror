@@ -4956,6 +4956,14 @@
       function processRelease(release) {
         if (!release || (!release.tag_name && !release.name)) {
           renderUpdateError('Unable to check updates (Offline or rate limit).');
+          return;
+        }
+        const latestTag = release.tag_name || release.name;
+        const cmp = compareSemver(latestTag, installedVerStr);
+        if (cmp <= 0) {
+          resultGroup.innerHTML = `
+            <div class="nm-item" style="cursor:default;">
+              <div class="nm-upd-circle ok">${ICONS.check}</div>
       fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases/latest')
         .then(function (r) { return r.json(); })
         .then(function (release) {
