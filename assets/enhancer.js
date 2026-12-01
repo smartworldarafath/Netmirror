@@ -2945,6 +2945,14 @@
 
     /* Home Floating Bar Live Preview Box */
     #nm-blur-preview-box .nm-preview-demo-feed {
+      padding: 10px 10px 10px 44%;
+    }
+    #nm-blur-preview-box .nm-demo-posters {
+      grid-template-columns: repeat(2, 1fr);
+      height: 100%;
+    }
+    #nm-blur-preview-box .nm-demo-card {
+      height: 100%;
     }
     @keyframes nm-shake {
       0%, 100% { transform: translateX(0); }
