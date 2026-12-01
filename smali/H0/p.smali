@@ -7,9 +7,9 @@
 
 
 # static fields
-.field private static a:LH0/p; = null
+.field private static a:LH0/p;
 
-.field private static b:Z = false
+.field private static b:Z
 
 
 # direct methods
