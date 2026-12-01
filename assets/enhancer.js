@@ -130,6 +130,14 @@
   const DEFAULT_DOCK_BLUR_PX = 22;
   const DEFAULT_DOCK_TRANSPARENCY_PCT = 10;
 
+  function getDockBlurIntensityPx() {
+    const raw = parseInt(localStorage.getItem('nm_dock_blur_px') || '', 10);
+    if (!Number.isFinite(raw)) {
+      localStorage.setItem('nm_dock_blur_px', String(DEFAULT_DOCK_BLUR_PX));
+      return DEFAULT_DOCK_BLUR_PX;
+    }
+    return Math.max(0, Math.min(40, raw));
+  }
   applyThemeClasses(false);
   applyBlurIntensity();
   applyTransparencyIntensity();
