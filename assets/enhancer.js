@@ -4368,6 +4368,10 @@
               <div class="nm-item-subtitle">Adjust glass transparency of the home floating bar</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+              <span class="nm-blur-badge" id="nm-dock-trans-val-badge">10%</span>
+              <button type="button" class="nm-reset-btn" id="nm-dock-trans-reset-btn">Reset</button>
+            </div>
+          </div>
             </div>
           </div>
         </div>
