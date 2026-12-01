@@ -1413,7 +1413,13 @@
       background: #c81020;
       box-shadow: 0 4px 14px rgba(200, 16, 32, 0.45);
       z-index: 0;
+      pointer-events: none;
+      will-change: transform, width;
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), width 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+    }
     .nm-capsule-opt {
+      position: relative;
+      z-index: 1;
       flex: 1;
       text-align: center;
       padding: 10px 12px;
