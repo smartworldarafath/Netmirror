@@ -4778,8 +4778,11 @@
       showToast('Watch history cleared');
     });
 
-    // Likes & Saved capsule tabs
+    // Likes & Saved capsule tabs (smooth sliding pill + directional grid slide)
     document.querySelectorAll('#nm-likes-tabs .nm-capsule-opt').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const target = el.getAttribute('data-cat');
+        const prev = window.__NM_LIKES_TAB__ || 'series';
       el.addEventListener('click', function () { renderLikesGrid(el.getAttribute('data-cat')); });
     });
     document.querySelectorAll('#nm-saved-tabs .nm-capsule-opt').forEach(function (el) {
