@@ -1407,6 +1407,12 @@
     .nm-capsule-pill {
       position: absolute;
       top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 999px;
+      background: #c81020;
+      box-shadow: 0 4px 14px rgba(200, 16, 32, 0.45);
+      z-index: 0;
     .nm-capsule-opt {
       flex: 1;
       text-align: center;
