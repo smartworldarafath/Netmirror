@@ -2821,6 +2821,9 @@
       position: absolute;
       inset: 0;
       padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       background:
         radial-gradient(circle at 22% 38%, rgba(229, 9, 20, 0.85) 0%, rgba(160, 15, 25, 0.35) 36%, transparent 65%),
         radial-gradient(circle at 72% 28%, rgba(56, 189, 248, 0.55) 0%, transparent 55%),
