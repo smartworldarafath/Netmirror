@@ -4999,6 +4999,14 @@
           </div>
         `;
         document.getElementById('nm-upd-notes').textContent = release.body || 'New release available on GitHub.';
+        document.getElementById('nm-download-update-btn').addEventListener('click', function () {
+          if (window.NetMirrorNative && window.NetMirrorNative.downloadUpdate) {
+            window.NetMirrorNative.downloadUpdate(downloadUrl);
+          } else {
+            window.open(downloadUrl, '_blank');
+          }
+        });
+      }
           if (!release || !release.tag_name) {
             renderUpdateError('Unable to check updates (Offline or rate limit).');
             return;
