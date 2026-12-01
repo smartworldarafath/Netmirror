@@ -2954,6 +2954,14 @@
     #nm-blur-preview-box .nm-demo-card {
       height: 100%;
     }
+    .nm-dock-preview-box {
+      position: relative;
+      height: 184px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--nm-border);
+      background: #0d1017;
+    }
     @keyframes nm-shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-5px); }
