@@ -2876,9 +2876,10 @@
       flex-direction: column;
       justify-content: space-between;
       pointer-events: none;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.58) 0%, transparent 100%);
     }
     .nm-preview-n {
-      font-size: 46px;
+      font-size: 40px;
       font-weight: 900;
       color: #e50914;
       font-family: Georgia, serif;
