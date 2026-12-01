@@ -1394,6 +1394,8 @@
 
     /* Capsule Segmented Bar (Likes, Saved, Video Quality) */
     .nm-capsule-bar {
+      position: relative;
+      overflow: hidden;
       display: flex;
       padding: 4px;
       background: var(--nm-card-glass);
@@ -1402,6 +1404,9 @@
       gap: 4px;
       margin-bottom: 16px;
     }
+    .nm-capsule-pill {
+      position: absolute;
+      top: 4px;
     .nm-capsule-opt {
       flex: 1;
       text-align: center;
