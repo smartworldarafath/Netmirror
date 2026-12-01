@@ -3272,9 +3272,12 @@
       .catch(function (err) {
         if (err && err.message === 'rate_limit') {
           clearInterval(poller);
-      .catch(function () {});
+          const lbl = document.getElementById('nm-loader-text');
+          if (lbl) lbl.textContent = 'Too many requests. Wait 1-2 minutes and retry.';
+        }
+      });
 
-      if (attempts >= 25) {
+      if (attempts >= 12) {
         clearInterval(poller);
         location.reload();
       }
