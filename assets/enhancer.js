@@ -5028,14 +5028,7 @@
           valid.sort(function (a, b) {
             const cmp = compareSemver(b.tag_name || b.name, a.tag_name || a.name);
             if (cmp !== 0) return cmp;
-          `;
-          document.getElementById('nm-upd-notes').textContent = release.body || 'No release notes provided.';
-          document.getElementById('nm-download-update-btn').addEventListener('click', function () {
-            if (window.NetMirrorNative && window.NetMirrorNative.downloadUpdate) {
-              window.NetMirrorNative.downloadUpdate(downloadUrl);
-            } else {
-              window.open(downloadUrl, '_blank');
-            }
+            return new Date(b.published_at || b.created_at || 0).getTime() - new Date(a.published_at || a.created_at || 0).getTime();
           });
         })
         .catch(function () {
