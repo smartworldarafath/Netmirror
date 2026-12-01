@@ -3,9 +3,10 @@
  * - Authoritative Android Native Back Gesture & Overlay Stack
  * - Animated Icon-Origin Profile Popup ("Netmirror Activated Successfully")
  * - Tri-Mode Theme Engine + Follow System (Grey Dark, AMOLED Dark, Light Mode)
- * - Nested Settings + Beta Testing + Advanced (Screen Refresh Rate & System Intensity Blur/Liquid Glass)
+ * - Nested Settings + Beta Testing + Advanced (Screen Refresh Rate & System Intensity Blur/Transparency + Dock Preview)
  * - Smooth Sliding Tab Pill, Animated Like/Save Red Fills & Transparent-Blur Seasons Popup
  * - Portrait-Default Video Player, Smooth Expand/Compress Toggle & Auto Sensor Rotation
+ * - Tablet Portrait Full-Width Edge-to-Edge Layout & Safe Rate-Limit Protection
  */
 (function () {
   'use strict';
