@@ -2969,6 +2969,10 @@
       position: absolute;
       bottom: 12px;
       left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 370px;
+      height: 66px;
     }
     @keyframes nm-shake {
       0%, 100% { transform: translateX(0); }
