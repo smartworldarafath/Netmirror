@@ -1456,6 +1456,14 @@
     }
     @keyframes nm-slide-in-left {
       from { opacity: 0; transform: translate3d(-38px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .nm-tab-anim-right {
+      animation: nm-slide-in-right 310ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+    .nm-tab-anim-left {
+      animation: nm-slide-in-left 310ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* App Info Hero & Specs */
