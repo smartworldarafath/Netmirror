@@ -5449,8 +5449,13 @@
             const res = NMLibrary.toggleSaved(item);
             syncModalMyListState('save');
             showToast(res.saved ? 'Saved' : 'Removed from Saved');
-        e.preventDefault();
-        e.stopPropagation();
+          }
+        } else if (clicked === 1) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          const item = getModalCurrentItem();
+          if (item) {
         e.stopImmediatePropagation();
         const item = getModalCurrentItem();
         if (item) {
