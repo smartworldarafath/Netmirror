@@ -4584,6 +4584,7 @@
     document.getElementById('nm-btn-saved').addEventListener('click', function () {
       renderSavedGrid(window.__NM_SAVED_TAB__ || 'series', 0);
       openSubpage('nm-sub-saved');
+      requestAnimationFrame(function () { syncCapsulePill('#nm-saved-tabs', '.nm-capsule-opt', true); });
     });
     document.getElementById('nm-btn-appearance').addEventListener('click', function () {
       syncAppearanceUI(false);
