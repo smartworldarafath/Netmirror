@@ -4579,9 +4579,10 @@
     document.getElementById('nm-btn-likes').addEventListener('click', function () {
       renderLikesGrid(window.__NM_LIKES_TAB__ || 'series', 0);
       openSubpage('nm-sub-likes');
+      requestAnimationFrame(function () { syncCapsulePill('#nm-likes-tabs', '.nm-capsule-opt', true); });
     });
     document.getElementById('nm-btn-saved').addEventListener('click', function () {
-      renderSavedGrid(window.__NM_SAVED_TAB__ || 'series');
+      renderSavedGrid(window.__NM_SAVED_TAB__ || 'series', 0);
       openSubpage('nm-sub-saved');
     });
     document.getElementById('nm-btn-appearance').addEventListener('click', function () {
