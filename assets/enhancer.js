@@ -3410,7 +3410,14 @@
       if (rest.includes('alpha')) preRank = 1;
       else if (rest.includes('beta')) preRank = 2;
       else if (rest.includes('rc')) preRank = 3;
-    if (!m) return [0, 0, 0];
+      else preRank = 0;
+      const pm = rest.match(/(?:alpha|beta|rc|pre)[.\s_-]*(\d+)/);
+      preNum = pm ? parseInt(pm[1], 10) : 0;
+    }
+    return {
+      major: parseInt(m[1], 10),
+      minor: parseInt(m[2], 10),
+      patch: parseInt(m[3] || '0', 10),
     return [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10)];
   }
 
