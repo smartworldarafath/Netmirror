@@ -146,6 +146,13 @@
     const root = document.documentElement;
     if (root) {
       root.style.setProperty('--nm-dock-blur-px', val + 'px');
+    }
+    return val;
+  }
+
+  function getDockTransparencyPct() {
+    const raw = parseInt(localStorage.getItem('nm_dock_transparency_pct') || '', 10);
+    if (!Number.isFinite(raw)) {
   applyThemeClasses(false);
   applyBlurIntensity();
   applyTransparencyIntensity();
