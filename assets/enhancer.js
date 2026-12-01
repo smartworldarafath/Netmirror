@@ -165,6 +165,14 @@
       : getDockTransparencyPct();
     const root = document.documentElement;
     if (root) {
+      const topAlpha = (0.98 - (val / 100) * 0.90).toFixed(3);
+      const botAlpha = (0.99 - (val / 100) * 0.89).toFixed(3);
+      root.style.setProperty('--nm-dock-top-alpha', topAlpha);
+      root.style.setProperty('--nm-dock-bot-alpha', botAlpha);
+    }
+    return val;
+  }
+
   applyThemeClasses(false);
   applyBlurIntensity();
   applyTransparencyIntensity();
