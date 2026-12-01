@@ -219,7 +219,7 @@ public enum GithubReleaseParser {
         let cleanTag = tag.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleanTag.isEmpty || !title.isEmpty else { return nil }
 
-        let bodyText = stripHtmlTags(unescapeHtml(rawContent)).trimmingCharacters(in: .whitespacesAndNewlines)
+        let bodyText = unescapeHtml(stripHtmlTags(unescapeHtml(rawContent))).trimmingCharacters(in: .whitespacesAndNewlines)
         let releaseUrl = cleanTag.isEmpty
             ? "https://github.com/smartworldarafath/Netmirror/releases"
             : "https://github.com/smartworldarafath/Netmirror/releases/tag/\(cleanTag)"
@@ -269,9 +269,9 @@ public enum GithubReleaseParser {
         return s
             .replacingOccurrences(of: "&lt;", with: "<")
             .replacingOccurrences(of: "&gt;", with: ">")
-            .replacingOccurrences(of: "&amp;", with: "&")
             .replacingOccurrences(of: "&quot;", with: "\"")
             .replacingOccurrences(of: "&#39;", with: "'")
+            .replacingOccurrences(of: "&amp;", with: "&")
     }
 
     private static func stripHtmlTags(_ s: String) -> String {
