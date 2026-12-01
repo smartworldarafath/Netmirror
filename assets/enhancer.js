@@ -5035,7 +5035,9 @@
         .catch(function (err) {
           fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases/latest?_t=' + nowTs)
             .then(function (r) {
-        .catch(function () {
+              if (!r.ok) throw new Error('http_' + r.status);
+              return r.json();
+            })
           renderUpdateError('Unable to check updates (Offline or rate limit).');
         });
     }
