@@ -931,6 +931,13 @@
       html, body, .app, .header, .header-container, .dummy-header,
       .spotlight, .spotlight .single-item, .tray-container, .main-container,
       #main, .content, #search {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+      }
       .tray-container, .main-container {
         max-width: 1200px !important;
         margin: 0 auto !important;
