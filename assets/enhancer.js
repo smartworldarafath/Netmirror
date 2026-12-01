@@ -5720,6 +5720,14 @@
       const playEl = document.querySelector('.spotlight .btn-play[data-post], .spotlight [data-post]');
       if (playEl && playEl.getAttribute('data-post')) return playEl.getAttribute('data-post');
       const poster = document.querySelector('.spotlight .header-poster');
+      if (poster) {
+        const bg = poster.style.backgroundImage || '';
+        const m = bg.match(/\/([0-9]{5,})(?:\.[a-z0-9]+)?/i);
+        if (m) return m[1];
+      }
+      return '';
+    }
+
     // Capture spotlight My List button as well
     document.addEventListener('click', function (e) {
       const spotMyList = e.target.closest('.spotlight .btn-mylist[data-post]');
