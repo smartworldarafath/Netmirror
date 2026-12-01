@@ -939,12 +939,10 @@
         right: 0 !important;
       }
       .tray-container, .main-container {
-        max-width: 1200px !important;
-        margin: 0 auto !important;
-        padding: 0 24px !important;
+        padding: 0 20px !important;
       }
       .tray-item, .card, .poster {
-        min-width: 160px !important;
+        min-width: 165px !important;
       }
       .bottom-navigation-container {
         padding-left: 20% !important;
