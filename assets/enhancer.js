@@ -3418,13 +3418,17 @@
       major: parseInt(m[1], 10),
       minor: parseInt(m[2], 10),
       patch: parseInt(m[3] || '0', 10),
-    return [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10)];
+      isPre: isPre,
+      preRank: preRank,
+      preNum: preNum
+    };
   }
 
   function compareSemver(a, b) {
     const pa = parseSemver(a);
     const pb = parseSemver(b);
-    for (let i = 0; i < 3; i++) {
+    const keys = ['major', 'minor', 'patch'];
+    for (let i = 0; i < keys.length; i++) {
       if (pa[i] > pb[i]) return 1;
       if (pa[i] < pb[i]) return -1;
     }
