@@ -946,11 +946,15 @@
       }
       #nm-floating-dock {
         max-width: 440px;
-        padding-left: 20% !important;
-        padding-right: 20% !important;
+      }
+      .nm-content {
+        max-width: 780px;
       }
     }
 
+    @media (min-width: 600px) and (orientation: portrait) {
+      #exampleModalScrollable,
+      #exampleModalScrollable .modal-dialog,
     @media (min-width: 900px) {
       .bottom-navigation-container {
         padding-left: 32% !important;
