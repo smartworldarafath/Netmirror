@@ -5743,7 +5743,7 @@
     document.addEventListener('click', function (e) {
       const spotMyList = e.target.closest('.spotlight .btn-mylist');
       if (spotMyList) {
-        const pid = spotMyList.getAttribute('data-post');
+        const pid = getSpotlightPostId();
         if (pid) {
           const titleImg = document.querySelector('.spotlight .img-title');
           const altTitle = (titleImg && titleImg.getAttribute('alt')) || document.querySelector('.spotlight .rating')?.textContent || 'Featured Title';
@@ -5754,7 +5754,8 @@
             vPoster: 'https://imgcdn.kim/nf/v/200/' + pid + '.jpg',
             type: 'movie'
           });
-          showToast(res.saved ? 'Saved to My List' : 'Removed from My List');
+          syncSpotlightSaveBtn();
+          showToast(res.saved ? 'Saved' : 'Removed from Saved');
         }
       }
     }, true);
