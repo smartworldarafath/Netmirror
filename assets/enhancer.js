@@ -4855,11 +4855,11 @@
       el.addEventListener('click', function () {
         const q = el.getAttribute('data-q');
         localStorage.setItem('nm_video_quality', q);
-        syncVideoQualityUI();
+        syncVideoQualityUI(false);
         showToast('Video Quality set to ' + q.charAt(0).toUpperCase() + q.slice(1));
       });
     });
-    syncVideoQualityUI();
+    syncVideoQualityUI(true);
 
     // 1080p Toggle (keeps live cookie & backend integration, no double-toggle)
     const hdCheckbox = document.getElementById('nm-hd-checkbox');
