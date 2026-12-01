@@ -4984,6 +4984,13 @@
         const downloadUrl = apkAsset ? apkAsset.browser_download_url : release.html_url;
         const assetSizeText = (apkAsset && apkAsset.size) ? ' (' + (apkAsset.size / (1024 * 1024)).toFixed(1) + ' MB)' : '';
 
+        resultGroup.innerHTML = `
+          <div class="nm-item" style="flex-direction:column; align-items:flex-start; cursor:default;">
+            <div style="display:flex; justify-content:space-between; width:100%; align-items:center; gap:8px;">
+              <div class="nm-item-title" style="color:#e50914;">${escapeHtml(releaseName)}</div>
+              <span class="nm-pill-badge">${escapeHtml(latestTag)}</span>
+            </div>
+            <div id="nm-upd-notes" class="nm-item-subtitle" style="margin-top:8px; max-height:130px; overflow-y:auto; white-space:pre-line; width:100%;"></div>
         .then(function (release) {
           if (!release || !release.tag_name) {
             renderUpdateError('Unable to check updates (Offline or rate limit).');
