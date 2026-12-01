@@ -17,21 +17,13 @@
         <item name="android:windowEnterAnimation">@anim/catalyst_push_up_in</item>
         <item name="android:windowExitAnimation">@anim/catalyst_push_up_out</item>
     </style>
-    <style name="NetMirrorWindowAnimation" parent="@android:style/Animation.Activity">
-        <item name="android:activityOpenEnterAnimation">@anim/nm_slide_in_right_900</item>
-        <item name="android:activityOpenExitAnimation">@anim/nm_slide_out_left_900</item>
-        <item name="android:activityCloseEnterAnimation">@anim/nm_slide_in_left_900</item>
-        <item name="android:activityCloseExitAnimation">@anim/nm_slide_out_right_900</item>
-        <item name="android:windowEnterAnimation">@anim/nm_fade_in_900</item>
-        <item name="android:windowExitAnimation">@anim/nm_fade_out_900</item>
-    </style>
     <style name="AppTheme" parent="@style/Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowAnimationStyle">@style/NetMirrorWindowAnimation</item>
         <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
         <item name="android:windowTranslucentStatus">true</item>
         <item name="android:windowTranslucentNavigation">true</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowAnimationStyle">@style/NetMirrorWindowAnimation</item>
     </style>
     <style name="Base.AlertDialog.AppCompat" parent="@android:style/Widget">
         <item name="android:layout">@layout/abc_alert_dialog_material</item>
@@ -1266,5 +1258,13 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_margin">4.0dp</item>
         <item name="android:layout_weight">1.0</item>
+    </style>
+    <style name="NetMirrorWindowAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:windowEnterAnimation">@anim/nm_fade_in_900</item>
+        <item name="android:windowExitAnimation">@anim/nm_fade_out_900</item>
+        <item name="android:activityOpenEnterAnimation">@anim/nm_slide_in_right_900</item>
+        <item name="android:activityOpenExitAnimation">@anim/nm_slide_out_left_900</item>
+        <item name="android:activityCloseEnterAnimation">@anim/nm_slide_in_left_900</item>
+        <item name="android:activityCloseExitAnimation">@anim/nm_slide_out_right_900</item>
     </style>
 </resources>
