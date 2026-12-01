@@ -3260,6 +3260,13 @@
         if (res && res.statusup === 'All Done') {
           clearInterval(poller);
           location.reload();
+          return;
+        }
+        if (txt && /too many requests|stop abuse|rate limit/i.test(txt)) {
+          clearInterval(poller);
+          const lbl = document.getElementById('nm-loader-text');
+          if (lbl) lbl.textContent = 'Server busy. Please wait 1-2 minutes and reopen.';
+          return;
         }
       })
       .catch(function () {});
