@@ -2908,7 +2908,7 @@
       background: rgba(24, 24, 28, var(--nm-glass-alpha, 0.46));
       backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
       -webkit-backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
-      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
       display: flex;
       flex-direction: column;
     }
@@ -2934,7 +2934,7 @@
     .nm-preview-row {
       padding: 9px 12px;
       font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.90);
     }
     .nm-preview-row.active {
       background: rgba(255, 255, 255, 0.11);
