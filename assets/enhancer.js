@@ -963,6 +963,14 @@
       }
     }
 
+    @media (min-width: 760px) and (orientation: landscape) {
+      .header {
+        min-height: 76px !important;
+        padding: 4px 28px !important;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.32) 70%, transparent 100%) !important;
+      }
+      html.nm-theme-light .header {
+        background: linear-gradient(180deg, rgba(244, 245, 247, 0.92) 0%, rgba(244, 245, 247, 0.45) 70%, transparent 100%) !important;
     @media (min-width: 900px) {
       .bottom-navigation-container {
         padding-left: 32% !important;
