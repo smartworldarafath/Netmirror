@@ -2884,7 +2884,7 @@
       color: #e50914;
       font-family: Georgia, serif;
       line-height: 1;
-      text-shadow: 0 4px 18px rgba(229, 9, 20, 0.65);
+      text-shadow: 0 4px 18px rgba(229, 9, 20, 0.75);
     }
     .nm-preview-bar {
       width: 85%;
