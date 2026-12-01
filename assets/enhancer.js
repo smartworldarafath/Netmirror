@@ -1445,6 +1445,14 @@
       color: #ffffff;
     }
 
+    /* Smooth Left/Right Tab Stage Transitions (Likes & Saved) */
+    .nm-tab-stage {
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes nm-slide-in-right {
+      from { opacity: 0; transform: translate3d(38px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     /* App Info Hero & Specs */
