@@ -3402,7 +3402,14 @@
     const s = String(tag || '').trim().replace(/^v/i, '');
     const m = s.match(/(\d+)\.(\d+)(?:\.(\d+))?/);
     if (!m) return { major: 0, minor: 0, patch: 0, isPre: false, preRank: 0, preNum: 0 };
-    const m = String(tag || '').replace(/^v/i, '').match(/(\d+)\.(\d+)\.(\d+)/);
+    const rest = s.slice(m.index + m[0].length).toLowerCase();
+    const isPre = /(alpha|beta|rc|pre)/.test(rest);
+    let preRank = 99;
+    let preNum = 0;
+    if (isPre) {
+      if (rest.includes('alpha')) preRank = 1;
+      else if (rest.includes('beta')) preRank = 2;
+      else if (rest.includes('rc')) preRank = 3;
     if (!m) return [0, 0, 0];
     return [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10)];
   }
