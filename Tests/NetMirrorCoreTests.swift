@@ -191,6 +191,31 @@ final class NetMirrorCoreTests: XCTestCase {
         let items = try XCTUnwrap(env["items"] as? [[String: Any]])
         XCTAssertTrue(items.isEmpty)
     }
+
+    func testBootstrapResolverDecodesDomainsAndCheckPayload() {
+        XCTAssertEqual(BootstrapResolver.encodedBootstrapDomains.count, 24)
+        XCTAssertEqual(
+            BootstrapResolver.decodeBase64String(BootstrapResolver.encodedBootstrapDomains[0]),
+            "https://mobiledetects.com"
+        )
+        let encodedHome = Data("https://net52.cc/mobile/home?app=1".utf8).base64EncodedString()
+        let validPayload = Data("{\"token_hash\":\"\(encodedHome)\"}".utf8)
+        XCTAssertEqual(
+            BootstrapResolver.parseHomeUrl(fromCheckJsonData: validPayload)?.absoluteString,
+            "https://net52.cc/mobile/home?app=1"
+        )
+
+        let invalidScheme = Data("{\"token_hash\":\"\(Data("javascript:alert(1)".utf8).base64EncodedString())\"}".utf8)
+        XCTAssertNil(BootstrapResolver.parseHomeUrl(fromCheckJsonData: invalidScheme))
+    }
+
+    func testDocumentStartShimDefinesReactNativeAndIosFlags() {
+        let script = NetMirrorBridge.generateDocumentStartShimScript(isDarkMode: true)
+        XCTAssertTrue(script.contains("window.__NM_IOS__ = true"))
+        XCTAssertTrue(script.contains("window.__NM_IOS_DARK__ = true"))
+        XCTAssertTrue(script.contains("window.ReactNativeWebView"))
+        XCTAssertTrue(script.contains("window.NetMirrorNative = bridge"))
+    }
 }
 
 private final class MockHostDelegate: NetMirrorHostDelegate {

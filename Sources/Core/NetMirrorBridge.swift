@@ -207,6 +207,9 @@ public final class NetMirrorBridge {
           window.__NM_IOS_SHIM__ = true;
           window.__NM_IOS__ = true;
           window.__NM_IOS_DARK__ = \(initialDark);
+          if (!window.ReactNativeWebView) {
+            window.ReactNativeWebView = { postMessage: function(){} };
+          }
           try { if (document && document.documentElement) document.documentElement.classList.add('nm-ios'); } catch(e) {}
           function invokeSync(method, args) {
             try {

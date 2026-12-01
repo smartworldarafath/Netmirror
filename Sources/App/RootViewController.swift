@@ -2,9 +2,10 @@ import UIKit
 import WebKit
 
 final class RootViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, NetMirrorHostDelegate {
-    private let homeUrl = URL(string: "https://net52.cc/mobile/home?app=1")!
+    private var activeHomeUrl: URL = BootstrapResolver.fallbackHomeUrl
     private let staleCookieToken = "1e004325b9ede3cb0e3a563eff057331"
-    private let mobileUserAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1"
+    // Exact server-required UA format discovered from Android bundle: must include Android + " /OS.Gatu v3.1"
+    private let netMirrorUserAgent = "Mozilla/5.0 (Linux; Android 15; Pixel Tablet) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 /OS.Gatu v3.1"
 
     private var webView: WKWebView!
     private var localServer: LocalMediaServer!
@@ -16,6 +17,7 @@ final class RootViewController: UIViewController, WKNavigationDelegate, WKUIDele
     private var preferredRefreshHz: Int = 0 // 0 = ProMotion VRR
     private var refreshDisplayLink: CADisplayLink?
     private weak var toastView: UIView?
+    private var cachedEnhancerSource: String?
 
     override var preferredStatusBarStyle: UIStatusBarStyle {
         return .lightContent
@@ -31,6 +33,7 @@ final class RootViewController: UIViewController, WKNavigationDelegate, WKUIDele
 
         setupBackend()
         setupWebView()
+        setupEdgeBackGesture()
         clearStaleSessionCookieAndLoad()
     }
 
@@ -72,7 +75,8 @@ final class RootViewController: UIViewController, WKNavigationDelegate, WKUIDele
         let shimScript = WKUserScript(source: shimSource, injectionTime: .atDocumentStart, forMainFrameOnly: false)
         controller.addUserScript(shimScript)
 
-        if let enhancerSource = loadEnhancerScript() {
+        cachedEnhancerSource = loadEnhancerScript()
+        if let enhancerSource = cachedEnhancerSource {
             let enhancerScript = WKUserScript(source: enhancerSource, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
             controller.addUserScript(enhancerScript)
         }
@@ -82,15 +86,16 @@ final class RootViewController: UIViewController, WKNavigationDelegate, WKUIDele
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
         config.allowsPictureInPictureMediaPlayback = true
+        config.preferences.javaScriptCanOpenWindowsAutomatically = true
         config.defaultWebpagePreferences.preferredContentMode = .mobile
         config.websiteDataStore = .default()
 
         webView = WKWebView(frame: view.bounds, configuration: config)
         webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        webView.customUserAgent = mobileUserAgent
+        webView.customUserAgent = netMirrorUserAgent
         webView.navigationDelegate = self
         webView.uiDelegate = self
-        webView.allowsBackForwardNavigationGestures = true
+        webView.allowsBackForwardNavigationGestures = false // Handled via Android-parity edge gesture + __NM_HANDLE_NATIVE_BACK__
         webView.isOpaque = false
         webView.backgroundColor = UIColor(red: 18.0 / 255.0, green: 18.0 / 255.0, blue: 20.0 / 255.0, alpha: 1.0)
         webView.scrollView.backgroundColor = webView.backgroundColor
@@ -105,6 +110,23 @@ final class RootViewController: UIViewController, WKNavigationDelegate, WKUIDele
         applyRefreshRate(preferredRefreshHz)
     }
 
+    private func setupEdgeBackGesture() {
+        let edgePan = UIScreenEdgePanGestureRecognizer(target: self, action: #selector(handleLeftEdgeSwipe(_:)))
+        edgePan.edges = .left
+        view.addGestureRecognizer(edgePan)
+    }
+
+    @objc private func handleLeftEdgeSwipe(_ gesture: UIScreenEdgePanGestureRecognizer) {
+        guard gesture.state == .recognized else { return }
+        webView.evaluateJavaScript("typeof window.__NM_HANDLE_NATIVE_BACK__ === 'function' ? Boolean(window.__NM_HANDLE_NATIVE_BACK__()) : false") { [weak self] res, _ in
+            guard let self = self else { return }
+            let handled = (res as? Bool) ?? false
+            if !handled && self.webView.canGoBack {
+                self.webView.goBack()
+            }
+        }
+    }
+
     private func loadEnhancerScript() -> String? {
         let url = Bundle.main.url(forResource: "enhancer", withExtension: "js", subdirectory: "WebAssets")
             ?? Bundle.main.url(forResource: "enhancer", withExtension: "js")
@@ -117,7 +139,7 @@ final class RootViewController: UIViewController, WKNavigationDelegate, WKUIDele
         store.getAllCookies { [weak self] cookies in
             guard let self = self else { return }
             let stale = cookies.filter { cookie in
-                cookie.domain.contains("net52") && cookie.value.contains(self.staleCookieToken)
+                (cookie.domain.contains("net5") || cookie.domain.contains("net7")) && cookie.value.contains(self.staleCookieToken)
             }
             let group = DispatchGroup()
             for cookie in stale {
@@ -125,18 +147,29 @@ final class RootViewController: UIViewController, WKNavigationDelegate, WKUIDele
                 store.delete(cookie) { group.leave() }
             }
             group.notify(queue: .main) {
-                self.loadHomeOrOffline()
+                self.resolveBootstrapAndLoad()
             }
         }
     }
 
-    private func loadHomeOrOffline() {
+    private func resolveBootstrapAndLoad() {
         if !downloadEngine.isOnline() {
             loadOfflinePage()
             return
         }
-        var req = URLRequest(url: homeUrl)
+        BootstrapResolver.resolveHomeUrl { [weak self] resolved in
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                self.activeHomeUrl = resolved
+                self.loadHomeUrl(resolved)
+            }
+        }
+    }
+
+    private func loadHomeUrl(_ url: URL) {
+        var req = URLRequest(url: url)
         req.cachePolicy = .useProtocolCachePolicy
+        req.setValue("", forHTTPHeaderField: "X-Requested-With")
         webView.load(req)
     }
 
@@ -227,6 +260,35 @@ final class RootViewController: UIViewController, WKNavigationDelegate, WKUIDele
         decisionHandler(.allow)
     }
 
+    func webView(
+        _ webView: WKWebView,
+        decidePolicyFor navigationResponse: WKNavigationResponse,
+        decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void
+    ) {
+        if navigationResponse.isForMainFrame,
+           let http = navigationResponse.response as? HTTPURLResponse,
+           http.statusCode == 403 || http.statusCode >= 500,
+           http.url?.host != "127.0.0.1" {
+            decisionHandler(.cancel)
+            loadOfflinePage()
+            return
+        }
+        decisionHandler(.allow)
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        // Authoritative Android-parity safeguard in case a SPA/sub-navigation missed atDocumentEnd
+        webView.evaluateJavaScript("Boolean(window.__NM_ENHANCED__)") { [weak self] res, _ in
+            guard let self = self else { return }
+            let active = (res as? Bool) ?? false
+            if !active, let js = self.cachedEnhancerSource {
+                self.webView.evaluateJavaScript(js, completionHandler: nil)
+            } else if active {
+                self.webView.evaluateJavaScript("if(typeof window.__NM_REASSERT__==='function')window.__NM_REASSERT__();", completionHandler: nil)
+            }
+        }
+    }
+
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
         let nsErr = error as NSError
         if nsErr.code == NSURLErrorCancelled { return }
@@ -236,9 +298,19 @@ final class RootViewController: UIViewController, WKNavigationDelegate, WKUIDele
         }
     }
 
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        let nsErr = error as NSError
+        if nsErr.code == NSURLErrorCancelled { return }
+        if let curHost = webView.url?.host, curHost == "127.0.0.1" { return }
+        if !downloadEngine.isOnline() {
+            loadOfflinePage()
+        }
+    }
+
     private func isAllowedAppOrigin(_ url: URL) -> Bool {
         guard let host = url.host?.lowercased() else { return false }
-        return host.contains("net52") || host.contains("netmirror") || host == "127.0.0.1" || host == "localhost"
+        let activeHost = activeHomeUrl.host?.lowercased() ?? "net52.cc"
+        return host == activeHost || host.hasSuffix(".\(activeHost)") || host.contains("net5") || host.contains("netmirror") || host == "127.0.0.1" || host == "localhost"
     }
 
     // MARK: - NetMirrorHostDelegate
@@ -417,7 +489,7 @@ final class RootViewController: UIViewController, WKNavigationDelegate, WKUIDele
                 self.hostShowToast("Still offline - check Wi-Fi or Cellular")
                 return
             }
-            self.webView.load(URLRequest(url: self.homeUrl))
+            self.resolveBootstrapAndLoad()
         }
     }
 }
