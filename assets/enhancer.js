@@ -2997,6 +2997,14 @@
     .nm-dp-ambient {
       position: absolute;
       top: 0; bottom: 0; left: 6px;
+      width: 22%;
+      background: radial-gradient(circle at 50% 60%, rgba(255, 38, 24, 0.28) 0%, rgba(255, 38, 24, 0.12) 40%, rgba(255, 38, 24, 0) 74%);
+      pointer-events: none;
+    }
+    .nm-dp-top-ref {
+      position: absolute;
+      top: 0; left: calc(10% - 20px);
+      width: 44px; height: 1.5px;
     }
     @keyframes nm-shake {
       0%, 100% { transform: translateX(0); }
