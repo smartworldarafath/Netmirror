@@ -1039,6 +1039,14 @@
         min-width: 190px !important;
       }
       #exampleModalScrollable {
+        background: rgba(0, 0, 0, 0.72) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        scrollbar-width: none !important;
+      }
+      #exampleModalScrollable::-webkit-scrollbar {
+        display: none !important;
+      }
         min-width: 180px !important;
       }
     }
