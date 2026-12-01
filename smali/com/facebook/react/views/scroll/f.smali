@@ -22,9 +22,9 @@
 
 .field private static M:I = -0x80000000
 
-.field private static N:Ljava/lang/reflect/Field; = null
+.field private static N:Ljava/lang/reflect/Field;
 
-.field private static O:Z = false
+.field private static O:Z
 
 
 # instance fields
