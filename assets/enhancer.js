@@ -3782,14 +3782,6 @@
               <div class="nm-item-subtitle">Appearance, Themes &amp; Video Quality</div>
             </div>
             <div class="nm-chevron">${ICONS.chevRight}</div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">1080p Full HD Streaming</div>
-              <div class="nm-item-subtitle" id="nm-hd-status">${isHdOn ? 'High-bitrate 1080p active' : 'Standard definition streaming'}</div>
-            </div>
-            <label class="nm-switch">
-              <input type="checkbox" id="nm-hd-checkbox" ${isHdOn ? 'checked' : ''}>
-              <span class="nm-slider"></span>
-            </label>
           </div>
         </div>
 
