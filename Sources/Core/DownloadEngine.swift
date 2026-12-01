@@ -119,7 +119,7 @@ public final class DownloadEngine {
         lock.lock()
         currentIsOnline = online
         currentIsWifi = isWifi
-        currentIsCellular = cellular
+        currentIsCellular = isCellular
         lock.unlock()
         enforceNetworkPolicyAll()
     }
