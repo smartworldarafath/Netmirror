@@ -5142,6 +5142,13 @@
     el.classList.add('nm-pop-anim');
   }
 
+  function getModalRatingButtons(modal) {
+    if (!modal) return [];
+    let btns = Array.from(modal.querySelectorAll('.model-rating-box .btn-main'));
+    if (!btns.length) {
+      const box = modal.querySelector('.model-rating-box');
+      if (box) {
+        btns = Array.from(box.children).filter(function (el) {
   function syncModalMyListState(animateTarget) {
     const modal = document.getElementById('exampleModalScrollable');
     if (!modal) return;
