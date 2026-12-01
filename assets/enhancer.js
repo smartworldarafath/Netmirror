@@ -4062,6 +4062,14 @@
             <div class="nm-capsule-opt" data-q="medium">Medium</div>
             <div class="nm-capsule-opt" data-q="high">High</div>
           </div>
+          <div class="nm-vq-compare-card">
+            <img class="nm-vq-compare-img" src="${NM_QUALITY_COMPARE_URI}" alt="480p vs 720p vs 1080p Visual Quality Comparison" />
+            <div class="nm-vq-compare-cap">Resolution Comparison: 480p (Low) • 720p (Medium) • 1080p (High)</div>
+          </div>
+        </div>
+
+        <div class="nm-section-title">Streaming Quality</div>
+          </div>
         </div>
       </div>
     `;
