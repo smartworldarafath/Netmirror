@@ -5456,8 +5456,14 @@
           e.stopImmediatePropagation();
           const item = getModalCurrentItem();
           if (item) {
-        e.stopImmediatePropagation();
-        const item = getModalCurrentItem();
+            const res = NMLibrary.toggleLike(item);
+            syncModalMyListState('like');
+            showToast(res.liked ? 'Added to Likes' : 'Removed from Likes');
+          }
+        } else if (clicked === 2) {
+          e.preventDefault();
+          e.stopPropagation();
+          const item = getModalCurrentItem();
         if (item) {
           const res = NMLibrary.toggleSaved(item);
           syncModalMyListState('save');
