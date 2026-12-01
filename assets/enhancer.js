@@ -5184,8 +5184,7 @@
       saveBtn.classList.add('btn-mylist2');
       const saved = id ? NMLibrary.isSaved(id) : false;
       saveBtn.classList.toggle('nm-saved-on', saved);
-      const iconSpan = saveBtn.querySelector('span.btn:first-child');
-      if (iconSpan) iconSpan.innerHTML = ICONS.bookmark;
+      setRatingActionIcon(saveBtn, ICONS.bookmark);
       setActionButtonLabel(saveBtn, saved ? 'Saved' : 'Save');
       if (animateTarget === 'save') triggerPopAnim(saveBtn);
     }
@@ -5196,8 +5195,7 @@
       likeBtn.classList.add('nm-btn-like');
       const liked = id ? NMLibrary.isLiked(id) : false;
       likeBtn.classList.toggle('nm-liked-on', liked);
-      const likeIconSpan = likeBtn.querySelector('span.btn:first-child');
-      if (likeIconSpan) likeIconSpan.innerHTML = ICONS.heart;
+      setRatingActionIcon(likeBtn, ICONS.heart);
       setActionButtonLabel(likeBtn, liked ? 'Liked' : 'Like');
       if (animateTarget === 'like') triggerPopAnim(likeBtn);
     }
