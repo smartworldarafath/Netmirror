@@ -5477,14 +5477,6 @@
           e.stopPropagation();
           e.stopImmediatePropagation();
         }
-    if (btns[1]) {
-      btns[1].addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-        const item = getModalCurrentItem();
-        if (item) {
-          const res = NMLibrary.toggleLike(item);
           syncModalMyListState('like');
           showToast(res.liked ? 'Added to Likes' : 'Removed from Likes');
         }
