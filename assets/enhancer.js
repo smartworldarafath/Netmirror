@@ -5588,7 +5588,13 @@
       neutralizeLegacyRotation();
       if (typeof window.set_model_post === 'function' && !window.set_model_post._nmWrapped) {
         const origSet = window.set_model_post;
-        const wrappedSet = function () {
+        const wrappedSet = function (postId) {
+          const sid = String(postId || '');
+          const now = Date.now();
+          if (sid && window.__NM_LAST_MODAL_POST__ && window.__NM_LAST_MODAL_POST__.id === sid && (now - window.__NM_LAST_MODAL_POST__.ts) < 850) {
+            return;
+          }
+          if (sid) window.__NM_LAST_MODAL_POST__ = { id: sid, ts: now };
           enhanceModalUI();
           const res = origSet.apply(this, arguments);
           setTimeout(function () { syncModalMyListState(); syncModalTabPill(true); }, 180);
