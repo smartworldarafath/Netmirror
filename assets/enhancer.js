@@ -5149,6 +5149,14 @@
       const box = modal.querySelector('.model-rating-box');
       if (box) {
         btns = Array.from(box.children).filter(function (el) {
+          return el && el.nodeType === 1 && !/^(script|style)$/i.test(el.tagName);
+        });
+      }
+    }
+    return btns;
+  }
+
+  function setRatingActionIcon(btn, svgMarkup) {
   function syncModalMyListState(animateTarget) {
     const modal = document.getElementById('exampleModalScrollable');
     if (!modal) return;
