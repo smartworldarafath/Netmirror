@@ -5716,6 +5716,10 @@
     // Capture & normalize spotlight Save (My List) button
     function getSpotlightPostId() {
       const btn = document.querySelector('.spotlight .btn-mylist');
+      if (btn && btn.getAttribute('data-post')) return btn.getAttribute('data-post');
+      const playEl = document.querySelector('.spotlight .btn-play[data-post], .spotlight [data-post]');
+      if (playEl && playEl.getAttribute('data-post')) return playEl.getAttribute('data-post');
+      const poster = document.querySelector('.spotlight .header-poster');
     // Capture spotlight My List button as well
     document.addEventListener('click', function (e) {
       const spotMyList = e.target.closest('.spotlight .btn-mylist[data-post]');
