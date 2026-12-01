@@ -994,6 +994,10 @@
         margin: 0 !important;
         border-radius: 0 !important;
         background-size: cover !important;
+        background-position: center 22% !important;
+      }
+      .spotlight .gradient {
+        background: linear-gradient(180deg, rgba(18, 18, 20, 0.16) 0%, rgba(18, 18, 20, 0.56) 66%, #121214 100%),
         padding-left: 32% !important;
         padding-right: 32% !important;
       }
