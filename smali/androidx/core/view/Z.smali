@@ -23,11 +23,11 @@
 
 
 # static fields
-.field private static a:Ljava/util/WeakHashMap; = null
+.field private static a:Ljava/util/WeakHashMap;
 
-.field private static b:Ljava/lang/reflect/Field; = null
+.field private static b:Ljava/lang/reflect/Field;
 
-.field private static c:Z = false
+.field private static c:Z
 
 .field private static final d:[I
 
