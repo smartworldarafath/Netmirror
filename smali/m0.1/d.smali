@@ -6,9 +6,9 @@
 # static fields
 .field private static final a:Ljava/lang/Class;
 
-.field private static b:Lm0/g; = null
+.field private static b:Lm0/g;
 
-.field private static volatile c:Z = false
+.field private static volatile c:Z
 
 
 # direct methods
