@@ -3579,6 +3579,14 @@
     if (!active || active.offsetWidth <= 0) {
       pill.style.opacity = '0';
       return;
+    }
+    const left = active.offsetLeft;
+    const width = active.offsetWidth;
+    if (instant) {
+      pill.style.transition = 'none';
+      pill.style.width = width + 'px';
+      pill.style.transform = 'translate3d(' + left + 'px, 0, 0)';
+      pill.style.opacity = '1';
   function renderLikesGrid(cat) {
     window.__NM_LIKES_TAB__ = cat || 'series';
     const tab = window.__NM_LIKES_TAB__;
