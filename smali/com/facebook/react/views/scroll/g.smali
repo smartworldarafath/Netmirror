@@ -16,9 +16,9 @@
 
 
 # static fields
-.field private static J:Ljava/lang/reflect/Field; = null
+.field private static J:Ljava/lang/reflect/Field;
 
-.field private static K:Z = false
+.field private static K:Z
 
 
 # instance fields
