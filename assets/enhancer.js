@@ -5433,8 +5433,14 @@
     // Delegated action buttons inside .model-rating-box (works even after dynamic Prime/Netflix re-renders)
     if (!modal._nmRatingHooked) {
       modal._nmRatingHooked = true;
-    const btns = modal.querySelectorAll('.model-rating-box .btn-main');
-    // 0: Save / Saved
+      modal.addEventListener('click', function (e) {
+        const box = modal.querySelector('.model-rating-box');
+        if (!box || !box.contains(e.target)) return;
+        const btns = getModalRatingButtons(modal);
+        const clicked = btns.findIndex(function (b) { return b === e.target || b.contains(e.target); });
+        if (clicked === -1) return;
+
+        if (clicked === 0) {
     if (btns[0]) {
       btns[0].addEventListener('click', function (e) {
         e.preventDefault();
