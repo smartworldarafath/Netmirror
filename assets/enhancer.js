@@ -4737,6 +4737,10 @@
       });
     }
     if (dockTransResetBtn) {
+      dockTransResetBtn.addEventListener('click', function () {
+        localStorage.setItem('nm_dock_transparency_pct', String(DEFAULT_DOCK_TRANSPARENCY_PCT));
+        syncIntensityUI();
+        showToast('Floating bar transparency reset to default (' + DEFAULT_DOCK_TRANSPARENCY_PCT + '%)');
       });
     }
     function handleLiquidGlassAttempt(e) {
