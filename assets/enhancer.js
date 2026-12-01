@@ -6433,6 +6433,14 @@
         const modal = document.getElementById('exampleModalScrollable');
         if (modal && modal.classList.contains('show')) {
           enhanceModalUI();
+          syncModalMyListState();
+          syncModalTabPill(true);
+        }
+      });
+    });
+    window.__NM_DOCK_OBSERVER__.observe(document.body, { childList: true, subtree: true });
+  }
+
   window.__NM_REASSERT__ = function () {
     applyThemeClasses(false);
     applyBlurIntensity(getBlurIntensityPx());
