@@ -1,5 +1,5 @@
 /**
- * NetMirror Native UI, Theme, Library & Motion Engine v3.5.5 (Beta 2)
+ * NetMirror Native UI, Theme, Library & Motion Engine v3.5.8 (Beta 3)
  * - Authoritative Android Native Back Gesture & Overlay Stack
  * - Animated Icon-Origin Profile Popup ("Netmirror Activated Successfully")
  * - Tri-Mode Theme Engine + Follow System (Grey Dark, AMOLED Dark, Light Mode)
