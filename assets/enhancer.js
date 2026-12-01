@@ -176,6 +176,8 @@
   applyThemeClasses(false);
   applyBlurIntensity();
   applyTransparencyIntensity();
+  applyDockBlurIntensity();
+  applyDockTransparencyIntensity();
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
@@ -599,9 +601,9 @@
       z-index: 20;
       user-select: none;
       -webkit-user-select: none;
-      background: linear-gradient(180deg, rgba(22, 26, 30, 0.92) 0%, rgba(13, 16, 20, 0.96) 100%);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      background: linear-gradient(180deg, rgba(22, 26, 30, var(--nm-dock-top-alpha, 0.91)) 0%, rgba(13, 16, 20, var(--nm-dock-bot-alpha, 0.95)) 100%);
+      backdrop-filter: blur(var(--nm-dock-blur-px, 22px)) saturate(140%);
+      -webkit-backdrop-filter: blur(var(--nm-dock-blur-px, 22px)) saturate(140%);
       border: 1.5px solid rgba(255, 255, 255, 0.10);
       box-shadow:
         0 20px 44px rgba(0, 0, 0, 0.85),
