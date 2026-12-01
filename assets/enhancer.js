@@ -1428,8 +1428,11 @@
       font-weight: 700;
       color: var(--nm-subtext);
       cursor: pointer;
-      transition: all 240ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition: color 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms ease;
       user-select: none;
+    }
+    .nm-capsule-opt:active {
+      transform: scale(0.96);
     }
     .nm-capsule-opt.active {
       background: #c81020;
