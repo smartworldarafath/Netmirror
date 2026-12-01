@@ -1,0 +1,16 @@
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+credentials.json
+DerivedData/
+build/
+.build/
+NetMirror.xcodeproj/
+xcuserdata/
+.DS_Store

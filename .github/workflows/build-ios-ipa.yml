@@ -1,0 +1,77 @@
+name: Build NetMirror iPadOS & iOS IPA
+
+on:
+  push:
+    branches:
+      - ios
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    name: Test & Build Unsigned IPA
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout iOS branch
+        uses: actions/checkout@v4
+
+      - name: Check JS Enhancer Syntax
+        run: node --check Resources/WebAssets/enhancer.js
+
+      - name: Select Xcode & Install XcodeGen
+        run: |
+          LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n1 || true)
+          if [ -n "$LATEST_XCODE" ]; then sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"; fi
+          xcodebuild -version
+          brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Find Available iOS Simulator
+        id: sim
+        run: |
+          DEST=$(xcrun simctl list devices available | grep -m1 -E "iPad|iPhone" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/' || true)
+          echo "SIM_ID=$DEST" >> $GITHUB_OUTPUT
+          echo "Using simulator UUID: $DEST"
+
+      - name: Run Unit Tests
+        if: steps.sim.outputs.SIM_ID != ''
+        run: |
+          xcodebuild test \
+            -project NetMirror.xcodeproj \
+            -scheme NetMirror \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.SIM_ID }}" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Build Unsigned Release App Bundle
+        run: |
+          xcodebuild build \
+            -project NetMirror.xcodeproj \
+            -scheme NetMirror \
+            -configuration Release \
+            -sdk iphoneos \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            CONFIGURATION_BUILD_DIR="$PWD/build/Release-iphoneos" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package Unsigned IPA for Sideloadly / AltServer
+        run: |
+          mkdir -p build/Payload
+          cp -R build/Release-iphoneos/NetMirror.app build/Payload/
+          cd build
+          zip -qry "../NetMirror_v3.6.5-beta.3.8-iOS.ipa" Payload
+          cd ..
+          ls -lh NetMirror_v3.6.5-beta.3.8-iOS.ipa
+
+      - name: Upload Unsigned IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetMirror_v3.6.5-beta.3.8-iOS-IPA
+          path: NetMirror_v3.6.5-beta.3.8-iOS.ipa
+          retention-days: 14
