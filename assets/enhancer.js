@@ -3594,6 +3594,14 @@
       pill.style.transform = 'translate3d(' + left + 'px, 0, 0)';
       pill.style.opacity = '1';
     }
+  }
+
+  function animateTabStage(gridId, dir) {
+    const el = document.getElementById(gridId);
+    if (!el || !dir) return;
+    el.classList.remove('nm-tab-anim-right', 'nm-tab-anim-left');
+    void el.offsetWidth;
+    el.classList.add(dir > 0 ? 'nm-tab-anim-right' : 'nm-tab-anim-left');
   function renderLikesGrid(cat) {
     window.__NM_LIKES_TAB__ = cat || 'series';
     const tab = window.__NM_LIKES_TAB__;
