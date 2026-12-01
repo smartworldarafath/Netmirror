@@ -3565,6 +3565,13 @@
     container.appendChild(grid);
   }
 
+  function syncCapsulePill(barSelector, optSelector, instant) {
+    const bar = document.querySelector(barSelector);
+    if (!bar) return;
+    let pill = bar.querySelector('.nm-capsule-pill');
+    if (!pill) {
+      pill = document.createElement('div');
+      pill.className = 'nm-capsule-pill';
   function renderLikesGrid(cat) {
     window.__NM_LIKES_TAB__ = cat || 'series';
     const tab = window.__NM_LIKES_TAB__;
