@@ -3587,6 +3587,13 @@
       pill.style.width = width + 'px';
       pill.style.transform = 'translate3d(' + left + 'px, 0, 0)';
       pill.style.opacity = '1';
+      void pill.offsetWidth;
+      pill.style.transition = '';
+    } else {
+      pill.style.width = width + 'px';
+      pill.style.transform = 'translate3d(' + left + 'px, 0, 0)';
+      pill.style.opacity = '1';
+    }
   function renderLikesGrid(cat) {
     window.__NM_LIKES_TAB__ = cat || 'series';
     const tab = window.__NM_LIKES_TAB__;
