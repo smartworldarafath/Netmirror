@@ -3013,6 +3013,14 @@
       bottom: 1px; left: calc(10% - 14px);
       width: 30px; height: 2.5px;
       border-radius: 999px;
+      background: #ff2a1f;
+      box-shadow: 0 0 10px #ff2a1f, 0 -2px 12px rgba(255, 42, 31, 0.9);
+      pointer-events: none;
+    }
+    .nm-dp-item {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
     }
     @keyframes nm-shake {
       0%, 100% { transform: translateX(0); }
