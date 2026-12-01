@@ -1464,6 +1464,14 @@
     }
     .nm-tab-anim-left {
       animation: nm-slide-in-left 310ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    /* Video Quality Visual Comparison Card */
+    .nm-vq-compare-card {
+      margin-top: 14px;
+      border-radius: 16px;
+      overflow: hidden;
     }
 
     /* App Info Hero & Specs */
