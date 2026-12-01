@@ -955,6 +955,14 @@
     @media (min-width: 600px) and (orientation: portrait) {
       #exampleModalScrollable,
       #exampleModalScrollable .modal-dialog,
+      #exampleModalScrollable .modal-content {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+    }
+
     @media (min-width: 900px) {
       .bottom-navigation-container {
         padding-left: 32% !important;
