@@ -1487,6 +1487,10 @@
       padding: 9px 12px;
       font-size: 11.5px;
       font-weight: 600;
+      color: var(--nm-subtext);
+      text-align: center;
+      border-top: 1px solid var(--nm-divider);
+      background: var(--nm-card-glass);
     }
 
     /* App Info Hero & Specs */
@@ -2807,7 +2811,7 @@
     }
     .nm-blur-preview-box {
       position: relative;
-      height: 176px;
+      height: 196px;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--nm-border);
