@@ -5736,9 +5736,12 @@
       const lbl = btn.querySelector('.btn, span');
       if (lbl) lbl.textContent = saved ? 'Saved' : 'Save';
       btn.classList.toggle('nm-spot-saved', saved);
-    // Capture spotlight My List button as well
+    }
+    window.__NM_SYNC_SPOTLIGHT__ = syncSpotlightSaveBtn;
+    syncSpotlightSaveBtn();
+
     document.addEventListener('click', function (e) {
-      const spotMyList = e.target.closest('.spotlight .btn-mylist[data-post]');
+      const spotMyList = e.target.closest('.spotlight .btn-mylist');
       if (spotMyList) {
         const pid = spotMyList.getAttribute('data-post');
         if (pid) {
