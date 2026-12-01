@@ -4722,6 +4722,13 @@
       });
     }
     if (dockBlurResetBtn) {
+      dockBlurResetBtn.addEventListener('click', function () {
+        localStorage.setItem('nm_dock_blur_px', String(DEFAULT_DOCK_BLUR_PX));
+        syncIntensityUI();
+        showToast('Floating bar blur reset to default (' + DEFAULT_DOCK_BLUR_PX + 'px)');
+      });
+    }
+    if (dockTransSlider) {
       });
     }
     function handleLiquidGlassAttempt(e) {
