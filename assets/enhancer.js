@@ -5430,7 +5430,9 @@
       header.appendChild(backBtn);
     }
 
-    // Action buttons inside .model-rating-box
+    // Delegated action buttons inside .model-rating-box (works even after dynamic Prime/Netflix re-renders)
+    if (!modal._nmRatingHooked) {
+      modal._nmRatingHooked = true;
     const btns = modal.querySelectorAll('.model-rating-box .btn-main');
     // 0: Save / Saved
     if (btns[0]) {
