@@ -1022,6 +1022,14 @@
       }
       .spotlight .info .desc {
         max-width: 680px !important;
+        margin: 8px auto 14px auto !important;
+        font-size: 14.5px !important;
+      }
+      .spotlight .btn-home,
+      .spotlight .d-flex,
+      .spotlight .ion-align-items-center {
+        max-width: 520px !important;
+        margin-left: auto !important;
         padding-right: 32% !important;
       }
       .tray-item, .card, .poster {
