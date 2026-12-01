@@ -1054,6 +1054,10 @@
       }
       #exampleModalScrollable .modal-content {
         border-radius: 24px !important;
+        max-height: 92vh !important;
+        overflow-x: hidden !important;
+        border: 1px solid var(--nm-border) !important;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78) !important;
         min-width: 180px !important;
       }
     }
