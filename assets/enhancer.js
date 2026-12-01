@@ -5441,8 +5441,14 @@
         if (clicked === -1) return;
 
         if (clicked === 0) {
-    if (btns[0]) {
-      btns[0].addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          const item = getModalCurrentItem();
+          if (item) {
+            const res = NMLibrary.toggleSaved(item);
+            syncModalMyListState('save');
+            showToast(res.saved ? 'Saved' : 'Removed from Saved');
         e.preventDefault();
         e.stopPropagation();
         e.stopImmediatePropagation();
