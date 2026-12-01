@@ -5656,6 +5656,12 @@
       if (typeof window.playerstart === 'function' && !window.playerstart._nmWrapped) {
         const origPlay = window.playerstart;
         const wrappedPlay = function (videoId) {
+          const vid = String(videoId || '');
+          const now = Date.now();
+          if (window.__NM_LAST_PLAY__ && window.__NM_LAST_PLAY__.id === vid && (now - window.__NM_LAST_PLAY__.ts) < 800) {
+            return;
+          }
+          window.__NM_LAST_PLAY__ = { id: vid, ts: now };
           const playBtn = document.querySelector('#exampleModalScrollable .model-btn-play');
           const lbl = playBtn && playBtn.querySelector('.btn-main-play');
           if (playBtn && lbl && lbl.textContent.trim() !== 'Pause') {
