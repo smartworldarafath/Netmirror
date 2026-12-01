@@ -9,7 +9,7 @@ on:
 jobs:
   build-ipa:
     name: Test & Build Unsigned IPA
-    runs-on: macos-latest
+    runs-on: macos-15-intel
 
     steps:
       - name: Checkout iOS branch
@@ -42,6 +42,7 @@ jobs:
             -project NetMirror.xcodeproj \
             -scheme NetMirror \
             -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.SIM_ID }}" \
+            -parallel-testing-enabled NO \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY=""
