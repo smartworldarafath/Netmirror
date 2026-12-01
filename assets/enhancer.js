@@ -6422,6 +6422,10 @@
   function setupDockObserver() {
     if (window.__NM_DOCK_OBSERVER__ || !document.body || typeof MutationObserver !== 'function') return;
     let rafPending = false;
+    window.__NM_DOCK_OBSERVER__ = new MutationObserver(function () {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(function () {
   window.__NM_REASSERT__ = function () {
     applyThemeClasses(false);
     applyBlurIntensity(getBlurIntensityPx());
