@@ -5025,14 +5025,7 @@
             renderUpdateError('No published releases found on GitHub.');
             return;
           }
-            resultGroup.innerHTML = `
-              <div class="nm-item" style="cursor:default;">
-                <div class="nm-upd-circle ok">${ICONS.check}</div>
-                <div class="nm-item-text">
-                  <div class="nm-item-title" style="font-size:15.5px;">You're on the latest version</div>
-                  <div class="nm-item-subtitle" style="margin-top:4px;">Latest GitHub release: ${escapeHtml(latestTag)} • Checked ${escapeHtml(formatLastChecked(nowTs))}</div>
-                </div>
-              </div>
+          valid.sort(function (a, b) {
             `;
             return;
           }
