@@ -5976,7 +5976,14 @@
 
     const existing = document.getElementById('nm-floating-dock');
     if (existing) {
-    if (!document.body || document.getElementById('nm-floating-dock')) return;
+      const playerEl = document.getElementById('player');
+      const playerActive = playerEl && !playerEl.classList.contains('hide');
+      if (!playerActive && existing.style.display === 'none') {
+        existing.style.removeProperty('display');
+      }
+      return;
+    }
+
     if (!document.querySelector('.bottom-navigation-container')) return;
 
     const dock = document.createElement('nav');
