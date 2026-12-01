@@ -3025,6 +3025,14 @@
       gap: 3px;
     }
     .nm-dp-item.active {
+      color: #ff3b30;
+      font-weight: 700;
+    }
+    .nm-dp-item svg { width: 20px; height: 20px; }
+    .nm-dp-n-wrap {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; margin: 0 auto;
     }
     @keyframes nm-shake {
       0%, 100% { transform: translateX(0); }
