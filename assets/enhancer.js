@@ -5464,8 +5464,14 @@
           e.preventDefault();
           e.stopPropagation();
           const item = getModalCurrentItem();
-        if (item) {
-          const res = NMLibrary.toggleSaved(item);
+          const shareMsg = item
+            ? 'Watch "' + item.title + '" on NetMirror: https://net52.cc/mobile/home'
+            : 'Watch on NetMirror: https://net52.cc/mobile/home';
+          if (window.NetMirrorNative && window.NetMirrorNative.shareText) {
+            window.NetMirrorNative.shareText(shareMsg);
+          } else {
+            copyToClipboard(shareMsg, 'Share link copied');
+          }
           syncModalMyListState('save');
           showToast(res.saved ? 'Saved' : 'Removed from Saved');
         }
