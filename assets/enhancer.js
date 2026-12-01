@@ -3433,6 +3433,11 @@
       if (pa[k] > pb[k]) return 1;
       if (pa[k] < pb[k]) return -1;
     }
+    if (pa.isPre !== pb.isPre) {
+      return pa.isPre ? -1 : 1; // stable > prerelease
+    }
+    if (pa.preRank !== pb.preRank) return pa.preRank > pb.preRank ? 1 : -1;
+    if (pa.preNum !== pb.preNum) return pa.preNum > pb.preNum ? 1 : -1;
     return 0;
   }
 
