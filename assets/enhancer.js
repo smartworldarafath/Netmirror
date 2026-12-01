@@ -1439,6 +1439,13 @@
       color: #ffffff;
       box-shadow: 0 4px 14px rgba(200, 16, 32, 0.45);
     }
+    .nm-capsule-bar.nm-has-pill .nm-capsule-opt.active {
+      background: transparent !important;
+      box-shadow: none !important;
+      color: #ffffff;
+    }
+
+    }
 
     /* App Info Hero & Specs */
     .nm-info-hero {
