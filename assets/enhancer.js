@@ -926,8 +926,11 @@
       background: #cbd5e1 !important;
     }
 
-    /* 5. Tablet & Large Screen Optimization */
+    /* 5. Tablet & Large Screen Edge-to-Edge + Widescreen Landscape Optimization */
     @media (min-width: 600px) {
+      html, body, .app, .header, .header-container, .dummy-header,
+      .spotlight, .spotlight .single-item, .tray-container, .main-container,
+      #main, .content, #search {
       .tray-container, .main-container {
         max-width: 1200px !important;
         margin: 0 auto !important;
