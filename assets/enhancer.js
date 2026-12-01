@@ -1472,6 +1472,13 @@
       margin-top: 14px;
       border-radius: 16px;
       overflow: hidden;
+      border: 1px solid var(--nm-border);
+      background: #0d1016;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .nm-vq-compare-img {
+      width: 100%;
+      height: auto;
     }
 
     /* App Info Hero & Specs */
