@@ -3125,6 +3125,12 @@
       margin-top: 18px;
     }
   `;
+  function mountStyleEl() {
+    const target = document.head || document.documentElement;
+    if (target && !target.contains(styleEl)) {
+      target.appendChild(styleEl);
+    }
+  }
   (document.head || document.documentElement).appendChild(styleEl);
 
   // ==========================================
