@@ -3269,6 +3269,9 @@
           return;
         }
       })
+      .catch(function (err) {
+        if (err && err.message === 'rate_limit') {
+          clearInterval(poller);
       .catch(function () {});
 
       if (attempts >= 25) {
