@@ -5477,10 +5477,6 @@
           e.stopPropagation();
           e.stopImmediatePropagation();
         }
-          syncModalMyListState('like');
-          showToast(res.liked ? 'Added to Likes' : 'Removed from Likes');
-        }
-      }, true);
     }
     // 2: Share
     if (btns[2]) {
