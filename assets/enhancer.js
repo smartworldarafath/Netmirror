@@ -6454,6 +6454,7 @@
     createSettingsDOM();
     createFloatingDock();
     setupSiteIntegrations();
+    setupDockObserver();
   };
 
   // ==========================================
@@ -6463,6 +6464,8 @@
     applyThemeClasses(false);
     applyBlurIntensity(getBlurIntensityPx());
     applyTransparencyIntensity(getTransparencyPct());
+    applyDockBlurIntensity(getDockBlurIntensityPx());
+    applyDockTransparencyIntensity(getDockTransparencyPct());
     neutralizeLegacyRotation();
     syncPlayerOrientationClasses();
     installBackHandler();
