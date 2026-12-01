@@ -4404,6 +4404,14 @@
                   </defs>
                   <circle cx="50" cy="55" r="39" fill="url(#nmPrevLeftGrad)" opacity="0.16" />
                   <path d="M18 32 C18 16, 26 12, 39 12 L39 98 C27 98, 18 93, 18 82 Z" fill="url(#nmPrevLeftGrad)" />
+                  <path d="M61 12 L82 12 C82 12, 82 68, 82 82 C82 93, 75 98, 61 98 Z" fill="url(#nmPrevRightGrad)" />
+                  <path d="M21 19 C25 12, 33 12, 39 12 L79 89 C82 95, 75 98, 61 98 L21 19 Z" fill="url(#nmPrevDiagGrad)" />
+                </svg>
+              </div>
+              <div class="nm-dp-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="10.5" width="17" height="10" rx="2" /><path d="M3.8 8.2L19.5 4.5a1.2 1.2 0 0 1 1.4.9l.5 2.1-17.2 3.8-.4-2a1.1 1.1 0 0 1 0-1.1z" /><polygon points="10.3,13.5 10.3,17.5 14.3,15.5" fill="currentColor" stroke="none" /></svg>
+                <span>Movies</span>
+              </div>
             </div>
           </div>
         </div>
