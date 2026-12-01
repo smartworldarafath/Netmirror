@@ -3237,7 +3237,8 @@
     document.body.appendChild(ifr);
 
     let attempts = 0;
-    const poller = setInterval(function () {
+    let poller = null;
+    function pollVerify() {
       attempts++;
       fetch('/mobile/verify2.php', {
         method: 'POST',
@@ -3247,6 +3248,9 @@
         },
         body: 'verify=' + encodeURIComponent(addhash)
       })
+      .then(function (r) {
+        if (r.status === 429) {
+          throw new Error('rate_limit');
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (res && res.statusup === 'All Done') {
