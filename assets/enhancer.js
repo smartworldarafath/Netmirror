@@ -3641,6 +3641,9 @@
       'Tap "Save" inside any movie or series to save it here.',
       true
     );
+    if (animateDir && prevTab !== tab) {
+      animateTabStage('nm-saved-grid', animateDir);
+    }
   }
 
   function syncAppearanceUI(animate) {
@@ -3726,7 +3729,7 @@
     setInterval(checkSysChange, 1500);
   }
 
-  function syncVideoQualityUI() {
+  function syncVideoQualityUI(instant) {
     const q = getPreferredQuality();
     document.querySelectorAll('#nm-vq-tabs .nm-capsule-opt').forEach(function (el) {
       el.classList.toggle('active', el.getAttribute('data-q') === q);
