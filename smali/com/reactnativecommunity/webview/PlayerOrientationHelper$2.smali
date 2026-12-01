@@ -53,7 +53,7 @@
 
     const/4 v2, 0x1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_3
 
     sget-object v1, Lcom/reactnativecommunity/webview/PlayerOrientationHelper;->sListener:Landroid/view/OrientationEventListener;
 
@@ -62,14 +62,23 @@
     invoke-virtual {v1}, Landroid/view/OrientationEventListener;->disable()V
 
     :cond_1
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/PlayerOrientationHelper;->isTablet(Landroid/content/Context;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    const/16 v2, 0xd
+
+    :cond_2
     invoke-virtual {v0, v2}, Landroid/app/Activity;->setRequestedOrientation(I)V
 
     goto :goto_0
 
-    :cond_2
+    :cond_3
     sget-object v3, Lcom/reactnativecommunity/webview/PlayerOrientationHelper;->sListener:Landroid/view/OrientationEventListener;
 
-    if-nez v3, :cond_3
+    if-nez v3, :cond_4
 
     new-instance v3, Lcom/reactnativecommunity/webview/PlayerOrientationHelper$1;
 
@@ -81,14 +90,14 @@
 
     sput-object v3, Lcom/reactnativecommunity/webview/PlayerOrientationHelper;->sListener:Landroid/view/OrientationEventListener;
 
-    :cond_3
+    :cond_4
     sget-object v2, Lcom/reactnativecommunity/webview/PlayerOrientationHelper;->sListener:Landroid/view/OrientationEventListener;
 
     invoke-virtual {v2}, Landroid/view/OrientationEventListener;->enable()V
 
     const/4 v2, 0x2
 
-    if-ne v1, v2, :cond_4
+    if-ne v1, v2, :cond_5
 
     const/4 v1, 0x6
 
@@ -96,7 +105,18 @@
 
     goto :goto_0
 
-    :cond_4
+    :cond_5
+    const/4 v2, 0x3
+
+    if-ne v1, v2, :cond_6
+
+    const/16 v1, 0xd
+
+    invoke-virtual {v0, v1}, Landroid/app/Activity;->setRequestedOrientation(I)V
+
+    goto :goto_0
+
+    :cond_6
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/app/Activity;->setRequestedOrientation(I)V
