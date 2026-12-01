@@ -2857,7 +2857,14 @@
       color: #fff;
       font-size: 9px;
       font-weight: 800;
-      align-items: stretch;
+      letter-spacing: 0.4px;
+    }
+    .nm-demo-name {
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.15;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
     .nm-preview-scene {
       flex: 1;
