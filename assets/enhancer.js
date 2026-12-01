@@ -2887,10 +2887,10 @@
       text-shadow: 0 4px 18px rgba(229, 9, 20, 0.75);
     }
     .nm-preview-bar {
-      width: 85%;
+      width: 92%;
       height: 4px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.28);
       overflow: hidden;
     }
     .nm-preview-bar-fill {
