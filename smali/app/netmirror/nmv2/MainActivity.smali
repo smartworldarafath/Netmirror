@@ -31,10 +31,20 @@
     .line 2
     .line 3
     .line 4
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/PlayerOrientationHelper;->isTablet(Landroid/content/Context;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    const/16 p1, 0xd
+
+    goto :goto_0
+
+    :cond_0
     const/4 p1, 0x1
 
-    .line 5
-    .line 6
+    :goto_0
     invoke-virtual {p0, p1}, Landroid/app/Activity;->setRequestedOrientation(I)V
 
     .line 7
@@ -266,4 +276,46 @@
     .line 2
     .line 3
     return-object v0
+.end method
+
+.method public setRequestedOrientation(I)V
+    .locals 1
+
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/PlayerOrientationHelper;->isTablet(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    sget-boolean v0, Lcom/reactnativecommunity/webview/PlayerOrientationHelper;->sPlayerActive:Z
+
+    if-nez v0, :cond_1
+
+    const/4 v0, 0x1
+
+    if-eq p1, v0, :cond_0
+
+    const/4 v0, 0x7
+
+    if-eq p1, v0, :cond_0
+
+    const/16 v0, 0x9
+
+    if-eq p1, v0, :cond_0
+
+    const/16 v0, 0xc
+
+    if-eq p1, v0, :cond_0
+
+    const/4 v0, -0x1
+
+    if-ne p1, v0, :cond_1
+
+    :cond_0
+    const/16 p1, 0xd
+
+    :cond_1
+    invoke-super {p0, p1}, Ld1/s;->setRequestedOrientation(I)V
+
+    return-void
 .end method
