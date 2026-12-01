@@ -2989,6 +2989,14 @@
     html.nm-theme-amoled .nm-dock-preview-el {
       background: linear-gradient(180deg, rgba(16, 18, 22, var(--nm-dock-top-alpha, 0.93)) 0%, rgba(6, 7, 10, var(--nm-dock-bot-alpha, 0.97)) 100%);
     }
+    html.nm-theme-light .nm-dock-preview-el {
+      background: linear-gradient(180deg, rgba(255, 255, 255, var(--nm-dock-top-alpha, 0.90)) 0%, rgba(244, 245, 248, var(--nm-dock-bot-alpha, 0.95)) 100%);
+      border: 1.5px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+    .nm-dp-ambient {
+      position: absolute;
+      top: 0; bottom: 0; left: 6px;
     }
     @keyframes nm-shake {
       0%, 100% { transform: translateX(0); }
