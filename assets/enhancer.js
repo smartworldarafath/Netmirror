@@ -971,7 +971,14 @@
       }
       html.nm-theme-light .header {
         background: linear-gradient(180deg, rgba(244, 245, 247, 0.92) 0%, rgba(244, 245, 247, 0.45) 70%, transparent 100%) !important;
-    @media (min-width: 900px) {
+      }
+      .spotlight, .spotlight .single-item {
+        height: clamp(360px, 56vh, 470px) !important;
+        min-height: 360px !important;
+        overflow: hidden !important;
+        margin-bottom: 10px !important;
+        background-position: center 22% !important;
+      }
       .bottom-navigation-container {
         padding-left: 32% !important;
         padding-right: 32% !important;
