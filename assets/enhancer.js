@@ -4729,6 +4729,14 @@
       });
     }
     if (dockTransSlider) {
+      dockTransSlider.addEventListener('input', function () {
+        const pct = parseInt(dockTransSlider.value, 10);
+        const applied = applyDockTransparencyIntensity(pct);
+        localStorage.setItem('nm_dock_transparency_pct', String(applied));
+        if (dockTransBadge) dockTransBadge.textContent = applied + '%';
+      });
+    }
+    if (dockTransResetBtn) {
       });
     }
     function handleLiquidGlassAttempt(e) {
