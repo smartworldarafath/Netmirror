@@ -3251,8 +3251,12 @@
       .then(function (r) {
         if (r.status === 429) {
           throw new Error('rate_limit');
-      .then(function (r) { return r.json(); })
-      .then(function (res) {
+        }
+        return r.text();
+      })
+      .then(function (txt) {
+        let res = null;
+        try { res = JSON.parse(txt); } catch (e) {}
         if (res && res.statusup === 'All Done') {
           clearInterval(poller);
           location.reload();
