@@ -5984,7 +5984,10 @@
       return;
     }
 
-    if (!document.querySelector('.bottom-navigation-container')) return;
+    const p = (window.location.pathname || '').toLowerCase();
+    const hasAppShell = !!document.querySelector('.bottom-navigation-container, .tray-container, .spotlight, #main, .app') ||
+      p.indexOf('/mobile/') !== -1 || p === '/';
+    if (!hasAppShell) return;
 
     const dock = document.createElement('nav');
     dock.id = 'nm-floating-dock';
@@ -6416,6 +6419,9 @@
     }
   }
 
+  function setupDockObserver() {
+    if (window.__NM_DOCK_OBSERVER__ || !document.body || typeof MutationObserver !== 'function') return;
+    let rafPending = false;
   window.__NM_REASSERT__ = function () {
     applyThemeClasses(false);
     applyBlurIntensity(getBlurIntensityPx());
