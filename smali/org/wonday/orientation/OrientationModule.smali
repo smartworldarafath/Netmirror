@@ -1105,6 +1105,19 @@
 
     .line 8
     :cond_0
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/PlayerOrientationHelper;->isTablet(Landroid/content/Context;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    const/16 v1, 0xd
+
+    invoke-virtual {v0, v1}, Landroid/app/Activity;->setRequestedOrientation(I)V
+
+    return-void
+
+    :cond_1
     const/4 v1, 0x1
 
     .line 9
@@ -1162,7 +1175,7 @@
 
     .line 36
     .line 37
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_2
 
     .line 38
     .line 39
@@ -1191,7 +1204,7 @@
     .line 50
     .line 51
     .line 52
-    :cond_1
+    :cond_2
     invoke-static {}, Lcom/facebook/react/bridge/Arguments;->createMap()Lcom/facebook/react/bridge/WritableMap;
 
     .line 53
@@ -1221,7 +1234,7 @@
     move-result v1
 
     .line 67
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_3
 
     .line 68
     .line 69
@@ -1250,7 +1263,7 @@
     .line 80
     .line 81
     .line 82
-    :cond_2
+    :cond_3
     return-void
 .end method
 
