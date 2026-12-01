@@ -4352,6 +4352,14 @@
               <div class="nm-item-title" style="margin-bottom:2px;">Floating Bar Blur</div>
               <div class="nm-item-subtitle">Adjust backdrop blur behind the home navigation dock</div>
             </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+              <span class="nm-blur-badge" id="nm-dock-blur-val-badge">22px</span>
+              <button type="button" class="nm-reset-btn" id="nm-dock-blur-reset-btn">Reset</button>
+            </div>
+          </div>
+
+          <input type="range" class="nm-range-input" id="nm-dock-blur-slider" min="0" max="40" step="1" value="${getDockBlurIntensityPx()}">
+
             </div>
           </div>
         </div>
