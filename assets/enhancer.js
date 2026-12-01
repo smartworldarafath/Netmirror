@@ -4591,8 +4591,9 @@
       openSubpage('nm-sub-appearance');
     });
     document.getElementById('nm-btn-video-quality').addEventListener('click', function () {
-      syncVideoQualityUI();
+      syncVideoQualityUI(true);
       openSubpage('nm-sub-quality');
+      requestAnimationFrame(function () { syncVideoQualityUI(true); });
     });
     document.getElementById('nm-btn-app-info').addEventListener('click', function () {
       openSubpage('nm-sub-info');
