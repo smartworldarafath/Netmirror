@@ -2973,6 +2973,14 @@
       width: calc(100% - 20px);
       max-width: 370px;
       height: 66px;
+      border-radius: 9999px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 0 8px;
+      z-index: 3;
+      background: linear-gradient(180deg, rgba(22, 26, 30, var(--nm-dock-top-alpha, 0.91)) 0%, rgba(13, 16, 20, var(--nm-dock-bot-alpha, 0.95)) 100%);
     }
     @keyframes nm-shake {
       0%, 100% { transform: translateX(0); }
