@@ -4,7 +4,7 @@
 
 
 # static fields
-.field private static K:Z = false
+.field private static K:Z
 
 
 # instance fields
