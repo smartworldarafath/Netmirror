@@ -979,6 +979,14 @@
         margin-bottom: 10px !important;
         background-position: center 22% !important;
       }
+      .spotlight .card-img-container {
+        width: 100% !important;
+        height: 100% !important;
+        top: 0 !important;
+        left: 0 !important;
+      }
+      .spotlight .header-poster {
+        width: 100% !important;
       .bottom-navigation-container {
         padding-left: 32% !important;
         padding-right: 32% !important;
