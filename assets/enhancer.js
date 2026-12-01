@@ -4951,7 +4951,11 @@
 
       const nowTs = Date.now();
       localStorage.setItem('nm_last_update_check', String(nowTs));
+      const installedVerStr = NM_VERSION + (NM_CHANNEL ? '-' + NM_CHANNEL.replace(/\s+/g, '.') : '');
 
+      function processRelease(release) {
+        if (!release || (!release.tag_name && !release.name)) {
+          renderUpdateError('Unable to check updates (Offline or rate limit).');
       fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases/latest')
         .then(function (r) { return r.json(); })
         .then(function (release) {
