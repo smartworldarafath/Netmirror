@@ -3625,12 +3625,14 @@
     }
   }
 
-  function renderSavedGrid(cat) {
+  function renderSavedGrid(cat, animateDir) {
+    const prevTab = window.__NM_SAVED_TAB__ || 'series';
     window.__NM_SAVED_TAB__ = cat || 'series';
     const tab = window.__NM_SAVED_TAB__;
     document.querySelectorAll('#nm-saved-tabs .nm-capsule-opt').forEach(function (el) {
       el.classList.toggle('active', el.getAttribute('data-cat') === tab);
     });
+    syncCapsulePill('#nm-saved-tabs', '.nm-capsule-opt', !animateDir);
     const list = NMLibrary.getSaved(tab);
     renderCategoryGrid(
       'nm-saved-grid',
