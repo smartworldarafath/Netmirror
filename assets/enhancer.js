@@ -5038,7 +5038,13 @@
               if (!r.ok) throw new Error('http_' + r.status);
               return r.json();
             })
-          renderUpdateError('Unable to check updates (Offline or rate limit).');
+            .then(processRelease)
+            .catch(function () {
+              const rateErr = err && err.message === 'http_403';
+              renderUpdateError(rateErr
+                ? 'GitHub API rate limit reached. Try again later or View on GitHub.'
+                : 'Unable to check updates (Offline or rate limit).');
+            });
         });
     }
 
