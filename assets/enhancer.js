@@ -5472,12 +5472,11 @@
           } else {
             copyToClipboard(shareMsg, 'Share link copied');
           }
-          syncModalMyListState('save');
-          showToast(res.saved ? 'Saved' : 'Removed from Saved');
+        } else if (clicked === 3) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
         }
-      }, true);
-    }
-    // 1: Like / Liked
     if (btns[1]) {
       btns[1].addEventListener('click', function (e) {
         e.preventDefault();
