@@ -5477,14 +5477,6 @@
           e.stopPropagation();
           e.stopImmediatePropagation();
         }
-        const shareMsg = item
-          ? 'Watch "' + item.title + '" on NetMirror: https://net52.cc/mobile/home'
-          : 'Watch on NetMirror: https://net52.cc/mobile/home';
-        if (window.NetMirrorNative && window.NetMirrorNative.shareText) {
-          window.NetMirrorNative.shareText(shareMsg);
-        } else {
-          copyToClipboard(shareMsg, 'Share link copied');
-        }
       }, true);
     }
     // 3: Reports — intentional no-op (future feature)
