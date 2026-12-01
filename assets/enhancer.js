@@ -138,6 +138,14 @@
     }
     return Math.max(0, Math.min(40, raw));
   }
+
+  function applyDockBlurIntensity(px) {
+    const val = typeof px === 'number' && Number.isFinite(px)
+      ? Math.max(0, Math.min(40, Math.round(px)))
+      : getDockBlurIntensityPx();
+    const root = document.documentElement;
+    if (root) {
+      root.style.setProperty('--nm-dock-blur-px', val + 'px');
   applyThemeClasses(false);
   applyBlurIntensity();
   applyTransparencyIntensity();
