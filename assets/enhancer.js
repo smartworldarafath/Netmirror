@@ -4073,6 +4073,14 @@
           <div class="nm-item" id="nm-1080p-row">
             <div class="nm-item-icon sq" style="background: linear-gradient(135deg, #e50914, #ff3b4e); font-weight:800; font-size:14px; letter-spacing:0.3px;">HD</div>
             <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">1080p Full HD Streaming</div>
+              <div class="nm-item-subtitle" id="nm-hd-status">${isHdOn ? 'High-bitrate 1080p active' : 'Standard definition streaming'}</div>
+            </div>
+            <label class="nm-switch">
+              <input type="checkbox" id="nm-hd-checkbox" ${isHdOn ? 'checked' : ''}>
+              <span class="nm-slider"></span>
+            </label>
           </div>
         </div>
       </div>
