@@ -22,9 +22,9 @@
 
 
 # static fields
-.field static final synthetic $assertionsDisabled:Z = false
+.field static final synthetic $assertionsDisabled:Z
 
-.field public static final ANIMATED_MODULE_DEBUG:Z = false
+.field public static final ANIMATED_MODULE_DEBUG:Z
 
 
 # instance fields
