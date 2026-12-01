@@ -1479,6 +1479,14 @@
     .nm-vq-compare-img {
       width: 100%;
       height: auto;
+      display: block;
+      aspect-ratio: 900 / 483;
+      object-fit: cover;
+    }
+    .nm-vq-compare-cap {
+      padding: 9px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
     }
 
     /* App Info Hero & Specs */
