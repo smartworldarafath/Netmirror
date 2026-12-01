@@ -5025,9 +5025,6 @@
             renderUpdateError('No published releases found on GitHub.');
             return;
           }
-          const latestTag = release.tag_name;
-          const cmp = compareSemver(latestTag, NM_VERSION);
-          if (cmp <= 0) {
             resultGroup.innerHTML = `
               <div class="nm-item" style="cursor:default;">
                 <div class="nm-upd-circle ok">${ICONS.check}</div>
