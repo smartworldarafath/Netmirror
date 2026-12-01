@@ -6501,6 +6501,13 @@
       createFloatingDock();
       installBackHandler();
     }, 1400);
-    setTimeout(installBackHandler, 1500);
+  });
+
+  window.addEventListener('pageshow', function () {
+    if (typeof window.__NM_REASSERT__ === 'function') {
+      window.__NM_REASSERT__();
+    } else {
+      init();
+    }
   });
 })();
