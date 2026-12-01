@@ -161,6 +161,10 @@
 
   function applyDockTransparencyIntensity(pct) {
     const val = typeof pct === 'number' && Number.isFinite(pct)
+      ? Math.max(0, Math.min(100, Math.round(pct)))
+      : getDockTransparencyPct();
+    const root = document.documentElement;
+    if (root) {
   applyThemeClasses(false);
   applyBlurIntensity();
   applyTransparencyIntensity();
