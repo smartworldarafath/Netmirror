@@ -6494,7 +6494,13 @@
     setTimeout(function () {
       createSettingsDOM();
       createFloatingDock();
-    setTimeout(installBackHandler, 400);
+      installBackHandler();
+    }, 350);
+    setTimeout(function () {
+      createSettingsDOM();
+      createFloatingDock();
+      installBackHandler();
+    }, 1400);
     setTimeout(installBackHandler, 1500);
   });
 })();
