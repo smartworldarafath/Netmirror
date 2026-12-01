@@ -15,7 +15,7 @@
 
 
 # static fields
-.field private static h:Z = false
+.field private static h:Z
 
 .field private static i:Ljava/lang/reflect/Method;
 
