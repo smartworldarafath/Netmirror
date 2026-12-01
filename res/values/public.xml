@@ -37,6 +37,12 @@
     <public type="anim" name="fragment_fast_out_extra_slow_in" id="0x7f010022" />
     <public type="anim" name="top_in" id="0x7f010023" />
     <public type="anim" name="top_out" id="0x7f010024" />
+    <public type="anim" name="nm_fade_in_900" id="0x7f010025" />
+    <public type="anim" name="nm_fade_out_900" id="0x7f010026" />
+    <public type="anim" name="nm_slide_in_left_900" id="0x7f010027" />
+    <public type="anim" name="nm_slide_in_right_900" id="0x7f010028" />
+    <public type="anim" name="nm_slide_out_left_900" id="0x7f010029" />
+    <public type="anim" name="nm_slide_out_right_900" id="0x7f01002a" />
     <public type="animator" name="fragment_close_enter" id="0x7f020000" />
     <public type="animator" name="fragment_close_exit" id="0x7f020001" />
     <public type="animator" name="fragment_fade_enter" id="0x7f020002" />
@@ -1503,6 +1509,7 @@
     <public type="style" name="Widget.Compat.NotificationActionContainer" id="0x7f0e017a" />
     <public type="style" name="Widget.Compat.NotificationActionText" id="0x7f0e017b" />
     <public type="style" name="redboxButton" id="0x7f0e017c" />
+    <public type="style" name="NetMirrorWindowAnimation" id="0x7f0e017d" />
     <public type="xml" name="file_provider_paths" id="0x7f100000" />
     <public type="xml" name="rn_dev_preferences" id="0x7f100001" />
 </resources>
