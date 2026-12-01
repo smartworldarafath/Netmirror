@@ -4791,7 +4791,9 @@
       el.addEventListener('click', function () {
         const target = el.getAttribute('data-cat');
         const prev = window.__NM_SAVED_TAB__ || 'series';
-      el.addEventListener('click', function () { renderSavedGrid(el.getAttribute('data-cat')); });
+        if (target === prev) return;
+        renderSavedGrid(target, target === 'movie' ? 1 : -1);
+      });
     });
 
     // Appearance switches (fixed: no double-toggle when tapping .nm-switch capsule slider)
@@ -4848,7 +4850,7 @@
     });
     syncAppearanceUI(false);
 
-    // Video Quality capsule
+    // Video Quality capsule (smooth sliding pill)
     document.querySelectorAll('#nm-vq-tabs .nm-capsule-opt').forEach(function (el) {
       el.addEventListener('click', function () {
         const q = el.getAttribute('data-q');
