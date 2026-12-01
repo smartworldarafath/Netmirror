@@ -3959,7 +3959,7 @@
           <div class="nm-capsule-opt active" data-cat="series">Series</div>
           <div class="nm-capsule-opt" data-cat="movie">Movies</div>
         </div>
-        <div id="nm-likes-grid"></div>
+        <div class="nm-tab-stage"><div id="nm-likes-grid"></div></div>
       </div>
     `;
     document.body.appendChild(likesSub);
@@ -3980,7 +3980,7 @@
           <div class="nm-capsule-opt active" data-cat="series">Series</div>
           <div class="nm-capsule-opt" data-cat="movie">Movies</div>
         </div>
-        <div id="nm-saved-grid"></div>
+        <div class="nm-tab-stage"><div id="nm-saved-grid"></div></div>
       </div>
     `;
     document.body.appendChild(savedSub);
