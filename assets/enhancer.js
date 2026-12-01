@@ -4968,6 +4968,14 @@
                 <div class="nm-item-title" style="font-size:15.5px;">You're on the latest version</div>
                 <div class="nm-item-subtitle" style="margin-top:4px;">Latest GitHub release: ${escapeHtml(latestTag)} • Checked ${escapeHtml(formatLastChecked(nowTs))}</div>
               </div>
+              <div class="nm-retry-btn" id="nm-upd-recheck-inline">CHECK</div>
+            </div>
+          `;
+          const recheckBtn = document.getElementById('nm-upd-recheck-inline');
+          if (recheckBtn) recheckBtn.addEventListener('click', fetchLatestGitHubRelease);
+          return;
+        }
+
         .then(function (r) { return r.json(); })
         .then(function (release) {
           if (!release || !release.tag_name) {
