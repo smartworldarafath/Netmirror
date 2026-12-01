@@ -5164,6 +5164,14 @@
       return;
     }
     const rawIcon = btn.querySelector('svg, img, i');
+    if (rawIcon && rawIcon.parentNode) {
+      const wrap = document.createElement('span');
+      wrap.className = 'btn nm-dyn-rating-icon';
+      wrap.innerHTML = svgMarkup;
+      rawIcon.parentNode.replaceChild(wrap, rawIcon);
+    }
+  }
+
   function syncModalMyListState(animateTarget) {
     const modal = document.getElementById('exampleModalScrollable');
     if (!modal) return;
