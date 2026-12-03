@@ -3269,6 +3269,16 @@
     #nm-dl-modal.active .nm-dl-sheet {
       transform: translate3d(0, 0, 0) scale(1);
     }
+    .nm-dl-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .nm-dl-poster {
+      width: 52px;
+      height: 74px;
+      border-radius: 10px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
