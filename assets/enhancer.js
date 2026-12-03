@@ -4887,6 +4887,16 @@
         const ln = lines[i].trim();
         if (!ln) continue;
         if (ln.startsWith('#EXT-X-KEY:')) {
+          const attrs = parseAttrList(ln.slice(11));
+          if (!keyUrl && attrs.URI) {
+            keyUrl = resolveUrl(attrs.URI, baseUrl);
+            keyMethod = attrs.METHOD || 'AES-128';
+            keyIv = attrs.IV || '';
+          }
+        } else if (ln.startsWith('#EXT-X-MAP:')) {
+          const attrs = parseAttrList(ln.slice(11));
+          if (attrs.URI) initUri = resolveUrl(attrs.URI, baseUrl);
+        } else if (ln.startsWith('#EXTINF:')) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
