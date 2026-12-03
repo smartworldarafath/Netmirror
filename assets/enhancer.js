@@ -1272,9 +1272,11 @@
       top: 48px;
       min-width: 176px;
       background: var(--nm-surface);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
       border: 1px solid var(--nm-border);
-      border-radius: 14px;
-      box-shadow: var(--nm-shadow);
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
       padding: 6px;
       display: none;
       z-index: 50;
