@@ -5267,6 +5267,16 @@
           }
         }
 
+        function renderForm() {
+          const qHtml = streamState.qualities.map(function (q, i) {
+            const sz = q.estBytes > 0 ? '<span class="nm-dl-chip-size">' + escapeHtml(formatBytesHuman(q.estBytes)) + '</span>' : '';
+            return '<button type="button" class="nm-dl-chip' + (i === selQIdx ? ' selected' : '') + '" data-q="' + i + '">' +
+              '<span>' + escapeHtml(q.label) + '</span>' + sz + '</button>';
+          }).join('');
+
+          const aHtml = streamState.audios.map(function (a, i) {
+            return '<button type="button" class="nm-dl-chip' + (i === selAIdx ? ' selected' : '') + '" data-a="' + i + '">' +
+              escapeHtml(a.label) + '</button>';
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
