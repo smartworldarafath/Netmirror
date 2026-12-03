@@ -3923,6 +3923,16 @@
     .nm-op-center {
       display: flex;
       align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+    .nm-op-play {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(229, 9, 20, 0.92);
+      color: #ffffff;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
