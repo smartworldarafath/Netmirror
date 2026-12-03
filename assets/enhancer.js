@@ -6588,6 +6588,11 @@
           }).catch(function () {})
         ]);
 
+        window.location.href = '/mobile/home?app=1';
+      } catch (err) {
+        try { sessionStorage.removeItem('nm_ott_entering'); } catch (e) {}
+        setDockHidden(false);
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
