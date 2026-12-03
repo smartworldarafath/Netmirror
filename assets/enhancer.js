@@ -7478,6 +7478,16 @@
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #10b981, #059669);">${ICONS.cellData}</div>
             <div class="nm-item-vsep"></div>
             <div class="nm-item-text">
+              <div class="nm-item-title">Download with Mobile Data</div>
+              <div class="nm-item-subtitle" id="nm-dl-data-status">Enabled - Allow downloads over cellular data</div>
+            </div>
+            <label class="nm-switch">
+              <input type="checkbox" id="nm-dl-data-checkbox">
+              <span class="nm-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div style="font-size:12px; color:var(--nm-subtext); margin: 12px 12px 0 12px; line-height:1.45;">
 
     // Subpage 4: Appearance
     const appSub = document.createElement('div');
