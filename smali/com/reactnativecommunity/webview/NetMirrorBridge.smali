@@ -548,6 +548,16 @@
 
     const-string v2, "nm_ui_prefs"
 
+    invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_0
+    return-object v1
+.end method
+
 .method public isSystemDarkMode()Z
     .locals 3
     .annotation runtime Landroid/webkit/JavascriptInterface;
