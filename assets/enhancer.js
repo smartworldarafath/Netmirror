@@ -6387,6 +6387,16 @@
           </div>
           <div class="nm-off-cats" id="nm-off-cats">
             <button type="button" class="nm-off-cat active" data-osec="all">Home</button>
+            <button type="button" class="nm-off-cat" data-osec="series">TV Shows</button>
+            <button type="button" class="nm-off-cat" data-osec="movies">Movies</button>
+          </div>
+        `;
+        root.innerHTML = '';
+        root.appendChild(hdr);
+        const mainEl = document.createElement('main');
+        mainEl.id = 'nm-off-main';
+        mainEl.className = 'nm-off-main';
+        root.appendChild(mainEl);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
