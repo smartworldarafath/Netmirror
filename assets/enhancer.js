@@ -5352,6 +5352,11 @@
                   runtime: (selectedEp && selectedEp.time) ? selectedEp.time : ctx.runtime,
                   match: ctx.match,
                   ua: ctx.ua,
+                  desc: (selectedEp && selectedEp.ep_desc) ? selectedEp.ep_desc : ctx.desc,
+                  cast: ctx.cast,
+                  poster: 'https://imgcdn.kim/poster/h/' + postId + '.jpg',
+                  vPoster: 'https://imgcdn.kim/poster/v/' + postId + '.jpg',
+                  ott: ott,
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
