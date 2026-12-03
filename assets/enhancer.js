@@ -5577,6 +5577,16 @@
             '</div>';
           }).join('');
           panelEl.querySelectorAll('[data-odm-ep]').forEach(function (card) {
+            card.addEventListener('click', function () {
+              const target = eps.find(function (x) { return x.id === card.getAttribute('data-odm-ep'); });
+              if (target) openOfflinePlayer(target);
+            });
+          });
+        } else {
+          panelEl.innerHTML = '<div class="nm-card-group" style="margin-top:4px;">' +
+            '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Quality</div><div class="nm-item-subtitle">' + escapeHtml(item.qualityLabel || 'HD') + ' (' + escapeHtml(formatBytesHuman(item.downloadedBytes)) + ')</div></div></div>' +
+            '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Audio Language</div><div class="nm-item-subtitle">' + escapeHtml(item.audioLabel || 'Original') + '</div></div></div>' +
+            '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Subtitles</div><div class="nm-item-subtitle">' + escapeHtml(item.subLabel || 'None') + '</div></div></div>' +
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
