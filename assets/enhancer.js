@@ -6257,6 +6257,16 @@
         // Re-render only if count changed to preserve scroll position
         const doneCount = list.filter(function (i) { return i.status === 'completed'; }).length;
         if (window.__NM_OFF_LAST_DONE__ !== doneCount) {
+          window.__NM_OFF_LAST_DONE__ = doneCount;
+          renderOfflineAppShell();
+        }
+      }
+    }
+
+    function startPolling() {
+      const b = getServerBase();
+      if (b && typeof window.Hls !== 'function') {
+        ensureHlsLoaded(b, function () {});
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
