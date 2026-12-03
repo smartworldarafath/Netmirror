@@ -7433,6 +7433,16 @@
         </div>
         <div class="nm-dl-select-bar" id="nm-dl-select-bar">
           <div class="nm-dl-select-bar-inner">
+            <div class="nm-dl-select-bar-box">
+              <span class="nm-dl-select-count" id="nm-dl-select-count">0 selected</span>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="nm-dl-hdr-btn" id="nm-dl-sel-all">All</button>
+                <button type="button" class="nm-dl-hdr-btn danger" id="nm-dl-del-sel">${ICONS.trash}<span>Delete</span></button>
+                <button type="button" class="nm-dl-hdr-btn" id="nm-dl-sel-cancel">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
 
     // Subpage 4: Appearance
     const appSub = document.createElement('div');
