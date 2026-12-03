@@ -3704,6 +3704,16 @@
     }
     .nm-dl-kv {
       display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nm-dl-kv-k {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--nm-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
