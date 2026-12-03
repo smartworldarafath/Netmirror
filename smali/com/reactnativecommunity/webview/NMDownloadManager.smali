@@ -9150,3 +9150,127 @@
     iget-object v2, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_11
+
+    move-object v2, v1
+
+    move-object v1, v15
+
+    goto/16 :goto_12
+
+    .line 829
+    :cond_11
+    invoke-virtual {v10}, Lorg/json/JSONArray;->length()I
+
+    move-result v7
+
+    .line 830
+    if-eqz v12, :cond_12
+
+    invoke-virtual {v12}, Lorg/json/JSONArray;->length()I
+
+    move-result v2
+
+    move v6, v2
+
+    goto :goto_5
+
+    :cond_12
+    const/4 v6, 0x0
+
+    .line 831
+    :goto_5
+    add-int v39, v7, v6
+
+    .line 833
+    nop
+
+    .line 834
+    nop
+
+    .line 835
+    new-instance v5, Ljava/util/concurrent/ConcurrentLinkedQueue;
+
+    invoke-direct {v5}, Ljava/util/concurrent/ConcurrentLinkedQueue;-><init>()V
+
+    .line 837
+    invoke-static {v7, v6}, Ljava/lang/Math;->max(II)I
+
+    move-result v2
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_5
+
+    .line 838
+    move-wide/from16 v40, v8
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    :goto_6
+    if-ge v3, v2, :cond_17
+
+    .line 839
+    if-ge v3, v7, :cond_14
+
+    .line 840
+    :try_start_8
+    new-instance v8, Ljava/io/File;
+
+    sget-object v9, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    move/from16 v17, v2
+
+    const-string v2, "v_%05d.ts"
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v21
+
+    move/from16 v44, v7
+
+    filled-new-array/range {v21 .. v21}, [Ljava/lang/Object;
+
+    move-result-object v7
+
+    invoke-static {v9, v2, v7}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {v8, v14, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 841
+    invoke-virtual {v8}, Ljava/io/File;->exists()Z
+
+    move-result v2
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_3
+
+    if-eqz v2, :cond_13
+
+    :try_start_9
+    invoke-virtual {v8}, Ljava/io/File;->length()J
+
+    move-result-wide v21
+
+    const-wide/16 v23, 0x0
+
+    cmp-long v2, v21, v23
+
+    if-lez v2, :cond_13
+
+    .line 842
+    invoke-virtual {v8}, Ljava/io/File;->length()J
+
+    move-result-wide v7
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_0
+
+    move-wide/from16 v1, v40
+
+    add-long v40, v1, v7
+
+    .line 843
