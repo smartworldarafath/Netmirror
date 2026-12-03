@@ -5687,6 +5687,16 @@
             <button type="button" class="nm-op-jw-btn" id="nm-op-menu-close" style="margin-left:auto;">${ICONS.close}</button>
           </div>
           <div class="nm-op-menu-hdr" id="nm-op-menu-hdr">Subtitle Settings</div>
+          <div class="nm-op-menu-list" id="nm-op-menu-list"></div>
+        </div>
+      `;
+      document.body.appendChild(el);
+      return el;
+    }
+
+    function syncOfflinePlayerBounds() {
+      const el = document.getElementById('nm-offline-player');
+      if (!el || !el.classList.contains('active')) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
