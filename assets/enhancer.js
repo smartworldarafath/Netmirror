@@ -3834,6 +3834,16 @@
       background: var(--nm-pill-bg);
       border: 1px solid var(--nm-border);
       font-size: 12px;
+      font-weight: 600;
+      color: var(--nm-text);
+    }
+    .nm-odm-watch-btn {
+      margin-top: 16px;
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 999px;
+      background: #ffffff;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
