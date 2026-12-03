@@ -7428,6 +7428,11 @@
       </div>
       <div class="nm-content" id="nm-dl-content">
         <div class="nm-capsule-bar" id="nm-dl-tabs" role="tablist">
+          <div class="nm-capsule-opt active" data-cat="movie" role="tab" tabindex="0">Movies</div>
+          <div class="nm-capsule-opt" data-cat="series" role="tab" tabindex="0">Series</div>
+        </div>
+        <div class="nm-dl-select-bar" id="nm-dl-select-bar">
+          <div class="nm-dl-select-bar-inner">
 
     // Subpage 4: Appearance
     const appSub = document.createElement('div');
