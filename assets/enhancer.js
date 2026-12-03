@@ -3913,6 +3913,16 @@
       min-height: 44px;
       border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(18,18,22,0.68);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .nm-op-center {
+      display: flex;
+      align-items: center;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
