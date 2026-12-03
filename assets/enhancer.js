@@ -8112,6 +8112,11 @@
         localStorage.setItem('nm_dl_wifi', allowWifi ? '1' : '0');
         localStorage.setItem('nm_dl_cellular', allowCellular ? '1' : '0');
       } catch (e) {}
+      if (window.NetMirrorNative && typeof window.NetMirrorNative.setDownloadNetworkPrefs === 'function') {
+        try {
+          window.NetMirrorNative.setDownloadNetworkPrefs(JSON.stringify({
+            allowWifi: !!allowWifi,
+            allowCellular: !!allowCellular
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
