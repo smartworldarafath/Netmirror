@@ -3904,6 +3904,15 @@
       pointer-events: none;
     }
     .nm-op-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nm-op-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
