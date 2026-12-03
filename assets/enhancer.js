@@ -4448,6 +4448,16 @@
       z-index: 1000040 !important;
     }
     #nm-offline-player .nm-op-overlay {
+      padding: 10px 12px 8px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.58) 0%, transparent 28%, transparent 66%, rgba(0,0,0,0.78) 100%);
+    }
+    body.nm-op-portrait.nm-op-inline #nm-offline-player .nm-op-top-land > div {
+      display: none !important;
+    }
+    body.nm-op-portrait.nm-op-inline #nm-offline-player .nm-op-btn {
+      min-width: 44px;
+      min-height: 44px;
+      width: 44px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
