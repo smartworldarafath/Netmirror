@@ -6277,6 +6277,16 @@
       const prev = activeTab;
       activeTab = cat;
       document.querySelectorAll('#nm-dl-tabs .nm-capsule-opt').forEach(function (el) {
+        el.classList.toggle('active', el.getAttribute('data-cat') === cat);
+      });
+      syncCapsulePill('#nm-dl-tabs', '.nm-capsule-opt', !dir);
+      renderDownloadsList(prev !== cat ? dir : 0);
+    }
+
+    function deleteIds(ids) {
+      if (!ids || !ids.length) return;
+      const listEl = document.getElementById('nm-downloads-list');
+      if (listEl) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
