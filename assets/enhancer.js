@@ -5787,6 +5787,16 @@
 
       // Check Next Episode in Series
       let nextEpItem = null;
+      if (item.type === 'series' && item.postId) {
+        const eps = fetchListNative().filter(function (x) {
+          return x.status === 'completed' && String(x.postId || '') === String(item.postId);
+        });
+        const curIdx = eps.findIndex(function (x) { return x.id === item.id; });
+        if (curIdx !== -1 && curIdx + 1 < eps.length) {
+          nextEpItem = eps[curIdx + 1];
+        }
+      }
+      if (nextEpItem) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
