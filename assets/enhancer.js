@@ -4043,6 +4043,16 @@
       cursor: pointer;
     }
     .nm-off-onlinebtn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--nm-border);
+      background: var(--nm-card-glass);
+      color: var(--nm-text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
