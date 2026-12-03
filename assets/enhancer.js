@@ -5612,6 +5612,16 @@
     function parseVttCues(vtt) {
       if (!vtt) return [];
       const blocks = vtt.replace(/\r/g, '').split('\n\n');
+      const cues = [];
+      function toSec(t) {
+        const p = t.trim().split(':');
+        if (p.length === 3) return Number(p[0]) * 3600 + Number(p[1]) * 60 + parseFloat(p[2]);
+        if (p.length === 2) return Number(p[0]) * 60 + parseFloat(p[1]);
+        return 0;
+      }
+      blocks.forEach(function (b) {
+        const lines = b.split('\n');
+        const tsIdx = lines.findIndex(function (l) { return l.indexOf('-->') !== -1; });
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
