@@ -3799,6 +3799,11 @@
       top: 14px;
       right: 14px;
       min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.62);
+      color: #ffffff;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
