@@ -6592,6 +6592,16 @@
       } catch (err) {
         try { sessionStorage.removeItem('nm_ott_entering'); } catch (e) {}
         setDockHidden(false);
+        window.location.href = '/mobile/home?app=1';
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      const ottBtn = e.target.closest('.ott-act[data-ott], [data-ott]');
+      if (!ottBtn) return;
+      const targetOtt = ottBtn.getAttribute('data-ott');
+      if (!targetOtt) return;
+      e.preventDefault();
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
