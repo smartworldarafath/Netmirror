@@ -6087,6 +6087,16 @@
         if (selBar) selBar.classList.remove('active');
         listEl.innerHTML = `
           <div class="nm-empty-state">
+            <div class="nm-empty-icon">${ICONS.download}</div>
+            <div style="font-size:16px;font-weight:700;color:var(--nm-text);margin-bottom:6px;">No ${activeTab === 'series' ? 'Series' : 'Movies'} Downloaded</div>
+            <div style="font-size:13px;">Open any ${activeTab === 'series' ? 'series' : 'movie'} and tap Download to save it for offline viewing.</div>
+          </div>
+        `;
+        if (animateDir) animateTabStage('nm-downloads-list', animateDir);
+        return;
+      }
+
+      const sig = computeRenderSig(items);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
