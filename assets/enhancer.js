@@ -3968,6 +3968,16 @@
       color: #ffffff;
       background: rgba(0, 0, 0, 0.65);
       padding: 4px 10px;
+      border-radius: 8px;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* ==========================================
+       14. FULL OFFLINE MODE APP SHELL + ONLINE-MATCHING MODAL & PLAYER UI
+       ========================================== */
+    body[data-nm-offline="1"] {
+      background: var(--nm-bg-site) !important;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
