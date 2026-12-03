@@ -4533,6 +4533,16 @@
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
+    #nm-offline-player .nm-op-range {
+      width: 100%;
+      height: 3px;
+      accent-color: #e50914;
+      cursor: pointer;
+      margin: 0;
+    }
+    .nm-op-meta-green { color: #00b600; font-weight: 700; }
+    .nm-op-tap-left, .nm-op-tap-right {
+      position: absolute;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
