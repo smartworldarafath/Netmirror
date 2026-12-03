@@ -5878,6 +5878,16 @@
         p._t = setTimeout(function () { p.classList.remove('show'); }, 480);
       }
 
+      let lastTapL = 0;
+      el.querySelector('#nm-op-tap-l').onclick = function () {
+        const now = Date.now();
+        if (now - lastTapL < 320) {
+          vid.currentTime = Math.max(0, vid.currentTime - 10);
+          flashSeekPop('l');
+          lastTapL = 0;
+        } else { lastTapL = now; toggleOverlay(); }
+      };
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
