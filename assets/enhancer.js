@@ -6097,6 +6097,11 @@
       }
 
       const sig = computeRenderSig(items);
+      if (!animateDir && sig === lastRenderSig && listEl.children.length === items.length) {
+        items.forEach(function (it) {
+          const card = listEl.querySelector('.nm-dl-card[data-dl-id="' + CSS.escape(it.id) + '"]');
+          if (card) updateCardInPlace(card, it);
+        });
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
