@@ -4433,6 +4433,16 @@
       right: auto !important;
       bottom: auto !important;
       width: var(--nm-op-width, calc(100vw - 20px)) !important;
+      height: var(--nm-op-height, 232px) !important;
+      border-radius: 18px !important;
+      overflow: hidden !important;
+      z-index: 1000040 !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+      transition: top 260ms cubic-bezier(0.22, 1, 0.36, 1), left 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1), height 260ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    body.nm-op-landscape #nm-offline-player.active {
+      inset: 0 !important;
+      width: 100% !important;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
