@@ -941,6 +941,16 @@
 
     if-eqz v0, :cond_0
 
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->init(Landroid/content/Context;)V
+
+    :cond_0
+    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->startDownload(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
 .method public toggleVideoOrientation()Z
     .locals 1
     .annotation runtime Landroid/webkit/JavascriptInterface;
