@@ -3189,6 +3189,16 @@
       overflow: hidden !important;
       pointer-events: none !important;
     }
+
+    #nm-floating-dock {
+      z-index: 600;
+    }
+
+    .nm-ott-surface {
+      will-change: transform, opacity;
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+    }
+    .nm-ott-exit-down {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
