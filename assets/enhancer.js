@@ -8812,6 +8812,10 @@
     }
   }
 
+  function syncModalDownloadState(modal, id, dataType) {
+    if (!modal) return;
+    let dlBtn = modal.querySelector('.model-btn-download');
+    if (!dlBtn && id) {
   function syncModalMyListState(animateTarget) {
     const modal = document.getElementById('exampleModalScrollable');
     if (!modal) return;
