@@ -6305,3 +6305,127 @@
     :cond_0
     new-instance v1, Ljava/io/File;
 
+    new-instance v2, Ljava/io/File;
+
+    sget-object v3, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
+
+    invoke-direct {v2, v3, p0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    const-string p0, "sub.vtt"
+
+    invoke-direct {v1, v2, p0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 723
+    invoke-virtual {v1}, Ljava/io/File;->exists()Z
+
+    move-result p0
+
+    if-nez p0, :cond_1
+
+    return-object v0
+
+    .line 724
+    :cond_1
+    invoke-static {v1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->readUtf8(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-object p0
+
+    .line 721
+    :cond_2
+    :goto_0
+    return-object v0
+
+    .line 725
+    :catchall_0
+    move-exception p0
+
+    .line 726
+    return-object v0
+.end method
+
+.method private static guessMime(Ljava/lang/String;)Ljava/lang/String;
+    .locals 1
+
+    .line 486
+    sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 487
+    const-string v0, ".m3u8"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const-string p0, "application/vnd.apple.mpegurl"
+
+    return-object p0
+
+    .line 488
+    :cond_0
+    const-string v0, ".ts"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    const-string p0, "video/mp2t"
+
+    return-object p0
+
+    .line 489
+    :cond_1
+    const-string v0, ".m4s"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    const-string p0, "video/iso.segment"
+
+    return-object p0
+
+    .line 490
+    :cond_2
+    const-string v0, ".vtt"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
+
+    const-string p0, "text/vtt; charset=utf-8"
+
+    return-object p0
+
+    .line 491
+    :cond_3
+    const-string v0, ".mp4"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    const-string p0, "video/mp4"
+
+    return-object p0
+
+    .line 492
+    :cond_4
+    const-string v0, ".jpg"
