@@ -4877,6 +4877,16 @@
       const lines = text.split(/\r?\n/);
       const segs = [];
       const durs = [];
+      let totalDur = 0;
+      let nextDur = 6.0;
+      let initUri = '';
+      let keyUrl = '';
+      let keyMethod = '';
+      let keyIv = '';
+      for (let i = 0; i < lines.length; i++) {
+        const ln = lines[i].trim();
+        if (!ln) continue;
+        if (ln.startsWith('#EXT-X-KEY:')) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
