@@ -4821,3 +4821,127 @@
 
     move-result-wide v0
 
+    invoke-static {v5, v6, v0, v1}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v0
+
+    .line 1046
+    const-string v7, "speedBps"
+
+    invoke-virtual {v12, v7, v10, v11}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+
+    move-result-wide v17
+
+    .line 1047
+    cmp-long v7, v17, v10
+
+    if-lez v7, :cond_12
+
+    sub-long/2addr v0, v5
+
+    div-long v0, v0, v17
+
+    invoke-static {v10, v11, v0, v1}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v0
+    :try_end_1d
+    .catchall {:try_start_1d .. :try_end_1d} :catchall_e
+
+    move-wide/from16 v19, v0
+
+    goto :goto_f
+
+    :cond_12
+    move-wide/from16 v19, v10
+
+    .line 1048
+    :goto_f
+    const/4 v0, 0x0
+
+    move-object/from16 v1, p3
+
+    move-wide/from16 v26, v2
+
+    move-wide v2, v5
+
+    move/from16 v5, p6
+
+    move-wide/from16 v6, v17
+
+    move-wide/from16 v8, v19
+
+    move-wide/from16 v17, v10
+
+    move-object/from16 v10, p13
+
+    move v11, v0
+
+    :try_start_1e
+    invoke-static/range {v1 .. v11}, Lcom/reactnativecommunity/webview/NMDownloadManager;->updateProgress(Lorg/json/JSONObject;JIIJJ[JZ)V
+
+    .line 1049
+    monitor-exit p3
+    :try_end_1e
+    .catchall {:try_start_1e .. :try_end_1e} :catchall_10
+
+    .line 1050
+    nop
+
+    .line 1058
+    if-eqz v13, :cond_13
+
+    .line 1059
+    iget-object v0, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v13}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1060
+    nop
+
+    .line 1050
+    :cond_13
+    return v14
+
+    .line 1049
+    :catchall_e
+    move-exception v0
+
+    move-wide/from16 v26, v2
+
+    move-wide/from16 v17, v10
+
+    :goto_10
+    :try_start_1f
+    monitor-exit p3
+    :try_end_1f
+    .catchall {:try_start_1f .. :try_end_1f} :catchall_10
+
+    :try_start_20
+    throw v0
+    :try_end_20
+    .catchall {:try_start_20 .. :try_end_20} :catchall_f
+
+    .line 1053
+    :catchall_f
+    move-exception v0
+
+    goto :goto_11
+
+    .line 1049
+    :catchall_10
+    move-exception v0
+
+    goto :goto_10
+
+    .line 1053
+    :catchall_11
+    move-exception v0
+
+    move-wide/from16 v26, v2
+
+    move-wide/from16 v17, v10
+
+    :goto_11
+    move-object/from16 v5, p4
+
+    move-object v9, v13
