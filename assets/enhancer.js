@@ -6402,6 +6402,16 @@
           const sw = hdr.querySelector('#nm-off-search-wrap');
           sw.classList.toggle('open');
           if (sw.classList.contains('open')) hdr.querySelector('#nm-off-search-inp').focus();
+          else { offlineSearchQuery = ''; hdr.querySelector('#nm-off-search-inp').value = ''; renderOfflineAppShell(); }
+        };
+        hdr.querySelector('#nm-off-search-inp').oninput = function (e) {
+          offlineSearchQuery = (e.target.value || '').trim().toLowerCase();
+          renderOfflineAppShell();
+        };
+        hdr.querySelector('#nm-off-online-btn').onclick = function () {
+          if (window.NetMirrorNative && typeof window.NetMirrorNative.tryGoOnline === 'function') {
+            window.NetMirrorNative.tryGoOnline();
+          } else {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
