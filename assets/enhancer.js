@@ -3559,6 +3559,16 @@
       height: 22px;
       margin-right: -12px;
       opacity: 0;
+      transform: scale(0.5);
+      border-radius: 50%;
+      border: 2px solid var(--nm-subtext);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      color: #ffffff;
+      font-size: 12px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
