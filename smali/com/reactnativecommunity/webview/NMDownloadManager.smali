@@ -8160,3 +8160,127 @@
 
     invoke-virtual {p0, p1, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
+    .line 276
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->saveIndexLocked()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_0
+
+    .line 277
+    :catchall_0
+    move-exception p0
+
+    :goto_0
+    nop
+
+    .line 279
+    :cond_1
+    :try_start_2
+    monitor-exit v0
+
+    .line 280
+    return-void
+
+    .line 279
+    :catchall_1
+    move-exception p0
+
+    monitor-exit v0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    throw p0
+.end method
+
+.method private static readUtf8(Ljava/io/File;)Ljava/lang/String;
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 1475
+    new-instance v0, Ljava/io/ByteArrayOutputStream;
+
+    invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
+
+    .line 1476
+    new-instance v1, Ljava/io/FileInputStream;
+
+    invoke-direct {v1, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+
+    .line 1477
+    const/16 p0, 0x4000
+
+    :try_start_0
+    new-array p0, p0, [B
+
+    .line 1479
+    :goto_0
+    invoke-virtual {v1, p0}, Ljava/io/FileInputStream;->read([B)I
+
+    move-result v2
+
+    const/4 v3, -0x1
+
+    if-eq v2, v3, :cond_0
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, p0, v3, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 1480
+    :cond_0
+    invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
+
+    .line 1481
+    new-instance p0, Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+
+    move-result-object v0
+
+    sget-object v1, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-direct {p0, v0, v1}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
+
+    return-object p0
+
+    .line 1476
+    :catchall_0
+    move-exception p0
+
+    :try_start_1
+    invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    goto :goto_1
+
+    :catchall_1
+    move-exception v0
+
+    invoke-virtual {p0, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_1
+    throw p0
+.end method
+
+.method private static registerNetworkCallbackOnce()V
+    .locals 2
+
+    .line 118
+    sget-boolean v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sNetCallbackRegistered:Z
+
+    if-nez v0, :cond_1
+
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    if-eqz v0, :cond_1
+
