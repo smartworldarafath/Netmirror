@@ -4762,6 +4762,11 @@
     return (b / (1024 * 1024)).toFixed(1) + ' MB';
   }
 
+  function formatEtaHuman(sec) {
+    const s = Math.max(0, Math.round(Number(sec || 0)));
+    if (s <= 0) return 'Calculating...';
+    if (s < 60) return s + 's left';
+    const m = Math.floor(s / 60);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
