@@ -3589,6 +3589,16 @@
       border-radius: 11px;
       object-fit: cover;
       background: var(--nm-surface-2);
+      flex-shrink: 0;
+    }
+    .nm-dl-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .nm-dl-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--nm-text);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
