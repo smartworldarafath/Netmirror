@@ -4203,3 +4203,126 @@
 
     sub-long v6, v0, v4
 
+    .line 1019
+    move/from16 v23, v8
+
+    :try_start_8
+    const-string v8, "speedBps"
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_5
+
+    move-object/from16 v24, v9
+
+    move-object/from16 v25, v10
+
+    const-wide/16 v9, 0x0
+
+    :try_start_9
+    invoke-virtual {v12, v8, v9, v10}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+
+    move-result-wide v13
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_4
+
+    .line 1020
+    const-wide/16 v16, 0x226
+
+    cmp-long v8, v6, v16
+
+    if-ltz v8, :cond_6
+
+    move-object/from16 v8, p12
+
+    :try_start_a
+    invoke-virtual {v8, v4, v5, v0, v1}, Ljava/util/concurrent/atomic/AtomicLong;->compareAndSet(JJ)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    .line 1021
+    invoke-virtual {v11, v9, v10}, Ljava/util/concurrent/atomic/AtomicLong;->getAndSet(J)J
+
+    move-result-wide v0
+
+    .line 1022
+    const-wide/16 v4, 0x3e8
+
+    mul-long/2addr v0, v4
+
+    const-wide/16 v4, 0x1
+
+    invoke-static {v4, v5, v6, v7}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v4
+
+    div-long/2addr v0, v4
+    :try_end_a
+    .catchall {:try_start_a .. :try_end_a} :catchall_0
+
+    .line 1023
+    cmp-long v4, v13, v9
+
+    if-lez v4, :cond_5
+
+    long-to-double v4, v13
+
+    const-wide/high16 v6, 0x3fe0000000000000L    # 0.5
+
+    mul-double/2addr v4, v6
+
+    long-to-double v0, v0
+
+    mul-double/2addr v0, v6
+
+    add-double/2addr v4, v0
+
+    double-to-long v0, v4
+
+    :cond_5
+    move-wide v6, v0
+
+    goto :goto_4
+
+    .line 1003
+    :catchall_0
+    move-exception v0
+
+    move-object/from16 v5, p4
+
+    move-object v1, v0
+
+    move-wide/from16 v17, v9
+
+    move-wide/from16 v3, v19
+
+    move-object/from16 v13, v24
+
+    move-object/from16 v14, v25
+
+    const/16 v16, 0x0
+
+    goto/16 :goto_17
+
+    .line 1020
+    :cond_6
+    move-object/from16 v8, p12
+
+    .line 1025
+    :cond_7
+    move-wide v6, v13
+
+    :goto_4
+    :try_start_b
+    invoke-virtual/range {p5 .. p5}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+
+    move-result v4
+
+    .line 1026
+    const-string v0, "estTotalBytes"
+
+    invoke-virtual {v12, v0, v9, v10}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+
+    move-result-wide v0
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_4
