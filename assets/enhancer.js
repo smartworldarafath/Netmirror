@@ -5532,6 +5532,16 @@
       window.__NM_SYNC_OFFLINE_WATCH_BTN__('closed');
 
       watchBtn.onclick = function () {
+        const pl = document.getElementById('nm-offline-player');
+        const vid = document.getElementById('nm-op-video');
+        if (pl && pl.classList.contains('active') && vid) {
+          if (vid.paused) vid.play().catch(function () {});
+          else vid.pause();
+          return;
+        }
+        openOfflinePlayer(item.epId ? item : firstEp);
+      };
+
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
