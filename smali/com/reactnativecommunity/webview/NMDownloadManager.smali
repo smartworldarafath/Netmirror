@@ -7171,3 +7171,127 @@
 
     move-result-object p1
 
+    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->init(Landroid/content/Context;)V
+
+    .line 1491
+    :cond_5
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->getServerUrl()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 1492
+    if-eqz p1, :cond_7
+
+    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_6
+
+    goto :goto_0
+
+    .line 1493
+    :cond_6
+    new-instance p2, Lcom/reactnativecommunity/webview/NMDownloadManager$8;
+
+    invoke-direct {p2, p0, p1}, Lcom/reactnativecommunity/webview/NMDownloadManager$8;-><init>(Landroid/webkit/WebView;Ljava/lang/String;)V
+
+    invoke-virtual {p0, p2}, Landroid/webkit/WebView;->post(Ljava/lang/Runnable;)Z
+
+    .line 1503
+    const/4 p0, 0x1
+
+    return p0
+
+    .line 1492
+    :cond_7
+    :goto_0
+    return v0
+
+    .line 1488
+    :cond_8
+    :goto_1
+    return v0
+
+    .line 1486
+    :cond_9
+    :goto_2
+    return v0
+
+    .line 1485
+    :cond_a
+    :goto_3
+    return v0
+.end method
+
+.method public static declared-synchronized init(Landroid/content/Context;)V
+    .locals 3
+
+    const-class v0, Lcom/reactnativecommunity/webview/NMDownloadManager;
+
+    monitor-enter v0
+
+    .line 93
+    if-nez p0, :cond_0
+
+    monitor-exit v0
+
+    return-void
+
+    .line 94
+    :cond_0
+    :try_start_0
+    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object p0
+
+    sput-object p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    .line 95
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->loadNetworkPrefsLocked()V
+
+    .line 96
+    sget-object p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
+
+    if-nez p0, :cond_1
+
+    .line 97
+    new-instance p0, Ljava/io/File;
+
+    sget-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    invoke-virtual {v1}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+
+    move-result-object v1
+
+    const-string v2, "nm_downloads"
+
+    invoke-direct {p0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    sput-object p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
+
+    .line 98
+    sget-object p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
+
+    invoke-virtual {p0}, Ljava/io/File;->exists()Z
+
+    move-result p0
+
+    if-nez p0, :cond_1
+
+    sget-object p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
+
+    invoke-virtual {p0}, Ljava/io/File;->mkdirs()Z
+
+    .line 100
+    :cond_1
+    sget-boolean p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sInitialized:Z
+
+    if-nez p0, :cond_2
+
+    .line 101
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->loadIndexLocked()V
+
+    .line 102
+    const/4 p0, 0x1
+
