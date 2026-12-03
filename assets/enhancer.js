@@ -4258,6 +4258,16 @@
     }
     .nm-off-poster-title {
       margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--nm-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nm-off-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
