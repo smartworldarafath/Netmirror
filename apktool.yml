@@ -1,5 +1,5 @@
 version: 3.0.3
-apkFileName: NetMirror_v3.5.5.apk
+apkFileName: NetMirror_v3.6.0.apk
 usesFramework:
   ids:
   - 1
@@ -7,14 +7,12 @@ sdkInfo:
   minSdkVersion: 24
   targetSdkVersion: 35
 versionInfo:
-  versionCode: 355
-  versionName: 3.5.5
+  versionCode: 360
+  versionName: 3.6.0
 resourcesInfo:
   packageId: 127
 doNotCompress:
 - arsc
 - png
 - so
-- assets/dexopt/baseline.prof
-- assets/dexopt/baseline.profm
 - assets/index.android.bundle
