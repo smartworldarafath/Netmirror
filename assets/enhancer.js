@@ -7443,6 +7443,16 @@
             </div>
           </div>
         </div>
+        <div class="nm-tab-stage" id="nm-dl-stage"><div id="nm-downloads-list" class="nm-dl-list"></div></div>
+      </div>
+    `;
+    document.body.appendChild(downloadsSub);
+
+    // Subpage 3C: Download Settings (Wi-Fi & Mobile Data Policy)
+    const dlSettingsSub = document.createElement('div');
+    dlSettingsSub.id = 'nm-sub-dl-settings';
+    dlSettingsSub.className = 'nm-subpage';
+    dlSettingsSub.innerHTML = `
 
     // Subpage 4: Appearance
     const appSub = document.createElement('div');
