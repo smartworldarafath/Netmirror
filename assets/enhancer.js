@@ -6177,6 +6177,16 @@
             const br = getBridge();
             if (!br) return;
             if (isPaused || isErr) br.resumeMediaDownload(it.id);
+            else br.pauseMediaDownload(it.id);
+            setTimeout(refreshDownloadsUI, 80);
+          });
+        }
+        const expBtn = card.querySelector('.nm-dl-expand-btn');
+        if (expBtn) {
+          expBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (expandedIds.has(it.id)) expandedIds.delete(it.id);
+            else expandedIds.add(it.id);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
