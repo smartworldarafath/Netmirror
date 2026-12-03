@@ -5012,6 +5012,16 @@
               }
               if (!audioGroupMap[gid]) audioGroupMap[gid] = item;
             }
+          }
+        }
+
+        // Pre-probe default audio size once
+        let defaultAudioInfo = null;
+        if (audios.length > 0) {
+          const defAudio = audios.find(function (a) { return a.isDefault; }) || audios[0];
+          try {
+            const aRes = await fetch(defAudio.uri, { mode: 'cors', credentials: 'omit' });
+            const aTxt = await aRes.text();
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
