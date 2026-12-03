@@ -6002,6 +6002,16 @@
 
     function computeItemStats(it) {
       const isActive = it.status === 'downloading' || it.status === 'paused' || it.status === 'error';
+      const isPaused = it.status === 'paused';
+      const isWaitNet = isPaused && !!it.waitingNetwork;
+      const isErr = it.status === 'error';
+      const isDone = it.status === 'completed';
+      const totalBytes = Math.max(Number(it.estTotalBytes || 0), Number(it.downloadedBytes || 0));
+      const downBytes = Number(it.downloadedBytes || 0);
+      const remBytes = Math.max(0, totalBytes - downBytes);
+      let pct = 0;
+      if (isDone) pct = 100;
+      else if (it.totalSegs > 0 && Number(it.completedSegs || 0) > 0 && Number(it.completedSegs || 0) < Number(it.totalSegs || 0)) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
