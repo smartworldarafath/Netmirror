@@ -4358,6 +4358,16 @@
       cursor: pointer;
       transition: color 220ms ease;
     }
+    .nm-odm-tab.active {
+      background: transparent;
+      color: #ffffff;
+    }
+    .nm-odm-tabs:not(.nm-has-pill) .nm-odm-tab.active {
+      background: #c81020;
+    }
+    .nm-odm-ep-card {
+      display: flex;
+      gap: 12px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
