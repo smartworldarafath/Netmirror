@@ -616,3 +616,127 @@
     :cond_4
     goto :goto_2
 
+    .line 688
+    :catchall_1
+    move-exception p0
+
+    :try_start_5
+    monitor-exit v1
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_1
+
+    :try_start_6
+    throw p0
+
+    .line 693
+    :cond_5
+    sget-object p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->INDEX_LOCK:Ljava/lang/Object;
+
+    monitor-enter p0
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_3
+
+    .line 694
+    :try_start_7
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->saveIndexLocked()V
+
+    .line 695
+    monitor-exit p0
+
+    goto :goto_3
+
+    :catchall_2
+    move-exception v0
+
+    monitor-exit p0
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_2
+
+    :try_start_8
+    throw v0
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_3
+
+    .line 696
+    :catchall_3
+    move-exception p0
+
+    :goto_3
+    nop
+
+    .line 697
+    return-void
+.end method
+
+.method private static deleteRecursive(Ljava/io/File;)V
+    .locals 4
+
+    .line 1460
+    if-eqz p0, :cond_2
+
+    invoke-virtual {p0}, Ljava/io/File;->exists()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    goto :goto_1
+
+    .line 1461
+    :cond_0
+    invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
+
+    move-result-object v0
+
+    .line 1462
+    if-eqz v0, :cond_1
+
+    .line 1463
+    array-length v1, v0
+
+    const/4 v2, 0x0
+
+    :goto_0
+    if-ge v2, v1, :cond_1
+
+    aget-object v3, v0, v2
+
+    invoke-static {v3}, Lcom/reactnativecommunity/webview/NMDownloadManager;->deleteRecursive(Ljava/io/File;)V
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    .line 1465
+    :cond_1
+    invoke-virtual {p0}, Ljava/io/File;->delete()Z
+
+    .line 1466
+    return-void
+
+    .line 1460
+    :cond_2
+    :goto_1
+    return-void
+.end method
+
+.method private static downloadMp4MultiRange(Ljava/lang/String;Ljava/io/File;Ljava/io/File;Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;[J)Z
+    .locals 35
+
+    .line 1071
+    move-object/from16 v1, p1
+
+    move-object/from16 v2, p2
+
+    move-object/from16 v15, p7
+
+    .line 1072
+    nop
+
+    .line 1073
+    nop
+
+    .line 1075
+    const-wide/16 v7, 0x0
+
+    const/4 v14, 0x1
