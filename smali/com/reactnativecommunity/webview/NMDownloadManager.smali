@@ -6800,3 +6800,127 @@
 
     move-result-object v1
 
+    .line 365
+    const/16 v6, 0x2f
+
+    invoke-virtual {v1, v6}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v6
+
+    .line 366
+    if-lez v6, :cond_e
+
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result v10
+
+    sub-int/2addr v10, v4
+
+    if-lt v6, v10, :cond_8
+
+    goto/16 :goto_b
+
+    .line 370
+    :cond_8
+    invoke-virtual {v1, v2, v6}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lcom/reactnativecommunity/webview/NMDownloadManager;->sanitizeName(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 371
+    add-int/2addr v6, v4
+
+    invoke-virtual {v1, v6}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->sanitizeName(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 372
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-nez v4, :cond_d
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-nez v4, :cond_d
+
+    sget-object v4, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
+
+    if-nez v4, :cond_9
+
+    goto :goto_9
+
+    .line 376
+    :cond_9
+    new-instance v4, Ljava/io/File;
+
+    sget-object v6, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
+
+    invoke-direct {v4, v6, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 377
+    new-instance v2, Ljava/io/File;
+
+    invoke-direct {v2, v4, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 378
+    invoke-virtual {v2}, Ljava/io/File;->exists()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_c
+
+    invoke-virtual {v2}, Ljava/io/File;->isFile()Z
+
+    move-result v6
+
+    if-nez v6, :cond_a
+
+    goto :goto_7
+
+    .line 382
+    :cond_a
+    invoke-virtual {v2}, Ljava/io/File;->getCanonicalPath()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v4}, Ljava/io/File;->getCanonicalPath()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v6, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_b
+
+    .line 383
+    const-string v1, "403 Forbidden"
+
+    const-string v2, "Forbidden"
+
+    invoke-static {v0, v1, v2}, Lcom/reactnativecommunity/webview/NMDownloadManager;->sendSimple(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_a
+    .catchall {:try_start_a .. :try_end_a} :catchall_a
+
+    .line 393
+    :try_start_b
+    invoke-virtual {p0}, Ljava/net/Socket;->close()V
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_4
+
+    goto :goto_5
+
+    :catchall_4
+    move-exception p0
+
