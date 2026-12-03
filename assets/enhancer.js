@@ -3299,6 +3299,16 @@
       overflow: hidden;
     }
     .nm-dl-meta-line {
+      font-size: 12.5px;
+      color: var(--nm-subtext);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nm-dl-close {
+      min-width: 44px;
+      min-height: 44px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
