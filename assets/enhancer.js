@@ -5932,6 +5932,16 @@
 
       vid.onplay = function () {
         playBtn.innerHTML = svgPause;
+        if (typeof window.__NM_SYNC_OFFLINE_WATCH_BTN__ === 'function') window.__NM_SYNC_OFFLINE_WATCH_BTN__('playing');
+        bumpOverlay();
+      };
+      vid.onpause = function () {
+        playBtn.innerHTML = svgPlay;
+        if (typeof window.__NM_SYNC_OFFLINE_WATCH_BTN__ === 'function') window.__NM_SYNC_OFFLINE_WATCH_BTN__('paused');
+        overlay.classList.remove('idle');
+      };
+      vid.onloadedmetadata = function () {
+        if (vid.duration) { seekEl.max = vid.duration; durEl.textContent = fmtTime(vid.duration); }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
