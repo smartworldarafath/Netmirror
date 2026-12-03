@@ -4323,6 +4323,16 @@
       cursor: pointer;
       transition: color 220ms ease, transform 140ms ease;
     }
+    .nm-odm-act-btn:active { transform: scale(0.94); }
+    .nm-odm-act-btn.on {
+      color: #ff2a36;
+    }
+    .nm-odm-act-btn.on svg path {
+      fill: #ff2430;
+      stroke: #ff2430;
+    }
+    .nm-odm-tabs {
+      position: relative;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
