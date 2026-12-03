@@ -3744,6 +3744,16 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 260ms ease, visibility 0s linear 260ms;
+    }
+    #nm-offline-detail-modal.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 280ms ease, visibility 0s linear 0s;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
