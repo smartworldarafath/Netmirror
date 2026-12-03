@@ -1729,3 +1729,127 @@
 
     :goto_13
     return v2
+
+    .line 1183
+    :catchall_10
+    move-exception v0
+
+    move-object/from16 v4, p1
+
+    move-object/from16 v13, p2
+
+    goto :goto_15
+
+    :catchall_11
+    move-exception v0
+
+    :goto_14
+    move-object/from16 v4, p1
+
+    move-object/from16 v13, p2
+
+    move-object/from16 v1, p7
+
+    :goto_15
+    const/4 v2, 0x0
+
+    :goto_16
+    const/4 v5, 0x1
+
+    goto :goto_19
+
+    :catchall_12
+    move-exception v0
+
+    move-object v13, v2
+
+    move v2, v4
+
+    const/4 v5, 0x1
+
+    const-wide/16 v29, 0x0
+
+    goto :goto_17
+
+    :catchall_13
+    move-exception v0
+
+    move-object v13, v2
+
+    move v2, v4
+
+    move-wide/from16 v29, v6
+
+    const/4 v5, 0x1
+
+    :goto_17
+    move-object v4, v1
+
+    goto :goto_18
+
+    :catchall_14
+    move-exception v0
+
+    move-object v4, v1
+
+    move-object v13, v2
+
+    move-wide/from16 v29, v6
+
+    const/4 v2, 0x0
+
+    const/4 v5, 0x1
+
+    goto :goto_18
+
+    :catchall_15
+    move-exception v0
+
+    move-object v4, v1
+
+    move-object v13, v2
+
+    const/4 v2, 0x0
+
+    const/4 v5, 0x1
+
+    const-wide/16 v29, 0x0
+
+    :goto_18
+    move-object/from16 v1, p7
+
+    goto :goto_19
+
+    :catchall_16
+    move-exception v0
+
+    move-object v4, v1
+
+    move-object v13, v2
+
+    move v5, v14
+
+    move-object v1, v15
+
+    const/4 v2, 0x0
+
+    const-wide/16 v29, 0x0
+
+    goto :goto_19
+
+    .line 1101
+    :cond_15
+    move-object v4, v1
+
+    move-object v13, v2
+
+    move v5, v14
+
+    move-object v1, v15
+
+    const/4 v2, 0x0
+
+    const-wide/16 v29, 0x0
+
+    .line 1187
+    :goto_19
