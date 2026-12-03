@@ -5557,6 +5557,16 @@
           t.addEventListener('click', function () {
             const next = t.getAttribute('data-ot');
             if (next === odmTab) return;
+            const slideDir = next === 'details' ? 1 : -1;
+            odmTab = next;
+            renderOdmTabs(slideDir);
+          });
+        });
+
+        if (odmTab === 'episodes' && hasEps) {
+          panelEl.innerHTML = eps.map(function (epItem, idx) {
+            const tImg = base ? (base + '/dl/' + encodeURIComponent(epItem.id) + '/poster.jpg') : (epItem.poster || '');
+            const epLbl = (epItem.epNum || ('E' + (idx + 1))) + (epItem.epTitle ? ' • ' + epItem.epTitle : '');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
