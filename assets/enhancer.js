@@ -5257,6 +5257,16 @@
             });
           }
           if (eSel) {
+            eSel.addEventListener('change', function () {
+              const chosen = episodes.find(function (e) { return String(e.id) === String(eSel.value); });
+              if (chosen) {
+                selectedEp = chosen;
+                refreshStreamsAndRender();
+              }
+            });
+          }
+        }
+
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
