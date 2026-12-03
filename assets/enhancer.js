@@ -6222,6 +6222,16 @@
             return;
           }
           if (isDone) {
+            openOfflineDetails(it);
+          } else {
+            if (expandedIds.has(it.id)) expandedIds.delete(it.id);
+            else expandedIds.add(it.id);
+            card.classList.toggle('expanded', expandedIds.has(it.id));
+          }
+        });
+
+        listEl.appendChild(card);
+      });
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
