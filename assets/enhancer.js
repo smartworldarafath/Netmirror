@@ -5477,6 +5477,16 @@
       const libItem = {
         id: String(item.postId || item.id),
         title: item.seriesTitle || item.title || 'Video',
+        poster: posterImg.src,
+        vPoster: posterImg.src,
+        type: item.type === 'series' ? 'series' : 'movie'
+      };
+      const saveBtn = modal.querySelector('#nm-odm-save-btn');
+      const likeBtn = modal.querySelector('#nm-odm-like-btn');
+      const shareBtn = modal.querySelector('#nm-odm-share-btn');
+      function syncOdmLib(popWho) {
+        const saved = NMLibrary.isSaved(libItem.id);
+        const liked = NMLibrary.isLiked(libItem.id);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
