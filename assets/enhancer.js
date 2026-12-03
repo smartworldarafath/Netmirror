@@ -4398,6 +4398,11 @@
       inset: 0;
       margin: auto;
       width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      color: #ffffff;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
