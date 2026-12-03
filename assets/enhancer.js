@@ -3953,6 +3953,11 @@
     .nm-op-range {
       flex: 1;
       accent-color: #e50914;
+      cursor: pointer;
+    }
+    .nm-op-subbox {
+      position: absolute;
+      bottom: 86px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
