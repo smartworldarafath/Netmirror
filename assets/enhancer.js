@@ -6412,6 +6412,16 @@
           if (window.NetMirrorNative && typeof window.NetMirrorNative.tryGoOnline === 'function') {
             window.NetMirrorNative.tryGoOnline();
           } else {
+            window.location.href = 'https://net52.cc/mobile/home?app=1';
+          }
+        };
+        hdr.querySelectorAll('.nm-off-cat').forEach(function (btn) {
+          btn.onclick = function () {
+            const target = btn.getAttribute('data-osec');
+            renderOfflineAppShell(target);
+            const dockIdx = target === 'series' ? 1 : (target === 'movies' ? 2 : 0);
+            updateDockIndicator(dockIdx);
+          };
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
