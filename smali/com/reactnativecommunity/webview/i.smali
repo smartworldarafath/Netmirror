@@ -501,6 +501,15 @@
 
     .line 27
     :cond_0
+    invoke-static {p1, p2, p4}, Lcom/reactnativecommunity/webview/NMDownloadManager;->handleOfflineError(Landroid/webkit/WebView;ILjava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    return-void
+
+    :cond_1
     invoke-super {p0, p1, p2, p3, p4}, Landroid/webkit/WebViewClient;->onReceivedError(Landroid/webkit/WebView;ILjava/lang/String;Ljava/lang/String;)V
 
     .line 28
