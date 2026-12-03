@@ -6147,6 +6147,16 @@
             '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Remaining</span><span class="nm-dl-kv-v">' + escapeHtml(totalBytes > 0 ? formatBytesHuman(remBytes) : 'Estimating...') + '</span></div>' +
             '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Speed &amp; ETA</span><span class="nm-dl-kv-v">' + escapeHtml(isWaitNet ? (it.errorMsg || 'Waiting for network') : (isPaused ? 'Paused' : (isErr ? 'Error' : (formatBytesHuman(it.speedBps || 0) + '/s • ' + formatEtaHuman(it.etaSec))))) + '</span></div>' +
             '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Quality</span><span class="nm-dl-kv-v">' + escapeHtml(it.qualityLabel || 'HD') + '</span></div>' +
+            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Language</span><span class="nm-dl-kv-v">' + escapeHtml(it.audioLabel || 'Original') + '</span></div>' +
+            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Platform</span><span class="nm-dl-kv-v"><span class="nm-ott-ico">' + getOttIconSvg(it.ott) + '</span></span></div>' +
+          '</div></div></div>'
+        ) : '';
+
+        const statCls = it.status === 'downloading' ? 'nm-dl-speed-badge' : (isWaitNet ? 'nm-dl-wait-badge' : '');
+        card.innerHTML =
+          '<div class="nm-dl-card-main">' +
+            '<div class="nm-dl-chk">' + (isSel ? '✓' : '') + '</div>' +
+            '<img class="nm-dl-card-thumb" src="' + escapeHtml(thumbSrc) + '" alt="" onerror="this.src=\'' + escapeHtml(it.poster || '') + '\'">' +
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
