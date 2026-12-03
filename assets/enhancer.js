@@ -5902,6 +5902,16 @@
       el.querySelector('#nm-op-fs').onclick = function () {
         if (window.NetMirrorNative && typeof window.NetMirrorNative.toggleVideoOrientation === 'function') {
           try { window.NetMirrorNative.toggleVideoOrientation(); } catch (e) {}
+        }
+        setTimeout(syncOfflinePlayerBounds, 90);
+        setTimeout(syncOfflinePlayerBounds, 280);
+        bumpOverlay();
+      };
+      el.querySelector('#nm-op-rw').onclick = function () { vid.currentTime = Math.max(0, vid.currentTime - 10); flashSeekPop('l'); bumpOverlay(); };
+      el.querySelector('#nm-op-ff').onclick = function () { vid.currentTime = Math.min(vid.duration || vid.currentTime + 10, vid.currentTime + 10); flashSeekPop('r'); bumpOverlay(); };
+      playBtn.onclick = function () {
+        if (vid.paused) vid.play().catch(function () {});
+        else vid.pause();
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
