@@ -6547,6 +6547,16 @@
       sScreen.classList.add('active');
       window.__NM_SETTINGS_OPEN__ = true;
     }
+    const dlBtn = document.getElementById('nm-btn-downloads');
+    if (dlBtn) dlBtn.click();
+  };
+
+  function setupOttSmoothSwitcher() {
+    if (window.__NM_OTT_HOOKED__) return;
+    window.__NM_OTT_HOOKED__ = true;
+
+    async function switchOttSmooth(ott, triggerEl) {
+      if (window.__NM_OTT_SWITCHING__) return;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
