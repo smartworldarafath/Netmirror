@@ -10016,3 +10016,126 @@
     .line 931
     :cond_22
     const-string v5, "#EXT-X-STREAM-INF:BANDWIDTH=1200000\n"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 933
+    :goto_10
+    const-string v5, "video.m3u8\n"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 934
+    new-instance v5, Ljava/io/File;
+
+    const-string v7, "master.m3u8"
+
+    invoke-direct {v5, v6, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v5, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->writeUtf8(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 936
+    invoke-static {v2, v3, v4}, Lcom/reactnativecommunity/webview/NMDownloadManager;->finalizeMetaSuccess(Ljava/lang/String;J)V
+    :try_end_f
+    .catchall {:try_start_f .. :try_end_f} :catchall_4
+
+    goto :goto_18
+
+    .line 942
+    :cond_23
+    :goto_11
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 917
+    return-void
+
+    .line 937
+    :catchall_3
+    move-exception v0
+
+    move-object/from16 v2, p0
+
+    move-object/from16 v1, p1
+
+    goto :goto_16
+
+    .line 827
+    :cond_24
+    move-object v2, v1
+
+    move-object v1, v15
+
+    .line 942
+    :goto_12
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 827
+    return-void
+
+    .line 809
+    :cond_25
+    move-object v2, v1
+
+    move-object v1, v15
+
+    .line 810
+    :goto_13
+    :try_start_10
+    const-string v0, "No stream segments found"
+
+    invoke-static {v2, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->markError(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_10
+    .catchall {:try_start_10 .. :try_end_10} :catchall_4
+
+    .line 942
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 811
+    return-void
+
+    .line 937
+    :catchall_4
+    move-exception v0
+
+    goto :goto_16
+
+    .line 774
+    :cond_26
+    move-object v2, v1
+
+    move-object v1, v15
+
+    .line 942
+    :goto_14
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 774
+    return-void
+
+    .line 937
+    :catchall_5
+    move-exception v0
+
+    move-object v2, v1
+
+    :goto_15
+    move-object v1, v15
+
+    .line 938
+    :goto_16
+    :try_start_11
+    iget-object v3, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
