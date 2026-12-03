@@ -4978,6 +4978,16 @@
         '&tm=' + Math.floor(Date.now() / 1000) +
         (ep.ott === 'pv' ? '&lang=' + encodeURIComponent(ctx.dLang || 'hin') + '&hd=' + (getCookieVal('hd') === 'on' ? '1' : '0') : '');
 
+      const r = await fetch(playUrl, { credentials: 'same-origin' });
+      const data = await r.json();
+      const entry = Array.isArray(data) ? data[0] : data;
+      const sources = (entry && Array.isArray(entry.sources)) ? entry.sources : [];
+      const tracks = (entry && Array.isArray(entry.tracks)) ? entry.tracks : [];
+      if (!sources.length) throw new Error('No downloadable sources available for this title.');
+
+      const firstSrc = resolveUrl(sources[0].file, window.location.origin);
+      const isHls = firstSrc.indexOf('.m3u8') !== -1 || sources.some(function (s) { return String(s.file || '').indexOf('.m3u8') !== -1; });
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
