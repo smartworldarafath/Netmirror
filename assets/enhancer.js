@@ -3209,6 +3209,11 @@
       opacity: 0 !important;
       transition: none !important;
     }
+    .nm-ott-enter-active {
+      transform: translate3d(0, 0, 0) !important;
+      opacity: 1 !important;
+      transition: transform 440ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease !important;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
