@@ -9768,3 +9768,127 @@
     :try_start_d
     invoke-static {v2, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->markError(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_d
+    .catchall {:try_start_d .. :try_end_d} :catchall_4
+
+    .line 942
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 912
+    return-void
+
+    .line 914
+    :cond_1b
+    move-object/from16 v2, p0
+
+    :try_start_e
+    invoke-virtual/range {v46 .. v46}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v3
+    :try_end_e
+    .catchall {:try_start_e .. :try_end_e} :catchall_4
+
+    goto :goto_d
+
+    .line 909
+    :cond_1c
+    move-object/from16 v2, p0
+
+    .line 942
+    :goto_b
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 909
+    return-void
+
+    .line 937
+    :catchall_2
+    move-exception v0
+
+    :goto_c
+    move-object/from16 v2, p0
+
+    goto/16 :goto_16
+
+    .line 861
+    :cond_1d
+    move-wide v8, v1
+
+    move/from16 v28, v6
+
+    move-object/from16 v43, v40
+
+    move/from16 v25, v44
+
+    move-object/from16 v2, p0
+
+    move-object/from16 v1, p1
+
+    move-object/from16 v44, v14
+
+    move-wide v3, v8
+
+    .line 917
+    :goto_d
+    :try_start_f
+    iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-nez v0, :cond_23
+
+    iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1e
+
+    goto/16 :goto_11
+
+    .line 919
+    :cond_1e
+    new-instance v0, Ljava/io/File;
+
+    const-string v5, "video.m3u8"
+
+    move-object/from16 v6, v44
+
+    invoke-direct {v0, v6, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    const-string v22, "v_"
+
+    invoke-virtual/range {v35 .. v35}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-nez v5, :cond_1f
+
+    goto :goto_e
+
+    :cond_1f
+    move-object/from16 v37, v41
+
+    :goto_e
+    const-string v5, "videoKeyMethod"
+
+    move-object/from16 v8, v41
+
+    move-object/from16 v7, v43
+
+    invoke-virtual {v7, v5, v8}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v26
+
+    const-string v5, "videoKeyIv"
+
+    invoke-virtual {v7, v5, v8}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v27
+
