@@ -5587,6 +5587,16 @@
             '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Quality</div><div class="nm-item-subtitle">' + escapeHtml(item.qualityLabel || 'HD') + ' (' + escapeHtml(formatBytesHuman(item.downloadedBytes)) + ')</div></div></div>' +
             '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Audio Language</div><div class="nm-item-subtitle">' + escapeHtml(item.audioLabel || 'Original') + '</div></div></div>' +
             '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Subtitles</div><div class="nm-item-subtitle">' + escapeHtml(item.subLabel || 'None') + '</div></div></div>' +
+            '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Source Platform</div><div class="nm-item-subtitle" style="display:flex;align-items:center;gap:6px;margin-top:2px;">' + getOttIconSvg(item.ott) + '</div></div></div>' +
+            '</div>';
+        }
+        if (dir) animateTabStage('nm-odm-panel', dir);
+      }
+      renderOdmTabs(0);
+      modal.classList.add('active');
+      requestAnimationFrame(function () {
+        syncCapsulePill('#nm-odm-tabs-wrap .nm-odm-tabs', '.nm-odm-tab', true);
+      });
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
