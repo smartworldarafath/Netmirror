@@ -3769,6 +3769,16 @@
       border: 1px solid var(--nm-border);
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
       transform: translate3d(0, 42px, 0);
+      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (min-width: 680px) {
+      .nm-odm-card { border-radius: 24px; }
+    }
+    #nm-offline-detail-modal.active .nm-odm-card {
+      transform: translate3d(0, 0, 0);
+    }
+    .nm-odm-hero {
+      position: relative;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
