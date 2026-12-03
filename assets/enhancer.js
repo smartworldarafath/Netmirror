@@ -4897,6 +4897,16 @@
           const attrs = parseAttrList(ln.slice(11));
           if (attrs.URI) initUri = resolveUrl(attrs.URI, baseUrl);
         } else if (ln.startsWith('#EXTINF:')) {
+          const num = parseFloat(ln.slice(8).split(',')[0]);
+          if (isFinite(num) && num > 0) {
+            nextDur = num;
+            totalDur += num;
+          }
+        } else if (!ln.startsWith('#')) {
+          segs.push(resolveUrl(ln, baseUrl));
+          durs.push(nextDur);
+          nextDur = 6.0;
+        }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
