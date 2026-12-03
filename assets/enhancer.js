@@ -6212,6 +6212,16 @@
         card.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
         card.addEventListener('click', function (e) {
+          if (e.target.closest('button')) return;
+          if (longPressed) { longPressed = false; return; }
+          if (selectionMode) {
+            if (selectedIds.has(it.id)) selectedIds.delete(it.id);
+            else selectedIds.add(it.id);
+            if (selectedIds.size === 0) selectionMode = false;
+            renderDownloadsList(0);
+            return;
+          }
+          if (isDone) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
