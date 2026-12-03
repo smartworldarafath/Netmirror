@@ -6022,6 +6022,16 @@
         ? 'Offline Ready'
         : (isWaitNet ? (it.errorMsg || 'Waiting for network') : (isPaused ? 'Paused' : (isErr ? (it.errorMsg || 'Failed') : (formatBytesHuman(it.speedBps || 0) + '/s'))));
       const subLine = isDone
+        ? ((it.qualityLabel || 'HD') + ' • ' + (it.audioLabel || 'Audio') + ' • ' + formatBytesHuman(downBytes))
+        : (formatBytesHuman(downBytes) + (totalBytes > 0 ? ' / ' + formatBytesHuman(totalBytes) : '') + ' (' + pct + '%)');
+      return { isActive, isPaused, isWaitNet, isErr, isDone, totalBytes, downBytes, remBytes, pct, speedText, subLine };
+    }
+
+    function syncCardControlsInPlace(card, it) {
+      const id = it.id;
+      const isExp = expandedIds.has(id);
+      const isSel = selectedIds.has(id);
+      card.classList.toggle('expanded', isExp);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
