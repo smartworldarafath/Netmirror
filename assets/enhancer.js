@@ -639,7 +639,8 @@
         0 20px 44px rgba(0, 0, 0, 0.85),
         inset 0 1px 1px rgba(255, 255, 255, 0.12),
         inset 0 -1px 1px rgba(255, 255, 255, 0.04);
-      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, visibility 0s linear 0s;
+      will-change: transform, opacity;
     }
 
     html.nm-theme-amoled #nm-floating-dock {
@@ -657,8 +658,10 @@
     body.overflow3 #nm-floating-dock,
     body.nm-player-active #nm-floating-dock,
     body:has(#player:not(.hide)) #nm-floating-dock,
-    body:has(#jw.jwplayer) #nm-floating-dock {
-      display: none !important;
+    body:has(#jw.jwplayer) #nm-floating-dock,
+    #nm-floating-dock.nm-dock-hidden,
+    body.nm-hide-dock #nm-floating-dock,
+    body:has(#exampleModalScrollable.show) #nm-floating-dock {
       visibility: hidden !important;
       opacity: 0 !important;
       pointer-events: none !important;
