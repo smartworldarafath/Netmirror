@@ -6357,6 +6357,16 @@
 
     function renderOfflineAppShell(sectionOverride) {
       if (!document.body || !document.body.hasAttribute('data-nm-offline')) return;
+      if (sectionOverride) offlineSection = sectionOverride;
+      const root = document.getElementById('nm-offline-app') || document.querySelector('.app');
+      if (!root) return;
+
+      const base = getServerBase();
+      const all = fetchListNative();
+      const completed = all.filter(function (i) { return i.status === 'completed'; });
+      const grouped = groupSeriesUnique(completed);
+
+      let hdr = document.getElementById('nm-off-header');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
