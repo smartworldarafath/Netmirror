@@ -3988,6 +3988,16 @@
       right: 0;
       z-index: 40;
       padding: 12px 16px 10px;
+      background: linear-gradient(180deg, rgba(12, 12, 16, 0.94) 0%, rgba(12, 12, 16, 0.72) 70%, transparent 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    html.nm-theme-light .nm-off-header {
+      background: linear-gradient(180deg, rgba(244, 245, 247, 0.95) 0%, rgba(244, 245, 247, 0.78) 70%, transparent 100%);
+    }
+    .nm-off-toprow {
+      display: flex;
+      align-items: center;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
