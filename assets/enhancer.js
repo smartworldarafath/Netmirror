@@ -5497,6 +5497,11 @@
       syncOdmLib();
       saveBtn.onclick = function () {
         const res = NMLibrary.toggleSaved(libItem);
+        syncOdmLib('save');
+        showToast(res.saved ? 'Saved' : 'Removed from Saved');
+      };
+      likeBtn.onclick = function () {
+        const res = NMLibrary.toggleLike(libItem);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
