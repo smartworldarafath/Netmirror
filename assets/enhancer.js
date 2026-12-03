@@ -4942,6 +4942,16 @@
       if (valid.length > 0) {
         const avg = valid.reduce(function (a, b) { return a + b; }, 0) / valid.length;
         return Math.round(avg * segs.length);
+      }
+      if (fallbackBw > 0 && totalDur > 0) {
+        return Math.round((fallbackBw / 8) * totalDur);
+      }
+      return 0;
+    }
+
+    function convertSrtToVtt(raw) {
+      if (!raw) return '';
+      let clean = raw.replace(/^\uFEFF/, '').trim();
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
