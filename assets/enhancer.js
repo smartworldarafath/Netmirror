@@ -4842,6 +4842,16 @@
     function isMovieDownloaded(postId) {
       if (!postId) return false;
       const list = fetchListNative();
+      return list.some(function (it) {
+        return String(it.postId || '') === String(postId) && it.type === 'movie' && it.status === 'completed';
+      });
+    }
+
+    function isItemDownloaded(postId, epId) {
+      const list = fetchListNative();
+      return list.some(function (it) {
+        if (String(it.postId || '') !== String(postId)) return false;
+        if (epId && String(it.epId || '') !== String(epId)) return false;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
