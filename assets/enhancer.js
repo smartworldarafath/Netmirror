@@ -4867,6 +4867,16 @@
       const out = {};
       const re = /([A-Z0-9-]+)=("([^"]*)"|[^,]*)/g;
       let m;
+      while ((m = re.exec(str)) !== null) {
+        out[m[1]] = m[3] !== undefined ? m[3] : m[2];
+      }
+      return out;
+    }
+
+    function parseM3u8Segments(text, baseUrl) {
+      const lines = text.split(/\r?\n/);
+      const segs = [];
+      const durs = [];
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
