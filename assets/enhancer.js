@@ -5777,6 +5777,16 @@
       const menuEl = el.querySelector('#nm-op-menu');
       const menuHdr = el.querySelector('#nm-op-menu-hdr');
       const menuList = el.querySelector('#nm-op-menu-list');
+      const nextBtn = el.querySelector('#nm-op-next');
+
+      el.querySelector('#nm-op-title').textContent = item.seriesTitle || item.title || 'Offline Playback';
+      el.querySelector('#nm-op-meta-ep').textContent = (item.type === 'series' && item.epNum) ? (item.epNum + ' • ') : '';
+      el.querySelector('#nm-op-meta-rest').textContent = (item.qualityLabel || 'HD') + ' • ' + (item.audioLabel || 'Audio') + ' • Offline';
+      playBtn.innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+      vid.playbackRate = 1.0;
+
+      // Check Next Episode in Series
+      let nextEpItem = null;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
