@@ -6442,6 +6442,11 @@
       const visiblePool = offlineSection === 'series' ? fSeries : (offlineSection === 'movies' ? fMovies : fMovies.concat(fSeries));
 
       if (!visiblePool.length) {
+        main.innerHTML = `
+          <div class="nm-empty-state" style="padding:72px 24px;">
+            <div class="nm-empty-icon">${ICONS.download}</div>
+            <div style="font-size:18px;font-weight:800;color:var(--nm-text);margin-bottom:8px;">${offlineSearchQuery ? 'No Matching Downloads' : 'No Offline Downloads Yet'}</div>
+            <div style="font-size:13.5px;color:var(--nm-subtext);max-width:300px;margin:0 auto 20px;">${offlineSearchQuery ? 'Try searching another title.' : 'Download any movie or series while online and it will appear right here cleanly.'}</div>
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
