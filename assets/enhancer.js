@@ -6112,6 +6112,16 @@
         const st = computeItemStats(it);
         const isActive = st.isActive;
         const isPaused = st.isPaused;
+        const isWaitNet = st.isWaitNet;
+        const isErr = st.isErr;
+        const isDone = st.isDone;
+        const isExp = expandedIds.has(it.id);
+        const isSel = selectedIds.has(it.id);
+        const totalBytes = st.totalBytes;
+        const downBytes = st.downBytes;
+        const remBytes = st.remBytes;
+        const pct = st.pct;
+        const speedText = st.speedText;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
