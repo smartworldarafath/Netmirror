@@ -4623,6 +4623,16 @@
       flex-direction: column;
     }
     .nm-op-menu-opt {
+      min-height: 40px;
+      padding: 0 14px;
+      border: none;
+      border-left: 3px solid transparent;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      display: flex;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
