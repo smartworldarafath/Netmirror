@@ -10235,6 +10235,14 @@
           if (!document.documentElement) return;
           document.documentElement.classList.remove('nm-ott-boot-ready');
           document.documentElement.classList.add('nm-ott-boot-enter');
+          setDockHidden(false);
+          try { sessionStorage.removeItem('nm_ott_entering'); } catch (e) {}
+          setTimeout(function () {
+            if (document.documentElement) document.documentElement.classList.remove('nm-ott-boot-enter');
+          }, 520);
+        });
+      });
+    }
   }
 
   installBackHandler();
