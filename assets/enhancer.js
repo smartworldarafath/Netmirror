@@ -7488,6 +7488,11 @@
           </div>
         </div>
         <div style="font-size:12px; color:var(--nm-subtext); margin: 12px 12px 0 12px; line-height:1.45;">
+          Active downloads will automatically pause when using a disabled network type and resume automatically once an allowed connection becomes available.
+        </div>
+      </div>
+    `;
+    document.body.appendChild(dlSettingsSub);
 
     // Subpage 4: Appearance
     const appSub = document.createElement('div');
@@ -8072,6 +8077,11 @@
     document.getElementById('nm-btn-library-hub').addEventListener('click', function () {
       openSubpage('nm-sub-library');
     });
+    function readDlNetworkPrefs() {
+      let allowWifi = true;
+      let allowCellular = true;
+      try {
+        if (window.NetMirrorNative && typeof window.NetMirrorNative.getDownloadNetworkPrefs === 'function') {
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
