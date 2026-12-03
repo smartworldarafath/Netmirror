@@ -10036,6 +10036,10 @@
     if (dlModal && dlModal.classList.contains('active')) {
       NMDownloads.closeDlModal();
       return true;
+    }
+
+    // -1. Offline Details Modal open?
+    const odm = document.getElementById('nm-offline-detail-modal');
     // 0. Seasons popup open?
     const seasonPop = document.getElementById('nm-season-popup');
     if (seasonPop && (seasonPop.classList.contains('open') || seasonPop.classList.contains('visible'))) {
