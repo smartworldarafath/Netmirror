@@ -6058,3 +6058,127 @@
     sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
 
     if-eqz v0, :cond_0
+
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->loadNetworkPrefsLocked()V
+
+    .line 194
+    :cond_0
+    :try_start_0
+    new-instance v0, Lorg/json/JSONObject;
+
+    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
+
+    .line 195
+    const-string v1, "allowWifi"
+
+    sget-boolean v2, Lcom/reactnativecommunity/webview/NMDownloadManager;->sAllowWifi:Z
+
+    invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    .line 196
+    const-string v1, "allowCellular"
+
+    sget-boolean v2, Lcom/reactnativecommunity/webview/NMDownloadManager;->sAllowCellular:Z
+
+    invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    .line 197
+    const-string v1, "transport"
+
+    sget-object v2, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    invoke-static {v2}, Lcom/reactnativecommunity/webview/NMDownloadManager;->getActiveTransport(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 198
+    invoke-virtual {v0}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-object v0
+
+    .line 199
+    :catchall_0
+    move-exception v0
+
+    .line 200
+    const-string v0, "{\"allowWifi\":true,\"allowCellular\":true,\"transport\":\"wifi\"}"
+
+    return-object v0
+.end method
+
+.method public static getDownloadsJson()Ljava/lang/String;
+    .locals 6
+
+    .line 700
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->ensureServer()V
+
+    .line 702
+    :try_start_0
+    new-instance v0, Lorg/json/JSONObject;
+
+    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
+
+    .line 703
+    const-string v1, "serverUrl"
+
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->getServerUrl()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 704
+    new-instance v1, Lorg/json/JSONArray;
+
+    invoke-direct {v1}, Lorg/json/JSONArray;-><init>()V
+
+    .line 705
+    sget-object v2, Lcom/reactnativecommunity/webview/NMDownloadManager;->INDEX_LOCK:Ljava/lang/Object;
+
+    monitor-enter v2
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    .line 706
+    :try_start_1
+    sget-object v3, Lcom/reactnativecommunity/webview/NMDownloadManager;->sOrder:Ljava/util/ArrayList;
+
+    invoke-virtual {v3}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :goto_0
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_1
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/lang/String;
+
+    .line 707
+    sget-object v5, Lcom/reactnativecommunity/webview/NMDownloadManager;->sItems:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v5, v4}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lorg/json/JSONObject;
+
+    .line 708
+    if-eqz v4, :cond_0
+
+    new-instance v5, Lorg/json/JSONObject;
+
+    invoke-virtual {v4}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+
