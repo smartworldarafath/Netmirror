@@ -3199,6 +3199,16 @@
       transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
     }
     .nm-ott-exit-down {
+      transform: translate3d(0, 72px, 0) !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transition: transform 280ms cubic-bezier(0.4, 0, 1, 1), opacity 230ms ease !important;
+    }
+    .nm-ott-enter-ready {
+      transform: translate3d(0, -64px, 0) !important;
+      opacity: 0 !important;
+      transition: none !important;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
