@@ -10139,3 +10139,127 @@
     iget-object v3, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v3
+
+    if-nez v3, :cond_28
+
+    iget-object v3, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v3
+
+    if-nez v3, :cond_28
+
+    .line 939
+    invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_27
+
+    invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_17
+
+    :cond_27
+    const-string v0, "Download failed"
+
+    :goto_17
+    invoke-static {v2, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->markError(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_11
+    .catchall {:try_start_11 .. :try_end_11} :catchall_6
+
+    .line 942
+    :cond_28
+    :goto_18
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 943
+    nop
+
+    .line 944
+    return-void
+
+    .line 942
+    :catchall_6
+    move-exception v0
+
+    sget-object v3, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v3, v2, v1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 943
+    throw v0
+.end method
+
+.method private static sanitizeName(Ljava/lang/String;)Ljava/lang/String;
+    .locals 3
+
+    .line 498
+    const-string v0, ""
+
+    if-nez p0, :cond_0
+
+    return-object v0
+
+    .line 499
+    :cond_0
+    const-string v1, "[^A-Za-z0-9_.-]"
+
+    const-string v2, "_"
+
+    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 500
+    const-string v1, ".."
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    return-object v0
+
+    .line 501
+    :cond_1
+    return-object p0
+.end method
+
+.method private static saveIndexLocked()V
+    .locals 5
+
+    .line 1444
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    .line 1446
+    :cond_0
+    :try_start_0
+    new-instance v0, Lorg/json/JSONArray;
+
+    invoke-direct {v0}, Lorg/json/JSONArray;-><init>()V
+
+    .line 1447
+    sget-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sOrder:Ljava/util/ArrayList;
+
+    invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_0
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
