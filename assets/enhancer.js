@@ -3424,6 +3424,16 @@
     }
     .nm-dl-spin {
       width: 30px;
+      height: 30px;
+      margin: 0 auto 12px;
+      border: 3px solid var(--nm-border);
+      border-top-color: #e50914;
+      border-radius: 50%;
+      animation: nm-dl-rotate 0.8s linear infinite;
+    }
+    @keyframes nm-dl-rotate { to { transform: rotate(360deg); } }
+
+    /* ==========================================
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
