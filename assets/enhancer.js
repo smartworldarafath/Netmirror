@@ -8127,6 +8127,16 @@
     // Force Movies tab cleanly when entering Settings -> Downloads
     document.getElementById('nm-btn-downloads').addEventListener('click', function () {
       NMDownloads.setTab('movie', 0);
+      openSubpage('nm-sub-downloads');
+      requestAnimationFrame(function () { syncCapsulePill('#nm-dl-tabs', '.nm-capsule-opt', true); });
+      NMDownloads.refresh();
+    });
+    document.querySelectorAll('#nm-dl-tabs .nm-capsule-opt').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const target = el.getAttribute('data-cat');
+        NMDownloads.setTab(target, target === 'series' ? 1 : -1);
+      });
+    });
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
