@@ -4468,6 +4468,16 @@
       justify-content: center;
       gap: 34px;
       margin: auto 0;
+    }
+    #nm-offline-player .nm-op-jw-icon {
+      min-width: 44px;
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
