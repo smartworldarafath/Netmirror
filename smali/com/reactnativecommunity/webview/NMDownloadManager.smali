@@ -4326,3 +4326,127 @@
     move-result-wide v0
     :try_end_b
     .catchall {:try_start_b .. :try_end_b} :catchall_4
+
+    .line 1027
+    cmp-long v5, v0, v9
+
+    if-lez v5, :cond_8
+
+    :try_start_c
+    invoke-static {v2, v3, v0, v1}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v0
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_0
+
+    move/from16 v13, p6
+
+    goto :goto_5
+
+    :cond_8
+    const/4 v0, 0x6
+
+    if-lt v4, v0, :cond_9
+
+    move/from16 v13, p6
+
+    if-le v13, v4, :cond_a
+
+    int-to-long v0, v4
+
+    :try_start_d
+    div-long v0, v2, v0
+    :try_end_d
+    .catchall {:try_start_d .. :try_end_d} :catchall_1
+
+    int-to-long v9, v13
+
+    mul-long/2addr v0, v9
+
+    goto :goto_5
+
+    .line 1003
+    :catchall_1
+    move-exception v0
+
+    move-object/from16 v5, p4
+
+    move-object v1, v0
+
+    move-wide/from16 v3, v19
+
+    move-object/from16 v13, v24
+
+    move-object/from16 v14, v25
+
+    const/16 v16, 0x0
+
+    goto/16 :goto_9
+
+    .line 1027
+    :cond_9
+    move/from16 v13, p6
+
+    :cond_a
+    move-wide v0, v2
+
+    .line 1028
+    :goto_5
+    const-wide/16 v9, 0x0
+
+    cmp-long v5, v6, v9
+
+    if-lez v5, :cond_b
+
+    sub-long/2addr v0, v2
+
+    :try_start_e
+    div-long/2addr v0, v6
+
+    invoke-static {v9, v10, v0, v1}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v0
+    :try_end_e
+    .catchall {:try_start_e .. :try_end_e} :catchall_0
+
+    move-wide/from16 v16, v0
+
+    goto :goto_6
+
+    :cond_b
+    move-wide/from16 v16, v9
+
+    .line 1029
+    :goto_6
+    :try_start_f
+    monitor-enter p3
+    :try_end_f
+    .catchall {:try_start_f .. :try_end_f} :catchall_4
+
+    .line 1030
+    const/4 v0, 0x0
+
+    move-object/from16 v1, p3
+
+    move/from16 v5, p6
+
+    move-object/from16 v14, v25
+
+    move-object/from16 v10, v24
+
+    move-wide/from16 v8, v16
+
+    move-object v13, v10
+
+    const/16 v16, 0x0
+
+    move-object/from16 v10, p13
+
+    move v11, v0
+
+    :try_start_10
+    invoke-static/range {v1 .. v11}, Lcom/reactnativecommunity/webview/NMDownloadManager;->updateProgress(Lorg/json/JSONObject;JIIJJ[JZ)V
+
+    .line 1031
+    monitor-exit p3
+
