@@ -63,6 +63,7 @@
   }
 
   function getThemeState() {
+    hydratePrefsFromNative();
     var dark = localStorage.getItem('nm_theme_dark');
     if (dark === null) { dark = '1'; localStorage.setItem('nm_theme_dark', '1'); }
     var follow = localStorage.getItem('nm_theme_follow_system');
