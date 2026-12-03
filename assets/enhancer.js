@@ -8082,6 +8082,16 @@
       let allowCellular = true;
       try {
         if (window.NetMirrorNative && typeof window.NetMirrorNative.getDownloadNetworkPrefs === 'function') {
+          const parsed = JSON.parse(window.NetMirrorNative.getDownloadNetworkPrefs() || '{}');
+          if (typeof parsed.allowWifi === 'boolean') allowWifi = parsed.allowWifi;
+          if (typeof parsed.allowCellular === 'boolean') allowCellular = parsed.allowCellular;
+          return { allowWifi, allowCellular };
+        }
+      } catch (e) {}
+      try {
+        allowWifi = localStorage.getItem('nm_dl_wifi') !== '0';
+        allowCellular = localStorage.getItem('nm_dl_cellular') !== '0';
+      } catch (e) {}
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
