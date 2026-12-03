@@ -11129,3 +11129,126 @@
     if-eqz v0, :cond_0
 
     goto :goto_1
+
+    .line 1544
+    :cond_0
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->init(Landroid/content/Context;)V
+
+    .line 1545
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->getServerUrl()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 1546
+    if-eqz v0, :cond_2
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    goto :goto_0
+
+    .line 1547
+    :cond_1
+    new-instance v1, Lcom/reactnativecommunity/webview/NMDownloadManager$10;
+
+    invoke-direct {v1, p0, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager$10;-><init>(Landroid/app/Activity;Ljava/lang/String;)V
+
+    invoke-virtual {p0, v1}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    .line 1615
+    return-void
+
+    .line 1546
+    :cond_2
+    :goto_0
+    return-void
+
+    .line 1543
+    :cond_3
+    :goto_1
+    return-void
+.end method
+
+.method public static startDownload(Ljava/lang/String;)Ljava/lang/String;
+    .locals 13
+
+    .line 506
+    :try_start_0
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
+
+    if-nez v0, :cond_0
+
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    if-eqz v0, :cond_0
+
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->init(Landroid/content/Context;)V
+
+    .line 507
+    :cond_0
+    new-instance v0, Lorg/json/JSONObject;
+
+    invoke-direct {v0, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+
+    .line 508
+    const-string p0, "id"
+
+    const-string v1, ""
+
+    invoke-virtual {v0, p0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->sanitizeName(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 509
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    const-string p0, "ERR:missing_id"
+
+    return-object p0
+
+    .line 511
+    :cond_1
+    new-instance v1, Ljava/io/File;
+
+    sget-object v2, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
+
+    invoke-direct {v1, v2, p0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 512
+    invoke-virtual {v1}, Ljava/io/File;->exists()Z
+
+    move-result v2
+
+    if-nez v2, :cond_2
+
+    invoke-virtual {v1}, Ljava/io/File;->mkdirs()Z
+
+    .line 514
+    :cond_2
+    new-instance v2, Ljava/io/File;
+
+    const-string v3, "job.json"
+
+    invoke-direct {v2, v1, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v2, v3}, Lcom/reactnativecommunity/webview/NMDownloadManager;->writeUtf8(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 516
+    const-string v2, "vttText"
