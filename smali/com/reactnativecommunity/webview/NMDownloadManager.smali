@@ -3337,3 +3337,127 @@
     mul-long v19, v19, v21
 
     const-wide/16 v13, 0x1
+
+    invoke-static {v13, v14, v3, v4}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v3
+
+    div-long v3, v19, v3
+
+    .line 1287
+    const-wide/16 v13, 0x0
+
+    cmp-long v19, v5, v13
+
+    if-lez v19, :cond_9
+
+    long-to-double v5, v5
+
+    const-wide/high16 v13, 0x3fe0000000000000L    # 0.5
+
+    mul-double/2addr v5, v13
+
+    long-to-double v3, v3
+
+    mul-double/2addr v3, v13
+
+    add-double/2addr v5, v3
+
+    double-to-long v3, v5
+
+    .line 1288
+    :cond_9
+    const-wide/16 v5, 0x0
+
+    aput-wide v5, p7, v15
+
+    .line 1289
+    aput-wide v1, p8, v15
+
+    move-wide v13, v3
+
+    goto :goto_7
+
+    .line 1273
+    :catchall_2
+    move-exception v0
+
+    move-object/from16 v24, p0
+
+    move-object v1, v0
+
+    move-object/from16 v21, v10
+
+    move-object v15, v11
+
+    goto/16 :goto_e
+
+    .line 1285
+    :cond_a
+    move-wide v13, v5
+
+    .line 1291
+    :goto_7
+    const-wide/16 v19, 0x0
+
+    cmp-long v1, v13, v19
+
+    if-lez v1, :cond_b
+
+    cmp-long v1, v8, v17
+
+    if-lez v1, :cond_b
+
+    sub-long v1, v8, v17
+
+    div-long/2addr v1, v13
+    :try_end_a
+    .catchall {:try_start_a .. :try_end_a} :catchall_2
+
+    move-wide/from16 v21, v1
+
+    goto :goto_8
+
+    :cond_b
+    move-wide/from16 v21, v19
+
+    .line 1292
+    :goto_8
+    const/4 v5, 0x1
+
+    const/16 v23, 0x0
+
+    const/4 v4, 0x0
+
+    move-object/from16 v1, p2
+
+    move-wide/from16 v2, v17
+
+    move-object/from16 v24, p0
+
+    move-object/from16 v25, v7
+
+    move-wide v6, v13
+
+    move-wide v13, v8
+
+    move-wide/from16 v8, v21
+
+    move-object/from16 v21, v10
+
+    move-object/from16 v10, p9
+
+    move-object v15, v11
+
+    move/from16 v11, v23
+
+    :try_start_b
+    invoke-static/range {v1 .. v11}, Lcom/reactnativecommunity/webview/NMDownloadManager;->updateProgress(Lorg/json/JSONObject;JIIJJ[JZ)V
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_6
+
+    .line 1293
+    move-wide v8, v13
+
+    move-object v11, v15
+
