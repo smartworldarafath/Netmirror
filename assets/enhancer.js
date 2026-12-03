@@ -8182,6 +8182,16 @@
       openSubpage('nm-sub-dl-settings');
     });
     document.getElementById('nm-dl-wifi-row').addEventListener('click', function (e) {
+      if (e.target.closest('label.nm-switch')) return;
+      const cur = readDlNetworkPrefs();
+      saveDlNetworkPrefs(!cur.allowWifi, cur.allowCellular);
+    });
+    document.getElementById('nm-dl-wifi-checkbox').addEventListener('change', function (e) {
+      const cur = readDlNetworkPrefs();
+      saveDlNetworkPrefs(!!e.target.checked, cur.allowCellular);
+    });
+    document.getElementById('nm-dl-data-row').addEventListener('click', function (e) {
+      if (e.target.closest('label.nm-switch')) return;
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
