@@ -4568,6 +4568,16 @@
     .nm-op-seek-pop.left { left: 16%; }
     .nm-op-seek-pop.right { right: 16%; }
     .nm-op-seek-pop.show { opacity: 1; transform: translateY(-50%) scale(1.06); }
+    .nm-op-menu {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(64%, 340px);
+      background: rgba(24, 24, 28, var(--nm-glass-alpha, 0.62));
+      backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
+      -webkit-backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
