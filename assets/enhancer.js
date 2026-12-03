@@ -4797,6 +4797,16 @@
   // 4B. IN-APP DOWNLOAD ENGINE, STORAGE, TELEMETRY & OFFLINE PLAYER
   // ==========================================
   const NMDownloads = (function () {
+    let cachedList = [];
+    let pollTimer = null;
+    let expandedIds = new Set();
+    let selectedIds = new Set();
+    let selectionMode = false;
+    let activeTab = 'movie';
+    let lastOpenedKey = '';
+
+    function getBridge() {
+      return window.NetMirrorNative || null;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
