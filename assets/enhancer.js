@@ -6042,6 +6042,11 @@
     }
 
     function updateCardInPlace(card, it) {
+      const st = computeItemStats(it);
+      syncCardControlsInPlace(card, it);
+      const subEl = card.querySelector('.nm-dl-card-sub');
+      if (subEl) subEl.textContent = st.subLine;
+      const barEl = card.querySelector('.nm-dl-progress-bar');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
