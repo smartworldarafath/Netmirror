@@ -3444,6 +3444,16 @@
     }
     #nm-dl-menu-btn {
       width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+    }
+    .nm-dl-hdr-btn {
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--nm-border);
+      background: var(--nm-card);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
