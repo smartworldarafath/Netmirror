@@ -3779,6 +3779,16 @@
     }
     .nm-odm-hero {
       position: relative;
+      height: 230px;
+      background: #0d0d11;
+      overflow: hidden;
+    }
+    .nm-odm-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
