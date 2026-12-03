@@ -5977,6 +5977,16 @@
         vid.src = streamUrl;
         vid.play().catch(function () {});
       } else {
+        ensureHlsLoaded(base, function (HlsCtor) {
+          if (HlsCtor && HlsCtor.isSupported()) {
+            activeHls = new HlsCtor({ enableWorker: true });
+            activeHls.loadSource(streamUrl);
+            activeHls.attachMedia(vid);
+            activeHls.on(HlsCtor.Events.MANIFEST_PARSED, function () {
+              vid.play().catch(function () {});
+            });
+          } else {
+            vid.src = streamUrl;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
