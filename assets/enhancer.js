@@ -5597,6 +5597,11 @@
       requestAnimationFrame(function () {
         syncCapsulePill('#nm-odm-tabs-wrap .nm-odm-tabs', '.nm-odm-tab', true);
       });
+    }
+
+    function closeOfflineDetails() {
+      closeOfflinePlayer();
+      const m = document.getElementById('nm-offline-detail-modal');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
