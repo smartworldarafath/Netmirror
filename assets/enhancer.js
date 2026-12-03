@@ -3379,6 +3379,16 @@
     .nm-dl-ep-select {
       width: 100%;
       min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--nm-border);
+      background: var(--nm-surface-2);
+      color: var(--nm-text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nm-dl-ep-row {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
