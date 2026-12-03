@@ -6924,3 +6924,126 @@
     :catchall_4
     move-exception p0
 
+    .line 384
+    :goto_5
+    return-void
+
+    .line 386
+    :cond_b
+    :try_start_c
+    invoke-static {v1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->guessMime(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v7, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    invoke-static {v0, v2, v1, v5, v3}, Lcom/reactnativecommunity/webview/NMDownloadManager;->serveFile(Ljava/io/OutputStream;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Z)V
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_a
+
+    .line 393
+    :try_start_d
+    invoke-virtual {p0}, Ljava/net/Socket;->close()V
+    :try_end_d
+    .catchall {:try_start_d .. :try_end_d} :catchall_5
+
+    goto :goto_6
+
+    :catchall_5
+    move-exception p0
+
+    .line 387
+    :goto_6
+    return-void
+
+    .line 379
+    :cond_c
+    :goto_7
+    :try_start_e
+    const-string v1, "Missing file"
+
+    invoke-static {v0, v9, v1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->sendSimple(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_e
+    .catchall {:try_start_e .. :try_end_e} :catchall_a
+
+    .line 393
+    :try_start_f
+    invoke-virtual {p0}, Ljava/net/Socket;->close()V
+    :try_end_f
+    .catchall {:try_start_f .. :try_end_f} :catchall_6
+
+    goto :goto_8
+
+    :catchall_6
+    move-exception p0
+
+    .line 380
+    :goto_8
+    return-void
+
+    .line 373
+    :cond_d
+    :goto_9
+    :try_start_10
+    invoke-static {v0, v9, v8}, Lcom/reactnativecommunity/webview/NMDownloadManager;->sendSimple(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_10
+    .catchall {:try_start_10 .. :try_end_10} :catchall_a
+
+    .line 393
+    :try_start_11
+    invoke-virtual {p0}, Ljava/net/Socket;->close()V
+    :try_end_11
+    .catchall {:try_start_11 .. :try_end_11} :catchall_7
+
+    goto :goto_a
+
+    :catchall_7
+    move-exception p0
+
+    .line 374
+    :goto_a
+    return-void
+
+    .line 367
+    :cond_e
+    :goto_b
+    :try_start_12
+    invoke-static {v0, v9, v8}, Lcom/reactnativecommunity/webview/NMDownloadManager;->sendSimple(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_12
+    .catchall {:try_start_12 .. :try_end_12} :catchall_a
+
+    .line 393
+    :try_start_13
+    invoke-virtual {p0}, Ljava/net/Socket;->close()V
+    :try_end_13
+    .catchall {:try_start_13 .. :try_end_13} :catchall_8
+
+    goto :goto_c
+
+    :catchall_8
+    move-exception p0
+
+    .line 368
+    :goto_c
+    return-void
+
+    .line 390
+    :cond_f
+    :try_start_14
+    invoke-static {v0, v9, v8}, Lcom/reactnativecommunity/webview/NMDownloadManager;->sendSimple(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_14
+    .catchall {:try_start_14 .. :try_end_14} :catchall_a
+
+    .line 393
+    :try_start_15
+    invoke-virtual {p0}, Ljava/net/Socket;->close()V
+    :try_end_15
+    .catchall {:try_start_15 .. :try_end_15} :catchall_b
+
+    goto :goto_f
+
+    :cond_10
+    :goto_d
+    :try_start_16
