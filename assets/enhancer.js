@@ -4443,6 +4443,11 @@
     body.nm-op-landscape #nm-offline-player.active {
       inset: 0 !important;
       width: 100% !important;
+      height: 100% !important;
+      border-radius: 0 !important;
+      z-index: 1000040 !important;
+    }
+    #nm-offline-player .nm-op-overlay {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
