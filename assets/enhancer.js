@@ -5767,6 +5767,16 @@
       const vid = el.querySelector('#nm-op-video');
       const overlay = el.querySelector('#nm-op-overlay');
       const playBtn = el.querySelector('#nm-op-play');
+      const seekEl = el.querySelector('#nm-op-seek');
+      const curEl = el.querySelector('#nm-op-cur');
+      const durEl = el.querySelector('#nm-op-dur');
+      const ccBtn = el.querySelector('#nm-op-cc');
+      const gearBtn = el.querySelector('#nm-op-gear');
+      const muteBtn = el.querySelector('#nm-op-mute');
+      const subBox = el.querySelector('#nm-op-subbox');
+      const menuEl = el.querySelector('#nm-op-menu');
+      const menuHdr = el.querySelector('#nm-op-menu-hdr');
+      const menuList = el.querySelector('#nm-op-menu-list');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
