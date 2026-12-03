@@ -4233,6 +4233,16 @@
       width: 122px;
       height: 176px;
       object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      background: var(--nm-surface-2);
+      border: 1px solid var(--nm-border);
+    }
+    .nm-off-poster-badge {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      padding: 2px 6px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
