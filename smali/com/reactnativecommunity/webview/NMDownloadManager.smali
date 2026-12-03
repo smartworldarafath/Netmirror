@@ -9397,3 +9397,127 @@
     .line 851
     invoke-virtual {v0}, Ljava/io/File;->length()J
 
+    move-result-wide v7
+
+    add-long/2addr v1, v7
+
+    .line 852
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_8
+
+    .line 854
+    :cond_15
+    new-instance v7, Lcom/reactnativecommunity/webview/NMDownloadManager$SegTask;
+
+    invoke-virtual {v12, v3}, Lorg/json/JSONArray;->getString(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    new-instance v9, Ljava/io/File;
+
+    sget-object v10, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    const-string v13, "a_%05d.part"
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v15
+
+    filled-new-array {v15}, [Ljava/lang/Object;
+
+    move-result-object v15
+
+    invoke-static {v10, v13, v15}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-direct {v9, v14, v10}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-direct {v7, v8, v9, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager$SegTask;-><init>(Ljava/lang/String;Ljava/io/File;Ljava/io/File;)V
+
+    invoke-virtual {v5, v7}, Ljava/util/concurrent/ConcurrentLinkedQueue;->add(Ljava/lang/Object;)Z
+
+    .line 838
+    :cond_16
+    :goto_8
+    add-int/lit8 v3, v3, 0x1
+
+    move-object/from16 v15, p1
+
+    move-object/from16 v10, v21
+
+    move-object/from16 v13, v40
+
+    move-object/from16 v0, v41
+
+    move/from16 v7, v44
+
+    const-wide/16 v8, 0x0
+
+    move-wide/from16 v40, v1
+
+    move/from16 v2, v17
+
+    move-object/from16 v1, p0
+
+    goto/16 :goto_6
+
+    .line 858
+    :cond_17
+    move/from16 v44, v7
+
+    move-wide/from16 v1, v40
+
+    move-object/from16 v41, v0
+
+    move-object/from16 v40, v13
+
+    const-wide/16 v28, 0x0
+
+    const/16 v31, 0x1
+
+    const-wide/16 v26, 0x0
+
+    move-object/from16 v21, v32
+
+    move-wide/from16 v22, v1
+
+    move/from16 v24, v4
+
+    move/from16 v25, v39
+
+    move-object/from16 v30, v11
+
+    invoke-static/range {v21 .. v31}, Lcom/reactnativecommunity/webview/NMDownloadManager;->updateProgress(Lorg/json/JSONObject;JIIJJ[JZ)V
+
+    .line 860
+    invoke-virtual {v5}, Ljava/util/concurrent/ConcurrentLinkedQueue;->size()I
+
+    move-result v0
+
+    .line 861
+    if-lez v0, :cond_1d
+
+    .line 862
+    new-instance v15, Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-direct {v15, v1, v2}, Ljava/util/concurrent/atomic/AtomicLong;-><init>(J)V
+
+    .line 863
+    new-instance v1, Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-direct {v1, v4}, Ljava/util/concurrent/atomic/AtomicInteger;-><init>(I)V
+
+    .line 864
+    new-instance v13, Ljava/util/concurrent/atomic/AtomicLong;
+
+    const-wide/16 v2, 0x0
+
+    invoke-direct {v13, v2, v3}, Ljava/util/concurrent/atomic/AtomicLong;-><init>(J)V
+
+    .line 865
+    new-instance v12, Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
