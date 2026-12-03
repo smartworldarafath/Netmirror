@@ -11623,3 +11623,127 @@
 
     const-string v11, "Original"
 
+    invoke-virtual {v0, v10, v11}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-virtual {v8, v9, v10}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 551
+    const-string v9, "subLabel"
+
+    const-string v10, "subLabel"
+
+    const-string v11, ""
+
+    invoke-virtual {v0, v10, v11}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-virtual {v8, v9, v10}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 552
+    const-string v9, "hasAudioTrack"
+
+    if-eqz v2, :cond_9
+
+    invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
+
+    move-result v2
+
+    if-lez v2, :cond_9
+
+    move v2, v3
+
+    goto :goto_4
+
+    :cond_9
+    move v2, v4
+
+    :goto_4
+    invoke-virtual {v8, v9, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    .line 553
+    const-string v2, "hasSubtitle"
+
+    invoke-virtual {v8, v2, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    .line 554
+    const-string v2, "isMp4"
+
+    const-string v5, "isMp4"
+
+    invoke-virtual {v0, v5, v4}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result v5
+
+    invoke-virtual {v8, v2, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    .line 555
+    const-string v2, "status"
+
+    if-eqz v7, :cond_a
+
+    const-string v5, "paused"
+
+    goto :goto_5
+
+    :cond_a
+    const-string v5, "downloading"
+
+    :goto_5
+    invoke-virtual {v8, v2, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 556
+    const-string v2, "waitingNetwork"
+
+    invoke-virtual {v8, v2, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    .line 557
+    const-string v2, "downloadedBytes"
+
+    const-wide/16 v9, 0x0
+
+    invoke-virtual {v8, v2, v9, v10}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 558
+    const-string v2, "estTotalBytes"
+
+    const-string v5, "estBytes"
+
+    invoke-virtual {v0, v5, v9, v10}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+
+    move-result-wide v11
+
+    invoke-static {v9, v10, v11, v12}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v11
+
+    invoke-virtual {v8, v2, v11, v12}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 559
+    const-string v0, "completedSegs"
+
+    invoke-virtual {v8, v0, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+
+    .line 560
+    const-string v0, "totalSegs"
+
+    invoke-virtual {v8, v0, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+
+    .line 561
+    const-string v0, "speedBps"
+
+    invoke-virtual {v8, v0, v9, v10}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 562
+    const-string v0, "etaSec"
+
+    invoke-virtual {v8, v0, v9, v10}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 563
+    const-string v0, "errorMsg"
+
+    invoke-virtual {v8, v0, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 564
