@@ -322,6 +322,15 @@
     :cond_0
     invoke-static {p1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->getSubtitleVtt(Ljava/lang/String;)Ljava/lang/String;
 
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public getLocalServerUrl()Ljava/lang/String;
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
 .method public getSupportedRefreshRates()Ljava/lang/String;
     .locals 8
     .annotation runtime Landroid/webkit/JavascriptInterface;
