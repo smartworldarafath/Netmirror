@@ -3654,6 +3654,11 @@
     }
     .nm-dl-icon-btn {
       min-width: 44px;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--nm-border);
+      background: var(--nm-surface-2);
+      color: var(--nm-text);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
