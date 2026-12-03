@@ -5412,6 +5412,16 @@
       }
     }
 
+    function ensureOfflineDetailDOM() {
+      let el = document.getElementById('nm-offline-detail-modal');
+      if (el || !document.body) return el;
+      el = document.createElement('div');
+      el.id = 'nm-offline-detail-modal';
+      el.innerHTML = `
+        <div class="nm-odm-card" role="dialog" aria-modal="true" aria-label="Details">
+          <div class="nm-odm-hero">
+            <img id="nm-odm-poster" src="" alt="">
+            <div class="nm-odm-hero-grad"></div>
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
