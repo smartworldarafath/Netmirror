@@ -5752,6 +5752,11 @@
       if (activeHls) { try { activeHls.destroy(); } catch (e) {} activeHls = null; }
       if (el) el.classList.remove('active');
       if (document.body) document.body.classList.remove('nm-player-active', 'nm-op-portrait', 'nm-op-landscape', 'nm-op-inline');
+      if (typeof window.__NM_SYNC_OFFLINE_WATCH_BTN__ === 'function') window.__NM_SYNC_OFFLINE_WATCH_BTN__('closed');
+      if (window.NetMirrorNative && typeof window.NetMirrorNative.exitVideoPlayer === 'function') {
+        try { window.NetMirrorNative.exitVideoPlayer(); } catch (e) {}
+      }
+      const odm = document.getElementById('nm-offline-detail-modal');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
