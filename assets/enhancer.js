@@ -6332,6 +6332,16 @@
     }
 
     let offlineSection = 'all';
+    let offlineSearchQuery = '';
+
+    function groupSeriesUnique(completedItems) {
+      const seenSeries = new Set();
+      const movies = [];
+      const series = [];
+      completedItems.forEach(function (it) {
+        if (it.type === 'series') {
+          const key = String(it.postId || it.seriesTitle || it.id);
+          if (!seenSeries.has(key)) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
