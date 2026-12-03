@@ -7295,3 +7295,126 @@
     .line 102
     const/4 p0, 0x1
 
+    sput-boolean p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sInitialized:Z
+
+    .line 104
+    :cond_2
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->registerNetworkCallbackOnce()V
+
+    .line 105
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->ensureServer()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 106
+    monitor-exit v0
+
+    return-void
+
+    .line 92
+    :catchall_0
+    move-exception p0
+
+    monitor-exit v0
+
+    throw p0
+.end method
+
+.method public static isNetworkOnline(Landroid/content/Context;)Z
+    .locals 3
+
+    .line 1509
+    const/4 v0, 0x1
+
+    if-nez p0, :cond_0
+
+    return v0
+
+    .line 1511
+    :cond_0
+    :try_start_0
+    const-string v1, "connectivity"
+
+    invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/net/ConnectivityManager;
+
+    .line 1512
+    if-nez p0, :cond_1
+
+    return v0
+
+    .line 1513
+    :cond_1
+    nop
+
+    .line 1514
+    invoke-virtual {p0}, Landroid/net/ConnectivityManager;->getActiveNetwork()Landroid/net/Network;
+
+    move-result-object v1
+
+    .line 1515
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_2
+
+    return v2
+
+    .line 1516
+    :cond_2
+    invoke-virtual {p0, v1}, Landroid/net/ConnectivityManager;->getNetworkCapabilities(Landroid/net/Network;)Landroid/net/NetworkCapabilities;
+
+    move-result-object p0
+
+    .line 1517
+    if-eqz p0, :cond_3
+
+    const/16 v1, 0xc
+
+    invoke-virtual {p0, v1}, Landroid/net/NetworkCapabilities;->hasCapability(I)Z
+
+    move-result p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    if-eqz p0, :cond_3
+
+    goto :goto_0
+
+    :cond_3
+    move v0, v2
+
+    :goto_0
+    return v0
+
+    .line 1522
+    :catchall_0
+    move-exception p0
+
+    .line 1523
+    return v0
+.end method
+
+.method private static launchWorker(Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;)V
+    .locals 4
+
+    .line 731
+    new-instance v0, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;-><init>(Lcom/reactnativecommunity/webview/NMDownloadManager$1;)V
+
+    .line 732
+    sget-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1, p0, v0}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 733
+    new-instance v1, Ljava/lang/Thread;
+
+    new-instance v2, Lcom/reactnativecommunity/webview/NMDownloadManager$4;
+
+    invoke-direct {v2, p1, v0, p0}, Lcom/reactnativecommunity/webview/NMDownloadManager$4;-><init>(Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;Ljava/lang/String;)V
