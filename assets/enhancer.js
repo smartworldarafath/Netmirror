@@ -5542,6 +5542,16 @@
         openOfflinePlayer(item.epId ? item : firstEp);
       };
 
+      const tabsWrap = modal.querySelector('#nm-odm-tabs-wrap');
+      const panelEl = modal.querySelector('#nm-odm-panel');
+      let odmTab = (item.type === 'series' && eps.length) ? 'episodes' : 'details';
+
+      function renderOdmTabs(dir) {
+        const hasEps = item.type === 'series' && eps.length > 0;
+        tabsWrap.innerHTML = '<div class="nm-odm-tabs">' +
+          (hasEps ? '<div class="nm-odm-tab' + (odmTab === 'episodes' ? ' active' : '') + '" data-ot="episodes">Episodes</div>' : '') +
+          '<div class="nm-odm-tab' + (odmTab === 'details' ? ' active' : '') + '" data-ot="details">More Details</div>' +
+          '</div>';
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
