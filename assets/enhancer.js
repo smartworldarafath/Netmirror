@@ -5087,6 +5087,16 @@
       }
 
       qualities = qualities.filter(function (q) { return (q.parsed && q.parsed.segs.length) || q.isMp4; });
+      if (!qualities.length) throw new Error('No playable segments found in stream.');
+
+      const subtitles = [{ label: 'None (Skip Subtitles)', file: '', none: true }];
+      tracks.forEach(function (t) {
+        if (t && t.file && (!t.kind || t.kind === 'captions' || /\.(srt|vtt)(\?|$)/i.test(t.file))) {
+          const lbl = String(t.label || 'Subtitle').trim();
+          const fUrl = resolveUrl(t.file, window.location.origin);
+          if (!subtitles.some(function (x) { return !x.none && x.label.toLowerCase() === lbl.toLowerCase(); })) {
+            subtitles.push({ label: lbl, file: fUrl });
+          }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
