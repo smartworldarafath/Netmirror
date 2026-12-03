@@ -3869,6 +3869,16 @@
       font-size: 12.5px;
       color: var(--nm-subtext);
     }
+
+    #nm-offline-player {
+      position: fixed;
+      inset: 0;
+      z-index: 1000040;
+      background: #000000;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      color: #ffffff;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
