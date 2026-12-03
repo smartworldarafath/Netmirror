@@ -5898,6 +5898,11 @@
       };
       el.onclick = function (e) { if (e.target === vid || e.target === overlay) toggleOverlay(); };
 
+      el.querySelector('#nm-op-back').onclick = closeOfflinePlayer;
+      el.querySelector('#nm-op-fs').onclick = function () {
+        if (window.NetMirrorNative && typeof window.NetMirrorNative.toggleVideoOrientation === 'function') {
+          try { window.NetMirrorNative.toggleVideoOrientation(); } catch (e) {}
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
