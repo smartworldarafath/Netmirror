@@ -3724,6 +3724,16 @@
       gap: 6px;
     }
     .nm-ott-ico {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+
+    /* ==========================================
+       13. OFFLINE DETAILS MODAL & PLAYER
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
