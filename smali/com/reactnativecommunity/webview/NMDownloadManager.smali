@@ -11994,3 +11994,127 @@
     .line 1373
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
+    move-result-wide p0
+
+    .line 1374
+    const/4 p2, 0x0
+
+    if-nez p10, :cond_1
+
+    aget-wide p3, p9, p2
+
+    sub-long p3, p0, p3
+
+    const-wide/16 p5, 0x4b0
+
+    cmp-long p3, p3, p5
+
+    if-ltz p3, :cond_2
+
+    .line 1375
+    :cond_1
+    aput-wide p0, p9, p2
+
+    .line 1376
+    sget-object p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->INDEX_LOCK:Ljava/lang/Object;
+
+    monitor-enter p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    .line 1377
+    :try_start_1
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->saveIndexLocked()V
+
+    .line 1378
+    monitor-exit p0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    monitor-exit p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    :try_start_2
+    throw p1
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    .line 1380
+    :catchall_1
+    move-exception p0
+
+    :cond_2
+    :goto_0
+    nop
+
+    .line 1381
+    return-void
+.end method
+
+.method private static writePlaylistM3u8(Ljava/io/File;Ljava/lang/String;ILorg/json/JSONArray;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 12
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 958
+    move v0, p2
+
+    move-object v1, p3
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 959
+    const-string v3, "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-PLAYLIST-TYPE:VOD\n"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 960
+    nop
+
+    .line 961
+    const/4 v3, 0x0
+
+    const-wide/high16 v4, 0x4018000000000000L    # 6.0
+
+    const-wide/high16 v6, 0x4024000000000000L    # 10.0
+
+    if-eqz v1, :cond_1
+
+    .line 962
+    move v8, v3
+
+    :goto_0
+    if-ge v8, v0, :cond_1
+
+    invoke-virtual {p3}, Lorg/json/JSONArray;->length()I
+
+    move-result v9
+
+    if-ge v8, v9, :cond_1
+
+    .line 963
+    invoke-virtual {p3, v8, v4, v5}, Lorg/json/JSONArray;->optDouble(ID)D
+
+    move-result-wide v9
+
+    .line 964
+    cmpl-double v11, v9, v6
+
+    if-lez v11, :cond_0
+
+    move-wide v6, v9
+
+    .line 962
+    :cond_0
+    add-int/lit8 v8, v8, 0x1
+
+    goto :goto_0
