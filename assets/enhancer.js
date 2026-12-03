@@ -6267,6 +6267,16 @@
       const b = getServerBase();
       if (b && typeof window.Hls !== 'function') {
         ensureHlsLoaded(b, function () {});
+      }
+      if (pollTimer) return;
+      pollTimer = setInterval(refreshDownloadsUI, 650);
+    }
+
+    function setTab(cat, dir) {
+      if (cat !== 'movie' && cat !== 'series') cat = 'movie';
+      const prev = activeTab;
+      activeTab = cat;
+      document.querySelectorAll('#nm-dl-tabs .nm-capsule-opt').forEach(function (el) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
