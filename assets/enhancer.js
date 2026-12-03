@@ -5922,6 +5922,16 @@
       ccBtn.onclick = function () {
         ccEnabled = !ccEnabled;
         ccBtn.style.color = ccEnabled ? '#e50914' : '#ffffff';
+        if (!ccEnabled) subBox.style.display = 'none';
+        showToast(ccEnabled ? 'Subtitles On' : 'Subtitles Off');
+        bumpOverlay();
+      };
+
+      const svgPause = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+      const svgPlay = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+
+      vid.onplay = function () {
+        playBtn.innerHTML = svgPause;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
