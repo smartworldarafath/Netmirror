@@ -3324,6 +3324,16 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
+      color: var(--nm-subtext);
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nm-dl-label-opt {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: none;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
