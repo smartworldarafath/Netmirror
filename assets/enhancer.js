@@ -4053,6 +4053,11 @@
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nm-off-cats {
+      display: flex;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
