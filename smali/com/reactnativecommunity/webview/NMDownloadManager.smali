@@ -1853,3 +1853,126 @@
 
     .line 1187
     :goto_19
+    new-instance v0, Ljava/io/File;
+
+    const-string v3, "media.mp4.part"
+
+    invoke-direct {v0, v4, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 1188
+    new-array v10, v5, [J
+
+    aput-wide v29, v10, v2
+
+    .line 1189
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v3
+
+    new-array v11, v5, [J
+
+    aput-wide v3, v11, v2
+
+    .line 1190
+    move-object/from16 v3, p0
+
+    move-object v4, v0
+
+    move-object/from16 v5, p3
+
+    move-object/from16 v6, p4
+
+    move-object/from16 v7, p5
+
+    move-object/from16 v8, p6
+
+    move-object/from16 v9, p7
+
+    move-object/from16 v12, p8
+
+    invoke-static/range {v3 .. v12}, Lcom/reactnativecommunity/webview/NMDownloadManager;->downloadResumableFile(Ljava/lang/String;Ljava/io/File;Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;[J[J[J)Z
+
+    move-result v3
+
+    .line 1191
+    if-eqz v3, :cond_18
+
+    iget-object v3, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v3
+
+    if-nez v3, :cond_18
+
+    iget-object v1, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_16
+
+    goto :goto_1a
+
+    .line 1192
+    :cond_16
+    invoke-virtual/range {p2 .. p2}, Ljava/io/File;->exists()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_17
+
+    invoke-virtual/range {p2 .. p2}, Ljava/io/File;->delete()Z
+
+    .line 1193
+    :cond_17
+    invoke-virtual {v0, v13}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
+
+    move-result v0
+
+    return v0
+
+    .line 1191
+    :cond_18
+    :goto_1a
+    return v2
+
+    .line 1099
+    :cond_19
+    const/4 v2, 0x0
+
+    :goto_1b
+    return v2
+.end method
+
+.method private static downloadRangeSlice(Ljava/lang/String;Ljava/io/File;JJJLorg/json/JSONObject;Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;[J)Z
+    .locals 29
+
+    .line 1201
+    move-wide/from16 v1, p4
+
+    move-object/from16 v14, p8
+
+    move-object/from16 v15, p10
+
+    move-object/from16 v13, p15
+
+    sub-long v3, v1, p2
+
+    const-wide/16 v10, 0x1
+
+    add-long v16, v3, v10
+
+    .line 1202
+    const/4 v8, 0x0
+
+    :goto_0
+    const/4 v0, 0x4
+
+    if-ge v8, v0, :cond_18
+
+    .line 1203
+    iget-object v0, v13, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
