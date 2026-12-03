@@ -8902,3 +8902,127 @@
     :cond_6
     if-nez v2, :cond_8
 
+    .line 793
+    const-string v0, "MP4 download failed"
+
+    invoke-static {v1, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->markError(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_5
+
+    .line 942
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, v1, v15}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 794
+    return-void
+
+    .line 942
+    :cond_7
+    :goto_0
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, v1, v15}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 791
+    return-void
+
+    .line 797
+    :cond_8
+    :try_start_4
+    invoke-virtual {v0}, Ljava/io/File;->length()J
+
+    move-result-wide v2
+
+    invoke-static {v1, v2, v3}, Lcom/reactnativecommunity/webview/NMDownloadManager;->finalizeMetaSuccess(Ljava/lang/String;J)V
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_5
+
+    .line 942
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, v1, v15}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 798
+    return-void
+
+    .line 802
+    :cond_9
+    :try_start_5
+    const-string v2, "videoSegUrls"
+
+    invoke-virtual {v13, v2}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v10
+
+    .line 803
+    const-string v2, "videoDurations"
+
+    invoke-virtual {v13, v2}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v33
+
+    .line 804
+    const-string v2, "audioSegUrls"
+
+    invoke-virtual {v13, v2}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v7
+
+    .line 805
+    const-string v2, "audioDurations"
+
+    invoke-virtual {v13, v2}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v34
+
+    .line 806
+    const-string v2, "videoKeyUrl"
+
+    invoke-virtual {v13, v2, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v35
+
+    .line 807
+    const-string v2, "audioKeyUrl"
+
+    invoke-virtual {v13, v2, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v36
+
+    .line 809
+    if-eqz v10, :cond_25
+
+    invoke-virtual {v10}, Lorg/json/JSONArray;->length()I
+
+    move-result v2
+
+    if-nez v2, :cond_a
+
+    move-object v2, v1
+
+    move-object v1, v15
+
+    goto/16 :goto_13
+
+    .line 814
+    :cond_a
+    invoke-virtual/range {v35 .. v35}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_5
+
+    const-string v6, "v_key.bin"
+
+    if-nez v2, :cond_d
+
+    .line 815
+    :try_start_6
+    new-instance v3, Ljava/io/File;
+
+    invoke-direct {v3, v14, v6}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 816
+    invoke-virtual {v3}, Ljava/io/File;->exists()Z
+
