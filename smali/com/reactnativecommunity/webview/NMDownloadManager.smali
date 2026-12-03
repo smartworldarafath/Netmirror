@@ -9645,3 +9645,126 @@
 
     invoke-interface {v2, v0}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
+    .line 872
+    add-int/lit8 v4, v23, 0x1
+
+    move-object v7, v2
+
+    move/from16 v0, v22
+
+    move-object/from16 v5, v24
+
+    move-object/from16 v8, v26
+
+    move-object/from16 v10, v27
+
+    move/from16 v6, v28
+
+    move-object/from16 v11, v29
+
+    move-object/from16 v12, v30
+
+    move/from16 v9, v31
+
+    move-object/from16 v13, v40
+
+    move-object/from16 v1, v42
+
+    move-object/from16 v40, v43
+
+    move-object/from16 v14, v44
+
+    move-object/from16 v15, v46
+
+    move/from16 v44, v25
+
+    goto :goto_9
+
+    .line 937
+    :catchall_1
+    move-exception v0
+
+    move-object/from16 v1, p1
+
+    goto :goto_c
+
+    .line 906
+    :cond_18
+    move-object/from16 v1, p1
+
+    move/from16 v28, v6
+
+    move-object v2, v7
+
+    move-object/from16 v26, v8
+
+    move/from16 v31, v9
+
+    move-object/from16 v27, v10
+
+    move-object/from16 v46, v15
+
+    move-object/from16 v43, v40
+
+    move/from16 v25, v44
+
+    move-object/from16 v44, v14
+
+    invoke-virtual/range {v26 .. v26}, Ljava/util/concurrent/CountDownLatch;->await()V
+
+    .line 907
+    invoke-interface {v2}, Ljava/util/concurrent/ExecutorService;->shutdownNow()Ljava/util/List;
+
+    .line 909
+    iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1c
+
+    iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_19
+
+    move-object/from16 v2, p0
+
+    goto :goto_b
+
+    .line 910
+    :cond_19
+    invoke-virtual/range {v27 .. v27}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1b
+
+    .line 911
+    aget-object v0, v21, v31
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1a
+
+    const-string v0, "Download interrupted"
+
+    goto :goto_a
+
+    :cond_1a
+    aget-object v0, v21, v31
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_2
+
+    :goto_a
+    move-object/from16 v2, p0
+
+    :try_start_d
+    invoke-static {v2, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->markError(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_d
