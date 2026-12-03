@@ -6429,3 +6429,127 @@
     .line 492
     :cond_4
     const-string v0, ".jpg"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_7
+
+    const-string v0, ".jpeg"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_5
+
+    goto :goto_0
+
+    .line 493
+    :cond_5
+    const-string v0, ".webp"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_6
+
+    const-string p0, "image/webp"
+
+    return-object p0
+
+    .line 494
+    :cond_6
+    const-string p0, "application/octet-stream"
+
+    return-object p0
+
+    .line 492
+    :cond_7
+    :goto_0
+    const-string p0, "image/jpeg"
+
+    return-object p0
+.end method
+
+.method private static handleHttpClient(Ljava/net/Socket;)V
+    .locals 11
+
+    .line 319
+    const/16 v0, 0x3a98
+
+    :try_start_0
+    invoke-virtual {p0, v0}, Ljava/net/Socket;->setSoTimeout(I)V
+
+    .line 320
+    new-instance v0, Ljava/io/BufferedReader;
+
+    new-instance v1, Ljava/io/InputStreamReader;
+
+    invoke-virtual {p0}, Ljava/net/Socket;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object v2
+
+    sget-object v3, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-direct {v1, v2, v3}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+
+    invoke-direct {v0, v1}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
+
+    .line 321
+    invoke-virtual {v0}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 322
+    if-eqz v1, :cond_10
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    goto/16 :goto_d
+
+    .line 323
+    :cond_0
+    const-string v2, " "
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 324
+    array-length v2, v1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_a
+
+    const/4 v3, 0x2
+
+    if-ge v2, v3, :cond_1
+
+    .line 393
+    :try_start_1
+    invoke-virtual {p0}, Ljava/net/Socket;->close()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p0
+
+    .line 324
+    :goto_0
+    return-void
+
+    .line 325
+    :cond_1
+    const/4 v2, 0x0
+
+    :try_start_2
+    aget-object v3, v1, v2
+
