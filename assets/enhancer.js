@@ -4488,6 +4488,16 @@
       right: 6px;
       bottom: 4px;
       min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.78);
+      color: #0b0b0e;
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 5px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
