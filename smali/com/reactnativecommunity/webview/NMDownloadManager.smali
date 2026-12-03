@@ -987,3 +987,127 @@
 
     if-eqz v0, :cond_6
 
+    const/4 v2, 0x0
+
+    goto/16 :goto_1b
+
+    .line 1101
+    :cond_6
+    if-eqz v4, :cond_15
+
+    const-wide/32 v3, 0x200000
+
+    cmp-long v0, v11, v3
+
+    if-ltz v0, :cond_15
+
+    .line 1103
+    :try_start_6
+    const-string v0, "estTotalBytes"
+
+    move-object/from16 v8, p3
+
+    invoke-virtual {v8, v0, v11, v12}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1104
+    new-instance v7, Ljava/io/File;
+
+    const-string v0, "chunks.meta"
+
+    invoke-direct {v7, v1, v0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 1105
+    invoke-virtual {v7}, Ljava/io/File;->exists()Z
+
+    move-result v0
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_16
+
+    const-string v3, "media.p"
+
+    const/4 v6, 0x4
+
+    if-eqz v0, :cond_8
+
+    .line 1107
+    :try_start_7
+    invoke-static {v7}, Lcom/reactnativecommunity/webview/NMDownloadManager;->readUtf8(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
+
+    move-result-wide v4
+
+    .line 1108
+    cmp-long v0, v4, v11
+
+    if-eqz v0, :cond_7
+
+    .line 1109
+    const/4 v0, 0x0
+
+    :goto_7
+    if-ge v0, v6, :cond_7
+
+    new-instance v4, Ljava/io/File;
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-direct {v4, v1, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v4}, Ljava/io/File;->delete()Z
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_5
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_7
+
+    .line 1111
+    :catchall_5
+    move-exception v0
+
+    :cond_7
+    nop
+
+    .line 1113
+    :cond_8
+    :try_start_8
+    invoke-static {v11, v12}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v7, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->writeUtf8(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 1116
+    const-wide/16 v4, 0x4
+
+    div-long v4, v11, v4
+
+    .line 1117
+    nop
+
+    .line 1118
+    new-array v0, v6, [Ljava/io/File;
+
+    .line 1119
+    new-array v13, v6, [J
