@@ -3414,6 +3414,16 @@
     .nm-dl-start-btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
+    }
+    .nm-dl-start-btn:active:not(:disabled) { transform: scale(0.98); }
+    .nm-dl-state-box {
+      padding: 26px 12px;
+      text-align: center;
+      color: var(--nm-subtext);
+      font-size: 13.5px;
+    }
+    .nm-dl-spin {
+      width: 30px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
