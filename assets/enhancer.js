@@ -4158,6 +4158,16 @@
     .nm-off-spot-btns {
       display: flex;
       align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 340px;
+      margin-top: 4px;
+    }
+    .nm-off-play-pill {
+      flex: 1;
+      min-height: 44px;
+      border: none;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
