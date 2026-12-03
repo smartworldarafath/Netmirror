@@ -4168,6 +4168,16 @@
       flex: 1;
       min-height: 44px;
       border: none;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #000000;
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
