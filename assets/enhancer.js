@@ -6242,6 +6242,11 @@
       if (sub) {
         const doneCount = list.filter(function (i) { return i.status === 'completed'; }).length;
         const activeCount = list.filter(function (i) { return i.status === 'downloading'; }).length;
+        if (activeCount > 0) sub.textContent = activeCount + ' downloading • ' + doneCount + ' offline';
+        else if (doneCount > 0) sub.textContent = doneCount + ' downloaded for offline play';
+        else sub.textContent = 'Offline movies & series';
+      }
+      const subpage = document.getElementById('nm-sub-downloads');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
