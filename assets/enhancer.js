@@ -3759,6 +3759,16 @@
       #nm-offline-detail-modal { align-items: center; padding: 20px; }
     }
     .nm-odm-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--nm-bg);
+      color: var(--nm-text);
+      border-radius: 24px 24px 0 0;
+      border: 1px solid var(--nm-border);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+      transform: translate3d(0, 42px, 0);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
