@@ -3359,6 +3359,16 @@
     }
     .nm-dl-chip:active { transform: scale(0.97); }
     .nm-dl-chip.selected {
+      background: rgba(229, 9, 20, 0.16);
+      border-color: #e50914;
+      color: var(--nm-text);
+    }
+    .nm-dl-chip-size {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 8px;
+      background: var(--nm-pill-bg);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
