@@ -5177,6 +5177,16 @@
 
         const langList = Array.isArray(post.lang) ? post.lang.map(function (l) { return l.l || l; }).filter(Boolean) : [];
         const ctx = {
+          postId: postId,
+          epId: selectedEp ? String(selectedEp.id) : postId,
+          title: post.title || fallbackTitle,
+          dLang: post.d_lang || 'hin',
+          langList: langList,
+          year: post.year || '',
+          runtime: post.runtime || '',
+          match: post.match || '',
+          ua: post.ua || '',
+          desc: post.desc || '',
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
