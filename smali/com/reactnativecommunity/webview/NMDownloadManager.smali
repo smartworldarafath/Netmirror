@@ -1234,3 +1234,127 @@
 
     move-wide/from16 v4, v27
 
+    const/4 v6, 0x4
+
+    goto :goto_8
+
+    .line 1131
+    :cond_b
+    move-object/from16 v20, v7
+
+    new-instance v10, Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-direct {v10, v14, v15}, Ljava/util/concurrent/atomic/AtomicLong;-><init>(J)V
+
+    .line 1132
+    new-instance v15, Ljava/util/concurrent/atomic/AtomicLong;
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_15
+
+    const-wide/16 v6, 0x0
+
+    :try_start_a
+    invoke-direct {v15, v6, v7}, Ljava/util/concurrent/atomic/AtomicLong;-><init>(J)V
+
+    .line 1133
+    new-instance v14, Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v3
+
+    invoke-direct {v14, v3, v4}, Ljava/util/concurrent/atomic/AtomicLong;-><init>(J)V
+
+    .line 1134
+    new-instance v5, Ljava/util/concurrent/atomic/AtomicBoolean;
+    :try_end_a
+    .catchall {:try_start_a .. :try_end_a} :catchall_14
+
+    const/4 v4, 0x0
+
+    :try_start_b
+    invoke-direct {v5, v4}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>(Z)V
+
+    .line 1135
+    nop
+
+    .line 1137
+    new-instance v3, Ljava/util/concurrent/CountDownLatch;
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_13
+
+    const/4 v6, 0x4
+
+    :try_start_c
+    invoke-direct {v3, v6}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
+
+    .line 1138
+    invoke-static {v6}, Ljava/util/concurrent/Executors;->newFixedThreadPool(I)Ljava/util/concurrent/ExecutorService;
+
+    move-result-object v7
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_12
+
+    .line 1139
+    move v2, v4
+
+    :goto_b
+    if-ge v2, v6, :cond_c
+
+    .line 1140
+    nop
+
+    .line 1141
+    :try_start_d
+    new-instance v1, Lcom/reactnativecommunity/webview/NMDownloadManager$6;
+    :try_end_d
+    .catchall {:try_start_d .. :try_end_d} :catchall_6
+
+    move-object/from16 v22, v3
+
+    move-object v3, v1
+
+    move/from16 v16, v4
+
+    move-object/from16 v4, p0
+
+    move-object/from16 v23, v5
+
+    move-object v5, v0
+
+    const-wide/16 v17, 0x0
+
+    move v6, v2
+
+    move-object/from16 v25, v0
+
+    move-object v0, v7
+
+    move-object/from16 v24, v20
+
+    move-object v7, v13
+
+    move-object v8, v9
+
+    move-object/from16 v26, v9
+
+    move-object/from16 v27, v10
+
+    move-wide/from16 v29, v17
+
+    move-wide v9, v11
+
+    move-wide/from16 v31, v11
+
+    move-object/from16 v11, p3
+
+    move-object/from16 v12, v27
+
+    move-object/from16 v28, v13
+
+    move-object v13, v15
+
+    move-object/from16 v33, v14
+
+    move-object/from16 v34, v15
+
