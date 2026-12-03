@@ -9628,6 +9628,16 @@
   }
 
   function navigateSectionSpa(targetUrl, sectionIdx) {
+    if (document.body && document.body.hasAttribute('data-nm-offline')) {
+      const targetSec = sectionIdx === 1 ? 'series' : (sectionIdx === 2 ? 'movies' : 'all');
+      const mainEl = document.getElementById('nm-off-main');
+      if (mainEl) {
+        mainEl.classList.add('fade');
+        setTimeout(function () {
+          NMDownloads.renderOfflineAppShell(targetSec);
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          requestAnimationFrame(function () { mainEl.classList.remove('fade'); });
+        }, 160);
     const currentIdx = getRouteSectionIndex();
     if (sectionIdx === currentIdx && window.scrollY > 40) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
