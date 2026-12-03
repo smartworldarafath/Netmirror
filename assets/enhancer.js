@@ -3509,6 +3509,11 @@
     .nm-dl-list {
       display: flex;
       flex-direction: column;
+      gap: 12px;
+      padding-bottom: 36px;
+      touch-action: pan-y;
+    }
+    @keyframes nm-dl-card-in {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
