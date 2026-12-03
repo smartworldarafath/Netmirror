@@ -3234,6 +3234,16 @@
       padding: 16px;
       background: rgba(0, 0, 0, 0.72);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 240ms ease, visibility 0s linear 240ms;
+    }
+    #nm-dl-modal.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
