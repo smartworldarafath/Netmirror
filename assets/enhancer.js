@@ -5212,6 +5212,16 @@
             bodyEl.innerHTML = epSectionHtml +
               '<div class="nm-dl-state-box" style="color:#f87171;">' + escapeHtml(err.message || 'Could not load download options.') +
               '<br><button type="button" class="nm-dl-hdr-btn" id="nm-dl-retry-btn" style="margin-top:12px;">Retry</button></div>';
+            bindEpSelects();
+            const rbtn = bodyEl.querySelector('#nm-dl-retry-btn');
+            if (rbtn) rbtn.addEventListener('click', refreshStreamsAndRender);
+          }
+        }
+
+        function buildEpHtml() {
+          if (!isSeries || !episodes.length) return '';
+          let sOpts = seasons.map(function (s, idx) {
+            return '<option value="' + idx + '"' + (idx === curSeasonIdx ? ' selected' : '') + '>Season ' + escapeHtml(String(s.s || (idx + 1))) + '</option>';
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
