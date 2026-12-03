@@ -4068,6 +4068,16 @@
       padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid var(--nm-border);
+      background: var(--nm-card-glass);
+      color: var(--nm-text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+    .nm-off-cat.active {
+      background: #ffffff;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
