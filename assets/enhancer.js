@@ -9257,6 +9257,11 @@
         e.stopPropagation();
         if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
 
+        const modal = document.getElementById('exampleModalScrollable');
+        const postId = (modal && modal.getAttribute('data-post')) ||
+          dlBtn.getAttribute('data-post') ||
+          dlBtn.getAttribute('data-id') ||
+          '';
     if (window.__NM_SITE_HOOKED__) return;
     window.__NM_SITE_HOOKED__ = true;
 
