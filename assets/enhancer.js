@@ -6367,6 +6367,16 @@
       const grouped = groupSeriesUnique(completed);
 
       let hdr = document.getElementById('nm-off-header');
+      if (!hdr) {
+        hdr = document.createElement('header');
+        hdr.id = 'nm-off-header';
+        hdr.className = 'nm-off-header';
+        hdr.innerHTML = `
+          <div class="nm-off-toprow">
+            <div class="nm-off-brand">
+              <svg width="26" height="28" viewBox="0 0 100 110" fill="none"><path d="M18 14h21v82H18z" fill="#e50914"/><path d="M61 14h21v82H61z" fill="#b80710"/><path d="M18 14h21l43 82H61z" fill="#ff2430"/></svg>
+              <div class="nm-off-badge"><span class="nm-off-dot"></span><span>Offline Mode</span></div>
+            </div>
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
