@@ -4588,6 +4588,16 @@
     .nm-op-menu-tabs {
       display: flex;
       align-items: center;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 6px;
+    }
+    .nm-op-menu-tab {
+      min-width: 38px;
+      min-height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      background: transparent;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
