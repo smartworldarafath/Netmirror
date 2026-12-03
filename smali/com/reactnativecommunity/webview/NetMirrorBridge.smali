@@ -41,6 +41,8 @@
     .line 27
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
 
+    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->init(Landroid/content/Context;)V
+
     .line 28
     const-string v0, "NetMirrorSettings"
 
@@ -58,6 +60,10 @@
 
 
 # virtual methods
+.method public deleteMediaDownloads(Ljava/lang/String;)V
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
 .method public downloadUpdate(Ljava/lang/String;)V
     .locals 2
     .annotation runtime Landroid/webkit/JavascriptInterface;
