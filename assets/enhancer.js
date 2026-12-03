@@ -4023,6 +4023,16 @@
       height: 7px;
       border-radius: 50%;
       background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+    }
+    .nm-off-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nm-off-iconbtn {
+      min-width: 44px;
+      min-height: 44px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
