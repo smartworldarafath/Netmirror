@@ -6322,6 +6322,16 @@
       } else {
         items.forEach(function (it) { selectedIds.add(it.id); });
       }
+      renderDownloadsList(0);
+    }
+
+    function cancelSelection() {
+      selectionMode = false;
+      selectedIds.clear();
+      renderDownloadsList(0);
+    }
+
+    let offlineSection = 'all';
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
