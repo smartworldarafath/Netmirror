@@ -5142,6 +5142,16 @@
 
       const bodyEl = modal.querySelector('#nm-dl-m-body');
       const titleEl = modal.querySelector('#nm-dl-m-title');
+      const subEl = modal.querySelector('#nm-dl-m-sub');
+      const posterEl = modal.querySelector('#nm-dl-m-poster');
+
+      const siteModal = document.getElementById('exampleModalScrollable');
+      const fallbackTitle = opts.title || (siteModal && siteModal.querySelector('.model-title') ? siteModal.querySelector('.model-title').textContent.trim() : 'Download');
+      const ott = (getCookieVal('ott') || 'nf').toLowerCase();
+      titleEl.textContent = fallbackTitle;
+      subEl.innerHTML = '<span class="nm-ott-ico">' + getOttIconSvg(ott) + '</span><span>Fetching available formats...</span>';
+      posterEl.src = 'https://imgcdn.kim/poster/v/' + postId + '.jpg';
+      posterEl.onerror = function () { posterEl.src = 'https://imgcdn.kim/poster/h/' + postId + '.jpg'; };
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
