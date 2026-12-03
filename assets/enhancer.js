@@ -6492,6 +6492,16 @@
           '<img src="' + escapeHtml(heroPoster) + '" alt="' + escapeHtml(heroTitle) + '">' +
           '<div class="nm-off-spot-grad"></div>' +
           '<div class="nm-off-spot-info">' +
+            '<div style="display:inline-flex;align-items:center;gap:6px;"><span style="color:#e50914;font-weight:900;font-size:15px;">N</span><span style="font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--nm-subtext);">' + heroType + '</span></div>' +
+            '<div class="nm-off-spot-title">' + escapeHtml(heroTitle) + '</div>' +
+            '<div class="nm-off-spot-tags">' + escapeHtml(heroMeta) + '</div>' +
+            '<div class="nm-off-spot-btns">' +
+              '<button type="button" class="nm-off-play-pill" id="nm-off-hero-play">' + ICONS.play + '<span>Play</span></button>' +
+              '<button type="button" class="nm-off-info-pill" id="nm-off-hero-info"><span>Details</span>' + ICONS.chevRight + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        sectionsHtml;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
