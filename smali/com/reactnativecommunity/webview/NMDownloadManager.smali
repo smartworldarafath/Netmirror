@@ -11252,3 +11252,127 @@
 
     .line 516
     const-string v2, "vttText"
+
+    const-string v3, ""
+
+    invoke-virtual {v0, v2, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 517
+    const/4 v3, 0x1
+
+    const/4 v4, 0x0
+
+    if-eqz v2, :cond_3
+
+    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-nez v5, :cond_3
+
+    move v5, v3
+
+    goto :goto_0
+
+    :cond_3
+    move v5, v4
+
+    .line 518
+    :goto_0
+    if-eqz v5, :cond_4
+
+    .line 519
+    new-instance v6, Ljava/io/File;
+
+    const-string v7, "sub.vtt"
+
+    invoke-direct {v6, v1, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-static {v6, v2}, Lcom/reactnativecommunity/webview/NMDownloadManager;->writeUtf8(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 522
+    :cond_4
+    const-string v1, "videoSegUrls"
+
+    invoke-virtual {v0, v1}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v1
+
+    .line 523
+    const-string v2, "audioSegUrls"
+
+    invoke-virtual {v0, v2}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v2
+
+    .line 524
+    if-eqz v1, :cond_5
+
+    invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
+
+    move-result v1
+
+    goto :goto_1
+
+    :cond_5
+    move v1, v4
+
+    :goto_1
+    if-eqz v2, :cond_6
+
+    invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
+
+    move-result v6
+
+    goto :goto_2
+
+    :cond_6
+    move v6, v4
+
+    :goto_2
+    add-int/2addr v1, v6
+
+    .line 525
+    const-string v6, "isMp4"
+
+    invoke-virtual {v0, v6, v4}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_7
+
+    if-nez v1, :cond_7
+
+    move v1, v3
+
+    .line 527
+    :cond_7
+    sget-object v6, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    invoke-static {v6}, Lcom/reactnativecommunity/webview/NMDownloadManager;->checkNetworkBlockReason(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v6
+
+    .line 528
+    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v7
+
+    if-nez v7, :cond_8
+
+    move v7, v3
+
+    goto :goto_3
+
+    :cond_8
+    move v7, v4
+
+    .line 530
+    :goto_3
+    new-instance v8, Lorg/json/JSONObject;
