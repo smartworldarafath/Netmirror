@@ -5387,6 +5387,16 @@
                 const res = br.startMediaDownload(JSON.stringify(spec));
                 const resStr = String(res || '');
                 if (resStr.startsWith('ERR:')) {
+                  throw new Error(resStr);
+                }
+                closeDlModal();
+                if (resStr.startsWith('WAIT:')) {
+                  showToast(resStr.slice(5) || 'Waiting for allowed network');
+                } else {
+                  showToast('Download started - Open Settings > Downloads');
+                }
+                refreshDownloadsUI();
+              } catch (err) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
