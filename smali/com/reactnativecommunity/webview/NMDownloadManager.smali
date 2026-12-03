@@ -6182,3 +6182,126 @@
 
     invoke-virtual {v4}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
 
+    move-result-object v4
+
+    invoke-direct {v5, v4}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v5}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+
+    .line 709
+    :cond_0
+    goto :goto_0
+
+    .line 710
+    :cond_1
+    monitor-exit v2
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    .line 711
+    :try_start_2
+    const-string v2, "items"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 712
+    invoke-virtual {v0}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    return-object v0
+
+    .line 710
+    :catchall_0
+    move-exception v0
+
+    :try_start_3
+    monitor-exit v2
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+
+    :try_start_4
+    throw v0
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_1
+
+    .line 713
+    :catchall_1
+    move-exception v0
+
+    .line 714
+    const-string v0, "{\"serverUrl\":\"\",\"items\":[]}"
+
+    return-object v0
+.end method
+
+.method public static getServerUrl()Ljava/lang/String;
+    .locals 2
+
+    .line 283
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->ensureServer()V
+
+    .line 284
+    sget v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sPort:I
+
+    if-lez v0, :cond_0
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "http://127.0.0.1:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    sget v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sPort:I
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_0
+    const-string v0, ""
+
+    :goto_0
+    return-object v0
+.end method
+
+.method public static getSubtitleVtt(Ljava/lang/String;)Ljava/lang/String;
+    .locals 4
+
+    .line 720
+    const-string v0, ""
+
+    :try_start_0
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->sanitizeName(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 721
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_2
+
+    sget-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
+
+    if-nez v1, :cond_0
+
+    goto :goto_0
+
+    .line 722
+    :cond_0
+    new-instance v1, Ljava/io/File;
+
