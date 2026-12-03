@@ -3399,6 +3399,16 @@
       min-height: 48px;
       border: none;
       border-radius: 999px;
+      background: #e50914;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 22px rgba(229, 9, 20, 0.38);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
