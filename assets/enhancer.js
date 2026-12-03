@@ -3334,6 +3334,16 @@
       font-size: 11px;
       font-weight: 500;
       text-transform: none;
+      letter-spacing: 0;
+      color: var(--nm-muted);
+    }
+    .nm-dl-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nm-dl-chip {
+      min-height: 44px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
