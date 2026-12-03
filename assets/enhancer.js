@@ -6457,6 +6457,16 @@
       const heroPoster = base ? (base + '/dl/' + encodeURIComponent(hero.id) + '/poster.jpg') : (hero.poster || '');
       const heroTitle = hero.seriesTitle || hero.title || 'Offline Title';
       const heroType = hero.type === 'series' ? 'SERIES' : 'FILM';
+      const heroMeta = [hero.year, hero.qualityLabel, hero.audioLabel, formatBytesHuman(hero.downloadedBytes)].filter(Boolean).join(' • ');
+
+      function cardHtml(it) {
+        const imgSrc = base ? (base + '/dl/' + encodeURIComponent(it.id) + '/poster.jpg') : (it.vPoster || it.poster || '');
+        const ttl = it.seriesTitle || it.title || 'Untitled';
+        const epTag = (it.type === 'series' && it._epCount) ? ('<span class="nm-off-poster-badge">' + it._epCount + ' Ep</span>') : ('<span class="nm-off-poster-badge">' + escapeHtml(it.qualityLabel || 'HD') + '</span>');
+        return '<div class="nm-off-poster" data-off-id="' + escapeHtml(it.id) + '">' +
+          '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(ttl) + '" loading="lazy">' +
+          '<div class="nm-off-poster-ott">' + getOttIconSvg(it.ott) + '</div>' +
+          epTag +
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
