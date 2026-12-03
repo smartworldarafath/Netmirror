@@ -8826,6 +8826,16 @@
       }
     }
     if (dlBtn) {
+      const isMovieDone = (dataType !== 't') && id && NMDownloads.isMovieDownloaded(id);
+      if (isMovieDone) {
+        dlBtn.style.setProperty('display', 'none', 'important');
+      } else {
+        dlBtn.style.removeProperty('display');
+      }
+    }
+  }
+  window.__NM_SYNC_DOWNLOAD_BTN__ = function () {
+    const m = document.getElementById('exampleModalScrollable');
   function syncModalMyListState(animateTarget) {
     const modal = document.getElementById('exampleModalScrollable');
     if (!modal) return;
