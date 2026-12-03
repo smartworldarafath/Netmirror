@@ -5934,3 +5934,127 @@
 
     .line 143
     const-string v0, "offline"
+
+    const-string v1, "wifi"
+
+    if-nez p0, :cond_0
+
+    return-object v1
+
+    .line 145
+    :cond_0
+    :try_start_0
+    const-string v2, "connectivity"
+
+    invoke-virtual {p0, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/net/ConnectivityManager;
+
+    .line 146
+    if-nez p0, :cond_1
+
+    return-object v0
+
+    .line 147
+    :cond_1
+    nop
+
+    .line 148
+    invoke-virtual {p0}, Landroid/net/ConnectivityManager;->getActiveNetwork()Landroid/net/Network;
+
+    move-result-object v2
+
+    .line 149
+    if-nez v2, :cond_2
+
+    return-object v0
+
+    .line 150
+    :cond_2
+    invoke-virtual {p0, v2}, Landroid/net/ConnectivityManager;->getNetworkCapabilities(Landroid/net/Network;)Landroid/net/NetworkCapabilities;
+
+    move-result-object p0
+
+    .line 151
+    if-eqz p0, :cond_7
+
+    const/16 v2, 0xc
+
+    invoke-virtual {p0, v2}, Landroid/net/NetworkCapabilities;->hasCapability(I)Z
+
+    move-result v2
+
+    if-nez v2, :cond_3
+
+    goto :goto_1
+
+    .line 154
+    :cond_3
+    const/4 v2, 0x1
+
+    invoke-virtual {p0, v2}, Landroid/net/NetworkCapabilities;->hasTransport(I)Z
+
+    move-result v2
+
+    if-nez v2, :cond_6
+
+    const/4 v2, 0x3
+
+    invoke-virtual {p0, v2}, Landroid/net/NetworkCapabilities;->hasTransport(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_4
+
+    goto :goto_0
+
+    .line 157
+    :cond_4
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v1}, Landroid/net/NetworkCapabilities;->hasTransport(I)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_5
+
+    .line 158
+    const-string p0, "cellular"
+
+    return-object p0
+
+    .line 160
+    :cond_5
+    const-string p0, "other"
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-object p0
+
+    .line 155
+    :cond_6
+    :goto_0
+    return-object v1
+
+    .line 152
+    :cond_7
+    :goto_1
+    return-object v0
+
+    .line 169
+    :catchall_0
+    move-exception p0
+
+    .line 170
+    return-object v0
+.end method
+
+.method public static getDownloadNetworkPrefsJson()Ljava/lang/String;
+    .locals 3
+
+    .line 192
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    if-eqz v0, :cond_0
