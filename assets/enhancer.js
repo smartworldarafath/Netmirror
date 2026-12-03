@@ -10002,11 +10002,15 @@
 
     window.addEventListener('resize', function () {
       syncPlayerOrientationClasses();
+      if (typeof window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ === 'function') window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__();
       syncModalTabPill(true);
       syncJwSettingsTabIndicator(true);
     });
     window.addEventListener('orientationchange', function () {
-      setTimeout(syncPlayerOrientationClasses, 80);
+      setTimeout(function () {
+        syncPlayerOrientationClasses();
+        if (typeof window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ === 'function') window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__();
+      }, 80);
       setTimeout(syncPlayerOrientationClasses, 280);
       setTimeout(function () { syncJwSettingsTabIndicator(true); }, 300);
       setTimeout(syncModalTabPill, 120);
