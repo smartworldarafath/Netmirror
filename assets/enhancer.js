@@ -8137,6 +8137,16 @@
         NMDownloads.setTab(target, target === 'series' ? 1 : -1);
       });
     });
+    // Horizontal swipe gesture between Movies and Series tabs inside Downloads
+    (function setupDlSwipeGesture() {
+      const area = document.getElementById('nm-dl-content');
+      if (!area) return;
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+      area.addEventListener('touchstart', function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
