@@ -8284,3 +8284,127 @@
 
     if-eqz v0, :cond_1
 
+    .line 120
+    :try_start_0
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    const-string v1, "connectivity"
+
+    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/net/ConnectivityManager;
+
+    .line 121
+    if-nez v0, :cond_0
+
+    return-void
+
+    .line 122
+    :cond_0
+    new-instance v1, Lcom/reactnativecommunity/webview/NMDownloadManager$1;
+
+    invoke-direct {v1}, Lcom/reactnativecommunity/webview/NMDownloadManager$1;-><init>()V
+
+    invoke-virtual {v0, v1}, Landroid/net/ConnectivityManager;->registerDefaultNetworkCallback(Landroid/net/ConnectivityManager$NetworkCallback;)V
+
+    .line 138
+    const/4 v0, 0x1
+
+    sput-boolean v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sNetCallbackRegistered:Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 139
+    :catchall_0
+    move-exception v0
+
+    :goto_0
+    nop
+
+    .line 140
+    return-void
+
+    .line 118
+    :cond_1
+    return-void
+.end method
+
+.method public static resumeDownload(Ljava/lang/String;)V
+    .locals 7
+
+    .line 617
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->sanitizeName(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 618
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sItems:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lorg/json/JSONObject;
+
+    .line 619
+    if-nez v0, :cond_0
+
+    return-void
+
+    .line 620
+    :cond_0
+    const-string v1, "completed"
+
+    const-string v2, "status"
+
+    invoke-virtual {v0, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    return-void
+
+    .line 622
+    :cond_1
+    sget-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    invoke-static {v1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->checkNetworkBlockReason(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 623
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    const-wide/16 v3, 0x0
+
+    if-nez v2, :cond_3
+
+    .line 624
+    sget-object v2, Lcom/reactnativecommunity/webview/NMDownloadManager;->INDEX_LOCK:Ljava/lang/Object;
+
+    monitor-enter v2
+
+    .line 626
+    :try_start_0
+    const-string p0, "status"
+
+    const-string v5, "paused"
+
+    invoke-virtual {v0, p0, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 627
+    const-string p0, "waitingNetwork"
+
+    const/4 v5, 0x1
+
