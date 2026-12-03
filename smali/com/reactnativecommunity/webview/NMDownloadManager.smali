@@ -7047,3 +7047,127 @@
     :cond_10
     :goto_d
     :try_start_16
+    invoke-virtual {p0}, Ljava/net/Socket;->close()V
+    :try_end_16
+    .catchall {:try_start_16 .. :try_end_16} :catchall_9
+
+    goto :goto_e
+
+    :catchall_9
+    move-exception p0
+
+    .line 322
+    :goto_e
+    return-void
+
+    .line 391
+    :catchall_a
+    move-exception v0
+
+    .line 393
+    :try_start_17
+    invoke-virtual {p0}, Ljava/net/Socket;->close()V
+    :try_end_17
+    .catchall {:try_start_17 .. :try_end_17} :catchall_b
+
+    goto :goto_f
+
+    :catchall_b
+    move-exception p0
+
+    .line 394
+    nop
+
+    .line 395
+    :goto_f
+    return-void
+.end method
+
+.method public static handleOfflineError(Landroid/webkit/WebView;ILjava/lang/String;)Z
+    .locals 2
+
+    .line 1485
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_a
+
+    if-nez p2, :cond_0
+
+    goto :goto_3
+
+    .line 1486
+    :cond_0
+    const-string v1, "http://127.0.0.1:"
+
+    invoke-virtual {p2, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_9
+
+    const-string v1, "file://"
+
+    invoke-virtual {p2, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    goto :goto_2
+
+    .line 1487
+    :cond_1
+    const-string v1, "http://"
+
+    invoke-virtual {p2, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_2
+
+    const-string v1, "https://"
+
+    invoke-virtual {p2, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_2
+
+    return v0
+
+    .line 1488
+    :cond_2
+    const-string v1, "userver."
+
+    invoke-virtual {p2, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_8
+
+    const-string v1, "doubleclick"
+
+    invoke-virtual {p2, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_3
+
+    goto :goto_1
+
+    .line 1489
+    :cond_3
+    if-ltz p1, :cond_4
+
+    return v0
+
+    .line 1490
+    :cond_4
+    sget-object p1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    if-nez p1, :cond_5
+
+    invoke-virtual {p0}, Landroid/webkit/WebView;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
