@@ -341,6 +341,20 @@
     :cond_0
     invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->getServerUrl()Ljava/lang/String;
 
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public getMediaDownloads()Ljava/lang/String;
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+
+    if-eqz v0, :cond_0
+
 .method public getSupportedRefreshRates()Ljava/lang/String;
     .locals 8
     .annotation runtime Landroid/webkit/JavascriptInterface;
