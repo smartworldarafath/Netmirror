@@ -10040,6 +10040,11 @@
 
     // -1. Offline Details Modal open?
     const odm = document.getElementById('nm-offline-detail-modal');
+    if (odm && odm.classList.contains('active')) {
+      NMDownloads.closeOfflineDetails();
+      return true;
+    }
+
     // 0. Seasons popup open?
     const seasonPop = document.getElementById('nm-season-popup');
     if (seasonPop && (seasonPop.classList.contains('open') || seasonPop.classList.contains('visible'))) {
@@ -10095,9 +10100,8 @@
       if (bottomNav) {
         bottomNav.style.removeProperty('display');
       }
-      const dock = document.getElementById('nm-floating-dock');
-      if (dock) {
-        dock.style.removeProperty('display');
+      setDockHidden(false);
+      requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           updateDockIndicator(window.__NM_SETTINGS_OPEN__ ? 3 : getRouteSectionIndex());
         });
