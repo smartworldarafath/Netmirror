@@ -5452,6 +5452,11 @@
     }
 
     function openOfflineDetails(item) {
+      const modal = ensureOfflineDetailDOM();
+      if (!modal || !item) return;
+      const base = getServerBase();
+      const posterImg = modal.querySelector('#nm-odm-poster');
+      posterImg.src = base ? (base + '/dl/' + encodeURIComponent(item.id) + '/poster.jpg') : (item.poster || '');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
