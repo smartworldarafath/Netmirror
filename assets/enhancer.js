@@ -4143,6 +4143,16 @@
       align-items: center;
       text-align: center;
       gap: 8px;
+    }
+    .nm-off-spot-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--nm-text);
+      line-height: 1.15;
+    }
+    .nm-off-spot-tags {
+      font-size: 12.5px;
+      font-weight: 600;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
