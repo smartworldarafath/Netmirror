@@ -5622,6 +5622,16 @@
       blocks.forEach(function (b) {
         const lines = b.split('\n');
         const tsIdx = lines.findIndex(function (l) { return l.indexOf('-->') !== -1; });
+        if (tsIdx === -1) return;
+        const times = lines[tsIdx].split('-->');
+        const st = toSec(times[0]);
+        const en = toSec((times[1] || '').split(' ')[0]);
+        const txt = lines.slice(tsIdx + 1).join('\n').replace(/<[^>]+>/g, '').trim();
+        if (txt && isFinite(st) && isFinite(en)) cues.push({ start: st, end: en, text: txt });
+      });
+      return cues;
+    }
+
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
