@@ -6157,6 +6157,16 @@
           '<div class="nm-dl-card-main">' +
             '<div class="nm-dl-chk">' + (isSel ? '✓' : '') + '</div>' +
             '<img class="nm-dl-card-thumb" src="' + escapeHtml(thumbSrc) + '" alt="" onerror="this.src=\'' + escapeHtml(it.poster || '') + '\'">' +
+            '<div class="nm-dl-card-body">' +
+              '<div class="nm-dl-card-title">' + escapeHtml(it.title || 'Untitled') + '</div>' +
+              '<div class="nm-dl-card-sub">' + escapeHtml(subLine) + '</div>' +
+              (isActive ? '<div class="nm-dl-progress-track"><div class="nm-dl-progress-bar" style="width:' + pct + '%;"></div></div>' : '') +
+              '<div class="nm-dl-card-stats">' +
+                '<span class="' + statCls + '">' + escapeHtml(speedText) + '</span>' +
+                (it.status === 'downloading' ? '<span>' + escapeHtml(formatEtaHuman(it.etaSec)) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+            ctrlsHtml +
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
