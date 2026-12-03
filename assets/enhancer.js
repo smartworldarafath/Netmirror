@@ -4278,6 +4278,16 @@
       aspect-ratio: 2 / 3;
       height: auto;
     }
+
+    /* Online-Matching Modal Polish (#nm-offline-detail-modal) */
+    .nm-odm-hero { height: 260px; }
+    .nm-odm-back {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
