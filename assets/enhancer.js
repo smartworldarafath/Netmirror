@@ -3634,6 +3634,16 @@
       gap: 6px;
     }
     .nm-dl-speed-badge {
+      color: #4ade80;
+    }
+    .nm-dl-wait-badge {
+      color: #fbbf24;
+    }
+    html.nm-theme-light .nm-dl-speed-badge {
+      color: #15803d;
+    }
+    html.nm-theme-light .nm-dl-wait-badge {
+      color: #b45309;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
