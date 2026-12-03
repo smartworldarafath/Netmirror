@@ -5712,6 +5712,16 @@
           document.documentElement.style.setProperty('--nm-op-width', Math.round(r.width) + 'px');
           document.documentElement.style.setProperty('--nm-op-height', Math.round(r.height) + 'px');
         }
+      }
+      document.body.classList.toggle('nm-op-landscape', isLand);
+      document.body.classList.toggle('nm-op-portrait', !isLand);
+      document.body.classList.toggle('nm-op-inline', isInline);
+    }
+    window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ = syncOfflinePlayerBounds;
+
+    function fmtTime(s) {
+      s = Math.max(0, Math.floor(Number(s || 0)));
+      const h = Math.floor(s / 3600);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
