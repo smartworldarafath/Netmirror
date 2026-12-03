@@ -3998,6 +3998,11 @@
     .nm-off-toprow {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nm-off-brand {
+      display: inline-flex;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
