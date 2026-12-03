@@ -6302,6 +6302,16 @@
         refreshDownloadsUI();
         showToast('Deleted from Downloads');
       }, 210);
+    }
+
+    function deleteAllInTab() {
+      const ids = fetchListNative().filter(function (it) {
+        return (it.type === 'series' ? 'series' : 'movie') === activeTab;
+      }).map(function (it) { return it.id; });
+      deleteIds(ids);
+    }
+
+    function toggleSelectAll() {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
