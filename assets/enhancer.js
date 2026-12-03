@@ -5632,6 +5632,16 @@
       return cues;
     }
 
+    function ensureOfflinePlayerDOM() {
+      let el = document.getElementById('nm-offline-player');
+      if (el || !document.body) return el;
+      el = document.createElement('div');
+      el.id = 'nm-offline-player';
+      el.innerHTML = `
+        <video id="nm-op-video" playsinline webkit-playsinline></video>
+        <div class="nm-op-tap-left" id="nm-op-tap-l"></div>
+        <div class="nm-op-tap-right" id="nm-op-tap-r"></div>
+        <div class="nm-op-seek-pop left" id="nm-op-pop-l">-10s</div>
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
