@@ -9274,3 +9274,126 @@
     add-long v40, v1, v7
 
     .line 843
+    add-int/lit8 v4, v4, 0x1
+
+    move-object/from16 v21, v10
+
+    move-wide/from16 v1, v40
+
+    move-object/from16 v41, v0
+
+    move-object/from16 v40, v13
+
+    goto :goto_7
+
+    .line 937
+    :catchall_0
+    move-exception v0
+
+    move-object/from16 v2, p0
+
+    goto/16 :goto_15
+
+    .line 841
+    :cond_13
+    move-wide/from16 v1, v40
+
+    .line 845
+    :try_start_a
+    new-instance v7, Lcom/reactnativecommunity/webview/NMDownloadManager$SegTask;
+
+    invoke-virtual {v10, v3}, Lorg/json/JSONArray;->getString(I)Ljava/lang/String;
+
+    move-result-object v9
+
+    move-object/from16 v21, v10
+
+    new-instance v10, Ljava/io/File;
+
+    move-object/from16 v40, v13
+
+    sget-object v13, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    const-string v15, "v_%05d.part"
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v22
+
+    move-object/from16 v41, v0
+
+    filled-new-array/range {v22 .. v22}, [Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-static {v13, v15, v0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v10, v14, v0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-direct {v7, v9, v10, v8}, Lcom/reactnativecommunity/webview/NMDownloadManager$SegTask;-><init>(Ljava/lang/String;Ljava/io/File;Ljava/io/File;)V
+
+    invoke-virtual {v5, v7}, Ljava/util/concurrent/ConcurrentLinkedQueue;->add(Ljava/lang/Object;)Z
+
+    goto :goto_7
+
+    .line 839
+    :cond_14
+    move/from16 v17, v2
+
+    move/from16 v44, v7
+
+    move-object/from16 v21, v10
+
+    move-wide/from16 v1, v40
+
+    move-object/from16 v41, v0
+
+    move-object/from16 v40, v13
+
+    .line 848
+    :goto_7
+    if-ge v3, v6, :cond_16
+
+    .line 849
+    new-instance v0, Ljava/io/File;
+
+    sget-object v7, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    const-string v8, "a_%05d.ts"
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v9
+
+    filled-new-array {v9}, [Ljava/lang/Object;
+
+    move-result-object v9
+
+    invoke-static {v7, v8, v9}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-direct {v0, v14, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 850
+    invoke-virtual {v0}, Ljava/io/File;->exists()Z
+
+    move-result v7
+
+    if-eqz v7, :cond_15
+
+    invoke-virtual {v0}, Ljava/io/File;->length()J
+
+    move-result-wide v7
+
+    const-wide/16 v9, 0x0
+
+    cmp-long v7, v7, v9
+
+    if-lez v7, :cond_15
+
+    .line 851
+    invoke-virtual {v0}, Ljava/io/File;->length()J
+
