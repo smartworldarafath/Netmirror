@@ -4423,6 +4423,16 @@
       opacity: 1 !important;
       transform: translate3d(0, 0, 0) !important;
       transition: transform 440ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease !important;
+    }
+
+    /* Online JW Player Matching Overlay, Portrait-Inline & Frosted Glass Drawer (#nm-offline-player) */
+    body.nm-op-portrait.nm-op-inline #nm-offline-player.active {
+      position: fixed !important;
+      top: var(--nm-op-top, 40px) !important;
+      left: var(--nm-op-left, 10px) !important;
+      right: auto !important;
+      bottom: auto !important;
+      width: var(--nm-op-width, calc(100vw - 20px)) !important;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
