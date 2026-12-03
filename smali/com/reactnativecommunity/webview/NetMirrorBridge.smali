@@ -72,6 +72,11 @@
     invoke-static {v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->init(Landroid/content/Context;)V
 
     :cond_0
+    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->deleteDownloads(Ljava/lang/String;)V
+
+    return-void
+.end method
+
 .method public downloadUpdate(Ljava/lang/String;)V
     .locals 2
     .annotation runtime Landroid/webkit/JavascriptInterface;
@@ -283,6 +288,15 @@
     .line 88
     return v1
 .end method
+
+.method public getDownloadNetworkPrefs()Ljava/lang/String;
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+
+    if-eqz v0, :cond_0
 
 .method public getSupportedRefreshRates()Ljava/lang/String;
     .locals 8
