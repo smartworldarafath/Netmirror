@@ -5602,6 +5602,16 @@
     function closeOfflineDetails() {
       closeOfflinePlayer();
       const m = document.getElementById('nm-offline-detail-modal');
+      if (m) m.classList.remove('active');
+    }
+
+    let activeHls = null;
+    let overlayTimer = null;
+    let parsedSubCues = [];
+
+    function parseVttCues(vtt) {
+      if (!vtt) return [];
+      const blocks = vtt.replace(/\r/g, '').split('\n\n');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
