@@ -4523,6 +4523,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    #nm-offline-player .nm-op-jw-time {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.92);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
