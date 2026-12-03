@@ -6122,6 +6122,16 @@
         const remBytes = st.remBytes;
         const pct = st.pct;
         const speedText = st.speedText;
+        const subLine = st.subLine;
+
+        const thumbSrc = base ? (base + '/dl/' + encodeURIComponent(it.id) + '/poster.jpg') : (it.vPoster || it.poster || '');
+
+        const card = document.createElement('div');
+        card.className = 'nm-dl-card anim-in' + (isExp ? ' expanded' : '') + (isSel ? ' selected' : '');
+        card.style.animationDelay = Math.min(idx * 42, 260) + 'ms';
+        card.setAttribute('data-dl-id', it.id);
+
+        let ctrlsHtml = '';
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
