@@ -3534,6 +3534,16 @@
       cursor: pointer;
     }
     .nm-dl-card.anim-in {
+      animation: nm-dl-card-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .nm-dl-card:active {
+      transform: scale(0.978);
+    }
+    .nm-dl-card.removing {
+      opacity: 0;
+      transform: translate3d(42px, 0, 0) scale(0.94);
+      pointer-events: none;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
