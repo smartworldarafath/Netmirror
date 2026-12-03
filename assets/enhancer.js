@@ -5942,6 +5942,11 @@
       };
       vid.onloadedmetadata = function () {
         if (vid.duration) { seekEl.max = vid.duration; durEl.textContent = fmtTime(vid.duration); }
+      };
+      vid.ontimeupdate = function () {
+        if (!seekEl._dragging && vid.duration) { seekEl.max = vid.duration; seekEl.value = vid.currentTime; }
+        curEl.textContent = fmtTime(vid.currentTime);
+        durEl.textContent = fmtTime(vid.duration || 0);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
