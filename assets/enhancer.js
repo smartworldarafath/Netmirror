@@ -3689,6 +3689,16 @@
       padding-top: 10px;
       border-top: 1px solid var(--nm-divider);
       display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 12px;
+      transform: translate3d(0, -6px, 0);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nm-dl-card.expanded .nm-dl-drawer {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 10px;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
