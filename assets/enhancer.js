@@ -5757,6 +5757,16 @@
         try { window.NetMirrorNative.exitVideoPlayer(); } catch (e) {}
       }
       const odm = document.getElementById('nm-offline-detail-modal');
+      if (!odm || !odm.classList.contains('active')) setDockHidden(false);
+    }
+
+    function openOfflinePlayer(item) {
+      const base = getServerBase();
+      if (!base || !item) { showToast('Offline storage server unavailable'); return; }
+      const el = ensureOfflinePlayerDOM();
+      const vid = el.querySelector('#nm-op-video');
+      const overlay = el.querySelector('#nm-op-overlay');
+      const playBtn = el.querySelector('#nm-op-play');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
