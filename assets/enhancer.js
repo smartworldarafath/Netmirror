@@ -5987,6 +5987,16 @@
             });
           } else {
             vid.src = streamUrl;
+            vid.play().catch(function () {});
+          }
+        });
+      }
+      bumpOverlay();
+    }
+
+    let lastRenderSig = '';
+
+    function computeRenderSig(items) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
