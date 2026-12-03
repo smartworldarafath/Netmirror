@@ -5967,6 +5967,16 @@
       if (document.body) document.body.classList.add('nm-player-active');
       setDockHidden(true);
       syncOfflinePlayerBounds();
+      setTimeout(syncOfflinePlayerBounds, 60);
+      if (window.NetMirrorNative && typeof window.NetMirrorNative.enterVideoPlayer === 'function') {
+        try { window.NetMirrorNative.enterVideoPlayer(); } catch (e) {}
+      }
+
+      const streamUrl = base + '/dl/' + encodeURIComponent(item.id) + '/' + (item.isMp4 ? 'media.mp4' : 'master.m3u8');
+      if (item.isMp4) {
+        vid.src = streamUrl;
+        vid.play().catch(function () {});
+      } else {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
