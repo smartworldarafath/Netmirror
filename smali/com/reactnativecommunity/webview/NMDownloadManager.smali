@@ -10758,3 +10758,126 @@
     nop
 
     .line 444
+    move-wide v11, v8
+
+    move v13, v10
+
+    goto :goto_3
+
+    .line 448
+    :cond_4
+    move-wide v11, v8
+
+    move v13, v10
+
+    :goto_3
+    cmp-long v0, v6, v11
+
+    if-ltz v0, :cond_5
+
+    cmp-long v0, v2, v8
+
+    if-lez v0, :cond_5
+
+    sub-long v14, v6, v11
+
+    add-long/2addr v14, v4
+
+    goto :goto_4
+
+    :cond_5
+    move-wide v14, v8
+
+    .line 449
+    :goto_4
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 450
+    if-eqz v13, :cond_6
+
+    const-string v4, "HTTP/1.1 206 Partial Content\r\n"
+
+    goto :goto_5
+
+    :cond_6
+    const-string v4, "HTTP/1.1 200 OK\r\n"
+
+    :goto_5
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 451
+    const-string v4, "Content-Type: "
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    move-object/from16 v5, p2
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, "\r\n"
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 452
+    const-string v4, "Accept-Ranges: bytes\r\n"
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 453
+    const-string v4, "Access-Control-Allow-Origin: *\r\n"
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 454
+    const-string v4, "Access-Control-Expose-Headers: Content-Length, Content-Range, Accept-Ranges\r\n"
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 455
+    const-string v4, "Content-Length: "
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v14, v15}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 456
+    if-eqz v13, :cond_7
+
+    .line 457
+    const-string v4, "Content-Range: bytes "
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v11, v12}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v13, "-"
+
+    invoke-virtual {v4, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v6, v7}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v6, "/"
+
+    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
