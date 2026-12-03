@@ -5687,3 +5687,126 @@
     .line 258
     :cond_9
     return-void
+
+    .line 250
+    :catchall_1
+    move-exception v0
+
+    :try_start_3
+    monitor-exit v3
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+
+    throw v0
+.end method
+
+.method private static declared-synchronized ensureServer()V
+    .locals 5
+
+    const-class v0, Lcom/reactnativecommunity/webview/NMDownloadManager;
+
+    monitor-enter v0
+
+    .line 288
+    :try_start_0
+    sget-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sServer:Ljava/net/ServerSocket;
+
+    if-eqz v1, :cond_0
+
+    sget-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sServer:Ljava/net/ServerSocket;
+
+    invoke-virtual {v1}, Ljava/net/ServerSocket;->isClosed()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    sget v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sPort:I
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    if-lez v1, :cond_0
+
+    monitor-exit v0
+
+    return-void
+
+    .line 290
+    :cond_0
+    :try_start_1
+    new-instance v1, Ljava/net/ServerSocket;
+
+    const-string v2, "127.0.0.1"
+
+    invoke-static {v2}, Ljava/net/InetAddress;->getByName(Ljava/lang/String;)Ljava/net/InetAddress;
+
+    move-result-object v2
+
+    const/4 v3, 0x0
+
+    const/16 v4, 0x40
+
+    invoke-direct {v1, v3, v4, v2}, Ljava/net/ServerSocket;-><init>(IILjava/net/InetAddress;)V
+
+    sput-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sServer:Ljava/net/ServerSocket;
+
+    .line 291
+    sget-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sServer:Ljava/net/ServerSocket;
+
+    invoke-virtual {v1}, Ljava/net/ServerSocket;->getLocalPort()I
+
+    move-result v1
+
+    sput v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sPort:I
+
+    .line 292
+    new-instance v1, Ljava/lang/Thread;
+
+    new-instance v2, Lcom/reactnativecommunity/webview/NMDownloadManager$2;
+
+    invoke-direct {v2}, Lcom/reactnativecommunity/webview/NMDownloadManager$2;-><init>()V
+
+    const-string v3, "NMHttpServer"
+
+    invoke-direct {v1, v2, v3}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
+
+    .line 312
+    const/4 v2, 0x1
+
+    invoke-virtual {v1, v2}, Ljava/lang/Thread;->setDaemon(Z)V
+
+    .line 313
+    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_0
+
+    .line 314
+    :catchall_0
+    move-exception v1
+
+    :goto_0
+    nop
+
+    .line 315
+    monitor-exit v0
+
+    return-void
+
+    .line 287
+    :catchall_1
+    move-exception v1
+
+    monitor-exit v0
+
+    throw v1
+.end method
+
+.method private static finalizeMetaSuccess(Ljava/lang/String;J)V
+    .locals 3
+
+    .line 1384
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->INDEX_LOCK:Ljava/lang/Object;
+
+    monitor-enter v0
