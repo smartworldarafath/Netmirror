@@ -6422,6 +6422,16 @@
             const dockIdx = target === 'series' ? 1 : (target === 'movies' ? 2 : 0);
             updateDockIndicator(dockIdx);
           };
+        });
+      }
+
+      hdr.querySelectorAll('.nm-off-cat').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-osec') === offlineSection);
+      });
+
+      const main = document.getElementById('nm-off-main');
+      if (!main) return;
+
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
