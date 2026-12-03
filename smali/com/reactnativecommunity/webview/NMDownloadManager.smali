@@ -6676,3 +6676,127 @@
     invoke-virtual {v0}, Ljava/io/OutputStream;->flush()V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_a
+
+    .line 393
+    :try_start_3
+    invoke-virtual {p0}, Ljava/net/Socket;->close()V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+
+    goto :goto_2
+
+    :catchall_1
+    move-exception p0
+
+    .line 352
+    :goto_2
+    return-void
+
+    .line 355
+    :cond_5
+    :try_start_4
+    const-string v6, "/offline.html"
+
+    invoke-virtual {v6, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_a
+
+    const-string v7, "HEAD"
+
+    if-eqz v6, :cond_6
+
+    .line 356
+    :try_start_5
+    const-string v1, "offline.html"
+
+    const-string v2, "text/html; charset=utf-8"
+
+    invoke-virtual {v7, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    invoke-static {v0, v1, v2, v3}, Lcom/reactnativecommunity/webview/NMDownloadManager;->serveAsset(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Z)V
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_a
+
+    .line 393
+    :try_start_6
+    invoke-virtual {p0}, Ljava/net/Socket;->close()V
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_2
+
+    goto :goto_3
+
+    :catchall_2
+    move-exception p0
+
+    .line 357
+    :goto_3
+    return-void
+
+    .line 359
+    :cond_6
+    :try_start_7
+    const-string v6, "/assets/hls.min.js"
+
+    invoke-virtual {v6, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_7
+
+    .line 360
+    const-string v1, "hls.min.js"
+
+    const-string v2, "application/javascript; charset=utf-8"
+
+    invoke-virtual {v7, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    invoke-static {v0, v1, v2, v3}, Lcom/reactnativecommunity/webview/NMDownloadManager;->serveAsset(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Z)V
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_a
+
+    .line 393
+    :try_start_8
+    invoke-virtual {p0}, Ljava/net/Socket;->close()V
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_3
+
+    goto :goto_4
+
+    :catchall_3
+    move-exception p0
+
+    .line 361
+    :goto_4
+    return-void
+
+    .line 363
+    :cond_7
+    :try_start_9
+    const-string v6, "/dl/"
+
+    invoke-virtual {v1, v6}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v6
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_a
+
+    const-string v8, "Not found"
+
+    const-string v9, "404 Not Found"
+
+    if-eqz v6, :cond_f
+
+    .line 364
+    const/4 v6, 0x4
+
+    :try_start_a
+    invoke-virtual {v1, v6}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v1
+
