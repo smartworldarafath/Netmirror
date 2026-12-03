@@ -8192,6 +8192,16 @@
     });
     document.getElementById('nm-dl-data-row').addEventListener('click', function (e) {
       if (e.target.closest('label.nm-switch')) return;
+      const cur = readDlNetworkPrefs();
+      saveDlNetworkPrefs(cur.allowWifi, !cur.allowCellular);
+    });
+    document.getElementById('nm-dl-data-checkbox').addEventListener('change', function (e) {
+      const cur = readDlNetworkPrefs();
+      saveDlNetworkPrefs(cur.allowWifi, !!e.target.checked);
+    });
+    syncDlNetworkSettingsUI();
+
+    document.getElementById('nm-dl-hdr-select').addEventListener('click', function () { NMDownloads.toggleSelectAll(); });
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
