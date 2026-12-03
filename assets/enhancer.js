@@ -3933,6 +3933,16 @@
       border: none;
       background: rgba(229, 9, 20, 0.92);
       color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .nm-op-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
