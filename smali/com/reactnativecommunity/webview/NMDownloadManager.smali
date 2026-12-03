@@ -369,3 +369,126 @@
     .line 176
     const-string p0, "Enable Wi-Fi or Mobile Data in Download Settings"
 
+    return-object p0
+
+    .line 178
+    :cond_0
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->getActiveTransport(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 179
+    const-string v0, "wifi"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    sget-boolean v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sAllowWifi:Z
+
+    if-nez v0, :cond_1
+
+    .line 180
+    const-string p0, "Waiting for Mobile Data (Wi-Fi downloads off)"
+
+    return-object p0
+
+    .line 182
+    :cond_1
+    const-string v0, "cellular"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    sget-boolean v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sAllowCellular:Z
+
+    if-nez v0, :cond_2
+
+    .line 183
+    const-string p0, "Waiting for Wi-Fi (Mobile Data downloads off)"
+
+    return-object p0
+
+    .line 185
+    :cond_2
+    const-string v0, "offline"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_3
+
+    .line 186
+    const-string p0, "Waiting for internet connection"
+
+    return-object p0
+
+    .line 188
+    :cond_3
+    const-string p0, ""
+
+    return-object p0
+.end method
+
+.method public static deleteDownloads(Ljava/lang/String;)V
+    .locals 4
+
+    .line 666
+    :try_start_0
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    .line 667
+    const-string v1, "ALL"
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    .line 668
+    sget-object p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->INDEX_LOCK:Ljava/lang/Object;
+
+    monitor-enter p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_3
+
+    .line 669
+    :try_start_1
+    sget-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sOrder:Ljava/util/ArrayList;
+
+    invoke-interface {v0, v1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
+
+    .line 670
+    monitor-exit p0
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception v0
+
+    monitor-exit p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    :try_start_2
+    throw v0
+
+    .line 672
+    :cond_0
+    new-instance v1, Lorg/json/JSONArray;
+
+    invoke-direct {v1, p0}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
+
+    .line 673
+    const/4 p0, 0x0
+
+    :goto_0
