@@ -5467,6 +5467,16 @@
       parts.push('<span class="nm-odm-match">' + escapeHtml(item.match || 'Offline Ready') + '</span>');
       if (item.year) parts.push('<span>' + escapeHtml(item.year) + '</span>');
       if (item.ua) parts.push('<span class="nm-odm-badge">' + escapeHtml(item.ua) + '</span>');
+      if (item.runtime) parts.push('<span>' + escapeHtml(item.runtime) + '</span>');
+      parts.push('<span class="nm-odm-badge">' + escapeHtml(item.qualityLabel || 'HD') + '</span>');
+      parts.push('<span class="nm-odm-badge">' + escapeHtml(item.audioLabel || 'Audio') + '</span>');
+      modal.querySelector('#nm-odm-specs').innerHTML = parts.join('');
+      modal.querySelector('#nm-odm-desc').textContent = item.desc || 'Saved locally for offline playback.';
+      modal.querySelector('#nm-odm-cast').textContent = item.cast ? ('Cast: ' + item.cast) : '';
+
+      const libItem = {
+        id: String(item.postId || item.id),
+        title: item.seriesTitle || item.title || 'Video',
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
