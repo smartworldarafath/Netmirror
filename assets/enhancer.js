@@ -3644,6 +3644,16 @@
     }
     html.nm-theme-light .nm-dl-wait-badge {
       color: #b45309;
+    }
+    .nm-dl-card-ctrls {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .nm-dl-icon-btn {
+      min-width: 44px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
