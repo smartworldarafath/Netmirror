@@ -3090,3 +3090,126 @@
     .catchall {:try_start_1 .. :try_end_1} :catchall_e
 
     .line 1265
+    const/16 v4, 0x1a0
+
+    const/16 v16, 0x1
+
+    if-ne v3, v4, :cond_2
+
+    .line 1300
+    if-eqz v11, :cond_1
+
+    .line 1301
+    iget-object v0, v12, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v11}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1302
+    :try_start_2
+    invoke-virtual {v11}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception v0
+
+    .line 1265
+    :cond_1
+    :goto_1
+    return v16
+
+    .line 1266
+    :cond_2
+    const/16 v4, 0xc8
+
+    if-lt v3, v4, :cond_10
+
+    const/16 v4, 0x12c
+
+    if-lt v3, v4, :cond_3
+
+    move-object v15, v11
+
+    goto/16 :goto_12
+
+    .line 1267
+    :cond_3
+    const/16 v4, 0xce
+
+    if-ne v3, v4, :cond_4
+
+    cmp-long v3, v1, v13
+
+    if-lez v3, :cond_4
+
+    move/from16 v3, v16
+
+    goto :goto_2
+
+    :cond_4
+    move v3, v15
+
+    .line 1268
+    :goto_2
+    if-nez v3, :cond_5
+
+    move-wide v1, v13
+
+    .line 1269
+    :cond_5
+    :try_start_3
+    invoke-virtual {v11}, Ljava/net/HttpURLConnection;->getContentLengthLong()J
+
+    move-result-wide v4
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_e
+
+    .line 1270
+    cmp-long v6, v4, v13
+
+    const-string v7, "estTotalBytes"
+
+    if-lez v6, :cond_6
+
+    add-long/2addr v4, v1
+
+    :goto_3
+    move-wide v8, v4
+
+    goto :goto_4
+
+    :cond_6
+    :try_start_4
+    invoke-virtual {v0, v7, v13, v14}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+
+    move-result-wide v4
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_e
+
+    goto :goto_3
+
+    .line 1271
+    :goto_4
+    cmp-long v4, v8, v13
+
+    if-lez v4, :cond_7
+
+    :try_start_5
+    invoke-virtual {v0, v7, v8, v9}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_1
+
+    goto :goto_5
+
+    .line 1297
+    :catchall_1
+    move-exception v0
+
+    goto/16 :goto_14
+
+    .line 1272
+    :cond_7
+    :goto_5
+    nop
