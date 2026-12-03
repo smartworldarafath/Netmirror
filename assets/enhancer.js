@@ -5167,6 +5167,16 @@
         let episodes = (Array.isArray(post.episodes) ? post.episodes : []).filter(Boolean);
         let curSeasonIdx = Math.max(0, seasons.findIndex(function (s) {
           return episodes[0] && String(s.s) === String(episodes[0].s || '').replace(/\D/g, '');
+        }));
+        if (curSeasonIdx === -1) curSeasonIdx = 0;
+
+        let selectedEp = null;
+        if (isSeries && episodes.length) {
+          selectedEp = (opts.epId && episodes.find(function (e) { return String(e.id) === String(opts.epId); })) || episodes[0];
+        }
+
+        const langList = Array.isArray(post.lang) ? post.lang.map(function (l) { return l.l || l; }).filter(Boolean) : [];
+        const ctx = {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
