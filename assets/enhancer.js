@@ -9271,11 +9271,19 @@
         if (postId || epId) {
           NMDownloads.openDownloadModal({ postId: postId || epId, epId: epId });
         } else {
+          showToast('Open a movie or series first');
+        }
+      }, true);
+    }
+
     if (window.__NM_SITE_HOOKED__) return;
     window.__NM_SITE_HOOKED__ = true;
 
     enhanceModalUI();
     neutralizeLegacyRotation();
+    cleanupTelegramBanner();
+    setupOttSmoothSwitcher();
+    NMDownloads.startPolling();
 
     // Wrap set_model_post & playerstart once available
     function wrapSiteFns() {
