@@ -3434,6 +3434,16 @@
     @keyframes nm-dl-rotate { to { transform: rotate(360deg); } }
 
     /* ==========================================
+       12. SETTINGS -> DOWNLOADS SUBPAGE (#nm-sub-downloads)
+       ========================================== */
+    .nm-dl-hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    #nm-dl-menu-btn {
+      width: 44px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
