@@ -3714,6 +3714,16 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
+    .nm-dl-kv-v {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--nm-text);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nm-ott-ico {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
