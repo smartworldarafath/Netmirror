@@ -6347,6 +6347,16 @@
               return x.type === 'series' && String(x.postId || x.seriesTitle || x.id) === key;
             }).length;
             series.push(Object.assign({}, it, { _epCount: epCount }));
+          }
+        } else {
+          movies.push(it);
+        }
+      });
+      return { movies: movies, series: series };
+    }
+
+    function renderOfflineAppShell(sectionOverride) {
+      if (!document.body || !document.body.hasAttribute('data-nm-offline')) return;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
