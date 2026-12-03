@@ -5742,6 +5742,16 @@
     function closeOfflinePlayer() {
       const el = document.getElementById('nm-offline-player');
       const vid = document.getElementById('nm-op-video');
+      const menu = document.getElementById('nm-op-menu');
+      if (menu) menu.classList.remove('open');
+      if (vid) {
+        try { vid.pause(); } catch (e) {}
+        vid.removeAttribute('src');
+        vid.load();
+      }
+      if (activeHls) { try { activeHls.destroy(); } catch (e) {} activeHls = null; }
+      if (el) el.classList.remove('active');
+      if (document.body) document.body.classList.remove('nm-player-active', 'nm-op-portrait', 'nm-op-landscape', 'nm-op-inline');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
