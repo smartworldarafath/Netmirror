@@ -3889,6 +3889,16 @@
       background: #000000;
       object-fit: contain;
     }
+    .nm-op-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 18px 22px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.72) 0%, transparent 28%, transparent 70%, rgba(0,0,0,0.82) 100%);
+      transition: opacity 220ms ease;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
