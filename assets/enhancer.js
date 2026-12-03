@@ -5222,6 +5222,16 @@
           if (!isSeries || !episodes.length) return '';
           let sOpts = seasons.map(function (s, idx) {
             return '<option value="' + idx + '"' + (idx === curSeasonIdx ? ' selected' : '') + '>Season ' + escapeHtml(String(s.s || (idx + 1))) + '</option>';
+          }).join('');
+          let eOpts = episodes.map(function (e, idx) {
+            const active = selectedEp && String(e.id) === String(selectedEp.id);
+            const label = (e.ep || ('E' + (idx + 1))) + ' - ' + (e.t || ('Episode ' + (idx + 1)));
+            return '<option value="' + escapeHtml(String(e.id)) + '"' + (active ? ' selected' : '') + '>' + escapeHtml(label) + '</option>';
+          }).join('');
+          return '<div class="nm-dl-label">Episode</div><div class="nm-dl-ep-row">' +
+            (seasons.length ? '<select class="nm-dl-ep-select" id="nm-dl-season-sel">' + sOpts + '</select>' : '') +
+            '<select class="nm-dl-ep-select" id="nm-dl-ep-sel" style="' + (seasons.length ? '' : 'grid-column:span 2;') + '">' + eOpts + '</select>' +
+            '</div>';
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
