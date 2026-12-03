@@ -3289,6 +3289,16 @@
       min-width: 0;
     }
     .nm-dl-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--nm-text);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .nm-dl-meta-line {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
