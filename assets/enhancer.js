@@ -6202,6 +6202,16 @@
             selectionMode = true;
             selectedIds.add(it.id);
             try { if (navigator.vibrate) navigator.vibrate(18); } catch (err) {}
+            renderDownloadsList(0);
+          }, 420);
+        });
+        function clearHold() { clearTimeout(holdTimer); }
+        card.addEventListener('pointerup', clearHold);
+        card.addEventListener('pointercancel', clearHold);
+        card.addEventListener('pointermove', clearHold);
+        card.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+        card.addEventListener('click', function (e) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
