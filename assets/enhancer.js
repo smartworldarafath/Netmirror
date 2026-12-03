@@ -3499,6 +3499,16 @@
       opacity: 1;
       margin-bottom: 12px;
       transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+    .nm-dl-select-count {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--nm-text);
+    }
+    .nm-dl-list {
+      display: flex;
+      flex-direction: column;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
