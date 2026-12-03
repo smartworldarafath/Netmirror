@@ -3524,6 +3524,16 @@
     }
     .nm-dl-card {
       position: relative;
+      background: var(--nm-card);
+      border: 1px solid var(--nm-border);
+      border-radius: 18px;
+      padding: 12px;
+      transition: border-color 220ms ease, background-color 220ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, box-shadow 220ms ease;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+    .nm-dl-card.anim-in {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
