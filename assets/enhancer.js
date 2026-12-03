@@ -8157,6 +8157,11 @@
         const dy = e.changedTouches[0].clientY - startY;
         if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.45) {
           const activeOpt = document.querySelector('#nm-dl-tabs .nm-capsule-opt.active');
+          const curCat = activeOpt ? activeOpt.getAttribute('data-cat') : 'movie';
+          if (dx < 0 && curCat === 'movie') {
+            NMDownloads.setTab('series', 1);
+          } else if (dx > 0 && curCat === 'series') {
+            NMDownloads.setTab('movie', -1);
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
