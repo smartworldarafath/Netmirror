@@ -4343,6 +4343,11 @@
       border-radius: 999px;
     }
     .nm-odm-tabs .nm-capsule-pill {
+      z-index: 0;
+    }
+    .nm-odm-tab {
+      position: relative;
+      z-index: 1;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
