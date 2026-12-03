@@ -4088,6 +4088,16 @@
     }
     .nm-off-search-wrap {
       display: none;
+      margin-top: 10px;
+    }
+    .nm-off-search-wrap.open { display: block; }
+    .nm-off-main {
+      padding-top: 104px;
+      padding-bottom: 112px;
+      min-height: 100vh;
+      box-sizing: border-box;
+      transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
