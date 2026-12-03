@@ -7542,3 +7542,127 @@
 
     if-eqz v6, :cond_3
 
+    goto :goto_1
+
+    .line 1430
+    :cond_3
+    const-string v6, "downloading"
+
+    invoke-virtual {v4, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v6, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_4
+
+    .line 1431
+    const-string v3, "paused"
+
+    invoke-virtual {v4, v0, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 1432
+    const-string v3, "speedBps"
+
+    const-wide/16 v6, 0x0
+
+    invoke-virtual {v4, v3, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1433
+    const-string v3, "etaSec"
+
+    invoke-virtual {v4, v3, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1434
+    const/4 v3, 0x1
+
+    .line 1436
+    :cond_4
+    sget-object v6, Lcom/reactnativecommunity/webview/NMDownloadManager;->sItems:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v6, v5, v4}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 1437
+    sget-object v4, Lcom/reactnativecommunity/webview/NMDownloadManager;->sOrder:Ljava/util/ArrayList;
+
+    invoke-virtual {v4, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 1425
+    :goto_1
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    .line 1439
+    :cond_5
+    if-eqz v3, :cond_6
+
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->saveIndexLocked()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_2
+
+    .line 1440
+    :catchall_0
+    move-exception v0
+
+    :cond_6
+    :goto_2
+    nop
+
+    .line 1441
+    return-void
+.end method
+
+.method private static loadNetworkPrefsLocked()V
+    .locals 3
+
+    .line 110
+    :try_start_0
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    .line 111
+    :cond_0
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    const-string v1, "nm_dl_network_prefs"
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    .line 112
+    const-string v1, "allow_wifi"
+
+    const/4 v2, 0x1
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v1
+
+    sput-boolean v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sAllowWifi:Z
+
+    .line 113
+    const-string v1, "allow_cellular"
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    sput-boolean v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sAllowCellular:Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 114
+    :catchall_0
