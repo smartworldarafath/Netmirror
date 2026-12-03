@@ -5307,6 +5307,11 @@
 
           const startBtn = bodyEl.querySelector('#nm-dl-start-btn');
           if (startBtn) {
+            startBtn.addEventListener('click', async function () {
+              const qObj = streamState.qualities[selQIdx];
+              const aObj = streamState.audios[selAIdx];
+              const sObj = streamState.subtitles[selSIdx];
+              if (!qObj) return;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
