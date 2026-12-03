@@ -326,7 +326,19 @@
 
     sput-boolean v1, Lcom/reactnativecommunity/webview/UIEnhancer;->sBridgeAttached:Z
 
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->init(Landroid/content/Context;)V
+
     invoke-static {v0, p0}, Lcom/reactnativecommunity/webview/UIEnhancer;->setupVrr(Landroid/app/Activity;Landroid/webkit/WebView;)V
+
+    invoke-virtual {p0}, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_2
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/webkit/WebSettings;->setMediaPlaybackRequiresUserGesture(Z)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
