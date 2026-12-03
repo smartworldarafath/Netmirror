@@ -4857,6 +4857,16 @@
     }
 
     function resolveUrl(rel, base) {
+      if (!rel) return '';
+      if (rel.startsWith('//')) return 'https:' + rel;
+      if (/^https?:\/\//i.test(rel)) return rel;
+      try { return new URL(rel, base).href; } catch (e) { return rel; }
+    }
+
+    function parseAttrList(str) {
+      const out = {};
+      const re = /([A-Z0-9-]+)=("([^"]*)"|[^,]*)/g;
+      let m;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
