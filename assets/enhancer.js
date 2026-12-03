@@ -6142,6 +6142,11 @@
         }
 
         const drawerHtml = isActive ? (
+          '<div class="nm-dl-drawer"><div class="nm-dl-drawer-inner"><div class="nm-dl-drawer-grid">' +
+            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Downloaded</span><span class="nm-dl-kv-v">' + escapeHtml(formatBytesHuman(downBytes)) + '</span></div>' +
+            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Remaining</span><span class="nm-dl-kv-v">' + escapeHtml(totalBytes > 0 ? formatBytesHuman(remBytes) : 'Estimating...') + '</span></div>' +
+            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Speed &amp; ETA</span><span class="nm-dl-kv-v">' + escapeHtml(isWaitNet ? (it.errorMsg || 'Waiting for network') : (isPaused ? 'Paused' : (isErr ? 'Error' : (formatBytesHuman(it.speedBps || 0) + '/s • ' + formatEtaHuman(it.etaSec))))) + '</span></div>' +
+            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Quality</span><span class="nm-dl-kv-v">' + escapeHtml(it.qualityLabel || 'HD') + '</span></div>' +
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
