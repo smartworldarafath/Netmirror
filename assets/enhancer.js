@@ -5422,6 +5422,16 @@
           <div class="nm-odm-hero">
             <img id="nm-odm-poster" src="" alt="">
             <div class="nm-odm-hero-grad"></div>
+            <button type="button" class="nm-odm-back" id="nm-odm-back" aria-label="Back">${ICONS.chevLeft}</button>
+            <button type="button" class="nm-odm-close" id="nm-odm-close" aria-label="Close details">${ICONS.close}</button>
+          </div>
+          <div class="nm-odm-body">
+            <div id="nm-odm-badge"></div>
+            <div class="nm-odm-title" id="nm-odm-title"></div>
+            <div class="nm-odm-specs" id="nm-odm-specs"></div>
+            <button type="button" class="nm-odm-watch-btn" id="nm-odm-watch">${ICONS.play}<span>Watch</span></button>
+            <div class="nm-odm-actions">
+              <button type="button" class="nm-odm-act-btn" id="nm-odm-save-btn">${ICONS.bookmark}<span>Save</span></button>
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
