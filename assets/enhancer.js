@@ -5242,6 +5242,16 @@
               curSeasonIdx = Number(sSel.value);
               const sObj = seasons[curSeasonIdx];
               if (!sObj || !sObj.id) return;
+              try {
+                const er = await fetch(ep.epBase + '?s=' + encodeURIComponent(sObj.id) + '&series=' + encodeURIComponent(postId) + '&t=' + Math.floor(Date.now() / 1000), { credentials: 'same-origin' });
+                const ed = await er.json();
+                const list = (Array.isArray(ed.episodes) ? ed.episodes : []).filter(Boolean);
+                if (list.length) {
+                  episodes = list;
+                  selectedEp = episodes[0];
+                  await refreshStreamsAndRender();
+                }
+              } catch (err) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
