@@ -4957,6 +4957,16 @@
       return 'WEBVTT\n\n' + clean;
     }
 
+    function getOttEndpoints() {
+      const ott = (getCookieVal('ott') || 'nf').toLowerCase();
+      if (ott === 'pv') {
+        const ex = typeof window.extraurl === 'string' ? window.extraurl : '';
+        const pl = typeof window.PListLink === 'string' ? window.PListLink : '';
+        return { ott: ott, postBase: ex + '/mobile/pv/post.php', playBase: pl + '/mobile/pv/playlist.php', epBase: ex + '/mobile/pv/episodes.php' };
+      }
+      if (ott === 'dp' || ott === 'hs') {
+        return { ott: ott, postBase: '/mobile/hs/post.php', playBase: '/mobile/hs/playlist.php', epBase: '/mobile/hs/episodes.php' };
+      }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
