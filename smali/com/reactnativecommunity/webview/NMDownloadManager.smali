@@ -4574,3 +4574,126 @@
     .line 1009
     :goto_a
     const-wide/16 v10, 0x0
+
+    cmp-long v0, v2, v10
+
+    if-lez v0, :cond_d
+
+    neg-long v0, v2
+
+    move-object/from16 v8, p4
+
+    :try_start_12
+    invoke-virtual {v8, v0, v1}, Ljava/util/concurrent/atomic/AtomicLong;->addAndGet(J)J
+    :try_end_12
+    .catchall {:try_start_12 .. :try_end_12} :catchall_8
+
+    goto :goto_b
+
+    .line 1003
+    :catchall_8
+    move-exception v0
+
+    goto :goto_d
+
+    .line 1009
+    :cond_d
+    move-object/from16 v8, p4
+
+    .line 1010
+    :goto_b
+    nop
+
+    .line 1034
+    :try_start_13
+    invoke-virtual/range {v22 .. v22}, Ljava/io/BufferedOutputStream;->close()V
+    :try_end_13
+    .catchall {:try_start_13 .. :try_end_13} :catchall_b
+
+    :try_start_14
+    invoke-virtual {v14}, Ljava/io/InputStream;->close()V
+    :try_end_14
+    .catchall {:try_start_14 .. :try_end_14} :catchall_a
+
+    .line 1058
+    if-eqz v13, :cond_e
+
+    .line 1059
+    iget-object v0, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v13}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1060
+    :try_start_15
+    invoke-virtual {v13}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_15
+    .catchall {:try_start_15 .. :try_end_15} :catchall_9
+
+    goto :goto_c
+
+    :catchall_9
+    move-exception v0
+
+    .line 1010
+    :cond_e
+    :goto_c
+    return v16
+
+    .line 1053
+    :catchall_a
+    move-exception v0
+
+    move-wide v3, v2
+
+    move-object v5, v8
+
+    move-wide/from16 v17, v10
+
+    goto/16 :goto_1c
+
+    .line 1003
+    :catchall_b
+    move-exception v0
+
+    move-object v1, v0
+
+    move-wide v3, v2
+
+    move-object v5, v8
+
+    move-wide/from16 v17, v10
+
+    goto/16 :goto_1a
+
+    :catchall_c
+    move-exception v0
+
+    move-object v14, v6
+
+    move-object/from16 v22, v7
+
+    move/from16 v23, v8
+
+    move/from16 v16, v10
+
+    move-object v8, v13
+
+    const-wide/16 v10, 0x0
+
+    move-object v13, v9
+
+    :goto_d
+    move-object v1, v0
+
+    move-wide v3, v2
+
+    move-object v5, v8
+
+    move-wide/from16 v17, v10
+
+    goto/16 :goto_17
+
+    .line 1033
+    :cond_f
+    move-object v14, v6
+
