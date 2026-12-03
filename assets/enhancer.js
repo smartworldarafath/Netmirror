@@ -4752,6 +4752,16 @@
     try {
       const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
       return m ? decodeURIComponent(m[1]) : '';
+    } catch (e) { return ''; }
+  }
+
+  function formatBytesHuman(bytes) {
+    const b = Number(bytes || 0);
+    if (!b || b <= 0) return '0 MB';
+    if (b >= 1024 * 1024 * 1024) return (b / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+    return (b / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
