@@ -5957,6 +5957,16 @@
         }
       };
       seekEl.oninput = function () {
+        seekEl._dragging = true;
+        if (isFinite(Number(seekEl.value))) vid.currentTime = Number(seekEl.value);
+      };
+      seekEl.onchange = function () { seekEl._dragging = false; };
+
+      if (activeHls) { try { activeHls.destroy(); } catch (e) {} activeHls = null; }
+      el.classList.add('active');
+      if (document.body) document.body.classList.add('nm-player-active');
+      setDockHidden(true);
+      syncOfflinePlayerBounds();
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
