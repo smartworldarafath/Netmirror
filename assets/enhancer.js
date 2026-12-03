@@ -5852,6 +5852,11 @@
         t.onclick = function () { curMenuTab = t.getAttribute('data-omtab'); renderOpMenu(); };
       });
       el.querySelector('#nm-op-menu-close').onclick = function () { menuEl.classList.remove('open'); };
+      gearBtn.onclick = function () {
+        renderOpMenu();
+        menuEl.classList.toggle('open');
+        bumpOverlay();
+      };
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
