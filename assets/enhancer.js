@@ -10028,6 +10028,14 @@
     const offlinePlayer = document.getElementById('nm-offline-player');
     if (offlinePlayer && offlinePlayer.classList.contains('active')) {
       NMDownloads.closeOfflinePlayer();
+      return true;
+    }
+
+    // -2. Download Options Modal open?
+    const dlModal = document.getElementById('nm-dl-modal');
+    if (dlModal && dlModal.classList.contains('active')) {
+      NMDownloads.closeDlModal();
+      return true;
     // 0. Seasons popup open?
     const seasonPop = document.getElementById('nm-season-popup');
     if (seasonPop && (seasonPop.classList.contains('open') || seasonPop.classList.contains('visible'))) {
