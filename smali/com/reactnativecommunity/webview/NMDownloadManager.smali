@@ -4079,3 +4079,127 @@
     .line 1003
     :cond_3
     new-instance v6, Ljava/io/BufferedInputStream;
+
+    invoke-virtual {v9}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object v0
+
+    const/high16 v1, 0x10000
+
+    invoke-direct {v6, v0, v1}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;I)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_20
+
+    .line 1004
+    :try_start_2
+    new-instance v7, Ljava/io/BufferedOutputStream;
+
+    new-instance v0, Ljava/io/FileOutputStream;
+
+    move-object/from16 v5, p1
+
+    invoke-direct {v0, v5, v10}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;Z)V
+
+    invoke-direct {v7, v0, v1}, Ljava/io/BufferedOutputStream;-><init>(Ljava/io/OutputStream;I)V
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1b
+
+    .line 1005
+    :try_start_3
+    new-array v0, v1, [B
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_18
+
+    const-wide/16 v2, 0x0
+
+    .line 1007
+    :goto_3
+    :try_start_4
+    invoke-virtual {v6, v0}, Ljava/io/InputStream;->read([B)I
+
+    move-result v1
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_17
+
+    const/4 v4, -0x1
+
+    if-eq v1, v4, :cond_f
+
+    .line 1008
+    :try_start_5
+    iget-object v4, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v4}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v4
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_c
+
+    if-nez v4, :cond_c
+
+    :try_start_6
+    iget-object v4, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v4}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_4
+
+    move-object v14, v6
+
+    move-object/from16 v22, v7
+
+    move/from16 v23, v8
+
+    move-object v13, v9
+
+    move/from16 v16, v10
+
+    goto/16 :goto_a
+
+    .line 1012
+    :cond_4
+    invoke-virtual {v7, v0, v10, v1}, Ljava/io/BufferedOutputStream;->write([BII)V
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_7
+
+    .line 1013
+    int-to-long v10, v1
+
+    add-long v19, v2, v10
+
+    .line 1014
+    :try_start_7
+    invoke-virtual {v13, v10, v11}, Ljava/util/concurrent/atomic/AtomicLong;->addAndGet(J)J
+
+    move-result-wide v2
+
+    .line 1015
+    move-object/from16 v21, v0
+
+    move-wide v0, v10
+
+    move-object/from16 v11, p11
+
+    invoke-virtual {v11, v0, v1}, Ljava/util/concurrent/atomic/AtomicLong;->addAndGet(J)J
+
+    .line 1016
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    .line 1017
+    invoke-virtual/range {p12 .. p12}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v4
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_6
+
+    .line 1018
+    move-object v10, v6
+
+    move-object/from16 v22, v7
+
+    sub-long v6, v0, v4
+
