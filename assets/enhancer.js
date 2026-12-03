@@ -5652,6 +5652,11 @@
               <div id="nm-op-meta" style="font-size:12px;color:rgba(255,255,255,0.78);"><span class="nm-op-meta-green" id="nm-op-meta-ep"></span><span id="nm-op-meta-rest"></span></div>
             </div>
           </div>
+          <div class="nm-op-jw-center">
+            <button type="button" class="nm-op-jw-icon" id="nm-op-rw" aria-label="Rewind 10 seconds">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><text x="8.2" y="15" fill="currentColor" stroke="none" font-size="7.5" font-weight="800" font-family="sans-serif">10</text></svg>
+            </button>
+            <button type="button" class="nm-op-jw-icon" id="nm-op-play" aria-label="Play or Pause" style="min-width:52px;min-height:52px;">${ICONS.play}</button>
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
