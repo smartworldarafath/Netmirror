@@ -3584,3 +3584,127 @@
     :catchall_6
     move-exception v0
 
+    goto :goto_d
+
+    :catchall_7
+    move-exception v0
+
+    move-object/from16 v24, v6
+
+    :goto_c
+    move-object/from16 v21, v10
+
+    move-object v15, v11
+
+    :goto_d
+    move-object v1, v0
+
+    :goto_e
+    :try_start_13
+    invoke-virtual/range {v24 .. v24}, Ljava/io/BufferedOutputStream;->close()V
+    :try_end_13
+    .catchall {:try_start_13 .. :try_end_13} :catchall_8
+
+    goto :goto_f
+
+    :catchall_8
+    move-exception v0
+
+    move-object v2, v0
+
+    :try_start_14
+    invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_f
+    throw v1
+    :try_end_14
+    .catchall {:try_start_14 .. :try_end_14} :catchall_9
+
+    :catchall_9
+    move-exception v0
+
+    goto :goto_10
+
+    :catchall_a
+    move-exception v0
+
+    move-object/from16 v21, v10
+
+    move-object v15, v11
+
+    :goto_10
+    move-object v1, v0
+
+    :try_start_15
+    invoke-virtual/range {v21 .. v21}, Ljava/io/InputStream;->close()V
+    :try_end_15
+    .catchall {:try_start_15 .. :try_end_15} :catchall_b
+
+    goto :goto_11
+
+    :catchall_b
+    move-exception v0
+
+    move-object v2, v0
+
+    :try_start_16
+    invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_11
+    throw v1
+    :try_end_16
+    .catchall {:try_start_16 .. :try_end_16} :catchall_c
+
+    .line 1297
+    :catchall_c
+    move-exception v0
+
+    move-object v11, v15
+
+    goto :goto_14
+
+    .line 1266
+    :cond_10
+    move-object v15, v11
+
+    .line 1300
+    :goto_12
+    if-eqz v15, :cond_11
+
+    .line 1301
+    iget-object v0, v12, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v15}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1302
+    :try_start_17
+    invoke-virtual {v15}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_17
+    .catchall {:try_start_17 .. :try_end_17} :catchall_d
+
+    goto :goto_13
+
+    :catchall_d
+    move-exception v0
+
+    .line 1266
+    :cond_11
+    :goto_13
+    const/4 v1, 0x0
+
+    return v1
+
+    .line 1297
+    :catchall_e
+    move-exception v0
+
+    move-object v15, v11
+
+    goto :goto_14
+
+    :catchall_f
+    move-exception v0
+
+    const/4 v11, 0x0
+
+    .line 1298
