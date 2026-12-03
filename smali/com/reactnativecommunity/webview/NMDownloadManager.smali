@@ -2100,3 +2100,127 @@
 
     .line 1213
     invoke-virtual {v9}, Ljava/net/HttpURLConnection;->getResponseCode()I
+
+    move-result v0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_13
+
+    .line 1214
+    const/16 v5, 0x1a0
+
+    if-ne v0, v5, :cond_4
+
+    .line 1249
+    if-eqz v9, :cond_3
+
+    .line 1250
+    iget-object v0, v13, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v9}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1251
+    :try_start_3
+    invoke-virtual {v9}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+
+    goto :goto_2
+
+    :catchall_0
+    move-exception v0
+
+    .line 1214
+    :cond_3
+    :goto_2
+    return v18
+
+    .line 1215
+    :cond_4
+    const/16 v5, 0xce
+
+    if-eq v0, v5, :cond_6
+
+    const/16 v10, 0xc8
+
+    if-eq v0, v10, :cond_6
+
+    .line 1216
+    :try_start_4
+    invoke-virtual {v9}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_1
+
+    goto :goto_3
+
+    :catchall_1
+    move-exception v0
+
+    .line 1249
+    :goto_3
+    if-eqz v9, :cond_5
+
+    .line 1250
+    iget-object v0, v13, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v9}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1251
+    :try_start_5
+    invoke-virtual {v9}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_2
+
+    :goto_4
+    move/from16 v25, v8
+
+    move-object v1, v13
+
+    const/16 v19, 0x0
+
+    const-wide/16 v27, 0x1
+
+    goto/16 :goto_16
+
+    :catchall_2
+    move-exception v0
+
+    goto :goto_4
+
+    .line 1249
+    :cond_5
+    move/from16 v25, v8
+
+    move-object v1, v13
+
+    const/16 v19, 0x0
+
+    const-wide/16 v27, 0x1
+
+    goto/16 :goto_16
+
+    .line 1219
+    :cond_6
+    :try_start_6
+    new-instance v10, Ljava/io/BufferedInputStream;
+
+    invoke-virtual {v9}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object v11
+
+    const/high16 v12, 0x10000
+
+    invoke-direct {v10, v11, v12}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;I)V
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_13
+
+    .line 1220
+    :try_start_7
+    new-instance v11, Ljava/io/BufferedOutputStream;
+
+    new-instance v12, Ljava/io/FileOutputStream;
+
+    if-ne v0, v5, :cond_7
+
+    cmp-long v0, v3, v6
+
+    if-lez v0, :cond_7
