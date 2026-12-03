@@ -4248,6 +4248,16 @@
       color: #ffffff;
       font-size: 10.5px;
       font-weight: 700;
+    }
+    .nm-off-poster-ott {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      transform: scale(0.84);
+      transform-origin: top left;
+    }
+    .nm-off-poster-title {
+      margin-top: 6px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
