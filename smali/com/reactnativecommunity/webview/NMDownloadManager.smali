@@ -8655,3 +8655,127 @@
     return-void
 
     .line 763
+    :cond_0
+    :try_start_1
+    new-instance v13, Lorg/json/JSONObject;
+
+    invoke-static {v2}, Lcom/reactnativecommunity/webview/NMDownloadManager;->readUtf8(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {v13, v2}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+
+    .line 764
+    const-string v2, "userAgent"
+
+    const-string v3, "Mozilla/5.0"
+
+    invoke-virtual {v13, v2, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v18
+
+    .line 765
+    const-string v2, "cookies"
+
+    invoke-virtual {v13, v2, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v19
+
+    .line 766
+    const-string v2, "referer"
+
+    const-string v3, "https://net52.cc/"
+
+    invoke-virtual {v13, v2, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v20
+
+    .line 768
+    const-string v2, "poster"
+
+    invoke-virtual {v13, v2, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 769
+    new-instance v3, Ljava/io/File;
+
+    const-string v4, "poster.jpg"
+
+    invoke-direct {v3, v14, v4}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 770
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    const-wide/16 v8, 0x0
+
+    if-nez v4, :cond_2
+
+    invoke-virtual {v3}, Ljava/io/File;->exists()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_1
+
+    invoke-virtual {v3}, Ljava/io/File;->length()J
+
+    move-result-wide v4
+
+    cmp-long v4, v4, v8
+
+    if-nez v4, :cond_2
+
+    .line 771
+    :cond_1
+    const-string v5, ""
+
+    move-object/from16 v4, v18
+
+    move-object/from16 v6, v20
+
+    move-object/from16 v7, p1
+
+    invoke-static/range {v2 .. v7}, Lcom/reactnativecommunity/webview/NMDownloadManager;->downloadSimpleFile(Ljava/lang/String;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;)V
+
+    .line 774
+    :cond_2
+    iget-object v2, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v2
+
+    if-nez v2, :cond_26
+
+    iget-object v2, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_3
+
+    move-object v2, v1
+
+    move-object v1, v15
+
+    goto/16 :goto_14
+
+    .line 776
+    :cond_3
+    const-string v2, "isMp4"
+
+    const/4 v12, 0x0
+
+    invoke-virtual {v13, v2, v12}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result v2
+
+    .line 777
+    sget-object v3, Lcom/reactnativecommunity/webview/NMDownloadManager;->sItems:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v3, v1}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v3
