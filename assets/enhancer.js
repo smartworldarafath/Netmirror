@@ -4543,6 +4543,11 @@
     .nm-op-meta-green { color: #00b600; font-weight: 700; }
     .nm-op-tap-left, .nm-op-tap-right {
       position: absolute;
+      top: 40px;
+      bottom: 52px;
+      width: 32%;
+      z-index: 2;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
