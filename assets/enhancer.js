@@ -5097,6 +5097,16 @@
           if (!subtitles.some(function (x) { return !x.none && x.label.toLowerCase() === lbl.toLowerCase(); })) {
             subtitles.push({ label: lbl, file: fUrl });
           }
+        }
+      });
+
+      return { qualities: qualities, audios: audios, subtitles: subtitles };
+    }
+
+    function ensureDlModalDOM() {
+      let modal = document.getElementById('nm-dl-modal');
+      if (modal || !document.body) return modal;
+      modal = document.createElement('div');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
