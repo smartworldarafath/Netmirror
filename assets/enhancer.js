@@ -5022,6 +5022,16 @@
           try {
             const aRes = await fetch(defAudio.uri, { mode: 'cors', credentials: 'omit' });
             const aTxt = await aRes.text();
+            defAudio.parsed = parseM3u8Segments(aTxt, defAudio.uri);
+            defAudio.bytes = await estimatePlaylistBytes(defAudio.parsed.segs, 128000, defAudio.parsed.totalDur);
+            defaultAudioInfo = defAudio;
+          } catch (e) {}
+        } else {
+          const siteLang = (ctx.langList && ctx.langList[0]) ? ctx.langList[0] : 'Original Audio';
+          audios.push({ label: siteLang, lang: '', uri: '', bytes: 0, muxed: true });
+        }
+
+        const variantDefs = [];
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
