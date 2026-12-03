@@ -10881,3 +10881,127 @@
     invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
+
+    invoke-virtual {v4, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 459
+    :cond_7
+    const-string v2, "Connection: close\r\n\r\n"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 460
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sget-object v2, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/io/OutputStream;->write([B)V
+
+    .line 461
+    if-nez p4, :cond_a
+
+    cmp-long v0, v14, v8
+
+    if-lez v0, :cond_a
+
+    .line 462
+    new-instance v2, Ljava/io/RandomAccessFile;
+
+    const-string v0, "r"
+
+    move-object/from16 v3, p1
+
+    invoke-direct {v2, v3, v0}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 463
+    :try_start_1
+    invoke-virtual {v2, v11, v12}, Ljava/io/RandomAccessFile;->seek(J)V
+
+    .line 464
+    const v0, 0x8000
+
+    new-array v3, v0, [B
+
+    .line 465
+    nop
+
+    .line 466
+    :goto_6
+    cmp-long v4, v14, v8
+
+    if-lez v4, :cond_9
+
+    .line 467
+    int-to-long v4, v0
+
+    invoke-static {v4, v5, v14, v15}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide v4
+
+    long-to-int v4, v4
+
+    invoke-virtual {v2, v3, v10, v4}, Ljava/io/RandomAccessFile;->read([BII)I
+
+    move-result v4
+
+    .line 468
+    if-gtz v4, :cond_8
+
+    goto :goto_7
+
+    .line 469
+    :cond_8
+    invoke-virtual {v1, v3, v10, v4}, Ljava/io/OutputStream;->write([BII)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    .line 470
+    int-to-long v4, v4
+
+    sub-long/2addr v14, v4
+
+    .line 471
+    goto :goto_6
+
+    .line 472
+    :cond_9
+    :goto_7
+    invoke-virtual {v2}, Ljava/io/RandomAccessFile;->close()V
+
+    goto :goto_9
+
+    .line 462
+    :catchall_1
+    move-exception v0
+
+    move-object v1, v0
+
+    :try_start_2
+    invoke-virtual {v2}, Ljava/io/RandomAccessFile;->close()V
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_2
+
+    goto :goto_8
+
+    :catchall_2
+    move-exception v0
+
+    move-object v2, v0
+
+    invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_8
+    throw v1
+
+    .line 474
+    :cond_a
