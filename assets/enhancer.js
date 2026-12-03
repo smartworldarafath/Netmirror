@@ -52,6 +52,16 @@
   function savePrefsToNative() {
     try {
       if (window.NetMirrorNative && typeof window.NetMirrorNative.saveUiPrefs === 'function') {
+        const out = {};
+        ['nm_theme_dark', 'nm_theme_follow_system', 'nm_theme_amoled', 'nm_blur_px', 'nm_trans_pct', 'nm_dock_blur_px', 'nm_dock_trans_pct'].forEach(function (k) {
+          const v = localStorage.getItem(k);
+          if (v !== null) out[k] = v;
+        });
+        window.NetMirrorNative.saveUiPrefs(JSON.stringify(out));
+      }
+    } catch (e) {}
+  }
+
   function getThemeState() {
     var dark = localStorage.getItem('nm_theme_dark');
     if (dark === null) { dark = '1'; localStorage.setItem('nm_theme_dark', '1'); }
