@@ -3844,6 +3844,16 @@
       border: none;
       border-radius: 999px;
       background: #ffffff;
+      color: #000000;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
