@@ -5207,6 +5207,11 @@
             selQIdx = 0;
             selAIdx = 0;
             selSIdx = 0;
+            renderForm();
+          } catch (err) {
+            bodyEl.innerHTML = epSectionHtml +
+              '<div class="nm-dl-state-box" style="color:#f87171;">' + escapeHtml(err.message || 'Could not load download options.') +
+              '<br><button type="button" class="nm-dl-hdr-btn" id="nm-dl-retry-btn" style="margin-top:12px;">Retry</button></div>';
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
