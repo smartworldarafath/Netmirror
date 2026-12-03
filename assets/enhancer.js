@@ -5297,6 +5297,16 @@
 
           bodyEl.querySelectorAll('[data-q]').forEach(function (btn) {
             btn.addEventListener('click', function () { selQIdx = Number(btn.getAttribute('data-q')); renderForm(); });
+          });
+          bodyEl.querySelectorAll('[data-a]').forEach(function (btn) {
+            btn.addEventListener('click', function () { selAIdx = Number(btn.getAttribute('data-a')); renderForm(); });
+          });
+          bodyEl.querySelectorAll('[data-s]').forEach(function (btn) {
+            btn.addEventListener('click', function () { selSIdx = Number(btn.getAttribute('data-s')); renderForm(); });
+          });
+
+          const startBtn = bodyEl.querySelector('#nm-dl-start-btn');
+          if (startBtn) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
