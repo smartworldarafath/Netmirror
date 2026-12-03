@@ -10387,3 +10387,126 @@
 
     const-string v0, "\r\nAccess-Control-Allow-Origin: *\r\nConnection: close\r\n\r\n"
 
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 480
+    sget-object v0, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Ljava/io/OutputStream;->write([B)V
+
+    .line 481
+    invoke-virtual {p0, p2}, Ljava/io/OutputStream;->write([B)V
+
+    .line 482
+    invoke-virtual {p0}, Ljava/io/OutputStream;->flush()V
+
+    .line 483
+    return-void
+.end method
+
+.method private static serveAsset(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;Z)V
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 398
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    if-nez v0, :cond_0
+
+    .line 399
+    const-string p1, "404 Not Found"
+
+    const-string p2, "No context"
+
+    invoke-static {p0, p1, p2}, Lcom/reactnativecommunity/webview/NMDownloadManager;->sendSimple(Ljava/io/OutputStream;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 400
+    return-void
+
+    .line 402
+    :cond_0
+    new-instance v0, Ljava/io/ByteArrayOutputStream;
+
+    invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
+
+    .line 403
+    sget-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    invoke-virtual {v1}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+
+    move-result-object p1
+
+    .line 404
+    const/16 v1, 0x4000
+
+    :try_start_0
+    new-array v1, v1, [B
+
+    .line 406
+    :goto_0
+    invoke-virtual {p1, v1}, Ljava/io/InputStream;->read([B)I
+
+    move-result v2
+
+    const/4 v3, -0x1
+
+    if-eq v2, v3, :cond_1
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, v1, v3, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 407
+    :cond_1
+    if-eqz p1, :cond_2
+
+    invoke-virtual {p1}, Ljava/io/InputStream;->close()V
+
+    .line 408
+    :cond_2
+    invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+
+    move-result-object p1
+
+    .line 409
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "HTTP/1.1 200 OK\r\nContent-Type: "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    const-string v0, "\r\nContent-Length: "
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
