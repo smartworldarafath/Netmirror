@@ -4368,6 +4368,16 @@
     .nm-odm-ep-card {
       display: flex;
       gap: 12px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--nm-card);
+      border: 1px solid var(--nm-border);
+      margin-bottom: 10px;
+      cursor: pointer;
+      align-items: center;
+      transition: transform 120ms ease;
+    }
+    .nm-odm-ep-card:active { transform: scale(0.98); }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
