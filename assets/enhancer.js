@@ -5332,6 +5332,16 @@
                   try {
                     const sr = await fetch(sObj.file, { mode: 'cors', credentials: 'omit' });
                     vttText = convertSrtToVtt(await sr.text());
+                    subLbl = sObj.label;
+                  } catch (e) {}
+                }
+
+                const epIdStr = selectedEp ? String(selectedEp.id) : '';
+                const jobId = postId + (epIdStr ? '_' + epIdStr : '') + '_' + String(qObj.label).replace(/[^A-Za-z0-9]/g, '');
+                const spec = {
+                  id: jobId,
+                  postId: postId,
+                  epId: epIdStr,
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
