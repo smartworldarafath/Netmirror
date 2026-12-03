@@ -5198,6 +5198,16 @@
         let selAIdx = 0;
         let selSIdx = 0;
 
+        async function refreshStreamsAndRender() {
+          const epSectionHtml = isSeries ? buildEpHtml() : '';
+          bodyEl.innerHTML = epSectionHtml + '<div class="nm-dl-state-box"><div class="nm-dl-spin"></div>Calculating stream sizes...</div>';
+          bindEpSelects();
+          try {
+            streamState = await loadEpisodeOptionsAndStreams(ctx, selectedEp ? String(selectedEp.id) : postId);
+            selQIdx = 0;
+            selAIdx = 0;
+            selSIdx = 0;
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
