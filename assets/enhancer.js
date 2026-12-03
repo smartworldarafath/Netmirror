@@ -5822,6 +5822,16 @@
           const speeds = [0.5, 0.75, 1, 1.25, 1.5, 2];
           menuList.innerHTML = speeds.map(function (sp) {
             const on = Math.abs(vid.playbackRate - sp) < 0.05;
+            return '<button type="button" class="nm-op-menu-opt' + (on ? ' active' : '') + '" data-sp="' + sp + '">' +
+              '<span>' + (on ? '▶ ' : '') + (sp === 1 ? 'Normal (1x)' : sp + 'x') + '</span></button>';
+          }).join('');
+          menuList.querySelectorAll('[data-sp]').forEach(function (b) {
+            b.onclick = function () { vid.playbackRate = Number(b.getAttribute('data-sp')); renderOpMenu(); };
+          });
+        } else if (curMenuTab === 'subs') {
+          menuHdr.textContent = 'Subtitle Settings';
+          const hasSub = parsedSubCues.length > 0;
+          menuList.innerHTML =
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
