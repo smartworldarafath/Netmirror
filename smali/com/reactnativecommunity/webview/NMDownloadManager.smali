@@ -1482,3 +1482,126 @@
     .line 1165
     :cond_e
     const/4 v2, 0x0
+
+    :try_start_10
+    new-instance v0, Ljava/io/File;
+
+    const-string v3, "media.mp4.assembling"
+    :try_end_10
+    .catchall {:try_start_10 .. :try_end_10} :catchall_f
+
+    move-object/from16 v4, p1
+
+    :try_start_11
+    invoke-direct {v0, v4, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 1166
+    new-instance v3, Ljava/io/BufferedOutputStream;
+
+    new-instance v5, Ljava/io/FileOutputStream;
+
+    invoke-direct {v5, v0, v2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;Z)V
+
+    const/high16 v6, 0x10000
+
+    invoke-direct {v3, v5, v6}, Ljava/io/BufferedOutputStream;-><init>(Ljava/io/OutputStream;I)V
+    :try_end_11
+    .catchall {:try_start_11 .. :try_end_11} :catchall_e
+
+    .line 1167
+    :try_start_12
+    new-array v5, v6, [B
+    :try_end_12
+    .catchall {:try_start_12 .. :try_end_12} :catchall_b
+
+    .line 1168
+    move v13, v2
+
+    :goto_c
+    const/4 v7, 0x4
+
+    if-ge v13, v7, :cond_10
+
+    .line 1169
+    :try_start_13
+    new-instance v8, Ljava/io/BufferedInputStream;
+
+    new-instance v9, Ljava/io/FileInputStream;
+
+    aget-object v10, v25, v13
+
+    invoke-direct {v9, v10}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+
+    invoke-direct {v8, v9, v6}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;I)V
+    :try_end_13
+    .catchall {:try_start_13 .. :try_end_13} :catchall_9
+
+    .line 1171
+    :goto_d
+    :try_start_14
+    invoke-virtual {v8, v5}, Ljava/io/InputStream;->read([B)I
+
+    move-result v9
+
+    const/4 v10, -0x1
+
+    if-eq v9, v10, :cond_f
+
+    .line 1172
+    invoke-virtual {v3, v5, v2, v9}, Ljava/io/BufferedOutputStream;->write([BII)V
+    :try_end_14
+    .catchall {:try_start_14 .. :try_end_14} :catchall_7
+
+    goto :goto_d
+
+    .line 1174
+    :cond_f
+    :try_start_15
+    invoke-virtual {v8}, Ljava/io/InputStream;->close()V
+    :try_end_15
+    .catchall {:try_start_15 .. :try_end_15} :catchall_9
+
+    .line 1168
+    add-int/lit8 v13, v13, 0x1
+
+    goto :goto_c
+
+    .line 1169
+    :catchall_7
+    move-exception v0
+
+    move-object v5, v0
+
+    :try_start_16
+    invoke-virtual {v8}, Ljava/io/InputStream;->close()V
+    :try_end_16
+    .catchall {:try_start_16 .. :try_end_16} :catchall_8
+
+    goto :goto_e
+
+    :catchall_8
+    move-exception v0
+
+    move-object v6, v0
+
+    :try_start_17
+    invoke-virtual {v5, v6}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_e
+    throw v5
+    :try_end_17
+    .catchall {:try_start_17 .. :try_end_17} :catchall_9
+
+    .line 1166
+    :catchall_9
+    move-exception v0
+
+    move-object/from16 v13, p2
+
+    move-object v6, v0
+
+    const/4 v5, 0x1
+
+    goto :goto_10
+
+    .line 1176
