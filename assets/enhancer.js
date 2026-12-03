@@ -6532,6 +6532,16 @@
       isMovieDownloaded: isMovieDownloaded,
       isItemDownloaded: isItemDownloaded,
       deleteSelected: function () { deleteIds(Array.from(selectedIds)); },
+      deleteAll: deleteAllInTab,
+      toggleSelectAll: toggleSelectAll,
+      cancelSelection: cancelSelection,
+      startPolling: startPolling
+    };
+  })();
+
+  window.__NM_CLOSE_DL_MODAL__ = NMDownloads.closeDlModal;
+  window.__NM_OPEN_DOWNLOADS__ = function () {
+    createSettingsDOM();
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
