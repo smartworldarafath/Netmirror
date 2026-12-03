@@ -8172,6 +8172,16 @@
       e.stopPropagation();
       const dd = document.getElementById('nm-dl-dropdown');
       const willOpen = !dd.classList.contains('open');
+      closeDropdowns();
+      if (willOpen) dd.classList.add('open');
+    });
+    document.getElementById('nm-dl-open-settings').addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeDropdowns();
+      syncDlNetworkSettingsUI();
+      openSubpage('nm-sub-dl-settings');
+    });
+    document.getElementById('nm-dl-wifi-row').addEventListener('click', function (e) {
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
