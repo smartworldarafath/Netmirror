@@ -5867,6 +5867,16 @@
       }
       function toggleOverlay() {
         if (menuEl.classList.contains('open')) { menuEl.classList.remove('open'); return; }
+        if (overlay.classList.contains('idle')) bumpOverlay();
+        else overlay.classList.add('idle');
+      }
+      function flashSeekPop(side) {
+        const p = el.querySelector(side === 'l' ? '#nm-op-pop-l' : '#nm-op-pop-r');
+        if (!p) return;
+        p.classList.add('show');
+        clearTimeout(p._t);
+        p._t = setTimeout(function () { p.classList.remove('show'); }, 480);
+      }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
