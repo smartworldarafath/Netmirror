@@ -9993,13 +9993,10 @@
         if (bottomNav) {
           bottomNav.style.removeProperty('display');
         }
-        const dock = document.getElementById('nm-floating-dock');
-        if (dock) {
-          dock.style.removeProperty('display');
-          requestAnimationFrame(function () {
-            updateDockIndicator(window.__NM_SETTINGS_OPEN__ ? 3 : getRouteSectionIndex());
-          });
-        }
+        setDockHidden(false);
+        requestAnimationFrame(function () {
+          updateDockIndicator(window.__NM_SETTINGS_OPEN__ ? 3 : getRouteSectionIndex());
+        });
       }
     }, true);
 
