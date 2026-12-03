@@ -6432,6 +6432,16 @@
       const main = document.getElementById('nm-off-main');
       if (!main) return;
 
+      const filterFn = function (it) {
+        if (!offlineSearchQuery) return true;
+        return ((it.seriesTitle || it.title || '') + ' ' + (it.audioLabel || '') + ' ' + (it.desc || '')).toLowerCase().indexOf(offlineSearchQuery) !== -1;
+      };
+
+      const fSeries = grouped.series.filter(filterFn);
+      const fMovies = grouped.movies.filter(filterFn);
+      const visiblePool = offlineSection === 'series' ? fSeries : (offlineSection === 'movies' ? fMovies : fMovies.concat(fSeries));
+
+      if (!visiblePool.length) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
