@@ -6553,3 +6553,126 @@
     :try_start_2
     aget-object v3, v1, v2
 
+    sget-object v4, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 326
+    const/4 v4, 0x1
+
+    aget-object v1, v1, v4
+
+    .line 327
+    const/16 v5, 0x3f
+
+    invoke-virtual {v1, v5}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v5
+
+    .line 328
+    if-ltz v5, :cond_2
+
+    invoke-virtual {v1, v2, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 330
+    :cond_2
+    const/4 v5, 0x0
+
+    .line 332
+    :goto_1
+    invoke-virtual {v0}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
+
+    move-result-object v6
+
+    if-eqz v6, :cond_4
+
+    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v7
+
+    if-nez v7, :cond_4
+
+    .line 333
+    const/16 v7, 0x3a
+
+    invoke-virtual {v6, v7}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v7
+
+    .line 334
+    if-lez v7, :cond_3
+
+    .line 335
+    invoke-virtual {v6, v2, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v8
+
+    sget-object v9, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-virtual {v8, v9}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v8
+
+    .line 336
+    const-string v9, "range"
+
+    invoke-virtual {v9, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_3
+
+    .line 337
+    add-int/lit8 v7, v7, 0x1
+
+    invoke-virtual {v6, v7}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v5
+
+    .line 340
+    :cond_3
+    goto :goto_1
+
+    .line 342
+    :cond_4
+    invoke-virtual {p0}, Ljava/net/Socket;->getOutputStream()Ljava/io/OutputStream;
+
+    move-result-object v0
+
+    .line 343
+    const-string v6, "OPTIONS"
+
+    invoke-virtual {v6, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_5
+
+    .line 344
+    const-string v1, "HTTP/1.1 204 No Content\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, HEAD, OPTIONS\r\nAccess-Control-Allow-Headers: Range, Content-Type, Origin, Accept\r\nAccess-Control-Max-Age: 86400\r\nConnection: close\r\n\r\n"
+
+    .line 350
+    sget-object v2, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/io/OutputStream;->write([B)V
+
+    .line 351
+    invoke-virtual {v0}, Ljava/io/OutputStream;->flush()V
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_a
