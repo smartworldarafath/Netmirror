@@ -8202,6 +8202,11 @@
     syncDlNetworkSettingsUI();
 
     document.getElementById('nm-dl-hdr-select').addEventListener('click', function () { NMDownloads.toggleSelectAll(); });
+    document.getElementById('nm-dl-hdr-delall').addEventListener('click', function () { NMDownloads.deleteAll(); });
+    document.getElementById('nm-dl-sel-all').addEventListener('click', function () { NMDownloads.toggleSelectAll(); });
+    document.getElementById('nm-dl-del-sel').addEventListener('click', function () { NMDownloads.deleteSelected(); });
+    document.getElementById('nm-dl-sel-cancel').addEventListener('click', function () { NMDownloads.cancelSelection(); });
+    NMDownloads.refresh();
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
@@ -8452,6 +8457,7 @@
         }
       }
       syncAppearanceUI(true);
+      savePrefsToNative();
     }
 
     document.getElementById('nm-dark-row').addEventListener('click', function (e) {
