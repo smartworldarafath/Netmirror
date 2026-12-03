@@ -3254,6 +3254,11 @@
     .nm-dl-sheet {
       width: 100%;
       max-width: 480px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--nm-surface);
+      color: var(--nm-text);
+      border: 1px solid var(--nm-border);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
