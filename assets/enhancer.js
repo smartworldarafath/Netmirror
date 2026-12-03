@@ -6342,6 +6342,11 @@
         if (it.type === 'series') {
           const key = String(it.postId || it.seriesTitle || it.id);
           if (!seenSeries.has(key)) {
+            seenSeries.add(key);
+            const epCount = completedItems.filter(function (x) {
+              return x.type === 'series' && String(x.postId || x.seriesTitle || x.id) === key;
+            }).length;
+            series.push(Object.assign({}, it, { _epCount: epCount }));
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
