@@ -10102,10 +10102,8 @@
       }
       setDockHidden(false);
       requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          updateDockIndicator(window.__NM_SETTINGS_OPEN__ ? 3 : getRouteSectionIndex());
-        });
-      }
+        updateDockIndicator(window.__NM_SETTINGS_OPEN__ ? 3 : getRouteSectionIndex());
+      });
       return true;
     }
 
@@ -10172,6 +10170,7 @@
       rafPending = true;
       requestAnimationFrame(function () {
         rafPending = false;
+        cleanupTelegramBanner();
         createSettingsDOM();
         createFloatingDock();
         if (typeof window.__NM_SYNC_SPOTLIGHT__ === 'function') window.__NM_SYNC_SPOTLIGHT__();
