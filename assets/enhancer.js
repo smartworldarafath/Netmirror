@@ -4498,6 +4498,11 @@
       display: none;
       align-items: center;
       gap: 5px;
+      cursor: pointer;
+      z-index: 6;
+    }
+    #nm-offline-player .nm-op-jw-controls {
+      display: flex;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
