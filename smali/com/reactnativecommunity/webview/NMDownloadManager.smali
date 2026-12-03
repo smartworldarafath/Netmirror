@@ -10510,3 +10510,127 @@
     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p2
+
+    array-length v0, p1
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    const-string v0, "\r\nAccess-Control-Allow-Origin: *\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n"
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    .line 415
+    sget-object v0, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-virtual {p2, v0}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Ljava/io/OutputStream;->write([B)V
+
+    .line 416
+    if-nez p3, :cond_3
+
+    invoke-virtual {p0, p1}, Ljava/io/OutputStream;->write([B)V
+
+    .line 417
+    :cond_3
+    invoke-virtual {p0}, Ljava/io/OutputStream;->flush()V
+
+    .line 418
+    return-void
+
+    .line 403
+    :catchall_0
+    move-exception p0
+
+    if-eqz p1, :cond_4
+
+    :try_start_1
+    invoke-virtual {p1}, Ljava/io/InputStream;->close()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    goto :goto_1
+
+    :catchall_1
+    move-exception p1
+
+    invoke-virtual {p0, p1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :cond_4
+    :goto_1
+    throw p0
+.end method
+
+.method private static serveFile(Ljava/io/OutputStream;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Z)V
+    .locals 16
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 421
+    move-object/from16 v1, p0
+
+    move-object/from16 v0, p3
+
+    invoke-virtual/range {p1 .. p1}, Ljava/io/File;->length()J
+
+    move-result-wide v2
+
+    .line 422
+    nop
+
+    .line 423
+    const-wide/16 v4, 0x1
+
+    sub-long v6, v2, v4
+
+    .line 424
+    nop
+
+    .line 425
+    const-wide/16 v8, 0x0
+
+    const/4 v10, 0x0
+
+    if-eqz v0, :cond_4
+
+    const-string v11, "bytes="
+
+    invoke-virtual {v0, v11}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v11
+
+    if-eqz v11, :cond_4
+
+    cmp-long v11, v2, v8
+
+    if-lez v11, :cond_4
+
+    .line 426
+    const/4 v11, 0x6
+
+    invoke-virtual {v0, v11}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 427
+    const/16 v11, 0x2d
+
+    invoke-virtual {v0, v11}, Ljava/lang/String;->indexOf(I)I
+
