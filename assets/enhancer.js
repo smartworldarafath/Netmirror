@@ -4313,6 +4313,16 @@
       min-height: 48px;
       border: none;
       background: transparent;
+      color: var(--nm-subtext);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: color 220ms ease, transform 140ms ease;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
