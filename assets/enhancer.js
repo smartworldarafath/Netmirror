@@ -5313,6 +5313,16 @@
               const sObj = streamState.subtitles[selSIdx];
               if (!qObj) return;
 
+              startBtn.disabled = true;
+              startBtn.innerHTML = '<div class="nm-dl-spin" style="width:18px;height:18px;margin:0;border-width:2px;"></div><span>Preparing download...</span>';
+
+              try {
+                let audioParsed = null;
+                if (aObj && aObj.uri) {
+                  if (aObj.parsed) {
+                    audioParsed = aObj.parsed;
+                  } else {
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
