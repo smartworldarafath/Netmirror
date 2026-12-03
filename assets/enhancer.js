@@ -4807,6 +4807,11 @@
 
     function getBridge() {
       return window.NetMirrorNative || null;
+    }
+
+    function fetchListNative() {
+      const br = getBridge();
+      if (br && typeof br.getMediaDownloads === 'function') {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
