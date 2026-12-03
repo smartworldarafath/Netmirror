@@ -5810,3 +5810,127 @@
     sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->INDEX_LOCK:Ljava/lang/Object;
 
     monitor-enter v0
+
+    .line 1385
+    :try_start_0
+    sget-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sItems:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1, p0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lorg/json/JSONObject;
+
+    .line 1386
+    if-nez p0, :cond_0
+
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    return-void
+
+    .line 1388
+    :cond_0
+    :try_start_1
+    const-string v1, "status"
+
+    const-string v2, "completed"
+
+    invoke-virtual {p0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 1389
+    const-string v1, "waitingNetwork"
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    .line 1390
+    const-string v1, "downloadedBytes"
+
+    invoke-virtual {p0, v1, p1, p2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1391
+    const-string v1, "estTotalBytes"
+
+    invoke-virtual {p0, v1, p1, p2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1392
+    const-string p1, "completedSegs"
+
+    const-string p2, "totalSegs"
+
+    const/4 v1, 0x1
+
+    invoke-virtual {p0, p2, v1}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result p2
+
+    invoke-virtual {p0, p1, p2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+
+    .line 1393
+    const-string p1, "speedBps"
+
+    const-wide/16 v1, 0x0
+
+    invoke-virtual {p0, p1, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1394
+    const-string p1, "etaSec"
+
+    invoke-virtual {p0, p1, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1395
+    const-string p1, "errorMsg"
+
+    const-string p2, ""
+
+    invoke-virtual {p0, p1, p2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 1396
+    const-string p1, "updatedAt"
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v1
+
+    invoke-virtual {p0, p1, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1397
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->saveIndexLocked()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_0
+
+    .line 1398
+    :catchall_0
+    move-exception p0
+
+    :goto_0
+    nop
+
+    .line 1399
+    :try_start_2
+    monitor-exit v0
+
+    .line 1400
+    return-void
+
+    .line 1399
+    :catchall_1
+    move-exception p0
+
+    monitor-exit v0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    throw p0
+.end method
+
+.method public static getActiveTransport(Landroid/content/Context;)Ljava/lang/String;
+    .locals 3
+
+    .line 143
+    const-string v0, "offline"
