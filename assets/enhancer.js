@@ -6187,6 +6187,16 @@
             e.stopPropagation();
             if (expandedIds.has(it.id)) expandedIds.delete(it.id);
             else expandedIds.add(it.id);
+            card.classList.toggle('expanded', expandedIds.has(it.id));
+          });
+        }
+
+        // Hold (long press) for multi-select deletion
+        let holdTimer = null;
+        let longPressed = false;
+        card.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('button')) return;
+          longPressed = false;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
