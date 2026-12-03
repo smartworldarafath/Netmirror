@@ -3609,6 +3609,11 @@
       margin-top: 3px;
       font-variant-numeric: tabular-nums;
     }
+    .nm-dl-progress-track {
+      margin-top: 8px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--nm-surface-2);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
