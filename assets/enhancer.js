@@ -33,6 +33,15 @@
     }
   }
 
+  function hydratePrefsFromNative() {
+    try {
+      if (window.NetMirrorNative && typeof window.NetMirrorNative.getUiPrefs === 'function') {
+        const raw = window.NetMirrorNative.getUiPrefs();
+        if (raw && raw.trim().startsWith('{')) {
+          const p = JSON.parse(raw);
+          ['nm_theme_dark', 'nm_theme_follow_system', 'nm_theme_amoled', 'nm_blur_px', 'nm_trans_pct', 'nm_dock_blur_px', 'nm_dock_trans_pct'].forEach(function (k) {
+            if (p[k] !== undefined && p[k] !== null && localStorage.getItem(k) === null) {
+              localStorage.setItem(k, String(p[k]));
   function getThemeState() {
     var dark = localStorage.getItem('nm_theme_dark');
     if (dark === null) { dark = '1'; localStorage.setItem('nm_theme_dark', '1'); }
