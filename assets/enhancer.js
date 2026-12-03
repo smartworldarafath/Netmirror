@@ -9557,6 +9557,12 @@
   // 10. FLOATING DOCK NAVIGATION & PLAYER VIEWPORT SYNC
   // ==========================================
   function getRouteSectionIndex() {
+    if (document.body && document.body.hasAttribute('data-nm-offline')) {
+      const s = NMDownloads.getOfflineSection ? NMDownloads.getOfflineSection() : 'all';
+      if (s === 'series') return 1;
+      if (s === 'movies') return 2;
+      return 0;
+    }
     const p = (window.location.pathname || '').toLowerCase();
     if (p.indexOf('series') !== -1) return 1;
     if (p.indexOf('movie') !== -1) return 2;
