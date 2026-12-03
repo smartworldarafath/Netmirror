@@ -1976,3 +1976,127 @@
     iget-object v0, v13, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-nez v0, :cond_17
+
+    iget-object v0, v13, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/16 v19, 0x0
+
+    goto/16 :goto_1a
+
+    .line 1204
+    :cond_0
+    invoke-virtual/range {p1 .. p1}, Ljava/io/File;->exists()Z
+
+    move-result v0
+
+    const-wide/16 v6, 0x0
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual/range {p1 .. p1}, Ljava/io/File;->length()J
+
+    move-result-wide v3
+
+    goto :goto_1
+
+    :cond_1
+    move-wide v3, v6
+
+    .line 1205
+    :goto_1
+    cmp-long v0, v3, v16
+
+    const/16 v18, 0x1
+
+    if-ltz v0, :cond_2
+
+    return v18
+
+    .line 1206
+    :cond_2
+    nop
+
+    .line 1208
+    const-wide/16 v23, 0x0
+
+    move-object/from16 v19, p0
+
+    move-object/from16 v20, p12
+
+    move-object/from16 v21, p13
+
+    move-object/from16 v22, p14
+
+    :try_start_0
+    invoke-static/range {v19 .. v24}, Lcom/reactnativecommunity/webview/NMDownloadManager;->openConn(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)Ljava/net/HttpURLConnection;
+
+    move-result-object v9
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_15
+
+    .line 1209
+    :try_start_1
+    const-string v0, "Range"
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_14
+
+    :try_start_2
+    const-string v10, "bytes="
+
+    invoke-virtual {v5, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    add-long v10, p2, v3
+
+    invoke-virtual {v5, v10, v11}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    const-string v10, "-"
+
+    invoke-virtual {v5, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v9, v0, v5}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 1210
+    const/16 v0, 0x2710
+
+    invoke-virtual {v9, v0}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+
+    .line 1211
+    const/16 v0, 0x4e20
+
+    invoke-virtual {v9, v0}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+
+    .line 1212
+    iget-object v0, v13, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v9}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 1213
+    invoke-virtual {v9}, Ljava/net/HttpURLConnection;->getResponseCode()I
