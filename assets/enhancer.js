@@ -6503,6 +6503,16 @@
         '</div>' +
         sectionsHtml;
 
+      main.querySelector('#nm-off-hero-play').onclick = function () {
+        openOfflinePlayer(hero);
+      };
+      main.querySelector('#nm-off-hero-info').onclick = function () {
+        openOfflineDetails(hero);
+      };
+      main.querySelectorAll('.nm-off-poster').forEach(function (card) {
+        card.onclick = function () {
+          const id = card.getAttribute('data-off-id');
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
