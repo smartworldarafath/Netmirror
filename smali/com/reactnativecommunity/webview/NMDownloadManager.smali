@@ -3708,3 +3708,127 @@
     const/4 v11, 0x0
 
     .line 1298
+    :goto_14
+    nop
+
+    .line 1300
+    if-eqz v11, :cond_12
+
+    .line 1301
+    iget-object v0, v12, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v11}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1302
+    :try_start_18
+    invoke-virtual {v11}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_18
+    .catchall {:try_start_18 .. :try_end_18} :catchall_10
+
+    goto :goto_15
+
+    :catchall_10
+    move-exception v0
+
+    .line 1298
+    :cond_12
+    :goto_15
+    const/4 v1, 0x0
+
+    return v1
+.end method
+
+.method private static downloadSimpleFile(Ljava/lang/String;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;)V
+    .locals 6
+
+    .line 1308
+    nop
+
+    .line 1310
+    const-wide/16 v4, 0x0
+
+    move-object v0, p0
+
+    move-object v1, p2
+
+    move-object v2, p3
+
+    move-object v3, p4
+
+    :try_start_0
+    invoke-static/range {v0 .. v5}, Lcom/reactnativecommunity/webview/NMDownloadManager;->openConn(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)Ljava/net/HttpURLConnection;
+
+    move-result-object p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_6
+
+    .line 1311
+    if-eqz p5, :cond_0
+
+    :try_start_1
+    iget-object p2, p5, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {p2, p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 1312
+    :cond_0
+    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
+
+    move-result p2
+
+    .line 1313
+    const/16 p3, 0xc8
+
+    if-lt p2, p3, :cond_3
+
+    const/16 p3, 0x12c
+
+    if-ge p2, p3, :cond_3
+
+    .line 1314
+    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object p2
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_5
+
+    :try_start_2
+    new-instance p3, Ljava/io/FileOutputStream;
+
+    const/4 p4, 0x0
+
+    invoke-direct {p3, p1, p4}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;Z)V
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_2
+
+    .line 1315
+    const/16 p1, 0x4000
+
+    :try_start_3
+    new-array p1, p1, [B
+
+    .line 1317
+    :goto_0
+    invoke-virtual {p2, p1}, Ljava/io/InputStream;->read([B)I
+
+    move-result v0
+
+    const/4 v1, -0x1
+
+    if-eq v0, v1, :cond_1
+
+    invoke-virtual {p3, p1, p4, v0}, Ljava/io/FileOutputStream;->write([BII)V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+
+    goto :goto_0
+
+    .line 1318
+    :cond_1
+    :try_start_4
+    invoke-virtual {p3}, Ljava/io/FileOutputStream;->close()V
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_2
+
+    if-eqz p2, :cond_3
+
