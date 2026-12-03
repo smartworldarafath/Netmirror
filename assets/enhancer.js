@@ -3978,6 +3978,16 @@
        ========================================== */
     body[data-nm-offline="1"] {
       background: var(--nm-bg-site) !important;
+      color: var(--nm-text) !important;
+      overflow-x: hidden;
+    }
+    .nm-off-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 12px 16px 10px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
