@@ -644,6 +644,16 @@
     invoke-static {v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->init(Landroid/content/Context;)V
 
     :cond_0
+    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->resumeDownload(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public saveUiPrefs(Ljava/lang/String;)V
+    .locals 2
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
 .end method
 
 .method public setRefreshRate(I)Z
