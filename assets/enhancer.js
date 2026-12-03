@@ -5842,6 +5842,16 @@
               renderOpMenu();
             };
           });
+        } else {
+          menuHdr.textContent = 'Audio Track';
+          menuList.innerHTML = '<button type="button" class="nm-op-menu-opt active"><span>▶ ' + escapeHtml(item.audioLabel || 'Original Audio') + '</span></button>';
+        }
+      }
+
+      menuEl.querySelectorAll('.nm-op-menu-tab').forEach(function (t) {
+        t.onclick = function () { curMenuTab = t.getAttribute('data-omtab'); renderOpMenu(); };
+      });
+      el.querySelector('#nm-op-menu-close').onclick = function () { menuEl.classList.remove('open'); };
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
