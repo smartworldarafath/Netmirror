@@ -6467,6 +6467,16 @@
           '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(ttl) + '" loading="lazy">' +
           '<div class="nm-off-poster-ott">' + getOttIconSvg(it.ott) + '</div>' +
           epTag +
+          '<div class="nm-off-poster-title">' + escapeHtml(ttl) + '</div>' +
+        '</div>';
+      }
+
+      let sectionsHtml = '';
+      if (offlineSection === 'all') {
+        if (fSeries.length) {
+          sectionsHtml += '<div class="nm-off-sec-title"><span>Downloaded Series</span><span style="font-size:12.5px;color:var(--nm-subtext);">' + fSeries.length + '</span></div>' +
+            '<div class="nm-off-carousel">' + fSeries.map(cardHtml).join('') + '</div>';
+        }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
