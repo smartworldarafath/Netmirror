@@ -4113,6 +4113,16 @@
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
     }
     @media (min-width: 720px) and (orientation: landscape) {
+      .nm-off-spot {
+        margin: 8px 28px 24px;
+        height: 440px;
+      }
+    }
+    .nm-off-spot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
