@@ -4503,6 +4503,16 @@
     }
     #nm-offline-player .nm-op-jw-controls {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    #nm-offline-player .nm-op-jw-left,
+    #nm-offline-player .nm-op-jw-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
