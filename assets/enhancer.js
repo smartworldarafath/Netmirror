@@ -4644,6 +4644,9 @@
       font-weight: 700;
     }
   `;
+  try {
+    const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
+    if (_ottTs > 0 && (Date.now() - _ottTs) < 10000 && document.documentElement) {
   function mountStyleEl() {
     const target = document.head || document.documentElement;
     if (target && !target.contains(styleEl)) {
