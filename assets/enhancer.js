@@ -3409,6 +3409,11 @@
       justify-content: center;
       gap: 8px;
       box-shadow: 0 8px 22px rgba(229, 9, 20, 0.38);
+      transition: transform 140ms ease, opacity 140ms ease;
+    }
+    .nm-dl-start-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
