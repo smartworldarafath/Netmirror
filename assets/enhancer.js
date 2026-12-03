@@ -5402,6 +5402,16 @@
                 showToast('Download failed: ' + (err.message || 'Error'));
               }
             });
+          }
+        }
+
+        await refreshStreamsAndRender();
+      } catch (err) {
+        bodyEl.innerHTML = '<div class="nm-dl-state-box" style="color:#f87171;">Failed to fetch media info: ' + escapeHtml(err.message || 'Network error') +
+          '<br><button type="button" class="nm-dl-hdr-btn" onclick="window.__NM_CLOSE_DL_MODAL__()" style="margin-top:12px;">Close</button></div>';
+      }
+    }
+
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
