@@ -688,6 +688,11 @@
     invoke-static {v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->init(Landroid/content/Context;)V
 
     :cond_0
+    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->setDownloadNetworkPrefsJson(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
 .end method
 
 .method public setRefreshRate(I)Z
@@ -926,6 +931,15 @@
     .line 47
     return-void
 .end method
+
+.method public startMediaDownload(Ljava/lang/String;)Ljava/lang/String;
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+
+    if-eqz v0, :cond_0
 
 .method public toggleVideoOrientation()Z
     .locals 1
