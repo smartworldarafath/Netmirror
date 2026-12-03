@@ -5522,6 +5522,16 @@
       window.__NM_SYNC_OFFLINE_WATCH_BTN__ = function (state) {
         if (!watchBtn) return;
         if (state === 'playing') {
+          watchBtn.innerHTML = ICONS.pause + '<span>Pause</span>';
+        } else if (state === 'paused') {
+          watchBtn.innerHTML = ICONS.play + '<span>Resume</span>';
+        } else {
+          watchBtn.innerHTML = ICONS.play + '<span>Watch</span>';
+        }
+      };
+      window.__NM_SYNC_OFFLINE_WATCH_BTN__('closed');
+
+      watchBtn.onclick = function () {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
