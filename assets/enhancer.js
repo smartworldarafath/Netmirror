@@ -4098,6 +4098,11 @@
       box-sizing: border-box;
       transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .nm-off-main.fade {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+    .nm-off-spot {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
