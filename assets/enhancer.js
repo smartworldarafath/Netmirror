@@ -3389,6 +3389,16 @@
       cursor: pointer;
     }
     .nm-dl-ep-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 8px;
+    }
+    .nm-dl-start-btn {
+      margin-top: 18px;
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 999px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
