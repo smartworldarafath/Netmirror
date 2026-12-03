@@ -4812,6 +4812,16 @@
     function fetchListNative() {
       const br = getBridge();
       if (br && typeof br.getMediaDownloads === 'function') {
+        try {
+          const raw = br.getMediaDownloads();
+          const parsed = JSON.parse(raw || '[]');
+          const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
+          if (arr) {
+            cachedList = arr;
+            return cachedList;
+          }
+        } catch (e) {}
+      }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
