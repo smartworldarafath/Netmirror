@@ -4907,6 +4907,11 @@
           durs.push(nextDur);
           nextDur = 6.0;
         }
+      }
+      if (initUri) {
+        segs.unshift(initUri);
+        durs.unshift(0.1);
+      }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
