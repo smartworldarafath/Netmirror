@@ -9638,6 +9638,11 @@
           window.scrollTo({ top: 0, behavior: 'instant' });
           requestAnimationFrame(function () { mainEl.classList.remove('fade'); });
         }, 160);
+      } else {
+        NMDownloads.renderOfflineAppShell(targetSec);
+      }
+      return;
+    }
     const currentIdx = getRouteSectionIndex();
     if (sectionIdx === currentIdx && window.scrollY > 40) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -9695,9 +9700,10 @@
     const existing = document.getElementById('nm-floating-dock');
     if (existing) {
       const playerEl = document.getElementById('player');
-      const playerActive = playerEl && !playerEl.classList.contains('hide');
-      if (!playerActive && existing.style.display === 'none') {
-        existing.style.removeProperty('display');
+      const playerActive = (playerEl && !playerEl.classList.contains('hide')) ||
+        !!(document.body && document.body.classList.contains('nm-player-active'));
+      if (!playerActive && !window.__NM_OTT_SWITCHING__) {
+        setDockHidden(false);
       }
       return;
     }
