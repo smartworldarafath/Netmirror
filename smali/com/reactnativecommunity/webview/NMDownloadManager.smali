@@ -10634,3 +10634,127 @@
 
     invoke-virtual {v0, v11}, Ljava/lang/String;->indexOf(I)I
 
+    move-result v11
+
+    .line 428
+    if-ltz v11, :cond_4
+
+    .line 430
+    :try_start_0
+    invoke-virtual {v0, v10, v11}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v12}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v12
+
+    .line 431
+    const/4 v13, 0x1
+
+    add-int/2addr v11, v13
+
+    invoke-virtual {v0, v11}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 432
+    invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v11
+
+    if-nez v11, :cond_1
+
+    .line 433
+    invoke-static {v12}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
+
+    move-result-wide v11
+
+    invoke-static {v8, v9, v11, v12}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v11
+
+    .line 434
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v14
+
+    if-eqz v14, :cond_0
+
+    :goto_0
+    goto :goto_1
+
+    :cond_0
+    invoke-static {v0}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
+
+    move-result-wide v14
+
+    invoke-static {v6, v7, v14, v15}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide v6
+
+    goto :goto_0
+
+    .line 435
+    :cond_1
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v11
+
+    if-nez v11, :cond_2
+
+    .line 436
+    invoke-static {v0}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
+
+    move-result-wide v11
+
+    .line 437
+    sub-long v11, v2, v11
+
+    invoke-static {v8, v9, v11, v12}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v11
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 438
+    goto :goto_1
+
+    .line 435
+    :cond_2
+    move-wide v11, v8
+
+    .line 440
+    :goto_1
+    cmp-long v0, v11, v6
+
+    if-gtz v0, :cond_3
+
+    cmp-long v0, v11, v2
+
+    if-gez v0, :cond_3
+
+    goto :goto_2
+
+    .line 445
+    :cond_3
+    move v13, v10
+
+    :goto_2
+    goto :goto_3
+
+    .line 441
+    :catchall_0
+    move-exception v0
+
+    .line 442
+    nop
+
+    .line 443
+    nop
+
+    .line 444
