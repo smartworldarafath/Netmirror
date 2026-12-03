@@ -4348,6 +4348,16 @@
     .nm-odm-tab {
       position: relative;
       z-index: 1;
+      flex: 1;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--nm-subtext);
+      cursor: pointer;
+      transition: color 220ms ease;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
