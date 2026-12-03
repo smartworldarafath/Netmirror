@@ -5007,6 +5007,11 @@
             const gid = attrs['GROUP-ID'] || 'default';
             if (uri) {
               const item = { label: label, lang: attrs.LANGUAGE || '', uri: uri, isDefault: attrs.DEFAULT === 'YES' };
+              if (!audios.some(function (a) { return a.label === label && a.uri === uri; })) {
+                audios.push(item);
+              }
+              if (!audioGroupMap[gid]) audioGroupMap[gid] = item;
+            }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
