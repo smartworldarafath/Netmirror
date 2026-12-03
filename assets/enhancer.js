@@ -6247,6 +6247,16 @@
         else sub.textContent = 'Offline movies & series';
       }
       const subpage = document.getElementById('nm-sub-downloads');
+      if (subpage && subpage.classList.contains('active')) {
+        renderDownloadsList(0);
+      }
+      if (typeof window.__NM_SYNC_DOWNLOAD_BTN__ === 'function') {
+        window.__NM_SYNC_DOWNLOAD_BTN__();
+      }
+      if (document.body && document.body.hasAttribute('data-nm-offline')) {
+        // Re-render only if count changed to preserve scroll position
+        const doneCount = list.filter(function (i) { return i.status === 'completed'; }).length;
+        if (window.__NM_OFF_LAST_DONE__ !== doneCount) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
