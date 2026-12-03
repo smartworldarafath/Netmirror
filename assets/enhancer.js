@@ -5832,6 +5832,16 @@
           menuHdr.textContent = 'Subtitle Settings';
           const hasSub = parsedSubCues.length > 0;
           menuList.innerHTML =
+            '<button type="button" class="nm-op-menu-opt' + (!ccEnabled ? ' active' : '') + '" data-subon="0"><span>' + (!ccEnabled ? '▶ ' : '') + 'Off</span></button>' +
+            (hasSub ? '<button type="button" class="nm-op-menu-opt' + (ccEnabled ? ' active' : '') + '" data-subon="1"><span>' + (ccEnabled ? '▶ ' : '') + escapeHtml(item.subLabel || 'Subtitles') + '</span></button>' : '');
+          menuList.querySelectorAll('[data-subon]').forEach(function (b) {
+            b.onclick = function () {
+              ccEnabled = b.getAttribute('data-subon') === '1';
+              ccBtn.style.color = ccEnabled ? '#e50914' : '#ffffff';
+              if (!ccEnabled) subBox.style.display = 'none';
+              renderOpMenu();
+            };
+          });
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
