@@ -6542,6 +6542,11 @@
   window.__NM_CLOSE_DL_MODAL__ = NMDownloads.closeDlModal;
   window.__NM_OPEN_DOWNLOADS__ = function () {
     createSettingsDOM();
+    const sScreen = document.getElementById('nm-settings-screen');
+    if (sScreen) {
+      sScreen.classList.add('active');
+      window.__NM_SETTINGS_OPEN__ = true;
+    }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
