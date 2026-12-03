@@ -12118,3 +12118,127 @@
     add-int/lit8 v8, v8, 0x1
 
     goto :goto_0
+
+    .line 967
+    :cond_1
+    const-string v8, "#EXT-X-TARGETDURATION:"
+
+    invoke-virtual {v2, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-static {v6, v7}, Ljava/lang/Math;->ceil(D)D
+
+    move-result-wide v6
+
+    double-to-int v6, v6
+
+    invoke-virtual {v8, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    const-string v7, "\n#EXT-X-MEDIA-SEQUENCE:0\n"
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 968
+    invoke-virtual/range {p4 .. p4}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v6
+
+    if-nez v6, :cond_4
+
+    .line 969
+    const-string v6, "#EXT-X-KEY:METHOD="
+
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual/range {p5 .. p5}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v7
+
+    if-eqz v7, :cond_2
+
+    const-string v7, "AES-128"
+
+    goto :goto_1
+
+    :cond_2
+    move-object/from16 v7, p5
+
+    :goto_1
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    const-string v7, ",URI=\""
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    move-object/from16 v7, p4
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    const-string v7, "\""
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 970
+    invoke-virtual/range {p6 .. p6}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v6
+
+    if-nez v6, :cond_3
+
+    const-string v6, ",IV="
+
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    move-object/from16 v7, p6
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 971
+    :cond_3
+    const-string v6, "\n"
+
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 973
+    :cond_4
+    nop
+
+    :goto_2
+    if-ge v3, v0, :cond_6
+
+    .line 974
+    if-eqz v1, :cond_5
+
+    invoke-virtual {p3}, Lorg/json/JSONArray;->length()I
+
+    move-result v6
+
+    if-ge v3, v6, :cond_5
+
+    invoke-virtual {p3, v3, v4, v5}, Lorg/json/JSONArray;->optDouble(ID)D
+
+    move-result-wide v6
+
+    goto :goto_3
+
+    :cond_5
+    move-wide v6, v4
+
+    .line 975
+    :goto_3
+    const-string v8, "#EXTINF:"
+
+    invoke-virtual {v2, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
