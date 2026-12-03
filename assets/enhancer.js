@@ -4822,6 +4822,16 @@
           }
         } catch (e) {}
       }
+      return cachedList;
+    }
+
+    function getServerBase() {
+      const br = getBridge();
+      if (br && typeof br.getLocalServerUrl === 'function') {
+        try {
+          const u = br.getLocalServerUrl();
+          if (u) return u;
+        } catch (e) {}
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
