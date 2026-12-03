@@ -4078,6 +4078,16 @@
     }
     .nm-off-cat.active {
       background: #ffffff;
+      color: #111827;
+      border-color: #ffffff;
+    }
+    html.nm-theme-light .nm-off-cat.active {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
+    .nm-off-search-wrap {
+      display: none;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
