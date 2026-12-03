@@ -3461,3 +3461,126 @@
 
     move-object v11, v15
 
+    move-wide/from16 v1, v17
+
+    move-wide/from16 v13, v19
+
+    move-object/from16 v10, v21
+
+    move-object/from16 v6, v24
+
+    move-object/from16 v7, v25
+
+    const/4 v15, 0x0
+
+    goto/16 :goto_6
+
+    .line 1273
+    :catchall_3
+    move-exception v0
+
+    move-object/from16 v24, p0
+
+    goto :goto_c
+
+    .line 1278
+    :cond_c
+    move-object/from16 v24, v6
+
+    move-object/from16 v21, v10
+
+    move-object v15, v11
+
+    .line 1295
+    :goto_9
+    :try_start_c
+    invoke-virtual/range {v24 .. v24}, Ljava/io/BufferedOutputStream;->close()V
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_9
+
+    :try_start_d
+    invoke-virtual/range {v21 .. v21}, Ljava/io/InputStream;->close()V
+    :try_end_d
+    .catchall {:try_start_d .. :try_end_d} :catchall_c
+
+    .line 1300
+    if-eqz v15, :cond_d
+
+    .line 1301
+    iget-object v0, v12, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v15}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1302
+    :try_start_e
+    invoke-virtual {v15}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_e
+    .catchall {:try_start_e .. :try_end_e} :catchall_4
+
+    goto :goto_a
+
+    :catchall_4
+    move-exception v0
+
+    .line 1278
+    :cond_d
+    :goto_a
+    const/4 v1, 0x0
+
+    return v1
+
+    .line 1294
+    :cond_e
+    move-object/from16 v24, v6
+
+    move-object/from16 v21, v10
+
+    move-object v15, v11
+
+    :try_start_f
+    invoke-virtual/range {v24 .. v24}, Ljava/io/BufferedOutputStream;->flush()V
+    :try_end_f
+    .catchall {:try_start_f .. :try_end_f} :catchall_6
+
+    .line 1295
+    :try_start_10
+    invoke-virtual/range {v24 .. v24}, Ljava/io/BufferedOutputStream;->close()V
+    :try_end_10
+    .catchall {:try_start_10 .. :try_end_10} :catchall_9
+
+    :try_start_11
+    invoke-virtual/range {v21 .. v21}, Ljava/io/InputStream;->close()V
+    :try_end_11
+    .catchall {:try_start_11 .. :try_end_11} :catchall_c
+
+    .line 1296
+    nop
+
+    .line 1300
+    if-eqz v15, :cond_f
+
+    .line 1301
+    iget-object v0, v12, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v15}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1302
+    :try_start_12
+    invoke-virtual {v15}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_12
+    .catchall {:try_start_12 .. :try_end_12} :catchall_5
+
+    goto :goto_b
+
+    :catchall_5
+    move-exception v0
+
+    .line 1296
+    :cond_f
+    :goto_b
+    return v16
+
+    .line 1273
+    :catchall_6
+    move-exception v0
+
