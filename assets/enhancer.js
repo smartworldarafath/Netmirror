@@ -5132,6 +5132,16 @@
     function closeDlModal() {
       const m = document.getElementById('nm-dl-modal');
       if (m) m.classList.remove('active');
+    }
+
+    async function openDownloadModal(opts) {
+      const modal = ensureDlModalDOM();
+      if (!modal) return;
+      const postId = String(opts.postId || '');
+      if (!postId) return;
+
+      const bodyEl = modal.querySelector('#nm-dl-m-body');
+      const titleEl = modal.querySelector('#nm-dl-m-title');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
