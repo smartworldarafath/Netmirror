@@ -8836,6 +8836,11 @@
   }
   window.__NM_SYNC_DOWNLOAD_BTN__ = function () {
     const m = document.getElementById('exampleModalScrollable');
+    if (m && m.classList.contains('show')) {
+      syncModalDownloadState(m, m.getAttribute('data-post') || '', m.getAttribute('data-type') || '');
+    }
+  };
+
   function syncModalMyListState(animateTarget) {
     const modal = document.getElementById('exampleModalScrollable');
     if (!modal) return;
@@ -8871,6 +8876,8 @@
       const lbl = dataType === 't' ? 'SERIES' : 'FILM';
       badgeWrap.innerHTML = '<div class="nm-type-badge"><span class="nm-type-n">N</span><span class="nm-type-lbl">' + lbl + '</span></div>';
     }
+
+    syncModalDownloadState(modal, id, dataType || '');
   }
 
   function syncModalTabPill(instant) {
