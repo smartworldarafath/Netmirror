@@ -3824,6 +3824,16 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--nm-subtext);
+    }
+    .nm-odm-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--nm-pill-bg);
+      border: 1px solid var(--nm-border);
+      font-size: 12px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
