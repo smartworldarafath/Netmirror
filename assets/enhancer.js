@@ -5322,6 +5322,16 @@
                   if (aObj.parsed) {
                     audioParsed = aObj.parsed;
                   } else {
+                    const ar = await fetch(aObj.uri, { mode: 'cors', credentials: 'omit' });
+                    audioParsed = parseM3u8Segments(await ar.text(), aObj.uri);
+                  }
+                }
+                let vttText = '';
+                let subLbl = '';
+                if (sObj && sObj.file) {
+                  try {
+                    const sr = await fetch(sObj.file, { mode: 'cors', credentials: 'omit' });
+                    vttText = convertSrtToVtt(await sr.text());
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
