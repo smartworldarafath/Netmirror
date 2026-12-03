@@ -5067,6 +5067,16 @@
               const vr = await fetch(v.uri, { mode: 'cors', credentials: 'omit' });
               const vt = await vr.text();
               const parsed = parseM3u8Segments(vt, v.uri);
+              const vBytes = await estimatePlaylistBytes(parsed.segs, v.bandwidth, parsed.totalDur);
+              const aBytes = (defaultAudioInfo && defaultAudioInfo.bytes) ? defaultAudioInfo.bytes : 0;
+              return { label: v.label, uri: v.uri, parsed: parsed, estBytes: vBytes + aBytes, isMp4: false };
+            } catch (e) {
+              return { label: v.label, uri: v.uri, parsed: null, estBytes: 0, isMp4: false };
+            }
+          }));
+        }
+      } else {
+        // Direct MP4 sources
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
