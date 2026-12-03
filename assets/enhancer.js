@@ -4852,6 +4852,11 @@
       return list.some(function (it) {
         if (String(it.postId || '') !== String(postId)) return false;
         if (epId && String(it.epId || '') !== String(epId)) return false;
+        return it.status === 'completed';
+      });
+    }
+
+    function resolveUrl(rel, base) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
