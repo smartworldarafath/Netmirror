@@ -4952,6 +4952,11 @@
     function convertSrtToVtt(raw) {
       if (!raw) return '';
       let clean = raw.replace(/^\uFEFF/, '').trim();
+      if (/^WEBVTT/i.test(clean)) return clean;
+      clean = clean.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
+      return 'WEBVTT\n\n' + clean;
+    }
+
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
