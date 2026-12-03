@@ -5487,6 +5487,16 @@
       function syncOdmLib(popWho) {
         const saved = NMLibrary.isSaved(libItem.id);
         const liked = NMLibrary.isLiked(libItem.id);
+        saveBtn.classList.toggle('on', saved);
+        saveBtn.querySelector('span').textContent = saved ? 'Saved' : 'Save';
+        likeBtn.classList.toggle('on', liked);
+        likeBtn.querySelector('span').textContent = liked ? 'Liked' : 'Like';
+        if (popWho === 'save') triggerPopAnim(saveBtn);
+        if (popWho === 'like') triggerPopAnim(likeBtn);
+      }
+      syncOdmLib();
+      saveBtn.onclick = function () {
+        const res = NMLibrary.toggleSaved(libItem);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
