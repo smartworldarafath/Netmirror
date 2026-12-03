@@ -6557,6 +6557,16 @@
 
     async function switchOttSmooth(ott, triggerEl) {
       if (window.__NM_OTT_SWITCHING__) return;
+      window.__NM_OTT_SWITCHING__ = true;
+      try {
+        try { document.querySelectorAll('.ott-close, .modal-backdrop').forEach(function (b) { if (b.classList.contains('ott-close')) b.click(); }); } catch (e) {}
+        setDockHidden(true);
+
+        const surfaceNodes = Array.from(document.body ? document.body.children : []).filter(function (el) {
+          if (!el || el.nodeType !== 1) return false;
+          const id = el.id || '';
+          if (id === 'nm-floating-dock' || id.startsWith('nm-')) return false;
+          if (/^(script|style|link)$/i.test(el.tagName)) return false;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
