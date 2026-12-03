@@ -6522,6 +6522,16 @@
       openDownloadModal: openDownloadModal,
       closeDlModal: closeDlModal,
       openOfflineDetails: openOfflineDetails,
+      closeOfflineDetails: closeOfflineDetails,
+      openOfflinePlayer: openOfflinePlayer,
+      closeOfflinePlayer: closeOfflinePlayer,
+      renderOfflineAppShell: renderOfflineAppShell,
+      getOfflineSection: function () { return offlineSection; },
+      refresh: refreshDownloadsUI,
+      setTab: setTab,
+      isMovieDownloaded: isMovieDownloaded,
+      isItemDownloaded: isItemDownloaded,
+      deleteSelected: function () { deleteIds(Array.from(selectedIds)); },
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
