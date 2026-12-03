@@ -740,3 +740,126 @@
     const-wide/16 v7, 0x0
 
     const/4 v14, 0x1
+
+    const-wide/16 v9, -0x1
+
+    move-object/from16 v3, p0
+
+    move-object/from16 v4, p4
+
+    move-object/from16 v5, p5
+
+    move-object/from16 v6, p6
+
+    :try_start_0
+    invoke-static/range {v3 .. v8}, Lcom/reactnativecommunity/webview/NMDownloadManager;->openConn(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)Ljava/net/HttpURLConnection;
+
+    move-result-object v3
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_3
+
+    .line 1076
+    :try_start_1
+    const-string v0, "Range"
+
+    const-string v4, "bytes=0-0"
+
+    invoke-virtual {v3, v0, v4}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 1077
+    iget-object v0, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v3}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 1078
+    invoke-virtual {v3}, Ljava/net/HttpURLConnection;->getResponseCode()I
+
+    move-result v0
+
+    .line 1079
+    const-string v4, "Content-Range"
+
+    invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;->getHeaderField(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 1080
+    const/16 v5, 0xce
+
+    if-ne v0, v5, :cond_1
+
+    if-eqz v4, :cond_1
+
+    const-string v5, "/"
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v5
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_2
+
+    if-eqz v5, :cond_1
+
+    .line 1081
+    nop
+
+    .line 1083
+    const/16 v0, 0x2f
+
+    :try_start_2
+    invoke-virtual {v4, v0}, Ljava/lang/String;->lastIndexOf(I)I
+
+    move-result v0
+
+    add-int/2addr v0, v14
+
+    invoke-virtual {v4, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 1084
+    const-string v4, "*"
+
+    invoke-virtual {v4, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_0
+
+    invoke-static {v0}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
+
+    move-result-wide v4
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    move-wide v9, v4
+
+    goto :goto_0
+
+    .line 1085
+    :catchall_0
+    move-exception v0
+
+    :cond_0
+    :goto_0
+    move v4, v14
+
+    goto :goto_2
+
+    .line 1086
+    :cond_1
+    const/16 v4, 0xc8
+
+    if-lt v0, v4, :cond_3
+
+    const/16 v4, 0x12c
+
+    if-ge v0, v4, :cond_3
+
+    .line 1087
+    :try_start_3
+    invoke-virtual {v3}, Ljava/net/HttpURLConnection;->getContentLengthLong()J
