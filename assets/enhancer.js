@@ -5367,6 +5367,16 @@
                   videoDurations: qObj.parsed ? qObj.parsed.durs : [],
                   audioDurations: audioParsed ? audioParsed.durs : [],
                   videoKeyUrl: qObj.parsed ? (qObj.parsed.keyUrl || '') : '',
+                  videoKeyMethod: qObj.parsed ? (qObj.parsed.keyMethod || '') : '',
+                  videoKeyIv: qObj.parsed ? (qObj.parsed.keyIv || '') : '',
+                  audioKeyUrl: audioParsed ? (audioParsed.keyUrl || '') : '',
+                  audioKeyMethod: audioParsed ? (audioParsed.keyMethod || '') : '',
+                  audioKeyIv: audioParsed ? (audioParsed.keyIv || '') : '',
+                  audioLang: aObj ? (aObj.lang || 'und') : 'und',
+                  estBytes: qObj.estBytes || 0,
+                  vttText: vttText,
+                  uaHeader: navigator.userAgent,
+                  cookies: document.cookie || '',
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
