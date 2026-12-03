@@ -8816,6 +8816,16 @@
     if (!modal) return;
     let dlBtn = modal.querySelector('.model-btn-download');
     if (!dlBtn && id) {
+      const playBtn = modal.querySelector('.model-btn-play, .model-btn-play2, .btn-play2');
+      if (playBtn && playBtn.parentElement) {
+        dlBtn = document.createElement('button');
+        dlBtn.type = 'button';
+        dlBtn.className = 'btn model-btn-download nm-injected-dl-btn';
+        dlBtn.innerHTML = '<span>Download</span>';
+        playBtn.parentElement.insertBefore(dlBtn, playBtn.nextSibling);
+      }
+    }
+    if (dlBtn) {
   function syncModalMyListState(animateTarget) {
     const modal = document.getElementById('exampleModalScrollable');
     if (!modal) return;
