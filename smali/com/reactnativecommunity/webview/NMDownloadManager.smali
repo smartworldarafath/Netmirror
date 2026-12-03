@@ -9026,3 +9026,127 @@
     .line 816
     invoke-virtual {v3}, Ljava/io/File;->exists()Z
 
+    move-result v2
+
+    if-eqz v2, :cond_c
+
+    invoke-virtual {v3}, Ljava/io/File;->length()J
+
+    move-result-wide v4
+
+    cmp-long v2, v4, v8
+
+    if-nez v2, :cond_b
+
+    goto :goto_1
+
+    :cond_b
+    move-object/from16 v37, v6
+
+    move-object v12, v7
+
+    goto :goto_2
+
+    .line 817
+    :cond_c
+    :goto_1
+    move-object/from16 v2, v35
+
+    move-object/from16 v4, v18
+
+    move-object/from16 v5, v19
+
+    move-object/from16 v37, v6
+
+    move-object/from16 v6, v20
+
+    move-object v12, v7
+
+    move-object/from16 v7, p1
+
+    invoke-static/range {v2 .. v7}, Lcom/reactnativecommunity/webview/NMDownloadManager;->downloadSimpleFile(Ljava/lang/String;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;)V
+
+    goto :goto_2
+
+    .line 814
+    :cond_d
+    move-object/from16 v37, v6
+
+    move-object v12, v7
+
+    .line 820
+    :goto_2
+    invoke-virtual/range {v36 .. v36}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_5
+
+    const-string v7, "a_key.bin"
+
+    if-nez v2, :cond_10
+
+    .line 821
+    :try_start_7
+    new-instance v3, Ljava/io/File;
+
+    invoke-direct {v3, v14, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 822
+    invoke-virtual {v3}, Ljava/io/File;->exists()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_f
+
+    invoke-virtual {v3}, Ljava/io/File;->length()J
+
+    move-result-wide v4
+
+    cmp-long v2, v4, v8
+
+    if-nez v2, :cond_e
+
+    goto :goto_3
+
+    :cond_e
+    move-object/from16 v38, v7
+
+    goto :goto_4
+
+    .line 823
+    :cond_f
+    :goto_3
+    move-object/from16 v2, v36
+
+    move-object/from16 v4, v18
+
+    move-object/from16 v5, v19
+
+    move-object/from16 v6, v20
+
+    move-object/from16 v38, v7
+
+    move-object/from16 v7, p1
+
+    invoke-static/range {v2 .. v7}, Lcom/reactnativecommunity/webview/NMDownloadManager;->downloadSimpleFile(Ljava/lang/String;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;)V
+
+    goto :goto_4
+
+    .line 820
+    :cond_10
+    move-object/from16 v38, v7
+
+    .line 827
+    :goto_4
+    iget-object v2, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v2
+
+    if-nez v2, :cond_24
+
+    iget-object v2, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
