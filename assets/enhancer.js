@@ -6197,6 +6197,11 @@
         card.addEventListener('pointerdown', function (e) {
           if (e.target.closest('button')) return;
           longPressed = false;
+          holdTimer = setTimeout(function () {
+            longPressed = true;
+            selectionMode = true;
+            selectedIds.add(it.id);
+            try { if (navigator.vibrate) navigator.vibrate(18); } catch (err) {}
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
