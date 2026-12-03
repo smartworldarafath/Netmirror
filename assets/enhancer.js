@@ -5887,6 +5887,16 @@
           lastTapL = 0;
         } else { lastTapL = now; toggleOverlay(); }
       };
+      let lastTapR = 0;
+      el.querySelector('#nm-op-tap-r').onclick = function () {
+        const now = Date.now();
+        if (now - lastTapR < 320) {
+          vid.currentTime = Math.min(vid.duration || vid.currentTime + 10, vid.currentTime + 10);
+          flashSeekPop('r');
+          lastTapR = 0;
+        } else { lastTapR = now; toggleOverlay(); }
+      };
+      el.onclick = function (e) { if (e.target === vid || e.target === overlay) toggleOverlay(); };
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
