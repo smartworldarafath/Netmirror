@@ -3244,6 +3244,16 @@
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
+      transition: opacity 260ms ease, visibility 0s linear 0s;
+    }
+    @media (min-width: 640px) {
+      #nm-dl-modal {
+        align-items: center;
+      }
+    }
+    .nm-dl-sheet {
+      width: 100%;
+      max-width: 480px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
