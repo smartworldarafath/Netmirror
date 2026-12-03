@@ -4558,6 +4558,16 @@
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.72);
       color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 5;
+    }
+    .nm-op-seek-pop.left { left: 16%; }
+    .nm-op-seek-pop.right { right: 16%; }
+    .nm-op-seek-pop.show { opacity: 1; transform: translateY(-50%) scale(1.06); }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
