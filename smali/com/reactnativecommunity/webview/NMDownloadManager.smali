@@ -5192,3 +5192,127 @@
 
     :catchall_1c
     move-exception v0
+
+    move-object v2, v0
+
+    :try_start_26
+    invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_1b
+    throw v1
+    :try_end_26
+    .catchall {:try_start_26 .. :try_end_26} :catchall_1d
+
+    .line 1053
+    :catchall_1d
+    move-exception v0
+
+    :goto_1c
+    move-object v9, v13
+
+    move/from16 v10, v16
+
+    goto :goto_20
+
+    .line 999
+    :cond_18
+    move/from16 v23, v8
+
+    move/from16 v16, v10
+
+    move-object v5, v13
+
+    move-object v13, v9
+
+    .line 1000
+    :goto_1d
+    :try_start_27
+    invoke-virtual {v13}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_27
+    .catchall {:try_start_27 .. :try_end_27} :catchall_1e
+
+    goto :goto_1e
+
+    :catchall_1e
+    move-exception v0
+
+    .line 1058
+    :goto_1e
+    if-eqz v13, :cond_1b
+
+    .line 1059
+    iget-object v0, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v13}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1060
+    :try_start_28
+    invoke-virtual {v13}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_28
+    .catchall {:try_start_28 .. :try_end_28} :catchall_1f
+
+    goto :goto_22
+
+    :catchall_1f
+    move-exception v0
+
+    goto :goto_22
+
+    .line 1053
+    :catchall_20
+    move-exception v0
+
+    move/from16 v23, v8
+
+    move/from16 v16, v10
+
+    move-object v5, v13
+
+    const-wide/16 v17, 0x0
+
+    move-object v13, v9
+
+    goto :goto_1f
+
+    :catchall_21
+    move-exception v0
+
+    move/from16 v23, v8
+
+    move/from16 v16, v10
+
+    move-object v5, v13
+
+    const-wide/16 v17, 0x0
+
+    const/4 v9, 0x0
+
+    :goto_1f
+    move-wide/from16 v3, v17
+
+    .line 1054
+    :goto_20
+    cmp-long v0, v3, v17
+
+    if-lez v0, :cond_19
+
+    neg-long v0, v3
+
+    :try_start_29
+    invoke-virtual {v5, v0, v1}, Ljava/util/concurrent/atomic/AtomicLong;->addAndGet(J)J
+
+    .line 1055
+    :cond_19
+    iget-object v0, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1c
+
+    iget-object v0, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
