@@ -4697,3 +4697,127 @@
     :cond_f
     move-object v14, v6
 
+    move-object/from16 v22, v7
+
+    move/from16 v23, v8
+
+    move/from16 v16, v10
+
+    move-object v8, v13
+
+    const-wide/16 v10, 0x0
+
+    move-object v13, v9
+
+    :try_start_16
+    invoke-virtual/range {v22 .. v22}, Ljava/io/BufferedOutputStream;->flush()V
+    :try_end_16
+    .catchall {:try_start_16 .. :try_end_16} :catchall_16
+
+    .line 1034
+    :try_start_17
+    invoke-virtual/range {v22 .. v22}, Ljava/io/BufferedOutputStream;->close()V
+    :try_end_17
+    .catchall {:try_start_17 .. :try_end_17} :catchall_15
+
+    :try_start_18
+    invoke-virtual {v14}, Ljava/io/InputStream;->close()V
+    :try_end_18
+    .catchall {:try_start_18 .. :try_end_18} :catchall_14
+
+    .line 1035
+    nop
+
+    .line 1036
+    const/4 v14, 0x1
+
+    :try_start_19
+    iget-object v0, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-nez v0, :cond_15
+
+    iget-object v0, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_10
+
+    move-wide v1, v2
+
+    move-object v5, v8
+
+    move-wide/from16 v17, v10
+
+    goto/16 :goto_12
+
+    .line 1040
+    :cond_10
+    invoke-virtual/range {p2 .. p2}, Ljava/io/File;->exists()Z
+
+    move-result v0
+    :try_end_19
+    .catchall {:try_start_19 .. :try_end_19} :catchall_13
+
+    if-eqz v0, :cond_11
+
+    :try_start_1a
+    invoke-virtual/range {p2 .. p2}, Ljava/io/File;->delete()Z
+    :try_end_1a
+    .catchall {:try_start_1a .. :try_end_1a} :catchall_d
+
+    goto :goto_e
+
+    .line 1053
+    :catchall_d
+    move-exception v0
+
+    move-wide v3, v2
+
+    move-object v5, v8
+
+    move-wide/from16 v17, v10
+
+    goto/16 :goto_15
+
+    .line 1041
+    :cond_11
+    :goto_e
+    :try_start_1b
+    invoke-virtual/range {p1 .. p2}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
+
+    move-result v0
+    :try_end_1b
+    .catchall {:try_start_1b .. :try_end_1b} :catchall_13
+
+    if-eqz v0, :cond_14
+
+    .line 1042
+    :try_start_1c
+    invoke-virtual/range {p5 .. p5}, Ljava/util/concurrent/atomic/AtomicInteger;->incrementAndGet()I
+
+    move-result v4
+
+    .line 1043
+    invoke-virtual/range {p4 .. p4}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    .line 1044
+    monitor-enter p3
+    :try_end_1c
+    .catchall {:try_start_1c .. :try_end_1c} :catchall_11
+
+    .line 1045
+    :try_start_1d
+    const-string v0, "estTotalBytes"
+
+    invoke-virtual {v12, v0, v10, v11}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+
+    move-result-wide v0
+
