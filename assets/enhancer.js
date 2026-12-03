@@ -9262,6 +9262,15 @@
           dlBtn.getAttribute('data-post') ||
           dlBtn.getAttribute('data-id') ||
           '';
+        let epId = '';
+        if (dlBtn.classList.contains('downloadStart')) {
+          const epWrap = dlBtn.closest('[data-id],[data-ep]');
+          epId = dlBtn.getAttribute('data-ep') || dlBtn.getAttribute('data-id') ||
+            (epWrap && (epWrap.getAttribute('data-id') || epWrap.getAttribute('data-ep'))) || '';
+        }
+        if (postId || epId) {
+          NMDownloads.openDownloadModal({ postId: postId || epId, epId: epId });
+        } else {
     if (window.__NM_SITE_HOOKED__) return;
     window.__NM_SITE_HOOKED__ = true;
 
