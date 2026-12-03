@@ -245,3 +245,127 @@
 
     return-object v0
 .end method
+
+.method static synthetic access$400(Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;)V
+    .locals 0
+
+    .line 54
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->abortConn(Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;)V
+
+    return-void
+.end method
+
+.method static synthetic access$500()Ljava/util/concurrent/ConcurrentHashMap;
+    .locals 1
+
+    .line 54
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    return-object v0
+.end method
+
+.method static synthetic access$600(Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;)V
+    .locals 0
+
+    .line 54
+    invoke-static {p0, p1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->runJob(Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;)V
+
+    return-void
+.end method
+
+.method static synthetic access$700(Ljava/lang/String;Ljava/io/File;Ljava/io/File;Lorg/json/JSONObject;Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicInteger;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;[JZ)Z
+    .locals 0
+
+    .line 54
+    invoke-static/range {p0 .. p14}, Lcom/reactnativecommunity/webview/NMDownloadManager;->downloadSingleSegmentParallel(Ljava/lang/String;Ljava/io/File;Ljava/io/File;Lorg/json/JSONObject;Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicInteger;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;[JZ)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$800(Ljava/lang/String;Ljava/io/File;JJJLorg/json/JSONObject;Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;[J)Z
+    .locals 1
+
+    .line 54
+    invoke-static/range {p0 .. p16}, Lcom/reactnativecommunity/webview/NMDownloadManager;->downloadRangeSlice(Ljava/lang/String;Ljava/io/File;JJJLorg/json/JSONObject;Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;[J)Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method static synthetic access$900()Landroid/webkit/WebView;
+    .locals 1
+
+    .line 54
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sOfflineWv:Landroid/webkit/WebView;
+
+    return-object v0
+.end method
+
+.method static synthetic access$902(Landroid/webkit/WebView;)Landroid/webkit/WebView;
+    .locals 0
+
+    .line 54
+    sput-object p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sOfflineWv:Landroid/webkit/WebView;
+
+    return-object p0
+.end method
+
+.method public static checkLaunchOffline(Landroid/app/Activity;)V
+    .locals 4
+
+    .line 1528
+    if-nez p0, :cond_0
+
+    return-void
+
+    .line 1529
+    :cond_0
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->init(Landroid/content/Context;)V
+
+    .line 1530
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->isNetworkOnline(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    .line 1531
+    new-instance v0, Landroid/os/Handler;
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    new-instance v1, Lcom/reactnativecommunity/webview/NMDownloadManager$9;
+
+    invoke-direct {v1, p0}, Lcom/reactnativecommunity/webview/NMDownloadManager$9;-><init>(Landroid/app/Activity;)V
+
+    const-wide/16 v2, 0x15e
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    .line 1540
+    :cond_1
+    return-void
+.end method
+
+.method private static checkNetworkBlockReason(Landroid/content/Context;)Ljava/lang/String;
+    .locals 1
+
+    .line 175
+    sget-boolean v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sAllowWifi:Z
+
+    if-nez v0, :cond_0
+
+    sget-boolean v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sAllowCellular:Z
+
+    if-nez v0, :cond_0
+
+    .line 176
+    const-string p0, "Enable Wi-Fi or Mobile Data in Download Settings"
+
