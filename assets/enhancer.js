@@ -4333,6 +4333,16 @@
     }
     .nm-odm-tabs {
       position: relative;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 16px 0 12px;
+      padding: 4px;
+      background: var(--nm-card-glass);
+      border: 1px solid var(--nm-border);
+      border-radius: 999px;
+    }
+    .nm-odm-tabs .nm-capsule-pill {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
