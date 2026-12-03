@@ -1278,8 +1278,13 @@
       border-radius: 16px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
       padding: 6px;
-      display: none;
-      z-index: 50;
+      z-index: 60;
+      transform-origin: top right;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, -8px, 0) scale(0.88);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, visibility 0s linear 240ms;
     }
     .nm-sub-dropdown.open {
       display: block;
