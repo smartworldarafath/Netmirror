@@ -5803,6 +5803,16 @@
         nextBtn.style.display = 'none';
       }
 
+      let ccEnabled = !!item.hasSubtitle;
+      parsedSubCues = [];
+      if (item.hasSubtitle && window.NetMirrorNative && typeof window.NetMirrorNative.getDownloadedSubtitleVtt === 'function') {
+        parsedSubCues = parseVttCues(window.NetMirrorNative.getDownloadedSubtitleVtt(item.id));
+      }
+      ccBtn.style.display = parsedSubCues.length ? 'inline-flex' : 'none';
+      ccBtn.style.color = ccEnabled ? '#e50914' : '#ffffff';
+      subBox.style.display = 'none';
+
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
