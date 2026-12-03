@@ -5997,6 +5997,11 @@
     let lastRenderSig = '';
 
     function computeRenderSig(items) {
+      return activeTab + '|' + items.map(function (it) { return it.id + ':' + it.status; }).join(';');
+    }
+
+    function computeItemStats(it) {
+      const isActive = it.status === 'downloading' || it.status === 'paused' || it.status === 'error';
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
