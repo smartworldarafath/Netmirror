@@ -3514,6 +3514,16 @@
       touch-action: pan-y;
     }
     @keyframes nm-dl-card-in {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.975); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes nm-dl-chk-pop {
+      0% { transform: scale(0.72); }
+      55% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+    .nm-dl-card {
+      position: relative;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
