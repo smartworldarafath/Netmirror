@@ -5107,6 +5107,11 @@
       let modal = document.getElementById('nm-dl-modal');
       if (modal || !document.body) return modal;
       modal = document.createElement('div');
+      modal.id = 'nm-dl-modal';
+      modal.innerHTML = `
+        <div class="nm-dl-sheet" role="dialog" aria-modal="true" aria-label="Download Options">
+          <div class="nm-dl-head">
+            <img class="nm-dl-poster" id="nm-dl-m-poster" src="" alt="">
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
