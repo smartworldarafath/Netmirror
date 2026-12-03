@@ -6057,6 +6057,16 @@
       const kvs = card.querySelectorAll('.nm-dl-drawer .nm-dl-kv-v');
       if (kvs && kvs.length >= 3) {
         kvs[0].textContent = formatBytesHuman(st.downBytes);
+        kvs[1].textContent = st.totalBytes > 0 ? formatBytesHuman(st.remBytes) : 'Estimating...';
+        kvs[2].textContent = st.isWaitNet ? (it.errorMsg || 'Waiting for network') : (st.isPaused ? 'Paused' : (st.isErr ? 'Error' : (formatBytesHuman(it.speedBps || 0) + '/s • ' + formatEtaHuman(it.etaSec))));
+      }
+    }
+
+    function renderDownloadsList(animateDir) {
+      const listEl = document.getElementById('nm-downloads-list');
+      const selBar = document.getElementById('nm-dl-select-bar');
+      const selCount = document.getElementById('nm-dl-select-count');
+      const hdrSelectBtn = document.getElementById('nm-dl-hdr-select');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
