@@ -3624,6 +3624,16 @@
     }
     .nm-dl-card-stats {
       margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--nm-subtext);
+      font-variant-numeric: tabular-nums;
+      gap: 6px;
+    }
+    .nm-dl-speed-badge {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
