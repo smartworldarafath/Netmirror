@@ -5112,6 +5112,16 @@
         <div class="nm-dl-sheet" role="dialog" aria-modal="true" aria-label="Download Options">
           <div class="nm-dl-head">
             <img class="nm-dl-poster" id="nm-dl-m-poster" src="" alt="">
+            <div class="nm-dl-head-info">
+              <div class="nm-dl-title" id="nm-dl-m-title">Download</div>
+              <div class="nm-dl-meta-line" id="nm-dl-m-sub">Preparing details...</div>
+            </div>
+            <button type="button" class="nm-dl-close" id="nm-dl-m-close" aria-label="Close download options">${ICONS.close}</button>
+          </div>
+          <div id="nm-dl-m-body"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
