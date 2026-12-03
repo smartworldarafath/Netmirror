@@ -9248,6 +9248,15 @@
   }
 
   function setupSiteIntegrations() {
+    if (!window.__NM_DL_CLICK_HOOKED__) {
+      window.__NM_DL_CLICK_HOOKED__ = true;
+      document.addEventListener('click', function (e) {
+        const dlBtn = e.target.closest('.model-btn-download, .downloadStart');
+        if (!dlBtn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+
     if (window.__NM_SITE_HOOKED__) return;
     window.__NM_SITE_HOOKED__ = true;
 
