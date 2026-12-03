@@ -4603,6 +4603,16 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+    }
+    .nm-op-menu-tab.active {
+      border-color: #ff2430;
+      background: rgba(229, 9, 20, 0.18);
+      color: #ffffff;
+    }
+    .nm-op-menu-hdr {
+      padding: 8px 14px 6px;
+      font-size: 13px;
+      font-weight: 600;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
