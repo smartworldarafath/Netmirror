@@ -4458,6 +4458,16 @@
       min-width: 44px;
       min-height: 44px;
       width: 44px;
+      height: 44px;
+      background: rgba(12, 12, 16, 0.56);
+    }
+    #nm-offline-player .nm-op-jw-center {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+      margin: auto 0;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
