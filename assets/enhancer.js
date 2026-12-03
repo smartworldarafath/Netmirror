@@ -6233,6 +6233,16 @@
         listEl.appendChild(card);
       });
 
+      if (animateDir) animateTabStage('nm-downloads-list', animateDir);
+    }
+
+    function refreshDownloadsUI() {
+      const sub = document.getElementById('nm-dl-settings-sub');
+      const list = fetchListNative();
+      if (sub) {
+        const doneCount = list.filter(function (i) { return i.status === 'completed'; }).length;
+        const activeCount = list.filter(function (i) { return i.status === 'downloading'; }).length;
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
