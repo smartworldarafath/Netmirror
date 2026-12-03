@@ -6067,6 +6067,16 @@
       const selBar = document.getElementById('nm-dl-select-bar');
       const selCount = document.getElementById('nm-dl-select-count');
       const hdrSelectBtn = document.getElementById('nm-dl-hdr-select');
+      const hdrDelAllBtn = document.getElementById('nm-dl-hdr-delall');
+      if (!listEl) return;
+
+      const items = fetchListNative().filter(function (it) {
+        return (it.type === 'series' ? 'series' : 'movie') === activeTab;
+      });
+
+      if (hdrSelectBtn) hdrSelectBtn.style.display = items.length ? 'inline-flex' : 'none';
+      if (hdrDelAllBtn) hdrDelAllBtn.style.display = items.length ? 'inline-flex' : 'none';
+      if (selBar) selBar.classList.toggle('active', selectionMode);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
