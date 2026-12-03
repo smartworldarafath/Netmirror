@@ -5797,6 +5797,11 @@
         }
       }
       if (nextEpItem) {
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.onclick = function () { openOfflinePlayer(nextEpItem); };
+      } else {
+        nextBtn.style.display = 'none';
+      }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
