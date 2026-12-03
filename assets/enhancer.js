@@ -5697,6 +5697,11 @@
     function syncOfflinePlayerBounds() {
       const el = document.getElementById('nm-offline-player');
       if (!el || !el.classList.contains('active')) {
+        if (document.body) document.body.classList.remove('nm-op-portrait', 'nm-op-landscape', 'nm-op-inline');
+        return;
+      }
+      const isLand = window.innerWidth > window.innerHeight;
+      const odm = document.getElementById('nm-offline-detail-modal');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
