@@ -4613,6 +4613,16 @@
       padding: 8px 14px 6px;
       font-size: 13px;
       font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .nm-op-menu-list {
+      padding: 6px 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .nm-op-menu-opt {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
