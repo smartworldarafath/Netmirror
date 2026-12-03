@@ -4198,6 +4198,11 @@
       justify-content: center;
       gap: 7px;
       cursor: pointer;
+    }
+    html.nm-theme-light .nm-off-info-pill {
+      background: rgba(255, 255, 255, 0.88);
+      color: #111827;
+      border-color: rgba(15, 23, 42, 0.14);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
