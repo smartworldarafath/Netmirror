@@ -3955,3 +3955,127 @@
     move-object/from16 v13, p4
 
     move/from16 v14, p6
+
+    move-object/from16 v15, p10
+
+    move-object/from16 v11, p11
+
+    const/4 v10, 0x0
+
+    move v8, v10
+
+    :goto_0
+    const/4 v0, 0x4
+
+    if-ge v8, v0, :cond_20
+
+    .line 989
+    iget-object v0, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1f
+
+    iget-object v0, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    move/from16 v16, v10
+
+    goto/16 :goto_26
+
+    .line 990
+    :cond_0
+    nop
+
+    .line 991
+    nop
+
+    .line 992
+    nop
+
+    .line 994
+    const-wide/16 v5, 0x0
+
+    const-wide/16 v3, 0x0
+
+    move-object/from16 v1, p0
+
+    move-object/from16 v2, p7
+
+    move-object/from16 v3, p8
+
+    move-object/from16 v4, p9
+
+    :try_start_0
+    invoke-static/range {v1 .. v6}, Lcom/reactnativecommunity/webview/NMDownloadManager;->openConn(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)Ljava/net/HttpURLConnection;
+
+    move-result-object v9
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_21
+
+    .line 995
+    if-eqz p14, :cond_1
+
+    const/16 v0, 0x1194
+
+    goto :goto_1
+
+    :cond_1
+    const/16 v0, 0x1d4c
+
+    :goto_1
+    :try_start_1
+    invoke-virtual {v9, v0}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+
+    .line 996
+    if-eqz p14, :cond_2
+
+    const/16 v0, 0x1964
+
+    goto :goto_2
+
+    :cond_2
+    const/16 v0, 0x2ee0
+
+    :goto_2
+    invoke-virtual {v9, v0}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+
+    .line 997
+    iget-object v0, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v9}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 998
+    invoke-virtual {v9}, Ljava/net/HttpURLConnection;->getResponseCode()I
+
+    move-result v0
+
+    .line 999
+    const/16 v1, 0xc8
+
+    if-lt v0, v1, :cond_18
+
+    const/16 v1, 0x12c
+
+    if-lt v0, v1, :cond_3
+
+    move/from16 v23, v8
+
+    move/from16 v16, v10
+
+    move-object v5, v13
+
+    move-object v13, v9
+
+    goto/16 :goto_1d
+
+    .line 1003
+    :cond_3
+    new-instance v6, Ljava/io/BufferedInputStream;
