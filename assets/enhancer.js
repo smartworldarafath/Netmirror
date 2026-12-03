@@ -3859,6 +3859,16 @@
       color: #ffffff;
     }
     .nm-odm-desc {
+      margin-top: 14px;
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: var(--nm-text);
+    }
+    .nm-odm-cast {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--nm-subtext);
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
