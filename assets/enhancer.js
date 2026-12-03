@@ -4013,6 +4013,16 @@
       padding: 5px 11px;
       border-radius: 999px;
       background: var(--nm-card-glass);
+      border: 1px solid var(--nm-border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--nm-text);
+    }
+    .nm-off-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
