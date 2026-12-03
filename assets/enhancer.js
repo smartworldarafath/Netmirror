@@ -5357,6 +5357,16 @@
                   poster: 'https://imgcdn.kim/poster/h/' + postId + '.jpg',
                   vPoster: 'https://imgcdn.kim/poster/v/' + postId + '.jpg',
                   ott: ott,
+                  qualityLabel: qObj.label,
+                  audioLabel: aObj ? aObj.label : 'Original Audio',
+                  subLabel: subLbl,
+                  isMp4: !!qObj.isMp4,
+                  mp4Url: qObj.isMp4 ? qObj.uri : '',
+                  videoSegUrls: qObj.parsed ? qObj.parsed.segs : [],
+                  audioSegUrls: audioParsed ? audioParsed.segs : [],
+                  videoDurations: qObj.parsed ? qObj.parsed.durs : [],
+                  audioDurations: audioParsed ? audioParsed.durs : [],
+                  videoKeyUrl: qObj.parsed ? (qObj.parsed.keyUrl || '') : '',
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
