@@ -4598,6 +4598,11 @@
       border-radius: 10px;
       border: 1.5px solid transparent;
       background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
