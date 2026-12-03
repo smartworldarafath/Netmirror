@@ -9892,3 +9892,127 @@
 
     move-result-object v27
 
+    move-object/from16 v21, v0
+
+    move/from16 v23, v25
+
+    move-object/from16 v24, v33
+
+    move-object/from16 v25, v37
+
+    invoke-static/range {v21 .. v27}, Lcom/reactnativecommunity/webview/NMDownloadManager;->writePlaylistM3u8(Ljava/io/File;Ljava/lang/String;ILorg/json/JSONArray;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 920
+    if-lez v28, :cond_21
+
+    .line 921
+    new-instance v0, Ljava/io/File;
+
+    const-string v5, "audio.m3u8"
+
+    invoke-direct {v0, v6, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    const-string v22, "a_"
+
+    invoke-virtual/range {v36 .. v36}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-nez v5, :cond_20
+
+    move-object/from16 v25, v38
+
+    goto :goto_f
+
+    :cond_20
+    move-object/from16 v25, v8
+
+    :goto_f
+    const-string v5, "audioKeyMethod"
+
+    invoke-virtual {v7, v5, v8}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v26
+
+    const-string v5, "audioKeyIv"
+
+    invoke-virtual {v7, v5, v8}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v27
+
+    move-object/from16 v21, v0
+
+    move/from16 v23, v28
+
+    move-object/from16 v24, v34
+
+    invoke-static/range {v21 .. v27}, Lcom/reactnativecommunity/webview/NMDownloadManager;->writePlaylistM3u8(Ljava/io/File;Ljava/lang/String;ILorg/json/JSONArray;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 923
+    :cond_21
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 924
+    const-string v5, "#EXTM3U\n#EXT-X-VERSION:3\n"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 925
+    if-lez v28, :cond_22
+
+    .line 926
+    const-string v5, "audioLang"
+
+    const-string v8, "und"
+
+    invoke-virtual {v7, v5, v8}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    .line 927
+    const-string v8, "audioLabel"
+
+    const-string v9, "Audio"
+
+    invoke-virtual {v7, v8, v9}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 928
+    const-string v8, "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"aac\",LANGUAGE=\""
+
+    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    const-string v8, "\",NAME=\""
+
+    invoke-virtual {v5, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    const-string v7, "\",AUTOSELECT=YES,DEFAULT=YES,URI=\"audio.m3u8\"\n"
+
+    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 929
+    const-string v5, "#EXT-X-STREAM-INF:BANDWIDTH=1200000,AUDIO=\"aac\"\n"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 930
+    goto :goto_10
+
+    .line 931
+    :cond_22
+    const-string v5, "#EXT-X-STREAM-INF:BANDWIDTH=1200000\n"
