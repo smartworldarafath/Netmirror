@@ -11871,3 +11871,126 @@
     move-exception p0
 
     .line 589
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "ERR:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static tryGoOnline(Landroid/app/Activity;)V
+    .locals 1
+
+    .line 1618
+    if-nez p0, :cond_0
+
+    return-void
+
+    .line 1619
+    :cond_0
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->isNetworkOnline(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    .line 1620
+    new-instance v0, Lcom/reactnativecommunity/webview/NMDownloadManager$11;
+
+    invoke-direct {v0, p0}, Lcom/reactnativecommunity/webview/NMDownloadManager$11;-><init>(Landroid/app/Activity;)V
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    .line 1626
+    return-void
+
+    .line 1628
+    :cond_1
+    new-instance v0, Lcom/reactnativecommunity/webview/NMDownloadManager$12;
+
+    invoke-direct {v0, p0}, Lcom/reactnativecommunity/webview/NMDownloadManager$12;-><init>(Landroid/app/Activity;)V
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    .line 1644
+    return-void
+.end method
+
+.method private static updateProgress(Lorg/json/JSONObject;JIIJJ[JZ)V
+    .locals 1
+
+    .line 1364
+    :try_start_0
+    const-string v0, "downloadedBytes"
+
+    invoke-virtual {p0, v0, p1, p2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1365
+    const-string v0, "completedSegs"
+
+    invoke-virtual {p0, v0, p3}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+
+    .line 1366
+    const-string p3, "totalSegs"
+
+    invoke-virtual {p0, p3, p4}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+
+    .line 1367
+    const-string p3, "speedBps"
+
+    invoke-virtual {p0, p3, p5, p6}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1368
+    const-string p3, "etaSec"
+
+    invoke-virtual {p0, p3, p7, p8}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1369
+    const-string p3, "estTotalBytes"
+
+    const-wide/16 p4, 0x0
+
+    invoke-virtual {p0, p3, p4, p5}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+
+    move-result-wide p3
+
+    cmp-long p3, p3, p1
+
+    if-gez p3, :cond_0
+
+    .line 1370
+    const-string p3, "estTotalBytes"
+
+    invoke-virtual {p0, p3, p1, p2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1372
+    :cond_0
+    const-string p1, "updatedAt"
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide p2
+
+    invoke-virtual {p0, p1, p2, p3}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1373
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
