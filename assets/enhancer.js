@@ -3489,6 +3489,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--nm-surface-2);
+      border: 1px solid var(--nm-border);
+    }
+    .nm-dl-select-bar.active {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-bottom: 12px;
+      transform: translate3d(0, 0, 0);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
