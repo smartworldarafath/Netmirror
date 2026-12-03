@@ -4413,6 +4413,16 @@
       opacity: 0 !important;
       transform: translate3d(0, -64px, 0) !important;
       transition: none !important;
+    }
+    html.nm-ott-boot-ready #nm-floating-dock {
+      opacity: 0 !important;
+      transform: translateX(-50%) translateY(155%) !important;
+      transition: none !important;
+    }
+    html.nm-ott-boot-enter body > :not(#nm-floating-dock):not([id^="nm-"]):not(script):not(style):not(link) {
+      opacity: 1 !important;
+      transform: translate3d(0, 0, 0) !important;
+      transition: transform 440ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease !important;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
