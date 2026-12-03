@@ -3259,6 +3259,16 @@
       background: var(--nm-surface);
       color: var(--nm-text);
       border: 1px solid var(--nm-border);
+      border-radius: 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      padding: 20px 18px 22px;
+      transform: translate3d(0, 32px, 0) scale(0.98);
+      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+      box-sizing: border-box;
+    }
+    #nm-dl-modal.active .nm-dl-sheet {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
