@@ -3659,6 +3659,16 @@
       border: 1px solid var(--nm-border);
       background: var(--nm-surface-2);
       color: var(--nm-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease;
+    }
+    .nm-dl-icon-btn:active {
+      transform: scale(0.88);
+    }
+    .nm-dl-icon-btn svg {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
