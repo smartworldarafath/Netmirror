@@ -6012,6 +6012,16 @@
       let pct = 0;
       if (isDone) pct = 100;
       else if (it.totalSegs > 0 && Number(it.completedSegs || 0) > 0 && Number(it.completedSegs || 0) < Number(it.totalSegs || 0)) {
+        const segPct = Math.round((Number(it.completedSegs || 0) * 100) / Number(it.totalSegs || 1));
+        const bytePct = totalBytes > 0 ? Math.round((downBytes * 100) / totalBytes) : segPct;
+        pct = Math.min(99, downBytes >= Number(it.estTotalBytes || 0) ? segPct : bytePct);
+      }
+      else if (totalBytes > 0) pct = Math.min(99, Math.round((downBytes * 100) / totalBytes));
+      else if (it.totalSegs > 0) pct = Math.min(99, Math.round((Number(it.completedSegs || 0) * 100) / Number(it.totalSegs || 1)));
+      const speedText = isDone
+        ? 'Offline Ready'
+        : (isWaitNet ? (it.errorMsg || 'Waiting for network') : (isPaused ? 'Paused' : (isErr ? (it.errorMsg || 'Failed') : (formatBytesHuman(it.speedBps || 0) + '/s'))));
+      const subLine = isDone
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
