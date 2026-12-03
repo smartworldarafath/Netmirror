@@ -5153,6 +5153,11 @@
       posterEl.src = 'https://imgcdn.kim/poster/v/' + postId + '.jpg';
       posterEl.onerror = function () { posterEl.src = 'https://imgcdn.kim/poster/h/' + postId + '.jpg'; };
 
+      bodyEl.innerHTML = '<div class="nm-dl-state-box"><div class="nm-dl-spin"></div>Reading qualities, audio tracks &amp; real sizes...</div>';
+      modal.classList.add('active');
+
+      try {
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
