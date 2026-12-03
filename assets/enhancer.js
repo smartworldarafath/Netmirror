@@ -4932,6 +4932,16 @@
       return 0;
     }
 
+    async function estimatePlaylistBytes(segs, fallbackBw, totalDur) {
+      if (!segs || !segs.length) return 0;
+      const sampleIdx = [0];
+      if (segs.length > 2) sampleIdx.push(Math.floor(segs.length / 2));
+      if (segs.length > 1) sampleIdx.push(segs.length - 1);
+      const lengths = await Promise.all(sampleIdx.map(function (idx) { return probeSegLength(segs[idx]); }));
+      const valid = lengths.filter(function (n) { return n > 0; });
+      if (valid.length > 0) {
+        const avg = valid.reduce(function (a, b) { return a + b; }, 0) / valid.length;
+        return Math.round(avg * segs.length);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
