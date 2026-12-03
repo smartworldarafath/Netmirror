@@ -10227,6 +10227,14 @@
     setupSiteIntegrations();
     setupSystemThemeWatcher();
     setupDockObserver();
+    if (document.documentElement && document.documentElement.classList.contains('nm-ott-boot-ready') && !window.__NM_OTT_BOOT_CONSUMED__) {
+      window.__NM_OTT_BOOT_CONSUMED__ = true;
+      setDockHidden(true);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if (!document.documentElement) return;
+          document.documentElement.classList.remove('nm-ott-boot-ready');
+          document.documentElement.classList.add('nm-ott-boot-enter');
   }
 
   installBackHandler();
