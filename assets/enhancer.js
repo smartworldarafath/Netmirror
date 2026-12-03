@@ -3554,6 +3554,11 @@
       align-items: center;
       gap: 12px;
     }
+    .nm-dl-chk {
+      width: 0;
+      height: 22px;
+      margin-right: -12px;
+      opacity: 0;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
