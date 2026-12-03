@@ -3804,6 +3804,16 @@
       border: 1px solid rgba(255,255,255,0.2);
       background: rgba(0,0,0,0.62);
       color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .nm-odm-body {
+      padding: 4px 18px 26px;
+    }
+    .nm-odm-title {
+      font-size: 22px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
