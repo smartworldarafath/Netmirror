@@ -4767,6 +4767,16 @@
     if (s <= 0) return 'Calculating...';
     if (s < 60) return s + 's left';
     const m = Math.floor(s / 60);
+    const rs = s % 60;
+    if (m < 60) return m + 'm ' + (rs < 10 ? '0' : '') + rs + 's left';
+    const h = Math.floor(m / 60);
+    return h + 'h ' + (m % 60) + 'm left';
+  }
+
+  function cleanupTelegramBanner() {
+    try {
+      document.querySelectorAll('.telemsg, .telegram-btn2222222, .telegram-msg').forEach(function (el) {
+        if (el && el.parentNode) el.parentNode.removeChild(el);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
