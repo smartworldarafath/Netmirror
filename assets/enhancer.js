@@ -5122,6 +5122,16 @@
         </div>
       `;
       document.body.appendChild(modal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeDlModal();
+      });
+      modal.querySelector('#nm-dl-m-close').addEventListener('click', closeDlModal);
+      return modal;
+    }
+
+    function closeDlModal() {
+      const m = document.getElementById('nm-dl-modal');
+      if (m) m.classList.remove('active');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
