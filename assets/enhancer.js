@@ -6512,6 +6512,16 @@
       main.querySelectorAll('.nm-off-poster').forEach(function (card) {
         card.onclick = function () {
           const id = card.getAttribute('data-off-id');
+          const found = completed.find(function (x) { return x.id === id; });
+          if (found) openOfflineDetails(found);
+        };
+      });
+    }
+
+    return {
+      openDownloadModal: openDownloadModal,
+      closeDlModal: closeDlModal,
+      openOfflineDetails: openOfflineDetails,
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
