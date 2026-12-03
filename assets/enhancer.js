@@ -8092,6 +8092,16 @@
         allowWifi = localStorage.getItem('nm_dl_wifi') !== '0';
         allowCellular = localStorage.getItem('nm_dl_cellular') !== '0';
       } catch (e) {}
+      return { allowWifi, allowCellular };
+    }
+
+    function syncDlNetworkSettingsUI() {
+      const prefs = readDlNetworkPrefs();
+      const wifiCb = document.getElementById('nm-dl-wifi-checkbox');
+      const dataCb = document.getElementById('nm-dl-data-checkbox');
+      const wifiSt = document.getElementById('nm-dl-wifi-status');
+      const dataSt = document.getElementById('nm-dl-data-status');
+      if (wifiCb) wifiCb.checked = prefs.allowWifi;
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
