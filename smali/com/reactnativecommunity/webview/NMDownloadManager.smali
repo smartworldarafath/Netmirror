@@ -3213,3 +3213,127 @@
     :cond_7
     :goto_5
     nop
+
+    .line 1273
+    :try_start_6
+    new-instance v10, Ljava/io/BufferedInputStream;
+
+    invoke-virtual {v11}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object v4
+
+    const/high16 v5, 0x10000
+
+    invoke-direct {v10, v4, v5}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;I)V
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_e
+
+    .line 1274
+    :try_start_7
+    new-instance v6, Ljava/io/BufferedOutputStream;
+
+    new-instance v4, Ljava/io/FileOutputStream;
+
+    move-object/from16 v7, p1
+
+    invoke-direct {v4, v7, v3}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;Z)V
+
+    invoke-direct {v6, v4, v5}, Ljava/io/BufferedOutputStream;-><init>(Ljava/io/OutputStream;I)V
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_a
+
+    .line 1275
+    :try_start_8
+    new-array v7, v5, [B
+
+    .line 1277
+    :goto_6
+    invoke-virtual {v10, v7}, Ljava/io/InputStream;->read([B)I
+
+    move-result v3
+
+    const/4 v4, -0x1
+
+    if-eq v3, v4, :cond_e
+
+    .line 1278
+    iget-object v4, v12, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v4}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v4
+
+    if-nez v4, :cond_c
+
+    iget-object v4, v12, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v4}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_8
+
+    move-object/from16 v24, v6
+
+    move-object/from16 v21, v10
+
+    move-object v15, v11
+
+    goto/16 :goto_9
+
+    .line 1279
+    :cond_8
+    invoke-virtual {v6, v7, v15, v3}, Ljava/io/BufferedOutputStream;->write([BII)V
+
+    .line 1280
+    int-to-long v3, v3
+
+    add-long v17, v1, v3
+
+    .line 1281
+    aget-wide v1, p7, v15
+
+    add-long/2addr v1, v3
+
+    aput-wide v1, p7, v15
+
+    .line 1282
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v1
+
+    .line 1283
+    aget-wide v3, p8, v15
+
+    sub-long v3, v1, v3
+
+    .line 1284
+    const-string v5, "speedBps"
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_7
+
+    move-object/from16 p0, v6
+
+    :try_start_9
+    invoke-virtual {v0, v5, v13, v14}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+
+    move-result-wide v5
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_3
+
+    .line 1285
+    const-wide/16 v19, 0x226
+
+    cmp-long v19, v3, v19
+
+    if-ltz v19, :cond_a
+
+    .line 1286
+    :try_start_a
+    aget-wide v19, p7, v15
+
+    const-wide/16 v21, 0x3e8
+
+    mul-long v19, v19, v21
+
+    const-wide/16 v13, 0x1
