@@ -6398,6 +6398,11 @@
         mainEl.className = 'nm-off-main';
         root.appendChild(mainEl);
 
+        hdr.querySelector('#nm-off-search-btn').onclick = function () {
+          const sw = hdr.querySelector('#nm-off-search-wrap');
+          sw.classList.toggle('open');
+          if (sw.classList.contains('open')) hdr.querySelector('#nm-off-search-inp').focus();
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
