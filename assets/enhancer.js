@@ -8102,6 +8102,16 @@
       const wifiSt = document.getElementById('nm-dl-wifi-status');
       const dataSt = document.getElementById('nm-dl-data-status');
       if (wifiCb) wifiCb.checked = prefs.allowWifi;
+      if (dataCb) dataCb.checked = prefs.allowCellular;
+      if (wifiSt) wifiSt.textContent = prefs.allowWifi ? 'Enabled - Allow downloads over Wi-Fi' : 'Disabled - Downloads pause on Wi-Fi';
+      if (dataSt) dataSt.textContent = prefs.allowCellular ? 'Enabled - Allow downloads over cellular data' : 'Disabled - Downloads wait for Wi-Fi';
+    }
+
+    function saveDlNetworkPrefs(allowWifi, allowCellular) {
+      try {
+        localStorage.setItem('nm_dl_wifi', allowWifi ? '1' : '0');
+        localStorage.setItem('nm_dl_cellular', allowCellular ? '1' : '0');
+      } catch (e) {}
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
