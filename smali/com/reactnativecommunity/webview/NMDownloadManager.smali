@@ -2347,3 +2347,127 @@
 
     cmp-long v4, v0, v4
 
+    if-ltz v4, :cond_9
+
+    move-object/from16 v4, p11
+
+    :try_start_b
+    invoke-virtual {v4, v6, v7, v12, v13}, Ljava/util/concurrent/atomic/AtomicLong;->compareAndSet(JJ)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_a
+
+    .line 1233
+    const-wide/16 v5, 0x0
+
+    invoke-virtual {v15, v5, v6}, Ljava/util/concurrent/atomic/AtomicLong;->getAndSet(J)J
+
+    move-result-wide v12
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_3
+
+    .line 1234
+    const-wide/16 v24, 0x3e8
+
+    mul-long v12, v12, v24
+
+    move/from16 v27, v8
+
+    const-wide/16 v7, 0x1
+
+    :try_start_c
+    invoke-static {v7, v8, v0, v1}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v0
+
+    div-long/2addr v12, v0
+
+    .line 1235
+    cmp-long v0, v2, v5
+
+    if-lez v0, :cond_b
+
+    long-to-double v0, v2
+
+    const-wide/high16 v2, 0x3fe0000000000000L    # 0.5
+
+    mul-double/2addr v0, v2
+
+    long-to-double v5, v12
+
+    mul-double/2addr v5, v2
+
+    add-double/2addr v0, v5
+
+    double-to-long v12, v0
+
+    goto :goto_8
+
+    .line 1219
+    :catchall_3
+    move-exception v0
+
+    move/from16 v27, v8
+
+    const-wide/16 v7, 0x1
+
+    :goto_7
+    move-object/from16 v1, p15
+
+    move-object v3, v0
+
+    move-object v2, v9
+
+    move-object/from16 v22, v10
+
+    move-object/from16 v23, v11
+
+    move/from16 v25, v27
+
+    const/16 v19, 0x0
+
+    move-wide/from16 v27, v7
+
+    goto/16 :goto_10
+
+    .line 1232
+    :cond_9
+    move-object/from16 v4, p11
+
+    :cond_a
+    move/from16 v27, v8
+
+    const-wide/16 v7, 0x1
+
+    .line 1237
+    move-wide v12, v2
+
+    :cond_b
+    :goto_8
+    const-wide/16 v0, 0x0
+
+    cmp-long v2, v12, v0
+
+    if-lez v2, :cond_c
+
+    cmp-long v2, p6, v22
+
+    if-lez v2, :cond_c
+
+    sub-long v2, p6, v22
+
+    div-long/2addr v2, v12
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_4
+
+    move-wide/from16 v19, v2
+
+    goto :goto_9
+
+    .line 1219
+    :catchall_4
+    move-exception v0
+
+    goto :goto_7
+
