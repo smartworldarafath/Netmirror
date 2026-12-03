@@ -3599,6 +3599,16 @@
       font-size: 15px;
       font-weight: 700;
       color: var(--nm-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nm-dl-card-sub {
+      font-size: 12.5px;
+      color: var(--nm-subtext);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
