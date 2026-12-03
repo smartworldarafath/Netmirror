@@ -7418,3 +7418,127 @@
     new-instance v2, Lcom/reactnativecommunity/webview/NMDownloadManager$4;
 
     invoke-direct {v2, p1, v0, p0}, Lcom/reactnativecommunity/webview/NMDownloadManager$4;-><init>(Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;Ljava/lang/String;)V
+
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "NMDownload-"
+
+    invoke-virtual {p1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v1, v2, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
+
+    .line 750
+    iput-object v1, v0, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->workerThread:Ljava/lang/Thread;
+
+    .line 751
+    const/4 p0, 0x1
+
+    invoke-virtual {v1, p0}, Ljava/lang/Thread;->setDaemon(Z)V
+
+    .line 752
+    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
+
+    .line 753
+    return-void
+.end method
+
+.method private static loadIndexLocked()V
+    .locals 8
+
+    .line 1419
+    const-string v0, "status"
+
+    sget-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
+
+    if-nez v1, :cond_0
+
+    return-void
+
+    .line 1420
+    :cond_0
+    new-instance v1, Ljava/io/File;
+
+    sget-object v2, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
+
+    const-string v3, "index.json"
+
+    invoke-direct {v1, v2, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 1421
+    invoke-virtual {v1}, Ljava/io/File;->exists()Z
+
+    move-result v2
+
+    if-nez v2, :cond_1
+
+    return-void
+
+    .line 1423
+    :cond_1
+    :try_start_0
+    new-instance v2, Lorg/json/JSONArray;
+
+    invoke-static {v1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->readUtf8(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {v2, v1}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
+
+    .line 1424
+    nop
+
+    .line 1425
+    const/4 v1, 0x0
+
+    move v3, v1
+
+    :goto_0
+    invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
+
+    move-result v4
+
+    if-ge v1, v4, :cond_5
+
+    .line 1426
+    invoke-virtual {v2, v1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v4
+
+    .line 1427
+    if-nez v4, :cond_2
+
+    goto :goto_1
+
+    .line 1428
+    :cond_2
+    const-string v5, "id"
+
+    const-string v6, ""
+
+    invoke-virtual {v4, v5, v6}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {v5}, Lcom/reactnativecommunity/webview/NMDownloadManager;->sanitizeName(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    .line 1429
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_3
+
