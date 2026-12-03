@@ -7418,6 +7418,16 @@
         <div class="nm-dl-hdr-actions">
           <button type="button" class="nm-dl-hdr-btn" id="nm-dl-hdr-select">Select</button>
           <button type="button" class="nm-dl-hdr-btn danger" id="nm-dl-hdr-delall">Delete All</button>
+          <div class="nm-sub-menu-wrap">
+            <button type="button" class="nm-top-icon-btn" id="nm-dl-menu-btn" aria-label="Downloads options">${ICONS.dots}</button>
+            <div class="nm-sub-dropdown" id="nm-dl-dropdown">
+              <div class="nm-sub-dropdown-item" id="nm-dl-open-settings">${ICONS.gear}<span>Settings</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nm-content" id="nm-dl-content">
+        <div class="nm-capsule-bar" id="nm-dl-tabs" role="tablist">
 
     // Subpage 4: Appearance
     const appSub = document.createElement('div');
