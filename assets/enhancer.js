@@ -4967,6 +4967,16 @@
       if (ott === 'dp' || ott === 'hs') {
         return { ott: ott, postBase: '/mobile/hs/post.php', playBase: '/mobile/hs/playlist.php', epBase: '/mobile/hs/episodes.php' };
       }
+      return { ott: ott, postBase: '/mobile/post.php', playBase: '/mobile/playlist.php', epBase: '/mobile/episodes.php' };
+    }
+
+    async function loadEpisodeOptionsAndStreams(ctx, epId) {
+      const ep = getOttEndpoints();
+      const targetId = epId || ctx.epId || ctx.postId;
+      const playUrl = ep.playBase + '?id=' + encodeURIComponent(targetId) +
+        '&t=' + encodeURIComponent(ctx.title || '') +
+        '&tm=' + Math.floor(Date.now() / 1000) +
+        (ep.ott === 'pv' ? '&lang=' + encodeURIComponent(ctx.dLang || 'hin') + '&hd=' + (getCookieVal('hd') === 'on' ? '1' : '0') : '');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
