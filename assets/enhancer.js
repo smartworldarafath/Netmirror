@@ -3314,6 +3314,16 @@
       background: var(--nm-pill-bg);
       color: var(--nm-text);
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .nm-dl-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
