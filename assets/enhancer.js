@@ -8162,6 +8162,16 @@
             NMDownloads.setTab('series', 1);
           } else if (dx > 0 && curCat === 'series') {
             NMDownloads.setTab('movie', -1);
+          }
+        }
+      }, { passive: true });
+    })();
+
+    // Top-right 3-dot overflow menu & full-screen Download Settings page
+    document.getElementById('nm-dl-menu-btn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      const dd = document.getElementById('nm-dl-dropdown');
+      const willOpen = !dd.classList.contains('open');
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
