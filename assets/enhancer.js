@@ -3344,6 +3344,16 @@
     }
     .nm-dl-chip {
       min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--nm-border);
+      background: var(--nm-card);
+      color: var(--nm-text);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
