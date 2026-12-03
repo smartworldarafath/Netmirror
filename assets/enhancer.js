@@ -5042,6 +5042,16 @@
               if (cand && !cand.startsWith('#')) { uriLine = cand; i = j; break; }
             }
             if (!uriLine) continue;
+            let qName = attrs.NAME || '';
+            if (!qName && attrs.RESOLUTION) {
+              const parts = attrs.RESOLUTION.split('x');
+              const h = Number(parts[1] || 0);
+              if (h > 0) qName = h + 'p';
+            }
+            if (!qName) qName = 'Auto';
+            const uri = resolveUrl(uriLine, masterUrl);
+            if (!variantDefs.some(function (v) { return v.label === qName; })) {
+              variantDefs.push({ label: qName, bandwidth: Number(attrs.BANDWIDTH || 0), uri: uri });
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
