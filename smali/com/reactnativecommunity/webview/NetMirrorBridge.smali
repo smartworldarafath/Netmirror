@@ -298,6 +298,16 @@
 
     if-eqz v0, :cond_0
 
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->init(Landroid/content/Context;)V
+
+    :cond_0
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->getDownloadNetworkPrefsJson()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
 .method public getSupportedRefreshRates()Ljava/lang/String;
     .locals 8
     .annotation runtime Landroid/webkit/JavascriptInterface;
