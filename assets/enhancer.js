@@ -1308,6 +1308,7 @@
     }
     .nm-sub-dropdown-item:active {
       background: var(--nm-pill-bg);
+      transform: scale(0.96);
     }
 
     .nm-content {
@@ -3174,6 +3175,10 @@
       letter-spacing: 0.5px;
       margin-top: 18px;
     }
+
+    /* ==========================================
+       10. REMOVE TELEGRAM BANNER + OTT SWITCH SWIPE MOTION
+       ========================================== */
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
