@@ -8779,3 +8779,126 @@
     invoke-virtual {v3, v1}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v3
+
+    move-object/from16 v32, v3
+
+    check-cast v32, Lorg/json/JSONObject;
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_5
+
+    .line 778
+    if-nez v32, :cond_4
+
+    .line 942
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, v1, v15}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 778
+    return-void
+
+    .line 780
+    :cond_4
+    :try_start_2
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v3
+
+    const/4 v5, 0x1
+
+    new-array v11, v5, [J
+
+    aput-wide v3, v11, v12
+
+    .line 782
+    if-eqz v2, :cond_9
+
+    .line 783
+    const-string v2, "mp4Url"
+
+    invoke-virtual {v13, v2, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 784
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_5
+
+    .line 785
+    const-string v0, "Empty media URL"
+
+    invoke-static {v1, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->markError(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_5
+
+    .line 942
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, v1, v15}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 786
+    return-void
+
+    .line 788
+    :cond_5
+    :try_start_3
+    new-instance v0, Ljava/io/File;
+
+    const-string v3, "media.mp4"
+
+    invoke-direct {v0, v14, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 789
+    invoke-virtual {v0}, Ljava/io/File;->exists()Z
+
+    move-result v3
+
+    if-nez v3, :cond_8
+
+    .line 790
+    move-object v3, v14
+
+    move-object v4, v0
+
+    move-object/from16 v5, v32
+
+    move-object/from16 v6, v18
+
+    move-object/from16 v7, v19
+
+    move-object/from16 v8, v20
+
+    move-object/from16 v9, p1
+
+    move-object v10, v11
+
+    invoke-static/range {v2 .. v10}, Lcom/reactnativecommunity/webview/NMDownloadManager;->downloadMp4MultiRange(Ljava/lang/String;Ljava/io/File;Ljava/io/File;Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;[J)Z
+
+    move-result v2
+
+    .line 791
+    iget-object v3, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v3
+
+    if-nez v3, :cond_7
+
+    iget-object v3, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_6
+
+    goto :goto_0
+
+    .line 792
+    :cond_6
+    if-nez v2, :cond_8
+
