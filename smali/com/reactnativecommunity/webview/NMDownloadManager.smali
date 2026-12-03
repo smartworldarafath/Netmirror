@@ -5563,3 +5563,127 @@
 
     move-result v5
     :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    if-eqz v5, :cond_4
+
+    .line 238
+    :try_start_1
+    const-string v5, "errorMsg"
+
+    invoke-virtual {v6, v5, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_1
+
+    .line 239
+    :catchall_0
+    move-exception v5
+
+    :goto_1
+    goto :goto_2
+
+    .line 242
+    :cond_3
+    :try_start_2
+    const-string v8, "paused"
+
+    invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_4
+
+    const-string v7, "waitingNetwork"
+
+    invoke-virtual {v6, v7, v9}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_4
+
+    .line 243
+    invoke-interface {v2, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 246
+    :cond_4
+    :goto_2
+    goto :goto_0
+
+    .line 247
+    :cond_5
+    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_6
+
+    invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
+
+    move-result v4
+
+    if-nez v4, :cond_7
+
+    .line 248
+    :cond_6
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->saveIndexLocked()V
+
+    .line 250
+    :cond_7
+    monitor-exit v3
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    .line 252
+    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_3
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_8
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/lang/String;
+
+    .line 253
+    invoke-static {v3, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->pauseForNetworkPolicy(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 254
+    goto :goto_3
+
+    .line 255
+    :cond_8
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_4
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_9
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    .line 256
+    invoke-static {v1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->resumeDownload(Ljava/lang/String;)V
+
+    .line 257
+    goto :goto_4
+
+    .line 258
+    :cond_9
+    return-void
