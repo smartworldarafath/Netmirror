@@ -4787,6 +4787,16 @@
       dock.style.removeProperty('display');
       dock.classList.toggle('nm-dock-hidden', !!hidden);
     }
+    if (document.body) {
+      document.body.classList.toggle('nm-hide-dock', !!hidden);
+    }
+  }
+  window.__NM_SET_DOCK_HIDDEN__ = setDockHidden;
+
+  // ==========================================
+  // 4B. IN-APP DOWNLOAD ENGINE, STORAGE, TELEMETRY & OFFLINE PLAYER
+  // ==========================================
+  const NMDownloads = (function () {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
