@@ -11005,3 +11005,127 @@
 
     .line 474
     :cond_a
+    :goto_9
+    invoke-virtual/range {p0 .. p0}, Ljava/io/OutputStream;->flush()V
+
+    .line 475
+    return-void
+.end method
+
+.method public static setDownloadNetworkPrefsJson(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    .line 206
+    :try_start_0
+    new-instance v0, Lorg/json/JSONObject;
+
+    if-eqz p0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const-string p0, "{}"
+
+    :goto_0
+    invoke-direct {v0, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+
+    .line 207
+    const-string p0, "allowWifi"
+
+    sget-boolean v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sAllowWifi:Z
+
+    invoke-virtual {v0, p0, v1}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result p0
+
+    sput-boolean p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sAllowWifi:Z
+
+    .line 208
+    const-string p0, "allowCellular"
+
+    sget-boolean v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sAllowCellular:Z
+
+    invoke-virtual {v0, p0, v1}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result p0
+
+    sput-boolean p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sAllowCellular:Z
+
+    .line 209
+    sget-object p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    if-eqz p0, :cond_1
+
+    .line 210
+    sget-object p0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    const-string v0, "nm_dl_network_prefs"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object p0
+
+    .line 211
+    invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p0
+
+    const-string v0, "allow_wifi"
+
+    sget-boolean v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sAllowWifi:Z
+
+    .line 212
+    invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p0
+
+    const-string v0, "allow_cellular"
+
+    sget-boolean v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sAllowCellular:Z
+
+    .line 213
+    invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p0
+
+    .line 214
+    invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    .line 216
+    :cond_1
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->enforceNetworkPolicyAll()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_1
+
+    .line 217
+    :catchall_0
+    move-exception p0
+
+    :goto_1
+    nop
+
+    .line 218
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->getDownloadNetworkPrefsJson()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static showOfflineWebView(Landroid/app/Activity;)V
+    .locals 2
+
+    .line 1543
+    if-eqz p0, :cond_3
+
+    invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_1
