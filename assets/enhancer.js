@@ -7408,6 +7408,16 @@
     // Subpage 3B: Downloads
     const downloadsSub = document.createElement('div');
     downloadsSub.id = 'nm-sub-downloads';
+    downloadsSub.className = 'nm-subpage';
+    downloadsSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Downloads</div>
+        </div>
+        <div class="nm-dl-hdr-actions">
+          <button type="button" class="nm-dl-hdr-btn" id="nm-dl-hdr-select">Select</button>
+          <button type="button" class="nm-dl-hdr-btn danger" id="nm-dl-hdr-delall">Delete All</button>
 
     // Subpage 4: Appearance
     const appSub = document.createElement('div');
