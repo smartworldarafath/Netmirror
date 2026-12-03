@@ -5397,6 +5397,11 @@
                 }
                 refreshDownloadsUI();
               } catch (err) {
+                startBtn.disabled = false;
+                startBtn.innerHTML = ICONS.download + '<span>Start Download</span>';
+                showToast('Download failed: ' + (err.message || 'Error'));
+              }
+            });
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
