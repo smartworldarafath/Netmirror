@@ -4003,6 +4003,16 @@
     }
     .nm-off-brand {
       display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nm-off-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--nm-card-glass);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
