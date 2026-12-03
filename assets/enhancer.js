@@ -4478,6 +4478,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7));
+      transition: transform 120ms ease;
+    }
+    #nm-offline-player .nm-op-jw-icon:active { transform: scale(0.9); }
+    #nm-offline-player .nm-op-jw-next {
+      position: absolute;
+      right: 6px;
+      bottom: 4px;
+      min-height: 32px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
