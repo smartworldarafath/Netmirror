@@ -2718,3 +2718,127 @@
     :try_end_16
     .catchall {:try_start_16 .. :try_end_16} :catchall_a
 
+    goto :goto_c
+
+    :catchall_a
+    move-exception v0
+
+    .line 1244
+    :cond_10
+    :goto_c
+    return v18
+
+    .line 1249
+    :cond_11
+    if-eqz v2, :cond_13
+
+    .line 1250
+    iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v2}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1251
+    :try_start_17
+    invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_17
+    .catchall {:try_start_17 .. :try_end_17} :catchall_b
+
+    goto/16 :goto_16
+
+    :catchall_b
+    move-exception v0
+
+    goto/16 :goto_16
+
+    .line 1219
+    :catchall_c
+    move-exception v0
+
+    goto :goto_f
+
+    :catchall_d
+    move-exception v0
+
+    move/from16 v25, v8
+
+    move-object v2, v9
+
+    move-object/from16 v22, v10
+
+    move-object/from16 v23, v11
+
+    move-object v1, v13
+
+    :goto_d
+    const/16 v19, 0x0
+
+    :goto_e
+    const-wide/16 v27, 0x1
+
+    :goto_f
+    move-object v3, v0
+
+    :goto_10
+    :try_start_18
+    invoke-virtual/range {v23 .. v23}, Ljava/io/BufferedOutputStream;->close()V
+    :try_end_18
+    .catchall {:try_start_18 .. :try_end_18} :catchall_e
+
+    goto :goto_11
+
+    :catchall_e
+    move-exception v0
+
+    move-object v4, v0
+
+    :try_start_19
+    invoke-virtual {v3, v4}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_11
+    throw v3
+    :try_end_19
+    .catchall {:try_start_19 .. :try_end_19} :catchall_f
+
+    :catchall_f
+    move-exception v0
+
+    goto :goto_12
+
+    :catchall_10
+    move-exception v0
+
+    move/from16 v25, v8
+
+    move-object v2, v9
+
+    move-object/from16 v22, v10
+
+    move-object v1, v13
+
+    const/16 v19, 0x0
+
+    const-wide/16 v27, 0x1
+
+    :goto_12
+    move-object v3, v0
+
+    :try_start_1a
+    invoke-virtual/range {v22 .. v22}, Ljava/io/InputStream;->close()V
+    :try_end_1a
+    .catchall {:try_start_1a .. :try_end_1a} :catchall_11
+
+    goto :goto_13
+
+    :catchall_11
+    move-exception v0
+
+    move-object v4, v0
+
+    :try_start_1b
+    invoke-virtual {v3, v4}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_13
+    throw v3
+    :try_end_1b
+    .catchall {:try_start_1b .. :try_end_1b} :catchall_12
+
