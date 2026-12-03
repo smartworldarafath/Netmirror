@@ -5812,6 +5812,16 @@
       ccBtn.style.color = ccEnabled ? '#e50914' : '#ffffff';
       subBox.style.display = 'none';
 
+      let curMenuTab = 'subs';
+      function renderOpMenu() {
+        menuEl.querySelectorAll('.nm-op-menu-tab').forEach(function (t) {
+          t.classList.toggle('active', t.getAttribute('data-omtab') === curMenuTab);
+        });
+        if (curMenuTab === 'speed') {
+          menuHdr.textContent = 'Playback Speed';
+          const speeds = [0.5, 0.75, 1, 1.25, 1.5, 2];
+          menuList.innerHTML = speeds.map(function (sp) {
+            const on = Math.abs(vid.playbackRate - sp) < 0.05;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
