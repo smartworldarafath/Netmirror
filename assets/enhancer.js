@@ -3614,6 +3614,16 @@
       height: 5px;
       border-radius: 999px;
       background: var(--nm-surface-2);
+      overflow: hidden;
+    }
+    .nm-dl-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #e50914, #ff4b55);
+      border-radius: 999px;
+      transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nm-dl-card-stats {
+      margin-top: 6px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
