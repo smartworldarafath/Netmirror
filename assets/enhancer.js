@@ -3459,6 +3459,16 @@
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease;
+    }
+    .nm-dl-hdr-btn:active {
+      transform: scale(0.92);
+    }
+    .nm-dl-hdr-btn.danger {
+      background: rgba(229, 9, 20, 0.16);
+      border-color: rgba(229, 9, 20, 0.45);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
