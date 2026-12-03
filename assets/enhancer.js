@@ -10011,7 +10011,10 @@
         syncPlayerOrientationClasses();
         if (typeof window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ === 'function') window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__();
       }, 80);
-      setTimeout(syncPlayerOrientationClasses, 280);
+      setTimeout(function () {
+        syncPlayerOrientationClasses();
+        if (typeof window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ === 'function') window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__();
+      }, 280);
       setTimeout(function () { syncJwSettingsTabIndicator(true); }, 300);
       setTimeout(syncModalTabPill, 120);
     });
@@ -10021,6 +10024,10 @@
   // 11. AUTHORITATIVE ANDROID NATIVE BACK GESTURE (BUG 1)
   // ==========================================
   function nmPress() {
+    // -3. Offline Video Player active?
+    const offlinePlayer = document.getElementById('nm-offline-player');
+    if (offlinePlayer && offlinePlayer.classList.contains('active')) {
+      NMDownloads.closeOfflinePlayer();
     // 0. Seasons popup open?
     const seasonPop = document.getElementById('nm-season-popup');
     if (seasonPop && (seasonPop.classList.contains('open') || seasonPop.classList.contains('visible'))) {
