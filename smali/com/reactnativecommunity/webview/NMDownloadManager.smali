@@ -8037,3 +8037,126 @@
 
     .line 611
     :catchall_0
+    move-exception p0
+
+    :goto_0
+    nop
+
+    .line 613
+    :cond_1
+    :try_start_2
+    monitor-exit v0
+
+    .line 614
+    return-void
+
+    .line 613
+    :catchall_1
+    move-exception p0
+
+    monitor-exit v0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    throw p0
+.end method
+
+.method private static pauseForNetworkPolicy(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 4
+
+    .line 261
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;
+
+    .line 262
+    const/4 v1, 0x1
+
+    if-eqz v0, :cond_0
+
+    .line 263
+    iget-object v2, v0, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v2, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
+
+    .line 264
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->abortConn(Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;)V
+
+    .line 266
+    :cond_0
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->INDEX_LOCK:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    .line 267
+    :try_start_0
+    sget-object v2, Lcom/reactnativecommunity/webview/NMDownloadManager;->sItems:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v2, p0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lorg/json/JSONObject;
+
+    .line 268
+    if-eqz p0, :cond_1
+
+    const-string v2, "completed"
+
+    const-string v3, "status"
+
+    invoke-virtual {p0, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    if-nez v2, :cond_1
+
+    .line 270
+    :try_start_1
+    const-string v2, "status"
+
+    const-string v3, "paused"
+
+    invoke-virtual {p0, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 271
+    const-string v2, "waitingNetwork"
+
+    invoke-virtual {p0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    .line 272
+    const-string v1, "errorMsg"
+
+    invoke-virtual {p0, v1, p1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 273
+    const-string p1, "speedBps"
+
+    const-wide/16 v1, 0x0
+
+    invoke-virtual {p0, p1, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 274
+    const-string p1, "etaSec"
+
+    invoke-virtual {p0, p1, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 275
+    const-string p1, "updatedAt"
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v1
+
+    invoke-virtual {p0, p1, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
