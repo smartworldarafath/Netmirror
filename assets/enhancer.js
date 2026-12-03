@@ -4378,6 +4378,16 @@
       transition: transform 120ms ease;
     }
     .nm-odm-ep-card:active { transform: scale(0.98); }
+    .nm-odm-ep-thumb {
+      position: relative;
+      width: 120px;
+      height: 70px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--nm-surface-2);
+    }
+    .nm-odm-ep-thumb img {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
