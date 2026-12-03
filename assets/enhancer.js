@@ -3369,6 +3369,16 @@
       padding: 2px 7px;
       border-radius: 8px;
       background: var(--nm-pill-bg);
+      color: var(--nm-subtext);
+      font-variant-numeric: tabular-nums;
+    }
+    .nm-dl-chip.selected .nm-dl-chip-size {
+      background: #e50914;
+      color: #ffffff;
+    }
+    .nm-dl-ep-select {
+      width: 100%;
+      min-height: 44px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
