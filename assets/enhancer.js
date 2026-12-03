@@ -3899,6 +3899,11 @@
       background: linear-gradient(180deg, rgba(0,0,0,0.72) 0%, transparent 28%, transparent 70%, rgba(0,0,0,0.82) 100%);
       transition: opacity 220ms ease;
     }
+    .nm-op-overlay.idle {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .nm-op-top {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
