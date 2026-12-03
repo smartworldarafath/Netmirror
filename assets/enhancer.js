@@ -10195,6 +10195,8 @@
     syncPlayerOrientationClasses();
     installBackHandler();
     ensureToast();
+    cleanupTelegramBanner();
+    NMDownloads.renderOfflineAppShell();
     createSettingsDOM();
     createFloatingDock();
     setupSiteIntegrations();
@@ -10215,6 +10217,8 @@
     installBackHandler();
     ensureToast();
     checkAndBypassAd();
+    cleanupTelegramBanner();
+    NMDownloads.renderOfflineAppShell();
     createSettingsDOM();
     createFloatingDock();
     setupProfileClickHook();
