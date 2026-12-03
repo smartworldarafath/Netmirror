@@ -622,6 +622,15 @@
     return v0
 .end method
 
+.method public pauseMediaDownload(Ljava/lang/String;)V
+    .locals 0
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->pauseDownload(Ljava/lang/String;)V
+
+.end method
+
 .method public setRefreshRate(I)Z
     .locals 9
     .annotation runtime Landroid/webkit/JavascriptInterface;
