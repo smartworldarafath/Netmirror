@@ -3854,6 +3854,11 @@
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(0,0,0,0.28);
     }
+    html.nm-theme-light .nm-odm-watch-btn {
+      background: #111827;
+      color: #ffffff;
+    }
+    .nm-odm-desc {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
