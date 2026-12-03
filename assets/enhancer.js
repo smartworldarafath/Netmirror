@@ -3179,6 +3179,16 @@
     /* ==========================================
        10. REMOVE TELEGRAM BANNER + OTT SWITCH SWIPE MOTION
        ========================================== */
+    .telemsg, .telegram-btn2222222, .telegram-msg {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      pointer-events: none !important;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
