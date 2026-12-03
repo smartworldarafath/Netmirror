@@ -5287,6 +5287,16 @@
           const selQ = streamState.qualities[selQIdx];
           const estStr = selQ && selQ.estBytes > 0 ? ' (' + formatBytesHuman(selQ.estBytes) + ')' : '';
 
+          bodyEl.innerHTML = buildEpHtml() +
+            '<div class="nm-dl-label">Quality</div><div class="nm-dl-chips">' + qHtml + '</div>' +
+            '<div class="nm-dl-label">Audio</div><div class="nm-dl-chips">' + aHtml + '</div>' +
+            '<div class="nm-dl-label">Subtitles <span class="nm-dl-label-opt">Optional</span></div><div class="nm-dl-chips">' + sHtml + '</div>' +
+            '<button type="button" class="nm-dl-start-btn" id="nm-dl-start-btn">' + ICONS.download + '<span>Start Download' + estStr + '</span></button>';
+
+          bindEpSelects();
+
+          bodyEl.querySelectorAll('[data-q]').forEach(function (btn) {
+            btn.addEventListener('click', function () { selQIdx = Number(btn.getAttribute('data-q')); renderForm(); });
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
