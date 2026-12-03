@@ -4303,6 +4303,16 @@
     }
     .nm-odm-actions {
       display: flex;
+      align-items: center;
+      justify-content: space-around;
+      margin: 14px 0 12px;
+      padding: 4px 0;
+    }
+    .nm-odm-act-btn {
+      min-width: 68px;
+      min-height: 48px;
+      border: none;
+      background: transparent;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
