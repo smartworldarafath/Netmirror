@@ -6297,6 +6297,11 @@
         if (br && typeof br.deleteMediaDownloads === 'function') {
           br.deleteMediaDownloads(JSON.stringify(ids));
         }
+        ids.forEach(function (id) { selectedIds.delete(id); expandedIds.delete(id); });
+        selectionMode = false;
+        refreshDownloadsUI();
+        showToast('Deleted from Downloads');
+      }, 210);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
