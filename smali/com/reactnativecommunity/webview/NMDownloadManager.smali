@@ -5439,3 +5439,127 @@
     :cond_20
     move/from16 v16, v10
 
+    return v16
+.end method
+
+.method public static enforceNetworkPolicyAll()V
+    .locals 10
+
+    .line 222
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->checkNetworkBlockReason(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 223
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    .line 224
+    new-instance v2, Ljava/util/ArrayList;
+
+    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
+
+    .line 226
+    sget-object v3, Lcom/reactnativecommunity/webview/NMDownloadManager;->INDEX_LOCK:Ljava/lang/Object;
+
+    monitor-enter v3
+
+    .line 227
+    :try_start_0
+    sget-object v4, Lcom/reactnativecommunity/webview/NMDownloadManager;->sOrder:Ljava/util/ArrayList;
+
+    invoke-virtual {v4}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    :goto_0
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_5
+
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Ljava/lang/String;
+
+    .line 228
+    sget-object v6, Lcom/reactnativecommunity/webview/NMDownloadManager;->sItems:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v6, v5}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v6
+
+    check-cast v6, Lorg/json/JSONObject;
+
+    .line 229
+    if-nez v6, :cond_0
+
+    goto :goto_0
+
+    .line 230
+    :cond_0
+    const-string v7, "status"
+
+    const-string v8, ""
+
+    invoke-virtual {v6, v7, v8}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 231
+    const-string v8, "completed"
+
+    invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_1
+
+    goto :goto_0
+
+    .line 233
+    :cond_1
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v8
+
+    const/4 v9, 0x0
+
+    if-nez v8, :cond_3
+
+    .line 234
+    const-string v8, "downloading"
+
+    invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_2
+
+    .line 235
+    invoke-interface {v1, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :goto_2
+
+    .line 236
+    :cond_2
+    const-string v5, "paused"
+
+    invoke-virtual {v5, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_4
+
+    const-string v5, "waitingNetwork"
+
+    invoke-virtual {v6, v5, v9}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result v5
+    :try_end_0
