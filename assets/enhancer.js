@@ -6578,6 +6578,16 @@
         fd.set('ott', ott);
         document.cookie = 'ott=' + encodeURIComponent(ott) + '; path=/; max-age=31536000';
 
+        await Promise.all([
+          new Promise(function (res) { setTimeout(res, 290); }),
+          fetch('/mobile/setting.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: fd.toString(),
+            credentials: 'same-origin'
+          }).catch(function () {})
+        ]);
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
