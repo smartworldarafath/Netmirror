@@ -3309,6 +3309,11 @@
     .nm-dl-close {
       min-width: 44px;
       min-height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--nm-border);
+      background: var(--nm-pill-bg);
+      color: var(--nm-text);
+      display: inline-flex;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
