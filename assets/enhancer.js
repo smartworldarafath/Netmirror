@@ -6287,6 +6287,16 @@
       if (!ids || !ids.length) return;
       const listEl = document.getElementById('nm-downloads-list');
       if (listEl) {
+        ids.forEach(function (id) {
+          const card = listEl.querySelector('.nm-dl-card[data-dl-id="' + CSS.escape(id) + '"]');
+          if (card) card.classList.add('removing');
+        });
+      }
+      setTimeout(function () {
+        const br = getBridge();
+        if (br && typeof br.deleteMediaDownloads === 'function') {
+          br.deleteMediaDownloads(JSON.stringify(ids));
+        }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
