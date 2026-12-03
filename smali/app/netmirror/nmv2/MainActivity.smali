@@ -163,6 +163,8 @@
     .line 66
     .line 67
     .line 68
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->checkLaunchOffline(Landroid/app/Activity;)V
+
     return-void
 .end method
 
