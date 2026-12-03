@@ -654,6 +654,20 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mPrefs:Landroid/content/SharedPreferences;
+
+    if-eqz v0, :cond_0
+
+    if-eqz p1, :cond_0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v1, "nm_ui_prefs"
+
+    invoke-interface {v0, v1, p1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
 .end method
 
 .method public setRefreshRate(I)Z
