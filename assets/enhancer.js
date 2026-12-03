@@ -5057,6 +5057,16 @@
         }
 
         if (!variantDefs.length) {
+          // Single-level media m3u8 directly
+          const parsed = parseM3u8Segments(mText, masterUrl);
+          const est = await estimatePlaylistBytes(parsed.segs, 900000, parsed.totalDur);
+          qualities.push({ label: sources[0].label || 'HD', uri: masterUrl, parsed: parsed, estBytes: est, isMp4: false });
+        } else {
+          qualities = await Promise.all(variantDefs.map(async function (v) {
+            try {
+              const vr = await fetch(v.uri, { mode: 'cors', credentials: 'omit' });
+              const vt = await vr.text();
+              const parsed = parseM3u8Segments(vt, v.uri);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
