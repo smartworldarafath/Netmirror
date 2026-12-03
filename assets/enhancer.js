@@ -3789,6 +3789,16 @@
       object-fit: cover;
       display: block;
     }
+    .nm-odm-hero-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18,18,22,0.12) 0%, rgba(18,18,22,0.72) 72%, var(--nm-bg) 100%);
+    }
+    .nm-odm-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      min-width: 44px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
