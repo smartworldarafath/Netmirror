@@ -6077,6 +6077,16 @@
       if (hdrSelectBtn) hdrSelectBtn.style.display = items.length ? 'inline-flex' : 'none';
       if (hdrDelAllBtn) hdrDelAllBtn.style.display = items.length ? 'inline-flex' : 'none';
       if (selBar) selBar.classList.toggle('active', selectionMode);
+      if (selCount) selCount.textContent = selectedIds.size + ' selected';
+      listEl.classList.toggle('nm-dl-select-mode', selectionMode);
+
+      if (!items.length) {
+        lastRenderSig = '';
+        selectionMode = false;
+        selectedIds.clear();
+        if (selBar) selBar.classList.remove('active');
+        listEl.innerHTML = `
+          <div class="nm-empty-state">
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
