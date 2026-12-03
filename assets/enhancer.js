@@ -7473,6 +7473,11 @@
               <input type="checkbox" id="nm-dl-wifi-checkbox">
               <span class="nm-slider"></span>
             </label>
+          </div>
+          <div class="nm-item" id="nm-dl-data-row">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #10b981, #059669);">${ICONS.cellData}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
 
     // Subpage 4: Appearance
     const appSub = document.createElement('div');
