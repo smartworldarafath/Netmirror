@@ -5702,6 +5702,16 @@
       }
       const isLand = window.innerWidth > window.innerHeight;
       const odm = document.getElementById('nm-offline-detail-modal');
+      const hero = odm && odm.classList.contains('active') ? odm.querySelector('.nm-odm-hero') : null;
+      const isInline = !isLand && !!hero;
+      if (isInline && document.documentElement) {
+        const r = hero.getBoundingClientRect();
+        if (r.width > 80 && r.height > 60) {
+          document.documentElement.style.setProperty('--nm-op-top', Math.round(r.top) + 'px');
+          document.documentElement.style.setProperty('--nm-op-left', Math.round(r.left) + 'px');
+          document.documentElement.style.setProperty('--nm-op-width', Math.round(r.width) + 'px');
+          document.documentElement.style.setProperty('--nm-op-height', Math.round(r.height) + 'px');
+        }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
