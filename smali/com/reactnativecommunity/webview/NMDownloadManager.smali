@@ -2224,3 +2224,126 @@
     cmp-long v0, v3, v6
 
     if-lez v0, :cond_7
+
+    move/from16 v0, v18
+
+    goto :goto_5
+
+    :cond_7
+    const/4 v0, 0x0
+
+    :goto_5
+    move-object/from16 v4, p1
+
+    invoke-direct {v12, v4, v0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;Z)V
+
+    const/high16 v0, 0x10000
+
+    invoke-direct {v11, v12, v0}, Ljava/io/BufferedOutputStream;-><init>(Ljava/io/OutputStream;I)V
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_10
+
+    .line 1221
+    :try_start_8
+    new-array v0, v0, [B
+
+    .line 1223
+    :goto_6
+    invoke-virtual {v10, v0}, Ljava/io/InputStream;->read([B)I
+
+    move-result v3
+
+    const/4 v5, -0x1
+
+    if-eq v3, v5, :cond_f
+
+    .line 1224
+    iget-object v5, v13, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v5
+
+    if-nez v5, :cond_d
+
+    iget-object v5, v13, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->canceled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v5
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_d
+
+    if-eqz v5, :cond_8
+
+    move/from16 v25, v8
+
+    move-object v2, v9
+
+    move-object/from16 v22, v10
+
+    move-object/from16 v23, v11
+
+    move-object v1, v13
+
+    const/16 v19, 0x0
+
+    const-wide/16 v27, 0x1
+
+    goto/16 :goto_a
+
+    .line 1225
+    :cond_8
+    const/4 v12, 0x0
+
+    :try_start_9
+    invoke-virtual {v11, v0, v12, v3}, Ljava/io/BufferedOutputStream;->write([BII)V
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_8
+
+    .line 1226
+    int-to-long v12, v3
+
+    move-object/from16 v5, p9
+
+    :try_start_a
+    invoke-virtual {v5, v12, v13}, Ljava/util/concurrent/atomic/AtomicLong;->addAndGet(J)J
+
+    move-result-wide v22
+
+    .line 1227
+    invoke-virtual {v15, v12, v13}, Ljava/util/concurrent/atomic/AtomicLong;->addAndGet(J)J
+
+    .line 1228
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v12
+
+    .line 1229
+    invoke-virtual/range {p11 .. p11}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v6
+
+    .line 1230
+    move-object v2, v0
+
+    sub-long v0, v12, v6
+
+    .line 1231
+    const-string v3, "speedBps"
+
+    move-object/from16 v26, v2
+
+    const-wide/16 v4, 0x0
+
+    invoke-virtual {v14, v3, v4, v5}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+
+    move-result-wide v2
+    :try_end_a
+    .catchall {:try_start_a .. :try_end_a} :catchall_7
+
+    .line 1232
+    const-wide/16 v4, 0x226
+
+    cmp-long v4, v0, v4
+
