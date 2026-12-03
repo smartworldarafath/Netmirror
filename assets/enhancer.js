@@ -5858,6 +5858,16 @@
         bumpOverlay();
       };
 
+      function bumpOverlay() {
+        overlay.classList.remove('idle');
+        clearTimeout(overlayTimer);
+        overlayTimer = setTimeout(function () {
+          if (!vid.paused && !menuEl.classList.contains('open')) overlay.classList.add('idle');
+        }, 3200);
+      }
+      function toggleOverlay() {
+        if (menuEl.classList.contains('open')) { menuEl.classList.remove('open'); return; }
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
