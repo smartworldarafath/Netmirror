@@ -3679,6 +3679,16 @@
       grid-template-rows: 0fr;
       opacity: 0;
       margin-top: 0;
+      transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, margin-top 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nm-dl-drawer-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .nm-dl-drawer-grid {
+      padding-top: 10px;
+      border-top: 1px solid var(--nm-divider);
+      display: grid;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
