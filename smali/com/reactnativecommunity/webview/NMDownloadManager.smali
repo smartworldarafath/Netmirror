@@ -4945,3 +4945,126 @@
     move-object/from16 v5, p4
 
     move-object v9, v13
+
+    move v10, v14
+
+    move-wide/from16 v3, v26
+
+    goto/16 :goto_20
+
+    .line 1052
+    :cond_14
+    move-wide/from16 v26, v2
+
+    move-wide/from16 v17, v10
+
+    move-wide/from16 v1, v26
+
+    neg-long v3, v1
+
+    move-object/from16 v5, p4
+
+    :try_start_21
+    invoke-virtual {v5, v3, v4}, Ljava/util/concurrent/atomic/AtomicLong;->addAndGet(J)J
+    :try_end_21
+    .catchall {:try_start_21 .. :try_end_21} :catchall_12
+
+    .line 1058
+    if-eqz v13, :cond_1b
+
+    .line 1059
+    iget-object v0, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v13}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1060
+    goto/16 :goto_22
+
+    .line 1036
+    :cond_15
+    move-wide v1, v2
+
+    move-object v5, v8
+
+    move-wide/from16 v17, v10
+
+    .line 1037
+    :goto_12
+    cmp-long v0, v1, v17
+
+    if-lez v0, :cond_16
+
+    neg-long v3, v1
+
+    :try_start_22
+    invoke-virtual {v5, v3, v4}, Ljava/util/concurrent/atomic/AtomicLong;->addAndGet(J)J
+    :try_end_22
+    .catchall {:try_start_22 .. :try_end_22} :catchall_12
+
+    goto :goto_13
+
+    .line 1053
+    :catchall_12
+    move-exception v0
+
+    goto :goto_14
+
+    .line 1038
+    :cond_16
+    :goto_13
+    nop
+
+    .line 1058
+    if-eqz v13, :cond_17
+
+    .line 1059
+    iget-object v0, v15, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v13}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1060
+    nop
+
+    .line 1038
+    :cond_17
+    return v16
+
+    .line 1053
+    :catchall_13
+    move-exception v0
+
+    move-wide v1, v2
+
+    move-object v5, v8
+
+    move-wide/from16 v17, v10
+
+    :goto_14
+    move-wide v3, v1
+
+    :goto_15
+    move-object v9, v13
+
+    move v10, v14
+
+    goto/16 :goto_20
+
+    :catchall_14
+    move-exception v0
+
+    move-wide v1, v2
+
+    move-object v5, v8
+
+    move-wide/from16 v17, v10
+
+    move-wide v3, v1
+
+    goto/16 :goto_1c
+
+    .line 1003
+    :catchall_15
+    move-exception v0
+
+    move-wide v1, v2
+
