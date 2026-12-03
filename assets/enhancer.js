@@ -6377,6 +6377,16 @@
               <svg width="26" height="28" viewBox="0 0 100 110" fill="none"><path d="M18 14h21v82H18z" fill="#e50914"/><path d="M61 14h21v82H61z" fill="#b80710"/><path d="M18 14h21l43 82H61z" fill="#ff2430"/></svg>
               <div class="nm-off-badge"><span class="nm-off-dot"></span><span>Offline Mode</span></div>
             </div>
+            <div class="nm-off-actions">
+              <button type="button" class="nm-off-iconbtn" id="nm-off-search-btn" aria-label="Search downloads">${ICONS.search}</button>
+              <button type="button" class="nm-off-onlinebtn" id="nm-off-online-btn">${ICONS.updates}<span>Online</span></button>
+            </div>
+          </div>
+          <div class="nm-off-search-wrap" id="nm-off-search-wrap">
+            <input type="search" class="nm-search-input" id="nm-off-search-inp" placeholder="Search downloaded movies &amp; series...">
+          </div>
+          <div class="nm-off-cats" id="nm-off-cats">
+            <button type="button" class="nm-off-cat active" data-osec="all">Home</button>
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
