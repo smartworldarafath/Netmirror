@@ -4223,6 +4223,16 @@
     .nm-off-carousel::-webkit-scrollbar { display: none; }
     .nm-off-poster {
       position: relative;
+      width: 122px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 140ms ease;
+    }
+    .nm-off-poster:active { transform: scale(0.96); }
+    .nm-off-poster img {
+      width: 122px;
+      height: 176px;
+      object-fit: cover;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
