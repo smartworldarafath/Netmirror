@@ -5502,6 +5502,16 @@
       };
       likeBtn.onclick = function () {
         const res = NMLibrary.toggleLike(libItem);
+        syncOdmLib('like');
+        showToast(res.liked ? 'Added to Likes' : 'Removed from Likes');
+      };
+      shareBtn.onclick = function () {
+        const msg = 'Watch "' + libItem.title + '" on NetMirror';
+        if (window.NetMirrorNative && window.NetMirrorNative.shareText) window.NetMirrorNative.shareText(msg);
+        else copyToClipboard(msg, 'Title copied');
+      };
+
+      const eps = (item.type === 'series' && item.postId)
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
