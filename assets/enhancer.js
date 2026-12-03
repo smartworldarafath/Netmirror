@@ -6132,6 +6132,16 @@
         card.setAttribute('data-dl-id', it.id);
 
         let ctrlsHtml = '';
+        if (isActive) {
+          ctrlsHtml = '<div class="nm-dl-card-ctrls" style="display:' + (selectionMode ? 'none' : 'flex') + ';">' +
+            '<button type="button" class="nm-dl-icon-btn nm-dl-toggle-btn" aria-label="' + ((isPaused || isErr) ? 'Resume' : 'Pause') + '">' +
+              ((isPaused || isErr) ? ICONS.play : ICONS.pause) +
+            '</button>' +
+            '<button type="button" class="nm-dl-icon-btn nm-dl-expand-btn" aria-label="Show download details">' + ICONS.chevDown + '</button>' +
+            '</div>';
+        }
+
+        const drawerHtml = isActive ? (
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
