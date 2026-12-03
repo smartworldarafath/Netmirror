@@ -4133,6 +4133,16 @@
     html.nm-theme-light .nm-off-spot-grad {
       background: linear-gradient(180deg, rgba(244,245,247,0.08) 0%, rgba(244,245,247,0.72) 55%, rgba(244,245,247,0.98) 98%);
     }
+    .nm-off-spot-info {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
