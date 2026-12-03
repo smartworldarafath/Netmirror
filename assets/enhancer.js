@@ -3943,6 +3943,16 @@
       flex-direction: column;
       gap: 10px;
     }
+    .nm-op-seek-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .nm-op-range {
+      flex: 1;
+      accent-color: #e50914;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
