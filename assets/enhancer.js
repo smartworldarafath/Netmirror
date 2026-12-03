@@ -4777,6 +4777,16 @@
     try {
       document.querySelectorAll('.telemsg, .telegram-btn2222222, .telegram-msg').forEach(function (el) {
         if (el && el.parentNode) el.parentNode.removeChild(el);
+      });
+    } catch (e) {}
+  }
+
+  function setDockHidden(hidden) {
+    const dock = document.getElementById('nm-floating-dock');
+    if (dock) {
+      dock.style.removeProperty('display');
+      dock.classList.toggle('nm-dock-hidden', !!hidden);
+    }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
