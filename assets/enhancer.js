@@ -5187,6 +5187,16 @@
           match: post.match || '',
           ua: post.ua || '',
           desc: post.desc || '',
+          cast: post.cast || ''
+        };
+
+        titleEl.textContent = ctx.title;
+        subEl.innerHTML = '<span class="nm-ott-ico">' + getOttIconSvg(ott) + '</span><span>' + (isSeries ? 'Series' : 'Movie') + (ctx.year ? ' • ' + escapeHtml(ctx.year) : '') + '</span>';
+
+        let streamState = null;
+        let selQIdx = 0;
+        let selAIdx = 0;
+        let selSIdx = 0;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
