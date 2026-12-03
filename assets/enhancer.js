@@ -5052,6 +5052,11 @@
             const uri = resolveUrl(uriLine, masterUrl);
             if (!variantDefs.some(function (v) { return v.label === qName; })) {
               variantDefs.push({ label: qName, bandwidth: Number(attrs.BANDWIDTH || 0), uri: uri });
+            }
+          }
+        }
+
+        if (!variantDefs.length) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
