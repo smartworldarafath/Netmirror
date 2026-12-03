@@ -6447,6 +6447,16 @@
             <div class="nm-empty-icon">${ICONS.download}</div>
             <div style="font-size:18px;font-weight:800;color:var(--nm-text);margin-bottom:8px;">${offlineSearchQuery ? 'No Matching Downloads' : 'No Offline Downloads Yet'}</div>
             <div style="font-size:13.5px;color:var(--nm-subtext);max-width:300px;margin:0 auto 20px;">${offlineSearchQuery ? 'Try searching another title.' : 'Download any movie or series while online and it will appear right here cleanly.'}</div>
+            <button type="button" class="nm-off-onlinebtn" onclick="window.location.href='https://net52.cc/mobile/home?app=1';">Go Online</button>
+          </div>
+        `;
+        return;
+      }
+
+      const hero = visiblePool[0];
+      const heroPoster = base ? (base + '/dl/' + encodeURIComponent(hero.id) + '/poster.jpg') : (hero.poster || '');
+      const heroTitle = hero.seriesTitle || hero.title || 'Offline Title';
+      const heroType = hero.type === 'series' ? 'SERIES' : 'FILM';
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
