@@ -4912,6 +4912,16 @@
         segs.unshift(initUri);
         durs.unshift(0.1);
       }
+      return { segs: segs, durs: durs, totalDur: totalDur, keyUrl: keyUrl, keyMethod: keyMethod, keyIv: keyIv };
+    }
+
+    async function probeSegLength(url) {
+      try {
+        const res = await fetch(url, { method: 'HEAD', mode: 'cors', credentials: 'omit' });
+        const cl = Number(res.headers.get('content-length') || 0);
+        if (cl > 0) return cl;
+      } catch (e) {}
+      try {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
