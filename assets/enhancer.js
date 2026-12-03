@@ -4998,6 +4998,16 @@
         const mLines = mText.split(/\r?\n/);
         const audioGroupMap = {};
 
+        for (let i = 0; i < mLines.length; i++) {
+          const ln = mLines[i].trim();
+          if (ln.startsWith('#EXT-X-MEDIA:') && ln.indexOf('TYPE=AUDIO') !== -1) {
+            const attrs = parseAttrList(ln.slice(13));
+            const label = attrs.NAME || attrs.LANGUAGE || 'Audio';
+            const uri = attrs.URI ? resolveUrl(attrs.URI, masterUrl) : '';
+            const gid = attrs['GROUP-ID'] || 'default';
+            if (uri) {
+              const item = { label: label, lang: attrs.LANGUAGE || '', uri: uri, isDefault: attrs.DEFAULT === 'YES' };
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
