@@ -3669,6 +3669,16 @@
       transform: scale(0.88);
     }
     .nm-dl-icon-btn svg {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nm-dl-card.expanded .nm-dl-expand-btn svg {
+      transform: rotate(180deg);
+    }
+    .nm-dl-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
