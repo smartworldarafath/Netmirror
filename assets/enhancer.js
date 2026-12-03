@@ -8147,6 +8147,16 @@
       area.addEventListener('touchstart', function (e) {
         if (!e.touches || e.touches.length !== 1) return;
         startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+      area.addEventListener('touchend', function (e) {
+        if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+          const activeOpt = document.querySelector('#nm-dl-tabs .nm-capsule-opt.active');
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
