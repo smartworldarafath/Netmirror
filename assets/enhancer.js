@@ -3699,6 +3699,11 @@
       opacity: 1;
       margin-top: 10px;
     }
+    .nm-dl-card.expanded .nm-dl-drawer-grid {
+      transform: translate3d(0, 0, 0);
+    }
+    .nm-dl-kv {
+      display: flex;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
