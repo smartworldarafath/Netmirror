@@ -4153,6 +4153,11 @@
     .nm-off-spot-tags {
       font-size: 12.5px;
       font-weight: 600;
+      color: var(--nm-subtext);
+    }
+    .nm-off-spot-btns {
+      display: flex;
+      align-items: center;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
