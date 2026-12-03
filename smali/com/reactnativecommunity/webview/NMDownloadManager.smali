@@ -5068,3 +5068,127 @@
 
     move-wide v1, v2
 
+    move-object v5, v8
+
+    move-wide/from16 v17, v10
+
+    move-wide v3, v1
+
+    goto :goto_19
+
+    :catchall_16
+    move-exception v0
+
+    move-wide v1, v2
+
+    move-object v5, v8
+
+    move-wide/from16 v17, v10
+
+    goto :goto_16
+
+    :catchall_17
+    move-exception v0
+
+    move-wide v1, v2
+
+    move-object v14, v6
+
+    move-object/from16 v22, v7
+
+    move/from16 v23, v8
+
+    move/from16 v16, v10
+
+    move-object v5, v13
+
+    const-wide/16 v17, 0x0
+
+    move-object v13, v9
+
+    :goto_16
+    move-wide v3, v1
+
+    move-object v1, v0
+
+    goto :goto_17
+
+    :catchall_18
+    move-exception v0
+
+    move-object v14, v6
+
+    move-object/from16 v22, v7
+
+    move/from16 v23, v8
+
+    move/from16 v16, v10
+
+    move-object v5, v13
+
+    const-wide/16 v17, 0x0
+
+    move-object v13, v9
+
+    move-object v1, v0
+
+    move-wide/from16 v3, v17
+
+    :goto_17
+    :try_start_23
+    invoke-virtual/range {v22 .. v22}, Ljava/io/BufferedOutputStream;->close()V
+    :try_end_23
+    .catchall {:try_start_23 .. :try_end_23} :catchall_19
+
+    goto :goto_18
+
+    :catchall_19
+    move-exception v0
+
+    move-object v2, v0
+
+    :try_start_24
+    invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_18
+    throw v1
+    :try_end_24
+    .catchall {:try_start_24 .. :try_end_24} :catchall_1a
+
+    :catchall_1a
+    move-exception v0
+
+    :goto_19
+    move-object v1, v0
+
+    goto :goto_1a
+
+    :catchall_1b
+    move-exception v0
+
+    move-object v14, v6
+
+    move/from16 v23, v8
+
+    move/from16 v16, v10
+
+    move-object v5, v13
+
+    const-wide/16 v17, 0x0
+
+    move-object v13, v9
+
+    move-object v1, v0
+
+    move-wide/from16 v3, v17
+
+    :goto_1a
+    :try_start_25
+    invoke-virtual {v14}, Ljava/io/InputStream;->close()V
+    :try_end_25
+    .catchall {:try_start_25 .. :try_end_25} :catchall_1c
+
+    goto :goto_1b
+
+    :catchall_1c
+    move-exception v0
