@@ -5157,6 +5157,16 @@
       modal.classList.add('active');
 
       try {
+        const ep = getOttEndpoints();
+        const postUrl = ep.postBase + '?id=' + encodeURIComponent(postId) + '&t=' + Math.floor(Date.now() / 1000);
+        const postRes = await fetch(postUrl, { credentials: 'same-origin' });
+        const post = await postRes.json();
+
+        const isSeries = post.type === 't' || (Array.isArray(post.episodes) && post.episodes.length > 0 && post.episodes[0] !== null);
+        const seasons = Array.isArray(post.season) ? post.season : [];
+        let episodes = (Array.isArray(post.episodes) ? post.episodes : []).filter(Boolean);
+        let curSeasonIdx = Math.max(0, seasons.findIndex(function (s) {
+          return episodes[0] && String(s.s) === String(episodes[0].s || '').replace(/\D/g, '');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
