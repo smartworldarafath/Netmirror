@@ -3814,6 +3814,16 @@
     }
     .nm-odm-title {
       font-size: 22px;
+      font-weight: 800;
+      color: var(--nm-text);
+      margin-top: 6px;
+      line-height: 1.25;
+    }
+    .nm-odm-specs {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
