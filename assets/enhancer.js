@@ -3734,6 +3734,16 @@
 
     /* ==========================================
        13. OFFLINE DETAILS MODAL & PLAYER
+       ========================================== */
+    #nm-offline-detail-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000015;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
