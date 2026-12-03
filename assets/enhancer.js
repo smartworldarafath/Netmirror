@@ -3544,6 +3544,16 @@
       transform: translate3d(42px, 0, 0) scale(0.94);
       pointer-events: none;
     }
+    .nm-dl-card.selected {
+      border-color: #e50914;
+      background: rgba(229, 9, 20, 0.12);
+      box-shadow: 0 6px 20px rgba(229, 9, 20, 0.18);
+    }
+    .nm-dl-card-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
