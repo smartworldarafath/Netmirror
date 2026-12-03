@@ -3958,6 +3958,16 @@
     .nm-op-subbox {
       position: absolute;
       bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 86%;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 4px 10px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
