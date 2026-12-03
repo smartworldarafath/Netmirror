@@ -5912,6 +5912,16 @@
       playBtn.onclick = function () {
         if (vid.paused) vid.play().catch(function () {});
         else vid.pause();
+        bumpOverlay();
+      };
+      muteBtn.onclick = function () {
+        vid.muted = !vid.muted;
+        muteBtn.style.opacity = vid.muted ? '0.45' : '1';
+        bumpOverlay();
+      };
+      ccBtn.onclick = function () {
+        ccEnabled = !ccEnabled;
+        ccBtn.style.color = ccEnabled ? '#e50914' : '#ffffff';
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
