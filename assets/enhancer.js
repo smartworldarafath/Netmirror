@@ -4103,6 +4103,16 @@
       transform: translate3d(0, 8px, 0);
     }
     .nm-off-spot {
+      position: relative;
+      margin: 6px 14px 20px;
+      height: 410px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--nm-border);
+      background: var(--nm-surface);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+    }
+    @media (min-width: 720px) and (orientation: landscape) {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
