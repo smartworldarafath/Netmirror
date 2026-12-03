@@ -535,6 +535,19 @@
     return-object v1
 .end method
 
+.method public getUiPrefs()Ljava/lang/String;
+    .locals 3
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mPrefs:Landroid/content/SharedPreferences;
+
+    const-string v1, ""
+
+    if-eqz v0, :cond_0
+
+    const-string v2, "nm_ui_prefs"
+
 .method public isSystemDarkMode()Z
     .locals 3
     .annotation runtime Landroid/webkit/JavascriptInterface;
