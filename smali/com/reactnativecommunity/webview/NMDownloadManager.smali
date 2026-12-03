@@ -1111,3 +1111,126 @@
 
     .line 1119
     new-array v13, v6, [J
+
+    .line 1120
+    new-array v9, v6, [J
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_16
+
+    .line 1121
+    const/4 v10, 0x0
+
+    const-wide/16 v14, 0x0
+
+    :goto_8
+    if-ge v10, v6, :cond_b
+
+    .line 1122
+    move-object/from16 v20, v7
+
+    int-to-long v6, v10
+
+    mul-long/2addr v6, v4
+
+    :try_start_9
+    aput-wide v6, v13, v10
+
+    .line 1123
+    const/4 v6, 0x3
+
+    const-wide/16 v22, 0x1
+
+    if-ne v10, v6, :cond_9
+
+    sub-long v6, v11, v22
+
+    goto :goto_9
+
+    :cond_9
+    add-int/lit8 v6, v10, 0x1
+
+    int-to-long v6, v6
+
+    mul-long/2addr v6, v4
+
+    sub-long v6, v6, v22
+
+    :goto_9
+    aput-wide v6, v9, v10
+
+    .line 1124
+    new-instance v6, Ljava/io/File;
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-direct {v6, v1, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    aput-object v6, v0, v10
+
+    .line 1125
+    aget-object v6, v0, v10
+
+    invoke-virtual {v6}, Ljava/io/File;->exists()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_a
+
+    .line 1126
+    aget-object v6, v0, v10
+
+    invoke-virtual {v6}, Ljava/io/File;->length()J
+
+    move-result-wide v6
+
+    aget-wide v24, v9, v10
+
+    aget-wide v26, v13, v10
+
+    sub-long v24, v24, v26
+
+    move-object/from16 v26, v3
+
+    move-wide/from16 v27, v4
+
+    add-long v3, v24, v22
+
+    invoke-static {v6, v7, v3, v4}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide v3
+
+    .line 1127
+    add-long/2addr v14, v3
+
+    goto :goto_a
+
+    .line 1125
+    :cond_a
+    move-object/from16 v26, v3
+
+    move-wide/from16 v27, v4
+
+    .line 1121
+    :goto_a
+    add-int/lit8 v10, v10, 0x1
+
+    move-object/from16 v7, v20
+
+    move-object/from16 v3, v26
+
+    move-wide/from16 v4, v27
+
