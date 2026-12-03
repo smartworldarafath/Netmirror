@@ -4988,6 +4988,16 @@
       const firstSrc = resolveUrl(sources[0].file, window.location.origin);
       const isHls = firstSrc.indexOf('.m3u8') !== -1 || sources.some(function (s) { return String(s.file || '').indexOf('.m3u8') !== -1; });
 
+      let qualities = [];
+      let audios = [];
+
+      if (isHls) {
+        const masterUrl = resolveUrl((sources.find(function (s) { return String(s.file || '').indexOf('.m3u8') !== -1; }) || sources[0]).file, window.location.origin);
+        const mRes = await fetch(masterUrl, { mode: 'cors', credentials: 'omit' });
+        const mText = await mRes.text();
+        const mLines = mText.split(/\r?\n/);
+        const audioGroupMap = {};
+
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
   // ==========================================
