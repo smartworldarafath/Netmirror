@@ -4268,6 +4268,16 @@
     .nm-off-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 12px;
+      padding: 0 16px 24px;
+    }
+    .nm-off-grid .nm-off-poster, .nm-off-grid .nm-off-poster img {
+      width: 100%;
+    }
+    .nm-off-grid .nm-off-poster img {
+      aspect-ratio: 2 / 3;
+      height: auto;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
