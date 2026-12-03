@@ -5512,6 +5512,16 @@
       };
 
       const eps = (item.type === 'series' && item.postId)
+        ? fetchListNative().filter(function (x) {
+            return x.status === 'completed' && String(x.postId || '') === String(item.postId);
+          })
+        : [];
+      const firstEp = eps[0] || item;
+
+      const watchBtn = modal.querySelector('#nm-odm-watch');
+      window.__NM_SYNC_OFFLINE_WATCH_BTN__ = function (state) {
+        if (!watchBtn) return;
+        if (state === 'playing') {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
