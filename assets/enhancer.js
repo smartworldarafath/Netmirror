@@ -3354,6 +3354,11 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease, transform 120ms ease;
+    }
+    .nm-dl-chip:active { transform: scale(0.97); }
+    .nm-dl-chip.selected {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
