@@ -4058,6 +4058,16 @@
     }
     .nm-off-cats {
       display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+    }
+    .nm-off-cat {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--nm-border);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
