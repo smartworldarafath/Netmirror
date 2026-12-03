@@ -4403,6 +4403,16 @@
       background: rgba(0, 0, 0, 0.72);
       border: 1.5px solid rgba(255, 255, 255, 0.85);
       color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Cross-Load OTT Switch Choreography (100% Native OTT DOM Preserved) */
+    html.nm-ott-boot-ready body > :not(#nm-floating-dock):not([id^="nm-"]):not(script):not(style):not(link) {
+      opacity: 0 !important;
+      transform: translate3d(0, -64px, 0) !important;
+      transition: none !important;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
