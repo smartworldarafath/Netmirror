@@ -5252,6 +5252,11 @@
                   await refreshStreamsAndRender();
                 }
               } catch (err) {
+                showToast('Could not switch season');
+              }
+            });
+          }
+          if (eSel) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
