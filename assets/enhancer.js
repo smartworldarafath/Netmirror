@@ -9979,10 +9979,7 @@
         if (bottomNav) {
           bottomNav.style.setProperty('display', 'none', 'important');
         }
-        const dock = document.getElementById('nm-floating-dock');
-        if (dock) {
-          dock.style.setProperty('display', 'none', 'important');
-        }
+        setDockHidden(true);
         setTimeout(syncPlayerOrientationClasses, 60);
       }
 
