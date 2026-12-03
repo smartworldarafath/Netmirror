@@ -4513,6 +4513,16 @@
       display: flex;
       align-items: center;
       gap: 4px;
+    }
+    #nm-offline-player .nm-op-jw-btn {
+      min-width: 34px;
+      min-height: 34px;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
