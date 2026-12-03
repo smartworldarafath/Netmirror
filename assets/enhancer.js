@@ -6032,6 +6032,16 @@
       const isExp = expandedIds.has(id);
       const isSel = selectedIds.has(id);
       card.classList.toggle('expanded', isExp);
+      card.classList.toggle('selected', isSel);
+      const chk = card.querySelector('.nm-dl-chk');
+      if (chk) chk.textContent = isSel ? '✓' : '';
+      const ctrls = card.querySelector('.nm-dl-card-ctrls');
+      if (ctrls) {
+        ctrls.style.display = selectionMode ? 'none' : 'flex';
+      }
+    }
+
+    function updateCardInPlace(card, it) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
