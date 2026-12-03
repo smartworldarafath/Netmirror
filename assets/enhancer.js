@@ -4123,6 +4123,16 @@
       height: 100%;
       object-fit: cover;
       object-position: center 22%;
+      display: block;
+    }
+    .nm-off-spot-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12,12,16,0.12) 0%, rgba(12,12,16,0.48) 52%, rgba(12,12,16,0.96) 96%);
+    }
+    html.nm-theme-light .nm-off-spot-grad {
+      background: linear-gradient(180deg, rgba(244,245,247,0.08) 0%, rgba(244,245,247,0.72) 55%, rgba(244,245,247,0.98) 98%);
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
