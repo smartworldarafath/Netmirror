@@ -5732,6 +5732,16 @@
 
     function ensureHlsLoaded(baseUrl, cb) {
       if (typeof window.Hls === 'function') { cb(window.Hls); return; }
+      const s = document.createElement('script');
+      s.src = baseUrl + '/assets/hls.min.js';
+      s.onload = function () { cb(window.Hls || null); };
+      s.onerror = function () { cb(null); };
+      document.head.appendChild(s);
+    }
+
+    function closeOfflinePlayer() {
+      const el = document.getElementById('nm-offline-player');
+      const vid = document.getElementById('nm-op-video');
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
