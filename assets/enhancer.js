@@ -6047,6 +6047,16 @@
       const subEl = card.querySelector('.nm-dl-card-sub');
       if (subEl) subEl.textContent = st.subLine;
       const barEl = card.querySelector('.nm-dl-progress-bar');
+      if (barEl) barEl.style.width = st.pct + '%';
+      const statsEl = card.querySelector('.nm-dl-card-stats');
+      if (statsEl) {
+        const cls = it.status === 'downloading' ? 'nm-dl-speed-badge' : (st.isWaitNet ? 'nm-dl-wait-badge' : '');
+        statsEl.innerHTML = '<span class="' + cls + '">' + escapeHtml(st.speedText) + '</span>' +
+          (it.status === 'downloading' ? '<span>' + escapeHtml(formatEtaHuman(it.etaSec)) + '</span>' : '');
+      }
+      const kvs = card.querySelectorAll('.nm-dl-drawer .nm-dl-kv-v');
+      if (kvs && kvs.length >= 3) {
+        kvs[0].textContent = formatBytesHuman(st.downBytes);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
