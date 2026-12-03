@@ -4388,6 +4388,16 @@
       background: var(--nm-surface-2);
     }
     .nm-odm-ep-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .nm-odm-ep-play {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 34px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
