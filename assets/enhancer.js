@@ -7453,6 +7453,16 @@
     dlSettingsSub.id = 'nm-sub-dl-settings';
     dlSettingsSub.className = 'nm-subpage';
     dlSettingsSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Download Settings</div>
+        </div>
+      </div>
+      <div class="nm-content">
+        <div class="nm-section-title">Network</div>
+        <div class="nm-card-group">
+          <div class="nm-item" id="nm-dl-wifi-row">
 
     // Subpage 4: Appearance
     const appSub = document.createElement('div');
