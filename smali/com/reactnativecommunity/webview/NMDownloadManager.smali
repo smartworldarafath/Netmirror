@@ -121,3 +121,127 @@
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sOrder:Ljava/util/ArrayList;
+
+    .line 76
+    new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    sput-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    .line 87
+    :try_start_0
+    const-string v0, "http.keepAlive"
+
+    const-string v1, "true"
+
+    invoke-static {v0, v1}, Ljava/lang/System;->setProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    .line 88
+    const-string v0, "http.maxConnections"
+
+    const-string v1, "48"
+
+    invoke-static {v0, v1}, Ljava/lang/System;->setProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 89
+    :catchall_0
+    move-exception v0
+
+    :goto_0
+    nop
+
+    .line 1506
+    const/4 v0, 0x0
+
+    sput-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sOfflineWv:Landroid/webkit/WebView;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 0
+
+    .line 54
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method private static abortConn(Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;)V
+    .locals 2
+
+    .line 1346
+    if-nez p0, :cond_0
+
+    return-void
+
+    .line 1347
+    :cond_0
+    new-instance v0, Ljava/util/ArrayList;
+
+    iget-object p0, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-direct {v0, p0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    .line 1348
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result p0
+
+    if-nez p0, :cond_1
+
+    .line 1349
+    new-instance p0, Ljava/lang/Thread;
+
+    new-instance v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;
+
+    invoke-direct {v1, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager$7;-><init>(Ljava/util/List;)V
+
+    const-string v0, "NMAbortConns"
+
+    invoke-direct {p0, v1, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
+
+    .line 1357
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, v0}, Ljava/lang/Thread;->setDaemon(Z)V
+
+    .line 1358
+    invoke-virtual {p0}, Ljava/lang/Thread;->start()V
+
+    .line 1360
+    :cond_1
+    return-void
+.end method
+
+.method static synthetic access$000()Ljava/net/ServerSocket;
+    .locals 1
+
+    .line 54
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sServer:Ljava/net/ServerSocket;
+
+    return-object v0
+.end method
+
+.method static synthetic access$100(Ljava/net/Socket;)V
+    .locals 0
+
+    .line 54
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->handleHttpClient(Ljava/net/Socket;)V
+
+    return-void
+.end method
+
+.method static synthetic access$200()Landroid/content/Context;
+    .locals 1
+
+    .line 54
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    return-object v0
+.end method
