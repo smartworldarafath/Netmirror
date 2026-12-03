@@ -3469,6 +3469,16 @@
     .nm-dl-hdr-btn.danger {
       background: rgba(229, 9, 20, 0.16);
       border-color: rgba(229, 9, 20, 0.45);
+      color: #ff4d57;
+    }
+    .nm-dl-select-bar {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-bottom: 0;
+      transform: translate3d(0, -8px, 0);
+      pointer-events: none;
+      transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1), margin-bottom 260ms cubic-bezier(0.22, 1, 0.36, 1);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
