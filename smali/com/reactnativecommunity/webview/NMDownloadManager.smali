@@ -1605,3 +1605,127 @@
     goto :goto_10
 
     .line 1176
+    :cond_10
+    :try_start_18
+    invoke-virtual {v3}, Ljava/io/BufferedOutputStream;->flush()V
+    :try_end_18
+    .catchall {:try_start_18 .. :try_end_18} :catchall_b
+
+    .line 1177
+    :try_start_19
+    invoke-virtual {v3}, Ljava/io/BufferedOutputStream;->close()V
+
+    .line 1178
+    invoke-virtual/range {p2 .. p2}, Ljava/io/File;->exists()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_11
+
+    invoke-virtual/range {p2 .. p2}, Ljava/io/File;->delete()Z
+    :try_end_19
+    .catchall {:try_start_19 .. :try_end_19} :catchall_e
+
+    .line 1179
+    :cond_11
+    move-object/from16 v13, p2
+
+    :try_start_1a
+    invoke-virtual {v0, v13}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_12
+
+    return v2
+
+    .line 1180
+    :cond_12
+    move v0, v2
+
+    :goto_f
+    if-ge v0, v7, :cond_13
+
+    aget-object v3, v25, v0
+
+    invoke-virtual {v3}, Ljava/io/File;->delete()Z
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_f
+
+    .line 1181
+    :cond_13
+    invoke-virtual/range {v24 .. v24}, Ljava/io/File;->delete()Z
+    :try_end_1a
+    .catchall {:try_start_1a .. :try_end_1a} :catchall_a
+
+    .line 1182
+    const/4 v5, 0x1
+
+    return v5
+
+    .line 1183
+    :catchall_a
+    move-exception v0
+
+    goto :goto_16
+
+    .line 1166
+    :catchall_b
+    move-exception v0
+
+    move-object/from16 v13, p2
+
+    const/4 v5, 0x1
+
+    move-object v6, v0
+
+    :goto_10
+    :try_start_1b
+    invoke-virtual {v3}, Ljava/io/BufferedOutputStream;->close()V
+    :try_end_1b
+    .catchall {:try_start_1b .. :try_end_1b} :catchall_c
+
+    goto :goto_11
+
+    :catchall_c
+    move-exception v0
+
+    move-object v3, v0
+
+    :try_start_1c
+    invoke-virtual {v6, v3}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_11
+    throw v6
+    :try_end_1c
+    .catchall {:try_start_1c .. :try_end_1c} :catchall_d
+
+    .line 1183
+    :catchall_d
+    move-exception v0
+
+    goto/16 :goto_19
+
+    :catchall_e
+    move-exception v0
+
+    goto :goto_12
+
+    :catchall_f
+    move-exception v0
+
+    move-object/from16 v4, p1
+
+    :goto_12
+    move-object/from16 v13, p2
+
+    goto :goto_16
+
+    .line 1162
+    :cond_14
+    const/4 v2, 0x0
+
+    :goto_13
+    return v2
