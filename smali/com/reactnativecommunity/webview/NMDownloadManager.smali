@@ -7666,3 +7666,126 @@
 
     .line 114
     :catchall_0
+    move-exception v0
+
+    :goto_0
+    nop
+
+    .line 115
+    return-void
+.end method
+
+.method private static markError(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 4
+
+    .line 1403
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->INDEX_LOCK:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    .line 1404
+    :try_start_0
+    sget-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sItems:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1, p0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lorg/json/JSONObject;
+
+    .line 1405
+    if-nez p0, :cond_0
+
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    return-void
+
+    .line 1407
+    :cond_0
+    :try_start_1
+    const-string v1, "status"
+
+    const-string v2, "error"
+
+    invoke-virtual {p0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 1408
+    const-string v1, "waitingNetwork"
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    .line 1409
+    const-string v1, "speedBps"
+
+    const-wide/16 v2, 0x0
+
+    invoke-virtual {p0, v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1410
+    const-string v1, "etaSec"
+
+    invoke-virtual {p0, v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1411
+    const-string v1, "errorMsg"
+
+    if-eqz p1, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    const-string p1, "Download failed"
+
+    :goto_0
+    invoke-virtual {p0, v1, p1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 1412
+    const-string p1, "updatedAt"
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v1
+
+    invoke-virtual {p0, p1, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 1413
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->saveIndexLocked()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_1
+
+    .line 1414
+    :catchall_0
+    move-exception p0
+
+    :goto_1
+    nop
+
+    .line 1415
+    :try_start_2
+    monitor-exit v0
+
+    .line 1416
+    return-void
+
+    .line 1415
+    :catchall_1
+    move-exception p0
+
+    monitor-exit v0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    throw p0
+.end method
+
+.method private static openConn(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)Ljava/net/HttpURLConnection;
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
