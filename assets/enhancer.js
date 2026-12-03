@@ -4243,6 +4243,11 @@
       top: 7px;
       right: 7px;
       padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.74);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
