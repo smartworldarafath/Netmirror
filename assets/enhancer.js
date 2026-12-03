@@ -7189,6 +7189,11 @@
             <div class="nm-item-vsep"></div>
             <div class="nm-item-text">
               <div class="nm-item-title">Downloads</div>
+              <div class="nm-item-subtitle" id="nm-dl-settings-sub">Offline movies &amp; series</div>
+            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
+          </div>
+
           <div class="nm-item" id="nm-btn-appearance-hub" data-keywords="appearance playback theme dark mode light amoled follow system video quality 1080p full hd streaming">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">${ICONS.appearanceHub}</div>
             <div class="nm-item-vsep"></div>
@@ -7399,6 +7404,10 @@
       </div>
     `;
     document.body.appendChild(savedSub);
+
+    // Subpage 3B: Downloads
+    const downloadsSub = document.createElement('div');
+    downloadsSub.id = 'nm-sub-downloads';
 
     // Subpage 4: Appearance
     const appSub = document.createElement('div');
