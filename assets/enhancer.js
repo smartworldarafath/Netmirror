@@ -5552,6 +5552,11 @@
           (hasEps ? '<div class="nm-odm-tab' + (odmTab === 'episodes' ? ' active' : '') + '" data-ot="episodes">Episodes</div>' : '') +
           '<div class="nm-odm-tab' + (odmTab === 'details' ? ' active' : '') + '" data-ot="details">More Details</div>' +
           '</div>';
+        syncCapsulePill('#nm-odm-tabs-wrap .nm-odm-tabs', '.nm-odm-tab', !dir);
+        tabsWrap.querySelectorAll('.nm-odm-tab').forEach(function (t) {
+          t.addEventListener('click', function () {
+            const next = t.getAttribute('data-ot');
+            if (next === odmTab) return;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
