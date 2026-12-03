@@ -2471,3 +2471,127 @@
 
     goto :goto_7
 
+    .line 1237
+    :cond_c
+    move-wide/from16 v19, v0
+
+    .line 1238
+    :goto_9
+    :try_start_d
+    monitor-enter p8
+    :try_end_d
+    .catchall {:try_start_d .. :try_end_d} :catchall_6
+
+    .line 1239
+    const/4 v2, 0x1
+
+    const/16 v24, 0x0
+
+    const/4 v6, 0x0
+
+    move-object/from16 v3, p8
+
+    move-wide/from16 v4, v22
+
+    move-wide/from16 v22, v7
+
+    move v7, v2
+
+    move-object v2, v9
+
+    move/from16 v25, v27
+
+    move-wide v8, v12
+
+    move-wide/from16 v27, v22
+
+    move-object/from16 v22, v10
+
+    move-object/from16 v23, v11
+
+    move-wide/from16 v10, v19
+
+    const/16 v19, 0x0
+
+    move-object/from16 v12, p16
+
+    move-object/from16 v1, p15
+
+    move/from16 v13, v24
+
+    :try_start_e
+    invoke-static/range {v3 .. v13}, Lcom/reactnativecommunity/webview/NMDownloadManager;->updateProgress(Lorg/json/JSONObject;JIIJJ[JZ)V
+
+    .line 1240
+    monitor-exit p8
+
+    .line 1241
+    move-object/from16 v4, p1
+
+    move-object v13, v1
+
+    move-object v9, v2
+
+    move-object/from16 v10, v22
+
+    move-object/from16 v11, v23
+
+    move/from16 v8, v25
+
+    move-object/from16 v0, v26
+
+    const-wide/16 v6, 0x0
+
+    move-wide/from16 v1, p4
+
+    goto/16 :goto_6
+
+    .line 1240
+    :catchall_5
+    move-exception v0
+
+    monitor-exit p8
+    :try_end_e
+    .catchall {:try_start_e .. :try_end_e} :catchall_5
+
+    :try_start_f
+    throw v0
+    :try_end_f
+    .catchall {:try_start_f .. :try_end_f} :catchall_c
+
+    .line 1219
+    :catchall_6
+    move-exception v0
+
+    move-object/from16 v1, p15
+
+    move-object v2, v9
+
+    move-object/from16 v22, v10
+
+    move-object/from16 v23, v11
+
+    move/from16 v25, v27
+
+    const/16 v19, 0x0
+
+    move-wide/from16 v27, v7
+
+    goto/16 :goto_f
+
+    :catchall_7
+    move-exception v0
+
+    move-object/from16 v1, p15
+
+    move/from16 v25, v8
+
+    move-object v2, v9
+
+    move-object/from16 v22, v10
+
+    move-object/from16 v23, v11
+
+    goto/16 :goto_d
+
+    :catchall_8
