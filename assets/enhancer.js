@@ -5377,6 +5377,16 @@
                   vttText: vttText,
                   uaHeader: navigator.userAgent,
                   cookies: document.cookie || '',
+                  referer: window.location.origin + '/'
+                };
+
+                const br = getBridge();
+                if (!br || typeof br.startMediaDownload !== 'function') {
+                  throw new Error('Native downloader bridge unavailable.');
+                }
+                const res = br.startMediaDownload(JSON.stringify(spec));
+                const resStr = String(res || '');
+                if (resStr.startsWith('ERR:')) {
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
