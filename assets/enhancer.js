@@ -4213,6 +4213,16 @@
       align-items: center;
       justify-content: space-between;
     }
+    .nm-off-carousel {
+      display: flex;
+      gap: 11px;
+      padding: 0 16px 22px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .nm-off-carousel::-webkit-scrollbar { display: none; }
+    .nm-off-poster {
+      position: relative;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
