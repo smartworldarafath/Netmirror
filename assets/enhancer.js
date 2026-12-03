@@ -3879,6 +3879,16 @@
       flex-direction: column;
       justify-content: center;
       color: #ffffff;
+    }
+    #nm-offline-player.active {
+      display: flex;
+    }
+    #nm-op-video {
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      object-fit: contain;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
