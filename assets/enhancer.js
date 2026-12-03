@@ -6312,6 +6312,16 @@
     }
 
     function toggleSelectAll() {
+      selectionMode = true;
+      const items = fetchListNative().filter(function (it) {
+        return (it.type === 'series' ? 'series' : 'movie') === activeTab;
+      });
+      if (selectedIds.size >= items.length) {
+        selectedIds.clear();
+        selectionMode = false;
+      } else {
+        items.forEach(function (it) { selectedIds.add(it.id); });
+      }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
