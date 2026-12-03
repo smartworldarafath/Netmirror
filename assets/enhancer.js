@@ -5032,6 +5032,16 @@
         }
 
         const variantDefs = [];
+        for (let i = 0; i < mLines.length; i++) {
+          const ln = mLines[i].trim();
+          if (ln.startsWith('#EXT-X-STREAM-INF:')) {
+            const attrs = parseAttrList(ln.slice(18));
+            let uriLine = '';
+            for (let j = i + 1; j < mLines.length; j++) {
+              const cand = mLines[j].trim();
+              if (cand && !cand.startsWith('#')) { uriLine = cand; i = j; break; }
+            }
+            if (!uriLine) continue;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
