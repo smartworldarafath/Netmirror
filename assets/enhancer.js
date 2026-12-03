@@ -3214,6 +3214,16 @@
       opacity: 1 !important;
       transition: transform 440ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease !important;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      #nm-floating-dock, .nm-ott-surface, .nm-ott-exit-down, .nm-ott-enter-active {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==========================================
+       11. DOWNLOAD PICKER MODAL (#nm-dl-modal)
+       ========================================== */
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
