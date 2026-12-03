@@ -6602,6 +6602,11 @@
       const targetOtt = ottBtn.getAttribute('data-ott');
       if (!targetOtt) return;
       e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+      switchOttSmooth(targetOtt, ottBtn);
+    }, true);
+  }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
@@ -7179,6 +7184,11 @@
             <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
 
+          <div class="nm-item" id="nm-btn-downloads" data-keywords="downloads offline movies series paused saved storage">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #10b981, #059669);">${ICONS.download}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Downloads</div>
           <div class="nm-item" id="nm-btn-appearance-hub" data-keywords="appearance playback theme dark mode light amoled follow system video quality 1080p full hd streaming">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">${ICONS.appearanceHub}</div>
             <div class="nm-item-vsep"></div>
