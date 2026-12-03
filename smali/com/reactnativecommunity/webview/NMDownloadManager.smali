@@ -9521,3 +9521,127 @@
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
+    move-result-wide v2
+
+    invoke-direct {v12, v2, v3}, Ljava/util/concurrent/atomic/AtomicLong;-><init>(J)V
+
+    .line 866
+    new-instance v10, Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    const/4 v9, 0x0
+
+    invoke-direct {v10, v9}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>(Z)V
+
+    .line 867
+    filled-new-array/range {v41 .. v41}, [Ljava/lang/String;
+
+    move-result-object v21
+
+    .line 869
+    const/16 v2, 0xa
+
+    invoke-static {v2, v0}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    .line 870
+    new-instance v8, Ljava/util/concurrent/CountDownLatch;
+
+    invoke-direct {v8, v0}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
+
+    .line 871
+    invoke-static {v0}, Ljava/util/concurrent/Executors;->newFixedThreadPool(I)Ljava/util/concurrent/ExecutorService;
+
+    move-result-object v7
+    :try_end_a
+    .catchall {:try_start_a .. :try_end_a} :catchall_3
+
+    .line 872
+    move v4, v9
+
+    :goto_9
+    if-ge v4, v0, :cond_18
+
+    .line 873
+    :try_start_b
+    new-instance v3, Lcom/reactnativecommunity/webview/NMDownloadManager$5;
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_1
+
+    move-object v2, v3
+
+    move/from16 v22, v0
+
+    move-object v0, v3
+
+    move-object/from16 v3, p1
+
+    move/from16 v23, v4
+
+    move-object v4, v10
+
+    move-object/from16 v24, v5
+
+    move/from16 v28, v6
+
+    move/from16 v6, v39
+
+    move-object/from16 v45, v7
+
+    move/from16 v25, v44
+
+    move-object v7, v1
+
+    move-object/from16 v26, v8
+
+    move-object/from16 v8, v32
+
+    move/from16 v16, v9
+
+    move-object v9, v15
+
+    move-object/from16 v27, v10
+
+    move-object/from16 v10, v18
+
+    move-object/from16 v29, v11
+
+    move-object/from16 v11, v19
+
+    move-object/from16 v30, v12
+
+    move/from16 v31, v16
+
+    move-object/from16 v12, v20
+
+    move-object/from16 v42, v1
+
+    move-object/from16 v1, v40
+
+    move-object/from16 v40, v13
+
+    move-object/from16 v43, v1
+
+    move-object v1, v14
+
+    move-object/from16 v14, v30
+
+    move-object/from16 v44, v1
+
+    move-object/from16 v46, v15
+
+    move-object/from16 v1, p1
+
+    move-object/from16 v15, v29
+
+    move-object/from16 v16, v21
+
+    move-object/from16 v17, v26
+
+    :try_start_c
+    invoke-direct/range {v2 .. v17}, Lcom/reactnativecommunity/webview/NMDownloadManager$5;-><init>(Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/concurrent/ConcurrentLinkedQueue;ILjava/util/concurrent/atomic/AtomicInteger;Lorg/json/JSONObject;Ljava/util/concurrent/atomic/AtomicLong;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;[J[Ljava/lang/String;Ljava/util/concurrent/CountDownLatch;)V
+
+    move-object/from16 v2, v45
+
+    invoke-interface {v2, v0}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+
