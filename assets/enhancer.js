@@ -6167,6 +6167,16 @@
               '</div>' +
             '</div>' +
             ctrlsHtml +
+          '</div>' +
+          drawerHtml;
+
+        const toggleBtn = card.querySelector('.nm-dl-toggle-btn');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const br = getBridge();
+            if (!br) return;
+            if (isPaused || isErr) br.resumeMediaDownload(it.id);
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
