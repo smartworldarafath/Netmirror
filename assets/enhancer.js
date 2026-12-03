@@ -4548,6 +4548,16 @@
       width: 32%;
       z-index: 2;
     }
+    .nm-op-tap-left { left: 0; }
+    .nm-op-tap-right { right: 0; }
+    .nm-op-seek-pop {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%) scale(0.9);
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #ffffff;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
