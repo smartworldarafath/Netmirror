@@ -4298,6 +4298,11 @@
     }
     .nm-odm-match {
       color: #46d369;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .nm-odm-actions {
+      display: flex;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
