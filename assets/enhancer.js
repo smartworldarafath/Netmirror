@@ -4633,6 +4633,16 @@
       font-weight: 500;
       text-align: left;
       display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .nm-op-menu-opt.active {
+      border-left-color: #e50914;
+      background: rgba(255, 255, 255, 0.08);
+      color: #22c55e;
+      font-weight: 700;
+    }
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
