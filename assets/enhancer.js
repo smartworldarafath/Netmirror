@@ -3754,6 +3754,11 @@
       visibility: visible;
       pointer-events: auto;
       transition: opacity 280ms ease, visibility 0s linear 0s;
+    }
+    @media (min-width: 680px) {
+      #nm-offline-detail-modal { align-items: center; padding: 20px; }
+    }
+    .nm-odm-card {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
