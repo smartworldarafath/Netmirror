@@ -5342,6 +5342,16 @@
                   id: jobId,
                   postId: postId,
                   epId: epIdStr,
+                  type: isSeries ? 'series' : 'movie',
+                  title: isSeries && selectedEp ? (ctx.title + ' - ' + (selectedEp.ep || '') + (selectedEp.t ? ' ' + selectedEp.t : '')) : ctx.title,
+                  seriesTitle: isSeries ? ctx.title : '',
+                  season: selectedEp ? String(selectedEp.s || '') : '',
+                  epNum: selectedEp ? String(selectedEp.ep || '') : '',
+                  epTitle: selectedEp ? String(selectedEp.t || '') : '',
+                  year: ctx.year,
+                  runtime: (selectedEp && selectedEp.time) ? selectedEp.time : ctx.runtime,
+                  match: ctx.match,
+                  ua: ctx.ua,
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
