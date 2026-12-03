@@ -4832,6 +4832,16 @@
           const u = br.getLocalServerUrl();
           if (u) return u;
         } catch (e) {}
+      }
+      if (window.location.origin && window.location.origin.indexOf('http://127.0.0.1:') === 0) {
+        return window.location.origin;
+      }
+      return '';
+    }
+
+    function isMovieDownloaded(postId) {
+      if (!postId) return false;
+      const list = fetchListNative();
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
