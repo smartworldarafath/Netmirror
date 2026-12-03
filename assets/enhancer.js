@@ -5232,6 +5232,16 @@
             (seasons.length ? '<select class="nm-dl-ep-select" id="nm-dl-season-sel">' + sOpts + '</select>' : '') +
             '<select class="nm-dl-ep-select" id="nm-dl-ep-sel" style="' + (seasons.length ? '' : 'grid-column:span 2;') + '">' + eOpts + '</select>' +
             '</div>';
+        }
+
+        function bindEpSelects() {
+          const sSel = bodyEl.querySelector('#nm-dl-season-sel');
+          const eSel = bodyEl.querySelector('#nm-dl-ep-sel');
+          if (sSel) {
+            sSel.addEventListener('change', async function () {
+              curSeasonIdx = Number(sSel.value);
+              const sObj = seasons[curSeasonIdx];
+              if (!sObj || !sObj.id) return;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
