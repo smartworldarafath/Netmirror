@@ -4578,6 +4578,16 @@
       backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
       -webkit-backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
       border-left: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      transform: translate3d(104%, 0, 0);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nm-op-menu.open { transform: translate3d(0, 0, 0); }
+    .nm-op-menu-tabs {
+      display: flex;
+      align-items: center;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
