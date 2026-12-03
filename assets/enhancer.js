@@ -6102,6 +6102,16 @@
           const card = listEl.querySelector('.nm-dl-card[data-dl-id="' + CSS.escape(it.id) + '"]');
           if (card) updateCardInPlace(card, it);
         });
+        return;
+      }
+      lastRenderSig = sig;
+
+      const base = getServerBase();
+      listEl.innerHTML = '';
+      items.forEach(function (it, idx) {
+        const st = computeItemStats(it);
+        const isActive = st.isActive;
+        const isPaused = st.isPaused;
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
