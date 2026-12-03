@@ -4178,6 +4178,16 @@
       justify-content: center;
       gap: 7px;
       cursor: pointer;
+    }
+    html.nm-theme-light .nm-off-play-pill {
+      background: #111827;
+      color: #ffffff;
+    }
+    .nm-off-info-pill {
+      flex: 1;
+      min-height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
