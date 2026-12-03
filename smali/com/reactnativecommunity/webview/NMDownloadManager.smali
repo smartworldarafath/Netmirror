@@ -8531,3 +8531,127 @@
 
     .line 652
     :try_start_3
+    const-string v5, "status"
+
+    const-string v6, "downloading"
+
+    invoke-virtual {v0, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 653
+    const-string v5, "waitingNetwork"
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v0, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    .line 654
+    const-string v5, "errorMsg"
+
+    const-string v6, ""
+
+    invoke-virtual {v0, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 655
+    const-string v5, "speedBps"
+
+    invoke-virtual {v0, v5, v3, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 656
+    const-string v5, "etaSec"
+
+    invoke-virtual {v0, v5, v3, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 657
+    const-string v3, "updatedAt"
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v4
+
+    invoke-virtual {v0, v3, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 658
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->saveIndexLocked()V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_2
+
+    goto :goto_1
+
+    .line 659
+    :catchall_2
+    move-exception v0
+
+    :goto_1
+    nop
+
+    .line 660
+    :try_start_4
+    monitor-exit v2
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_3
+
+    .line 661
+    invoke-static {p0, v1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->launchWorker(Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;)V
+
+    .line 662
+    return-void
+
+    .line 660
+    :catchall_3
+    move-exception p0
+
+    :try_start_5
+    monitor-exit v2
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_3
+
+    throw p0
+.end method
+
+.method private static runJob(Ljava/lang/String;Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;)V
+    .locals 47
+
+    .line 757
+    move-object/from16 v1, p0
+
+    move-object/from16 v15, p1
+
+    const-string v0, ""
+
+    :try_start_0
+    new-instance v14, Ljava/io/File;
+
+    sget-object v2, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
+
+    invoke-direct {v14, v2, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 758
+    new-instance v2, Ljava/io/File;
+
+    const-string v3, "job.json"
+
+    invoke-direct {v2, v14, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 759
+    invoke-virtual {v2}, Ljava/io/File;->exists()Z
+
+    move-result v3
+
+    if-nez v3, :cond_0
+
+    .line 760
+    const-string v0, "Missing job configuration"
+
+    invoke-static {v1, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->markError(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_5
+
+    .line 942
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sActiveJobs:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, v1, v15}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 761
+    return-void
+
+    .line 763
