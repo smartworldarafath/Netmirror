@@ -665,7 +665,8 @@
       visibility: hidden !important;
       opacity: 0 !important;
       pointer-events: none !important;
-      transform: translateX(-50%) translateY(140%) !important;
+      transform: translateX(-50%) translateY(155%) !important;
+      transition: transform 320ms cubic-bezier(0.4, 0, 1, 1), opacity 220ms ease, visibility 0s linear 320ms !important;
     }
 
     .nm-dock-follower {
@@ -1268,8 +1269,8 @@
     .nm-sub-dropdown {
       position: absolute;
       right: 0;
-      top: 46px;
-      min-width: 170px;
+      top: 48px;
+      min-width: 176px;
       background: var(--nm-surface);
       border: 1px solid var(--nm-border);
       border-radius: 14px;
