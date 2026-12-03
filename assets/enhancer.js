@@ -8117,6 +8117,16 @@
           window.NetMirrorNative.setDownloadNetworkPrefs(JSON.stringify({
             allowWifi: !!allowWifi,
             allowCellular: !!allowCellular
+          }));
+        } catch (e) {}
+      }
+      syncDlNetworkSettingsUI();
+      NMDownloads.refresh();
+    }
+
+    // Force Movies tab cleanly when entering Settings -> Downloads
+    document.getElementById('nm-btn-downloads').addEventListener('click', function () {
+      NMDownloads.setTab('movie', 0);
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
