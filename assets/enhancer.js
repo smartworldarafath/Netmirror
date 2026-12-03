@@ -3279,6 +3279,16 @@
       width: 52px;
       height: 74px;
       border-radius: 10px;
+      object-fit: cover;
+      background: var(--nm-surface-2);
+      flex-shrink: 0;
+      border: 1px solid var(--nm-border);
+    }
+    .nm-dl-head-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .nm-dl-title {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
