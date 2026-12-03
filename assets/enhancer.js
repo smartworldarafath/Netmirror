@@ -5277,6 +5277,16 @@
           const aHtml = streamState.audios.map(function (a, i) {
             return '<button type="button" class="nm-dl-chip' + (i === selAIdx ? ' selected' : '') + '" data-a="' + i + '">' +
               escapeHtml(a.label) + '</button>';
+          }).join('');
+
+          const sHtml = streamState.subtitles.map(function (s, i) {
+            return '<button type="button" class="nm-dl-chip' + (i === selSIdx ? ' selected' : '') + '" data-s="' + i + '">' +
+              escapeHtml(s.label) + '</button>';
+          }).join('');
+
+          const selQ = streamState.qualities[selQIdx];
+          const estStr = selQ && selQ.estBytes > 0 ? ' (' + formatBytesHuman(selQ.estBytes) + ')' : '';
+
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
