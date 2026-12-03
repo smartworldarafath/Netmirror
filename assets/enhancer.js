@@ -4033,6 +4033,16 @@
     .nm-off-iconbtn {
       min-width: 44px;
       min-height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--nm-border);
+      background: var(--nm-card-glass);
+      color: var(--nm-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .nm-off-onlinebtn {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
