@@ -1294,12 +1294,17 @@
       transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, visibility 0s linear 0s;
     }
     .nm-sub-dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
       color: var(--nm-text);
       cursor: pointer;
+      transition: background-color 150ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .nm-sub-dropdown-item:active {
       background: var(--nm-pill-bg);
