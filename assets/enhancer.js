@@ -5722,6 +5722,16 @@
     function fmtTime(s) {
       s = Math.max(0, Math.floor(Number(s || 0)));
       const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      const mm = (m < 10 ? '0' : '') + m;
+      const ss = (sec < 10 ? '0' : '') + sec;
+      if (h > 0) return (h < 10 ? '0' : '') + h + ':' + mm + ':' + ss;
+      return mm + ':' + ss;
+    }
+
+    function ensureHlsLoaded(baseUrl, cb) {
+      if (typeof window.Hls === 'function') { cb(window.Hls); return; }
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
