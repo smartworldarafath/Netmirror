@@ -3479,6 +3479,16 @@
       transform: translate3d(0, -8px, 0);
       pointer-events: none;
       transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1), margin-bottom 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nm-dl-select-bar-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .nm-dl-select-bar-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
