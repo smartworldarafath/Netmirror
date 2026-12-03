@@ -5657,6 +5657,16 @@
               <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><text x="8.2" y="15" fill="currentColor" stroke="none" font-size="7.5" font-weight="800" font-family="sans-serif">10</text></svg>
             </button>
             <button type="button" class="nm-op-jw-icon" id="nm-op-play" aria-label="Play or Pause" style="min-width:52px;min-height:52px;">${ICONS.play}</button>
+            <button type="button" class="nm-op-jw-icon" id="nm-op-ff" aria-label="Forward 10 seconds">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><text x="7.8" y="15" fill="currentColor" stroke="none" font-size="7.5" font-weight="800" font-family="sans-serif">10</text></svg>
+            </button>
+            <button type="button" class="nm-op-jw-next" id="nm-op-next">${ICONS.play}<span>Next EP</span></button>
+          </div>
+          <div class="nm-op-bottom">
+            <input type="range" class="nm-op-range" id="nm-op-seek" min="0" max="100" value="0" step="0.1">
+            <div class="nm-op-jw-controls">
+              <div class="nm-op-jw-left">
+                <button type="button" class="nm-op-jw-btn" id="nm-op-mute" aria-label="Mute or Unmute">
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
