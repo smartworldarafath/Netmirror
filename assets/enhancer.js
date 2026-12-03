@@ -6487,6 +6487,11 @@
           '<div class="nm-off-grid">' + visiblePool.map(cardHtml).join('') + '</div>';
       }
 
+      main.innerHTML =
+        '<div class="nm-off-spot" id="nm-off-hero">' +
+          '<img src="' + escapeHtml(heroPoster) + '" alt="' + escapeHtml(heroTitle) + '">' +
+          '<div class="nm-off-spot-grad"></div>' +
+          '<div class="nm-off-spot-info">' +
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
