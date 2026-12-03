@@ -3224,6 +3224,16 @@
     /* ==========================================
        11. DOWNLOAD PICKER MODAL (#nm-dl-modal)
        ========================================== */
+    #nm-dl-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000030;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(12px);
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
