@@ -6567,6 +6567,16 @@
           const id = el.id || '';
           if (id === 'nm-floating-dock' || id.startsWith('nm-')) return false;
           if (/^(script|style|link)$/i.test(el.tagName)) return false;
+          return true;
+        });
+        surfaceNodes.forEach(function (el) {
+          el.classList.add('nm-ott-surface', 'nm-ott-exit-down');
+        });
+
+        try { sessionStorage.setItem('nm_ott_entering', String(Date.now())); } catch (e) {}
+        const fd = new URLSearchParams();
+        fd.set('ott', ott);
+        document.cookie = 'ott=' + encodeURIComponent(ott) + '; path=/; max-age=31536000';
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
