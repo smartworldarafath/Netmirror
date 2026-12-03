@@ -4922,6 +4922,16 @@
         if (cl > 0) return cl;
       } catch (e) {}
       try {
+        const res = await fetch(url, { headers: { Range: 'bytes=0-0' }, mode: 'cors', credentials: 'omit' });
+        const cr = res.headers.get('content-range') || '';
+        const m = cr.match(/\/(\d+)/);
+        if (m) return Number(m[1]);
+        const cl = Number(res.headers.get('content-length') || 0);
+        if (cl > 0) return cl;
+      } catch (e) {}
+      return 0;
+    }
+
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE
