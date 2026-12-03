@@ -3569,6 +3569,16 @@
       overflow: hidden;
       color: #ffffff;
       font-size: 12px;
+      font-weight: 800;
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), margin-right 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease;
+    }
+    .nm-dl-select-mode .nm-dl-chk {
+      width: 22px;
+      margin-right: 0;
+      opacity: 1;
+      transform: scale(1);
+    }
+    .nm-dl-card.selected .nm-dl-chk {
   `;
   function mountStyleEl() {
     const target = document.head || document.documentElement;
