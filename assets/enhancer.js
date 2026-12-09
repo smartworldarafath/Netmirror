@@ -12586,6 +12586,38 @@
         '.nm-dl-start-btn, .cat-row, .search-container .searchIcon, #exampleModalScrollable .model-rating-box .btn-main, ' +
         '#exampleModalScrollable .model-btn-play, #exampleModalScrollable .model-btn-download, #nm-offline-detail-modal #nm-odm-watch, ' +
         '.nm-odm-act-btn, .nm-off-iconbtn, .nm-off-onlinebtn, .nm-modal-back, #exampleModalScrollable .btn-close2, ' +
+        '.nm-odm-back, .nm-odm-close, .nm-dl-ep-select, #exampleModalScrollable .model-ep-box .season-box, ' +
+        '#search .btn-search-close, #player .btn-payer-back, #nm-offline-player #nm-op-back, .nm-reset-btn, #nm-lg-lens';
+      const TOUCH_FEEL = { grow: 8, press: [515, 27.3], release: [250, 11.8] };
+      const POINTER_FEEL = { grow: 6, press: [417.6, 29.2], release: [230, 23.7] };
+      let activePress = null;
+
+      function ensurePressSprings(el) {
+        if (el._nmGlisseSprings) return el._nmGlisseSprings;
+        const vals = [1, 1, 0, 0];
+        const noTrans = el.id === 'nm-lg-lens' || el.classList.contains('nm-modal-back') || el.classList.contains('btn-close2') || el.classList.contains('nm-odm-back') || el.classList.contains('nm-odm-close');
+        function paint() {
+          el.style.scale = vals[0].toFixed(4) + ' ' + vals[1].toFixed(4);
+          if (!noTrans) {
+            el.style.translate = vals[2].toFixed(2) + 'px ' + vals[3].toFixed(2) + 'px';
+          }
+        }
+        el._nmGlisseSprings = vals.map(function (initV, idx) {
+          return createGlisseSpring(initV, 230, 23.7, function (nv) {
+            vals[idx] = nv;
+            paint();
+          });
+        });
+        return el._nmGlisseSprings;
+      }
+
+      function setPressTarget(springs, next, cfg) {
+        springs.forEach(function (sp, idx) {
+          sp.tune(cfg[0], cfg[1]);
+          sp.set(next[idx] || 0);
+        });
+      }
+
     }
   }
 
