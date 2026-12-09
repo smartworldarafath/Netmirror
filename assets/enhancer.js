@@ -3502,6 +3502,30 @@
       width: 0 !important;
       height: 0 !important;
       margin: 0 !important;
+    }
+    .nm-gs-track {
+      position: relative;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(140, 145, 160, 0.34);
+      overflow: hidden;
+    }
+    .nm-gs-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: calc(var(--nm-sl-ratio, 0.5) * 100%);
+      border-radius: 999px;
+      background: #007aff;
+    }
+    .nm-gs-thumb {
+      position: absolute;
+      top: 50%;
+      left: calc(14px + (100% - 28px) * var(--nm-sl-ratio, 0.5));
+      width: 54px;
+      height: 34px;
     .nm-range-input {
       -webkit-appearance: none;
       appearance: none;
