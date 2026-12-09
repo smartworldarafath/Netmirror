@@ -5464,7 +5464,12 @@
       cursor: pointer;
       transition: color 220ms ease, transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
     }
-    .nm-odm-act-btn:active { transform: scale(0.94); }
+    html.nm-theme-light .nm-odm-act-btn {
+      background: rgba(255, 255, 255, 0.65);
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .nm-odm-act-btn:active { transform: scale(0.94); background: rgba(255, 255, 255, 0.16); }
     .nm-odm-act-btn.on {
       color: #ff2a36;
     }
@@ -5563,7 +5568,8 @@
     html.nm-ott-boot-enter body > :not(#nm-floating-dock):not([id^="nm-"]):not(script):not(style):not(link) {
       opacity: 1 !important;
       transform: translate3d(0, 0, 0) !important;
-      transition: transform 440ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease !important;
+      transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1), opacity 520ms ease !important;
+      will-change: transform, opacity !important;
     }
 
     /* Online JW Player Matching Overlay, Portrait-Inline & Frosted Glass Drawer (#nm-offline-player) */
@@ -5784,6 +5790,14 @@
       color: #22c55e;
       font-weight: 700;
     }
+
+    /* ==========================================
+       14. GLISSE GLASS BUTTONS, SEARCH FIELD & 800ms 60FPS TRANSITIONS
+       ========================================== */
+    /* Top Home Search Icon (.search-container .searchIcon) - Uncropped icon & aligned with N logo */
+    .search-container .searchIcon {
+      width: 38px !important;
+      height: 38px !important;
   `;
   try {
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
