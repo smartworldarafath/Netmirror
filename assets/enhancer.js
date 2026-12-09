@@ -4496,6 +4496,9 @@
     /* ==========================================
        12. SETTINGS -> DOWNLOADS SUBPAGE (#nm-sub-downloads)
        ========================================== */
+    #nm-sub-downloads .nm-sub-title {
+      font-size: clamp(19px, 5vw, 24px);
+    }
     .nm-dl-hdr-actions {
       display: flex;
       align-items: center;
@@ -4503,14 +4506,15 @@
       flex-shrink: 0;
     }
     #nm-dl-menu-btn {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      min-height: 44px;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      min-height: 38px;
     }
     .nm-dl-hdr-btn {
-      min-height: 44px;
-      padding: 0 11px;
+      height: 34px;
+      min-height: 34px;
+      padding: 0 12px;
       border-radius: 999px;
       border: 1px solid var(--nm-border);
       background: var(--nm-card);
