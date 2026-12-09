@@ -94,21 +94,6 @@
     .line 26
     sput v1, Lcom/reactnativecommunity/webview/UIEnhancer;->sUserPreferredRate:I
 
-    invoke-direct {v2, v3}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
-
-    sput-object v2, Lcom/reactnativecommunity/webview/UIEnhancer;->sHandler:Landroid/os/Handler;
-
-    .line 24
-    sput-object v0, Lcom/reactnativecommunity/webview/UIEnhancer;->sIdleRunnable:Ljava/lang/Runnable;
-
-    .line 25
-    const/16 v0, 0x3c
-
-    sput v0, Lcom/reactnativecommunity/webview/UIEnhancer;->sMaxRate:I
-
-    .line 26
-    sput v1, Lcom/reactnativecommunity/webview/UIEnhancer;->sUserPreferredRate:I
-
     return-void
 .end method
 
@@ -149,7 +134,7 @@
     .line 48
     const-string v2, "display_refresh_rate"
 
-    const/16 v3, 0x78
+    const/4 v3, 0x0
 
     invoke-interface {v0, v2, v3}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
@@ -181,6 +166,36 @@
     const/16 v5, 0x3c
 
     if-lt v3, v4, :cond_4
+
+    .line 55
+    invoke-virtual {v2}, Landroid/view/Display;->getSupportedModes()[Landroid/view/Display$Mode;
+
+    move-result-object v2
+
+    .line 56
+    if-eqz v2, :cond_4
+
+    .line 57
+    array-length v3, v2
+
+    const/4 v5, 0x0
+
+    const/16 v6, 0x3c
+
+    :goto_0
+    if-ge v1, v3, :cond_3
+
+    aget-object v7, v2, v1
+
+    .line 58
+    invoke-virtual {v7}, Landroid/view/Display$Mode;->getRefreshRate()F
+
+    move-result v8
+
+    invoke-static {v8}, Ljava/lang/Math;->round(F)I
+
+    move-result v8
+
 
     .line 55
     invoke-virtual {v2}, Landroid/view/Display;->getSupportedModes()[Landroid/view/Display$Mode;
