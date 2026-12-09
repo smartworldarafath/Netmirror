@@ -494,6 +494,30 @@
         let dx = px * zoomFactor;
         let dy = py * zoomFactor;
 
+        if (inside < bezelPx && bend > 0) {
+          let nx = 0;
+          let ny = 0;
+          if (qx > 0 && qy > 0) {
+            const len = Math.hypot(qx, qy) || 1;
+            nx = (Math.sign(px) * qx) / len;
+            ny = (Math.sign(py) * qy) / len;
+          } else if (qx > qy) {
+            nx = Math.sign(px);
+          } else {
+            ny = Math.sign(py);
+          }
+          // Exact optics.ts concave-arc rim deflection scaled by bezel depth & bend
+          const t = Math.min(1, inside / bezelPx);
+          const pull = bend * bezelPx * (1 - Math.sqrt(Math.max(0, (2 - t) * t)));
+          dx -= nx * pull;
+          dy -= ny * pull;
+        }
+
+        rawX[p] = dx;
+        rawY[p] = dy;
+        const ax = Math.abs(dx);
+        const ay = Math.abs(dy);
+        if (ax > maxAbs) maxAbs = ax;
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
