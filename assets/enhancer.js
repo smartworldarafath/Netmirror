@@ -10392,6 +10392,30 @@
         showToast('Entire System Liquid Glass is under development');
       });
     }
+    const lgScopeSel = document.getElementById('nm-lg-scope-selected');
+    if (lgScopeSel) {
+      lgScopeSel.addEventListener('click', function () {
+        saveAndApplyLg({ scope: 'selected' });
+      });
+    }
+
+    // High-resolution procedural wallpaper generator matching https://glisse.kelvinzhang.com/ & Screenshot 2026-12-01 144149.png
+    (function setupLgPreviewAndSwatches() {
+      const stage = document.getElementById('nm-lg-preview-stage');
+      const lens = document.getElementById('nm-lg-lens');
+      const bgImg = document.getElementById('nm-lg-bg-img');
+      const swatchWrap = document.getElementById('nm-lg-swatches');
+      if (!stage || !lens || !bgImg) return;
+
+      function renderWallpaperDataUrl(kind) {
+        const w = 720;
+        const h = 440;
+        const cv = document.createElement('canvas');
+        cv.width = w;
+        cv.height = h;
+        const ctx = cv.getContext('2d');
+        if (!ctx) return '';
+
       }
       showToast('Liquid Glass is under development');
     }
