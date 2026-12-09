@@ -4351,6 +4351,7 @@
       flex-shrink: 0;
       transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
     }
+    .nm-dl-close:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.20); }
     .nm-dl-label {
       font-size: 12px;
       font-weight: 700;
@@ -4375,11 +4376,14 @@
       gap: 8px;
     }
     .nm-dl-chip {
-      min-height: 44px;
-      padding: 8px 14px;
-      border-radius: 13px;
-      border: 1px solid var(--nm-border);
-      background: var(--nm-card);
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(0, 0, 0, 0.18);
       color: var(--nm-text);
       font-size: 13.5px;
       font-weight: 600;
@@ -4387,7 +4391,9 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      transition: border-color 180ms ease, background-color 180ms ease, transform 120ms ease;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 180ms ease, background-color 180ms ease, transform 200ms cubic-bezier(0.32, 0.72, 0, 1);
     }
     .nm-dl-chip:active { transform: scale(0.97); }
     .nm-dl-chip.selected {
