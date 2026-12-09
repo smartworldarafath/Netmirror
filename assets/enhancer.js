@@ -10336,6 +10336,30 @@
           const pct = Math.max(0, Math.min(100, ((v - d.min) / (d.max - d.min)) * 100));
           inp.style.setProperty('--nm-sl-pct', pct.toFixed(1) + '%');
         }
+        if (valEl) valEl.textContent = d.dec ? v.toFixed(d.dec) : String(Math.round(v));
+      });
+      if (typeof window.__NM_SYNC_GLISSE_SLIDERS__ === 'function') window.__NM_SYNC_GLISSE_SLIDERS__();
+    }
+
+    function saveAndApplyLg(patch) {
+      const next = Object.assign({}, getLgConfig(), patch, { scope: 'selected' });
+      try { localStorage.setItem('nm_lg_config', JSON.stringify(next)); } catch (e) {}
+      applyLiquidGlass(next);
+      syncLiquidGlassUI();
+      if (typeof window.__NM_SAVE_PREFS_TO_NATIVE__ === 'function') window.__NM_SAVE_PREFS_TO_NATIVE__();
+    }
+
+    lgSliderDefs.forEach(function (d) {
+      const inp = document.getElementById(d.id);
+      if (!inp) return;
+      inp.addEventListener('input', function () {
+        const num = parseFloat(inp.value);
+        if (!Number.isFinite(num)) return;
+        const patch = {};
+        patch[d.key] = num;
+        saveAndApplyLg(patch);
+      });
+    });
       }
       showToast('Liquid Glass is under development');
     }
