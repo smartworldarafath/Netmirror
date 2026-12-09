@@ -9905,7 +9905,10 @@
     window.__NM_SUBPAGE_STACK__ = subpageStack;
 
     function closeDropdowns() {
-      document.querySelectorAll('.nm-sub-dropdown').forEach(function (d) { d.classList.remove('open'); });
+      document.querySelectorAll('.nm-sub-dropdown.open').forEach(function (d) {
+        d.classList.remove('open');
+        animateGlisseMenuEl(d, false, false);
+      });
     }
 
     function openSubpage(subId) {
@@ -10051,7 +10054,10 @@
       const dd = document.getElementById('nm-dl-dropdown');
       const willOpen = !dd.classList.contains('open');
       closeDropdowns();
-      if (willOpen) dd.classList.add('open');
+      if (willOpen) {
+        dd.classList.add('open');
+        animateGlisseMenuEl(dd, true, false);
+      }
     });
     document.getElementById('nm-dl-open-settings').addEventListener('click', function (e) {
       e.stopPropagation();
@@ -10125,7 +10131,7 @@
       fetchLatestGitHubRelease();
     });
     document.getElementById('nm-btn-advanced').addEventListener('click', function () {
-      const savedRate = localStorage.getItem('nm_pref_hz') || '120';
+      const savedRate = localStorage.getItem('nm_pref_hz') || '0';
       const sub = document.getElementById('nm-adv-hz-sub');
       if (sub) sub.textContent = savedRate === '0' ? 'Active: Dynamic / Variable (VRR)' : 'Active: ' + savedRate + 'Hz display mode';
       openSubpage('nm-sub-advanced');
