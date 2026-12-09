@@ -5445,18 +5445,24 @@
     .nm-odm-act-btn {
       flex: 1;
       min-width: 68px;
-      min-height: 48px;
-      border: none;
-      background: transparent;
+      min-height: 44px;
+      padding: 6px 8px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 4px 14px rgba(0, 0, 0, 0.18);
       color: var(--nm-subtext);
       font-size: 12px;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 5px;
       cursor: pointer;
-      transition: color 220ms ease, transform 140ms ease;
+      transition: color 220ms ease, transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
     }
     .nm-odm-act-btn:active { transform: scale(0.94); }
     .nm-odm-act-btn.on {
