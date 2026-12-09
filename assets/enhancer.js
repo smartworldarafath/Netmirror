@@ -10416,6 +10416,30 @@
         const ctx = cv.getContext('2d');
         if (!ctx) return '';
 
+        if (kind === 'ribbons') {
+          const baseGrad = ctx.createLinearGradient(0, 0, w, h);
+          baseGrad.addColorStop(0.0, '#092435');
+          baseGrad.addColorStop(0.55, '#03121c');
+          baseGrad.addColorStop(1.0, '#01070d');
+          ctx.fillStyle = baseGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const ox = w * 0.76;
+          const oy = h * 1.06;
+          const count = 24;
+          for (let i = 0; i < count; i++) {
+            const p = i / count;
+            const a0 = Math.PI * 0.86 + p * (Math.PI * 0.78);
+            const a1 = a0 + 0.082;
+            const r = 920;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            ctx.bezierCurveTo(
+              ox + Math.cos(a0) * r * 0.34 + 34, oy + Math.sin(a0) * r * 0.34 - 24,
+              ox + Math.cos(a0) * r * 0.70 - 18, oy + Math.sin(a0) * r * 0.70 + 18,
+              ox + Math.cos(a0) * r, oy + Math.sin(a0) * r
+            );
       }
       showToast('Liquid Glass is under development');
     }
