@@ -3692,6 +3692,38 @@
       height: 248px;
       overflow: hidden;
       background: #061624;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    #nm-lg-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      display: block;
+    }
+    .nm-lg-lens {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--nm-lg-size, 150px);
+      height: var(--nm-lg-size, 150px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: transparent !important;
+      backdrop-filter: url(#nm-lg-preview-filter) blur(var(--nm-lg-frost, 2.4px)) saturate(1.25) brightness(1.03);
+      -webkit-backdrop-filter: url(#nm-lg-preview-filter) blur(var(--nm-lg-frost, 2.4px)) saturate(1.25) brightness(1.03);
+      box-shadow:
+        inset 0 0 0 0.75px rgba(255, 255, 255, 0.56),
+        inset 1.5px 2.5px 3px rgba(255, 255, 255, 0.45),
+        inset -1.5px -2px 5px rgba(0, 0, 0, 0.22),
+        0 18px 42px rgba(0, 0, 0, 0.42);
+      cursor: grab;
+      z-index: 3;
+      will-change: transform, scale;
     }
     .nm-blur-preview-box {
       position: relative;
