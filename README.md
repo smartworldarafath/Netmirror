@@ -1,6 +1,11 @@
 # NetMirror — Ad-Free, Privacy-Hardened Android APK (Redesigned UI)
 
 <p align="center">
+  <a href="https://github.com/smartworldarafath/Netmirror/releases"><img src="https://img.shields.io/github/downloads/smartworldarafath/Netmirror/total?style=for-the-badge&logo=github&color=0ea5e9&label=Downloads" alt="Total Downloads" /></a>
+  <a href="https://github.com/smartworldarafath/Netmirror/watchers"><img src="https://img.shields.io/github/watchers/smartworldarafath/Netmirror?style=for-the-badge&logo=github&color=10b981&label=Watching" alt="Watching" /></a>
+</p>
+
+<p align="center">
   <img src="art/icon.png" width="128" height="128" alt="NetMirror Ad-Free Android App Logo" />
 </p>
 
@@ -66,7 +71,6 @@
 
 ---
 
-
 <div align="center">
 
 ### 🛠️ Languages & Tech Stack
@@ -87,12 +91,6 @@
 </div>
 
 ---
-
-
-<p align="center">
-  <a href="https://github.com/smartworldarafath/Netmirror/releases"><img src="https://img.shields.io/github/downloads/smartworldarafath/Netmirror/total?style=for-the-badge&logo=github&color=0ea5e9&label=Downloads" alt="Total Downloads" /></a>
-  <a href="https://github.com/smartworldarafath/Netmirror/watchers"><img src="https://img.shields.io/github/watchers/smartworldarafath/Netmirror?style=for-the-badge&logo=github&color=10b981&label=Watching" alt="Watching" /></a>
-</p>
 
 ## 📋 Specifications & Security Overview
 
