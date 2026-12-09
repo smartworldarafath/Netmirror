@@ -5950,6 +5950,30 @@
     #exampleModalScrollable.fade {
       transition: opacity 640ms cubic-bezier(0.16, 1, 0.3, 1) !important;
       will-change: opacity !important;
+    }
+    #exampleModalScrollable.fade .modal-dialog {
+      transform: translate3d(0, 64px, 0) scale(0.955) !important;
+      transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+      will-change: transform !important;
+      backface-visibility: hidden !important;
+      -webkit-backface-visibility: hidden !important;
+    }
+    #exampleModalScrollable.show .modal-dialog {
+      transform: translate3d(0, 0, 0) scale(1) !important;
+    }
+
+    /* Authentic 0kzh/glisse Crystal-Clear Field Glass + Specular Radial Glow (--lg-x / --lg-y) */
+    .nm-off-iconbtn,
+    #exampleModalScrollable .model-rating-box .btn-main,
+    .nm-odm-act-btn,
+    .cat-row {
+      position: relative;
+    }
+    /* All Glisse Glass Buttons share crisp translucent field glass, specular top/bottom rim, and spring grow/flex */
+    .nm-top-icon-btn,
+    .nm-sub-back,
+    .nm-dl-chip,
+    .nm-dl-hdr-btn,
   `;
   try {
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
