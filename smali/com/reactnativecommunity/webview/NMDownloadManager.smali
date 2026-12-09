@@ -11614,48 +11614,6 @@
     :goto_3
     new-instance v8, Lorg/json/JSONObject;
 
-    :goto_2
-    add-int/2addr v1, v6
-
-    .line 525
-    const-string v6, "isMp4"
-
-    invoke-virtual {v0, v6, v4}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_7
-
-    if-nez v1, :cond_7
-
-    move v1, v3
-
-    .line 527
-    :cond_7
-    sget-object v6, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
-
-    invoke-static {v6}, Lcom/reactnativecommunity/webview/NMDownloadManager;->checkNetworkBlockReason(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v6
-
-    .line 528
-    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v7
-
-    if-nez v7, :cond_8
-
-    move v7, v3
-
-    goto :goto_3
-
-    :cond_8
-    move v7, v4
-
-    .line 530
-    :goto_3
-    new-instance v8, Lorg/json/JSONObject;
-
     invoke-direct {v8}, Lorg/json/JSONObject;-><init>()V
 
     .line 531
@@ -12211,6 +12169,73 @@
 
     .line 1644
     return-void
+.end method
+
+.method private static unescapeBasicHtml(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    .line 1674
+    if-nez p0, :cond_0
+
+    const-string p0, ""
+
+    return-object p0
+
+    .line 1675
+    :cond_0
+    const-string v0, "&lt;"
+
+    const-string v1, "<"
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 1676
+    const-string v0, "&gt;"
+
+    const-string v1, ">"
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 1677
+    const-string v0, "&amp;"
+
+    const-string v1, "&"
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 1678
+    const-string v0, "&quot;"
+
+    const-string v1, "\""
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 1679
+    const-string v0, "&#39;"
+
+    const-string v1, "\'"
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 1680
+    const-string v0, "&apos;"
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 1675
+    return-object p0
 .end method
 
 .method private static updateProgress(Lorg/json/JSONObject;JIIJJ[JZ)V
