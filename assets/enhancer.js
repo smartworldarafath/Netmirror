@@ -542,6 +542,30 @@
     if (!document.body) return;
     let svgEl = document.getElementById('nm-lg-svg-root');
     if (svgEl) {
+      __nmLgSvgDefs = svgEl.querySelector('defs');
+    }
+    // Remove any duplicate SVG filter roots left from earlier inject() calls
+    document.querySelectorAll('#nm-lg-filter, #nm-lg-preview-filter').forEach(function (f) {
+      const parentSvg = f.closest('svg');
+      if (parentSvg && parentSvg.id !== 'nm-lg-svg-root') {
+        parentSvg.remove();
+      }
+    });
+    if (!cfg || !cfg.enabled || cfg.scope !== 'selected') {
+      if (__nmLgSvgDefs) __nmLgSvgDefs.innerHTML = '';
+      __nmLgLastSig = 'off';
+      return;
+    }
+    if (!svgEl || !__nmLgSvgDefs || !__nmLgSvgDefs.isConnected) {
+      if (!svgEl) {
+        svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svgEl.id = 'nm-lg-svg-root';
+        svgEl.setAttribute('width', '0');
+        svgEl.setAttribute('height', '0');
+        svgEl.setAttribute('aria-hidden', 'true');
+        svgEl.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none;overflow:hidden;';
+        __nmLgSvgDefs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+        svgEl.appendChild(__nmLgSvgDefs);
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
