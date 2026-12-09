@@ -94,6 +94,21 @@
     .line 26
     sput v1, Lcom/reactnativecommunity/webview/UIEnhancer;->sUserPreferredRate:I
 
+    invoke-direct {v2, v3}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    sput-object v2, Lcom/reactnativecommunity/webview/UIEnhancer;->sHandler:Landroid/os/Handler;
+
+    .line 24
+    sput-object v0, Lcom/reactnativecommunity/webview/UIEnhancer;->sIdleRunnable:Ljava/lang/Runnable;
+
+    .line 25
+    const/16 v0, 0x3c
+
+    sput v0, Lcom/reactnativecommunity/webview/UIEnhancer;->sMaxRate:I
+
+    .line 26
+    sput v1, Lcom/reactnativecommunity/webview/UIEnhancer;->sUserPreferredRate:I
+
     return-void
 .end method
 
