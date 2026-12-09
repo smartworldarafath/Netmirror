@@ -12618,6 +12618,30 @@
         });
       }
 
+      function trackPress(e) {
+        if (!activePress) return;
+        const { el, box, feel, springs } = activePress;
+        const gx = box.width > 0 ? ((e.clientX - box.left) / box.width) * 100 : 50;
+        const gy = box.height > 0 ? ((e.clientY - box.top) / box.height) * 100 : 50;
+        el.style.setProperty('--lg-x', gx.toFixed(1) + '%');
+        el.style.setProperty('--lg-y', gy.toFixed(1) + '%');
+
+        const w = Math.max(24, box.width);
+        const h = Math.max(24, box.height);
+        const base = 1 + feel.grow / Math.max(w, h);
+        const aspect = w / h;
+        const dx = (e.clientX - activePress.x) / aspect;
+        const dy = e.clientY - activePress.y;
+        const len = Math.hypot(dx, dy);
+        if (!len) {
+          setPressTarget(springs, [base, base, 0, 0], feel.press);
+          return;
+        }
+        const nx = dx / len;
+        const ny = dy / len;
+        const rubber = 1 - 1 / (1 + len / h / (5 * aspect));
+        const stretch = 1 + (6 / h) * rubber * Math.abs(Math.abs(nx) - Math.abs(ny));
+        const horiz = Math.abs(nx) > Math.abs(ny);
     }
   }
 
