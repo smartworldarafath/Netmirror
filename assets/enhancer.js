@@ -1657,18 +1657,31 @@
       flex-shrink: 0;
       padding: 0 20px;
       position: relative;
-      z-index: 10;
-      display: none;
+      z-index: 9;
+      display: block;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translate3d(0, -8px, 0) scale(0.98);
+      pointer-events: none;
+      transition: max-height 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1), padding 260ms ease;
     }
     .nm-search-bar-wrap.open {
-      display: block;
+      max-height: 82px;
+      opacity: 1;
+      padding: 12px 20px 8px 20px;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
     }
     .nm-search-input {
       width: 100%;
-      height: 44px;
-      border-radius: 14px;
-      border: 1px solid var(--nm-border);
-      background: var(--nm-card-glass);
+      height: 46px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 6px 20px rgba(0, 0, 0, 0.22);
       color: var(--nm-text);
       padding: 0 40px 0 16px;
       font-size: 15px;
