@@ -4278,3 +4278,129 @@
 
     .line 479
     invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v5
+
+    .line 480
+    const/16 v8, 0x150
+
+    invoke-static {v4, v8}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v8
+
+    iget v5, v5, Landroid/util/DisplayMetrics;->widthPixels:I
+
+    const/16 v10, 0x24
+
+    invoke-static {v4, v10}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v10
+
+    sub-int/2addr v5, v10
+
+    invoke-static {v8, v5}, Ljava/lang/Math;->min(II)I
+
+    move-result v5
+
+    .line 481
+    const/16 v8, 0x110
+
+    invoke-static {v4, v8}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v8
+
+    invoke-static {v8, v5}, Ljava/lang/Math;->max(II)I
+
+    move-result v5
+
+    iput v5, v3, Landroid/view/WindowManager$LayoutParams;->width:I
+
+    .line 482
+    const/4 v5, -0x2
+
+    iput v5, v3, Landroid/view/WindowManager$LayoutParams;->height:I
+
+    .line 483
+    const v5, 0x3f19999a    # 0.6f
+
+    iput v5, v3, Landroid/view/WindowManager$LayoutParams;->dimAmount:F
+
+    .line 484
+    invoke-virtual {v1, v3}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+
+    .line 487
+    :cond_4
+    const/4 v1, 0x1
+
+    new-array v3, v1, [Ljava/io/File;
+
+    .line 488
+    new-array v5, v1, [Z
+
+    aput-boolean v7, v5, v7
+
+    .line 490
+    new-instance v1, Lcom/reactnativecommunity/webview/NMUpdateManager$4;
+
+    invoke-direct {v1, v12}, Lcom/reactnativecommunity/webview/NMUpdateManager$4;-><init>(Landroid/app/Dialog;)V
+
+    invoke-virtual {v6, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 497
+    new-instance v13, Lcom/reactnativecommunity/webview/NMUpdateManager$5;
+
+    move-object v1, v13
+
+    move-object v14, v2
+
+    move-object v2, v5
+
+    move-object/from16 v4, p0
+
+    move-object/from16 v5, p5
+
+    move-object/from16 v6, p2
+
+    move-object v7, v12
+
+    move-object v8, v0
+
+    move-object v10, v9
+
+    move-object v9, v15
+
+    move-object v11, v14
+
+    invoke-direct/range {v1 .. v11}, Lcom/reactnativecommunity/webview/NMUpdateManager$5;-><init>([Z[Ljava/io/File;Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Landroid/app/Dialog;Landroid/widget/Button;Landroid/widget/LinearLayout;Landroid/widget/ProgressBar;Landroid/widget/TextView;)V
+
+    invoke-virtual {v0, v13}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 523
+    new-instance v1, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v1, v12}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    sput-object v1, Lcom/reactnativecommunity/webview/NMUpdateManager;->sActiveDialog:Ljava/lang/ref/WeakReference;
+
+    .line 524
+    invoke-virtual {v12}, Landroid/app/Dialog;->show()V
+
+    .line 526
+    if-eqz p8, :cond_5
+
+    .line 527
+    invoke-virtual {v0}, Landroid/widget/Button;->performClick()Z
+
+    .line 529
+    :cond_5
+    return-void
+.end method
+
+.method private static showToastOnUi(Landroid/app/Activity;Ljava/lang/String;)V
+    .locals 1
+
+    .line 687
