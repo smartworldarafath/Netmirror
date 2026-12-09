@@ -3844,6 +3844,38 @@
       line-height: 1.35;
     }
     .nm-si-lock-banner.show {
+      display: flex;
+    }
+    html.nm-theme-light .nm-si-lock-banner {
+      color: #b45309;
+    }
+    /* Glisse Liquid Glass on Modal Play, Download & Offline Watch Buttons */
+    html.nm-liquid-glass #exampleModalScrollable .model-btn-play,
+    html.nm-liquid-glass #nm-offline-detail-modal #nm-odm-watch {
+      position: relative !important;
+      overflow: hidden !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(235, 238, 246, 0.78)) !important;
+      -webkit-backdrop-filter: url(#nm-lg-filter) blur(var(--nm-lg-frost, 2px)) saturate(1.6) !important;
+      backdrop-filter: url(#nm-lg-filter) blur(var(--nm-lg-frost, 2px)) saturate(1.6) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.78) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.42),
+        0 8px 24px rgba(0, 0, 0, 0.28) !important;
+    }
+    html.nm-liquid-glass.nm-theme-light #exampleModalScrollable .model-btn-play,
+    html.nm-liquid-glass.nm-theme-light #nm-offline-detail-modal #nm-odm-watch {
+      background: rgba(17, 24, 39, 0.86) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.18) !important;
+    }
+    html.nm-liquid-glass #exampleModalScrollable .model-btn-download {
+      position: relative !important;
+      overflow: hidden !important;
+      background: rgba(110, 110, 110, 0.34) !important;
+      -webkit-backdrop-filter: url(#nm-lg-filter) blur(var(--nm-lg-frost, 2px)) saturate(1.7) brightness(1.10) !important;
+      backdrop-filter: url(#nm-lg-filter) blur(var(--nm-lg-frost, 2px)) saturate(1.7) brightness(1.10) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.24) !important;
     }
     .nm-blur-preview-box {
       position: relative;
