@@ -12666,6 +12666,30 @@
       document.addEventListener('pointerdown', function (e) {
         if (!e.isPrimary || e.button !== 0 || activePress) return;
         const btn = e.target && e.target.closest && e.target.closest(GLISSE_SEL);
+        if (!btn || btn.disabled) return;
+        const r = btn.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return;
+        btn.classList.add('nm-glisse-press');
+        btn.dataset.pressed = '';
+        activePress = {
+          el: btn,
+          id: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          box: r,
+          feel: e.pointerType === 'mouse' ? POINTER_FEEL : TOUCH_FEEL,
+          springs: ensurePressSprings(btn)
+        };
+        trackPress(e);
+      }, true);
+      window.addEventListener('pointermove', function (e) {
+        if (activePress && e.pointerId === activePress.id) trackPress(e);
+      }, { passive: true });
+      window.addEventListener('pointerup', releasePress, { passive: true });
+      window.addEventListener('pointercancel', releasePress, { passive: true });
+    }
+    if (!window.__NM_GLISSE_SWITCH_DRAG__) {
+      window.__NM_GLISSE_SWITCH_DRAG__ = true;
     }
   }
 
