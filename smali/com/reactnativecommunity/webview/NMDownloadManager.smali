@@ -313,6 +313,18 @@
     return-object p0
 .end method
 
+.method public static checkGithubReleasesNative()Ljava/lang/String;
+    .locals 1
+
+    sget-object v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->fetchLatestReleaseJson(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
 .method public static checkLaunchOffline(Landroid/app/Activity;)V
     .locals 4
 
@@ -1028,6 +1040,20 @@
     const/4 v6, 0x4
 
     if-eqz v0, :cond_8
+
+    .line 1107
+    :try_start_7
+    invoke-static {v7}, Lcom/reactnativecommunity/webview/NMDownloadManager;->readUtf8(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
+
+    move-result-wide v4
 
     .line 1107
     :try_start_7
