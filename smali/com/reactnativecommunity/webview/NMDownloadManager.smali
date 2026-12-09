@@ -2110,45 +2110,6 @@
 
     invoke-virtual {v0, v9}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
 
-    move-result-object v5
-
-    add-long v10, p2, v3
-
-    invoke-virtual {v5, v10, v11}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    const-string v10, "-"
-
-    invoke-virtual {v5, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    invoke-virtual {v5, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-virtual {v9, v0, v5}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 1210
-    const/16 v0, 0x2710
-
-    invoke-virtual {v9, v0}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
-
-    .line 1211
-    const/16 v0, 0x4e20
-
-    invoke-virtual {v9, v0}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
-
-    .line 1212
-    iget-object v0, v13, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
-
-    invoke-virtual {v0, v9}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
-
     .line 1213
     invoke-virtual {v9}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
@@ -3141,6 +3102,70 @@
     .catchall {:try_start_1 .. :try_end_1} :catchall_e
 
     .line 1265
+    const/16 v4, 0x1a0
+
+    const/16 v16, 0x1
+
+    if-ne v3, v4, :cond_2
+
+    .line 1300
+    if-eqz v11, :cond_1
+
+    .line 1301
+    iget-object v0, v12, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->activeConns:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, v11}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 1302
+    :try_start_2
+    invoke-virtual {v11}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception v0
+
+    .line 1265
+    :cond_1
+    :goto_1
+    return v16
+
+    .line 1266
+    :cond_2
+    const/16 v4, 0xc8
+
+    if-lt v3, v4, :cond_10
+
+    const/16 v4, 0x12c
+
+    if-lt v3, v4, :cond_3
+
+    move-object v15, v11
+
+    goto/16 :goto_12
+
+    .line 1267
+    :cond_3
+    const/16 v4, 0xce
+
+    if-ne v3, v4, :cond_4
+
+    cmp-long v3, v1, v13
+
+    if-lez v3, :cond_4
+
+    move/from16 v3, v16
+
+    goto :goto_2
+
+    :cond_4
+    move v3, v15
+
+    .line 1268
+    :goto_2
+    if-nez v3, :cond_5
     const/16 v4, 0x1a0
 
     const/16 v16, 0x1
