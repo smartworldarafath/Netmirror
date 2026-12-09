@@ -3772,6 +3772,30 @@
     html.nm-liquid-glass #nm-floating-dock,
     html.nm-liquid-glass #nm-dock-preview-el {
       background: rgba(255, 255, 255, 0.06) !important;
+      backdrop-filter: url(#nm-lg-dock-filter) blur(var(--nm-lg-frost, 2.4px)) saturate(1.55) brightness(1.06) !important;
+      -webkit-backdrop-filter: url(#nm-lg-dock-filter) blur(var(--nm-lg-frost, 2.4px)) saturate(1.55) brightness(1.06) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.40) !important;
+      box-shadow:
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.28),
+        inset 1.5px 2px 3px rgba(255, 255, 255, 0.44),
+        inset -1.5px -2px 4px rgba(0, 0, 0, 0.22),
+        0 14px 38px rgba(0, 0, 0, 0.44) !important;
+    }
+    html.nm-liquid-glass #nm-floating-dock::after,
+    html.nm-liquid-glass #nm-dock-preview-el::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 1;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0%, transparent 30%, transparent 72%, rgba(255, 255, 255, 0.10) 100%);
+    }
+    html.nm-liquid-glass #nm-dock-ambient,
+    html.nm-liquid-glass .nm-dp-ambient {
+      opacity: 0.38;
+    }
+    html.nm-liquid-glass #nm-floating-dock .nm-dock-item:not(.active) .nm-dock-icon,
     }
     .nm-blur-preview-box {
       position: relative;
