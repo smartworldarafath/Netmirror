@@ -9758,6 +9758,30 @@
             <div class="nm-item-text">
               <div class="nm-item-title">Entire System</div>
               <div class="nm-item-subtitle">Full-app glass shell across all surfaces</div>
+            </div>
+            <span class="nm-lg-badge-dev">Under Dev</span>
+          </div>
+          <div class="nm-radio-item selected" id="nm-lg-scope-selected">
+            <div class="nm-radio-circle"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Selected Elements</div>
+              <div class="nm-item-subtitle">Transparent Blur, Home Floating Bar &amp; Glass controls</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nm-section-title" style="display:flex;align-items:center;justify-content:space-between;">
+          <span>Manual Controls</span>
+          <button type="button" class="nm-reset-btn" id="nm-lg-reset-btn">Reset Defaults</button>
+        </div>
+        <div class="nm-card-group" style="padding:18px 16px;">
+          <div class="nm-lg-manual-grid">
+            <div class="nm-lg-ctrl">
+              <div class="nm-lg-ctrl-top"><span>Size</span><span class="nm-lg-ctrl-val" id="nm-lg-val-size">150</span></div>
+              <input type="range" class="nm-lg-slider" id="nm-lg-size" min="60" max="240" step="1" value="150">
+            </div>
+            <div class="nm-lg-ctrl">
+              <div class="nm-lg-ctrl-top"><span>Depth</span><span class="nm-lg-ctrl-val" id="nm-lg-val-depth">0.21</span></div>
       </div>
     `;
     document.body.appendChild(intensitySub);
