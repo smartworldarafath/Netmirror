@@ -261,6 +261,8 @@
       } else {
         localStorage.setItem('nm_lg_config', JSON.stringify(DEFAULT_LG_CONFIG));
       }
+    } catch (e) {}
+    return Object.assign({}, DEFAULT_LG_CONFIG);
   }
 
   applyThemeClasses(false);
@@ -268,6 +270,30 @@
   applyTransparencyIntensity();
   applyDockBlurIntensity();
   applyDockTransparencyIntensity();
+
+  // Exact analytical damped-harmonic spring solver ported from 0kzh/glisse
+  const __nmSpringSet = new Set();
+  let __nmSpringRaf = 0;
+  let __nmSpringLast = 0;
+  function __nmAdvanceSpring(s, dt) {
+    const x = s.value - s.target;
+    const v = s.velocity;
+    const half = s.damping / 2;
+    const disc = half * half - s.stiffness;
+    if (Math.abs(disc) < 1e-4) {
+      const decay = Math.exp(-half * dt);
+      const b = v + half * x;
+      s.value = s.target + decay * (x + b * dt);
+      s.velocity = decay * (v - half * b * dt);
+    } else if (disc > 0) {
+      const root = Math.sqrt(disc);
+      const r1 = -half + root;
+      const r2 = -half - root;
+      const a = (v - r2 * x) / (r1 - r2);
+      const b = x - a;
+      s.value = s.target + a * Math.exp(r1 * dt) + b * Math.exp(r2 * dt);
+      s.velocity = a * r1 * Math.exp(r1 * dt) + b * r2 * Math.exp(r2 * dt);
+    } else {
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
