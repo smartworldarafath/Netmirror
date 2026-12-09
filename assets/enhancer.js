@@ -4240,7 +4240,7 @@
     .nm-ott-enter-active {
       transform: translate3d(0, 0, 0) !important;
       opacity: 1 !important;
-      transition: transform 440ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease !important;
+      transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1), opacity 520ms ease !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -4338,14 +4338,18 @@
       min-width: 44px;
       min-height: 44px;
       border-radius: 50%;
-      border: 1px solid var(--nm-border);
-      background: var(--nm-pill-bg);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(0, 0, 0, 0.24);
       color: var(--nm-text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
     }
     .nm-dl-label {
       font-size: 12px;
