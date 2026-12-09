@@ -3644,6 +3644,30 @@
       justify-content: space-between;
       padding: 10px 14px;
       border-bottom: 1px solid var(--nm-divider);
+      background: var(--nm-card);
+    }
+    .nm-lg-preview-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 0.5px solid rgba(255, 255, 255, 0.22);
+      color: var(--nm-text);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    html.nm-theme-light .nm-lg-preview-pill {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .nm-lg-swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     }
     .nm-blur-preview-box {
       position: relative;
