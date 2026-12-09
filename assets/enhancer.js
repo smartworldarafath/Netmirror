@@ -210,12 +210,33 @@
       : getDockTransparencyPct();
     const root = document.documentElement;
     if (root) {
-      const topAlpha = (0.98 - (val / 100) * 0.90).toFixed(3);
-      const botAlpha = (0.99 - (val / 100) * 0.89).toFixed(3);
-      root.style.setProperty('--nm-dock-top-alpha', topAlpha);
-      root.style.setProperty('--nm-dock-bot-alpha', botAlpha);
+      if (getLgConfig().enabled) {
+        root.style.removeProperty('--nm-dock-top-alpha');
+        root.style.removeProperty('--nm-dock-bot-alpha');
+      } else {
+        const topAlpha = (0.98 - (val / 100) * 0.90).toFixed(3);
+        const botAlpha = (0.99 - (val / 100) * 0.89).toFixed(3);
+        root.style.setProperty('--nm-dock-top-alpha', topAlpha);
+        root.style.setProperty('--nm-dock-bot-alpha', botAlpha);
+      }
     }
     return val;
+  }
+
+  const DEFAULT_LG_CONFIG = {
+    v: 365,
+    enabled: true,
+    scope: 'selected',
+    size: 150,
+    depth: 0.21,
+    bend: 0.88,
+    dispersion: 0.00,
+    zoom: 1.41,
+    frost: 2.4
+  };
+
+  function getLgConfig() {
+    try {
   }
 
   applyThemeClasses(false);
