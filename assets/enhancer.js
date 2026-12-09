@@ -8382,14 +8382,30 @@
         try { res = JSON.parse(txt); } catch (e) {}
         if (res && res.statusup === 'All Done') {
           clearInterval(poller);
-          location.reload();
+          updateLoaderProgress('Loading catalog...');
+          getActiveOnlineOrigin();
+          if (window.NetMirrorNative && typeof window.NetMirrorNative.flushCookies === 'function') {
+            try { window.NetMirrorNative.flushCookies(); } catch (e) {}
+          }
+          setTimeout(function () {
+            window.location.replace(window.location.pathname + window.location.search);
+          }, 80);
           return;
         }
         if (txt && /too many requests|stop abuse|rate limit/i.test(txt)) {
           clearInterval(poller);
-          const lbl = document.getElementById('nm-loader-text');
-          if (lbl) lbl.textContent = 'Server busy. Please wait 1-2 minutes and reopen.';
+          updateLoaderProgress('Server busy. Please wait 1-2 minutes and tap Retry.');
+          const rb = document.getElementById('nm-loader-retry');
+          if (rb) rb.style.display = 'inline-block';
           return;
+        }
+        // If server has not registered the subdomain click yet (c !== 'y'), re-trigger immediately
+        if (res && res.c !== 'y' && rehitCount < 4) {
+          rehitCount++;
+          triggerVerificationHit();
+        }
+        if (attempts >= 3 && elapsedSec < 40) {
+          updateLoaderProgress('Activating session (' + elapsedSec + 's)...');
         }
       })
       .catch(function (err) {
