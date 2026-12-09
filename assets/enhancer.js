@@ -12504,6 +12504,7 @@
         timerId = 0;
         if (document.hidden) return;
         cleanupTelegramBanner();
+        syncTopLeftBrandLogo();
         createSettingsDOM();
         createFloatingDock();
         if (typeof window.__NM_SYNC_SPOTLIGHT__ === 'function') window.__NM_SYNC_SPOTLIGHT__();
@@ -12513,7 +12514,7 @@
           syncModalMyListState();
           syncModalTabPill(true);
         }
-      });
+      }, 350);
     });
     window.__NM_DOCK_OBSERVER__.observe(document.body, { childList: true, subtree: true });
   }
@@ -12529,6 +12530,7 @@
     installBackHandler();
     ensureToast();
     cleanupTelegramBanner();
+    syncTopLeftBrandLogo();
     NMDownloads.renderOfflineAppShell();
     createSettingsDOM();
     createFloatingDock();
