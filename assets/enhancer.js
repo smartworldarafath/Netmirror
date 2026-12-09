@@ -3350,14 +3350,21 @@
       overflow: hidden;
       transform: scale(0.86) translate3d(0, 12px, 0);
       opacity: 0;
-      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+    }
+    html.nm-theme-light #nm-season-sheet {
+      background: rgba(255, 255, 255, 0.84);
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 20px 52px rgba(15, 23, 42, 0.22);
     }
     #nm-season-popup.open #nm-season-sheet {
-      transform: scale(1) translateY(0);
+      transform: scale(1) translate3d(0, 0, 0);
       opacity: 1;
     }
     .nm-season-topbar {
-      background: rgba(14, 14, 18, var(--nm-glass-top-alpha, 0.44));
+      background: rgba(255, 255, 255, 0.05);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       height: 50px;
       padding: 0 14px 0 18px;
