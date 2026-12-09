@@ -2735,9 +2735,18 @@
       min-height: 44px !important;
       padding: 6px 8px !important;
       color: var(--nm-subtext) !important;
-      font-weight: 500 !important;
+      font-weight: 600 !important;
       cursor: pointer !important;
-      transition: color 260ms ease !important;
+      transition: color 260ms ease, transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 200ms ease, border-color 200ms ease !important;
+    }
+    html.nm-theme-light #exampleModalScrollable .model-rating-box .btn-main {
+      background: rgba(255, 255, 255, 0.65) !important;
+      border-color: rgba(15, 23, 42, 0.10) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+    }
+    #exampleModalScrollable .model-rating-box .btn-main:active {
+      transform: scale(0.94) !important;
+      background: rgba(255, 255, 255, 0.16) !important;
     }
     #exampleModalScrollable .model-rating-box .btn-main .btn:first-child {
       display: inline-flex !important;
@@ -3314,7 +3323,7 @@
     #nm-season-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.42);
+      background: rgba(0, 0, 0, 0.34);
       opacity: 0;
       transition: opacity 240ms ease;
     }
