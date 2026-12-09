@@ -3526,6 +3526,32 @@
       left: calc(14px + (100% - 28px) * var(--nm-sl-ratio, 0.5));
       width: 54px;
       height: 34px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.30),
+        0 0 0 0.5px rgba(0, 0, 0, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transform: translate3d(-50%, -50%, 0) scale(0.62);
+      pointer-events: none;
+      z-index: 2;
+      will-change: transform, left;
+      transition:
+        transform 220ms cubic-bezier(0.32, 0.72, 0, 1),
+        background-color 80ms ease,
+        box-shadow 120ms ease,
+        backdrop-filter 80ms ease;
+    }
+    .nm-gs-wrap.nm-gs-dragging .nm-gs-thumb {
+      background: rgba(255, 255, 255, 0.06);
+      -webkit-backdrop-filter: url(#nm-lg-filter) blur(0.5px) brightness(1.06) saturate(1.55);
+      backdrop-filter: url(#nm-lg-filter) blur(0.5px) brightness(1.06) saturate(1.55);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.68),
+        inset 1.5px 2px 3px rgba(255, 255, 255, 0.45),
+        0 8px 24px rgba(0, 0, 0, 0.36);
+      transform: translate3d(-50%, -50%, 0) scale(1);
+    }
     .nm-range-input {
       -webkit-appearance: none;
       appearance: none;
