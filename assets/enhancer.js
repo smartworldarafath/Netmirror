@@ -3366,17 +3366,21 @@
     .nm-season-topbar {
       background: rgba(255, 255, 255, 0.05);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      height: 50px;
-      padding: 0 14px 0 18px;
+      height: 52px;
+      padding: 0 12px 0 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
+    html.nm-theme-light .nm-season-topbar {
+      background: rgba(15, 23, 42, 0.03);
+      border-bottom-color: rgba(15, 23, 42, 0.08);
+    }
     .nm-season-top-title {
       font-size: 15px;
       font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 0.2px;
+      color: var(--nm-text);
+      letter-spacing: 0.1px;
     }
     .nm-season-close {
       width: 32px;
