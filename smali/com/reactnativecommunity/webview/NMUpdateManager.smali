@@ -2138,3 +2138,129 @@
     invoke-virtual {v9, v2, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
+
+    .line 194
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_5
+
+    move-object p1, v0
+
+    .line 195
+    :cond_5
+    const-string v0, "name"
+
+    invoke-virtual {v9, v0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 196
+    const-string v0, "body"
+
+    invoke-virtual {v9, v0, v4}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 197
+    invoke-static {v9}, Lcom/reactnativecommunity/webview/NMUpdateManager;->extractApkSize(Lorg/json/JSONObject;)J
+
+    move-result-wide v5
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_2
+
+    .line 200
+    :catchall_0
+    move-exception v0
+
+    :cond_6
+    :goto_2
+    move-wide v8, v5
+
+    move-object v5, v1
+
+    move-object v6, v4
+
+    move-object v4, p1
+
+    .line 201
+    const/4 v10, 0x1
+
+    const/4 v11, 0x1
+
+    move-object v2, p0
+
+    invoke-static/range {v2 .. v11}, Lcom/reactnativecommunity/webview/NMUpdateManager;->maybeShowMiniPopup(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZZ)V
+
+    .line 202
+    return-void
+
+    .line 172
+    :cond_7
+    :goto_3
+    return-void
+.end method
+
+.method private static httpGetString(Ljava/lang/String;I)Ljava/lang/String;
+    .locals 5
+
+    .line 934
+    const-string v0, ""
+
+    .line 935
+    nop
+
+    .line 937
+    const/4 v1, 0x0
+
+    :try_start_0
+    new-instance v2, Ljava/net/URL;
+
+    invoke-direct {v2, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+
+    .line 938
+    invoke-virtual {v2}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/net/HttpURLConnection;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_4
+
+    .line 939
+    const/4 v2, 0x1
+
+    :try_start_1
+    invoke-virtual {p0, v2}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
+
+    .line 940
+    invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+
+    .line 941
+    invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+
+    .line 942
+    const-string p1, "User-Agent"
+
+    const-string v2, "NetMirror-Android/3.6.8"
+
+    invoke-virtual {p0, p1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 943
+    const-string p1, "Accept"
+
+    const-string v2, "application/vnd.github+json, application/atom+xml, text/html, */*"
+
+    invoke-virtual {p0, p1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 944
+    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
+
+    move-result p1
+
+    .line 945
+    const/16 v2, 0xc8
+
