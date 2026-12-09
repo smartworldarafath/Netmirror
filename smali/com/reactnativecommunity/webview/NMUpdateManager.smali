@@ -3648,3 +3648,129 @@
 
     invoke-virtual {v8, v13, v11}, Landroid/widget/TextView;->setTextSize(IF)V
 
+    .line 365
+    sget-object v11, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+
+    invoke-virtual {v8, v11}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 366
+    invoke-virtual {v0, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 368
+    new-instance v8, Landroid/widget/TextView;
+
+    invoke-direct {v8, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 369
+    const-wide/16 v14, 0x0
+
+    cmp-long v11, v1, v14
+
+    if-lez v11, :cond_1
+
+    sget-object v11, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    long-to-double v1, v1
+
+    const-wide/high16 v14, 0x4130000000000000L    # 1048576.0
+
+    div-double/2addr v1, v14
+
+    invoke-static {v1, v2}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object v1
+
+    filled-new-array {v1}, [Ljava/lang/Object;
+
+    move-result-object v1
+
+    const-string v2, " \u2022 %.1f MB"
+
+    invoke-static {v11, v2, v1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_1
+
+    :cond_1
+    const-string v1, ""
+
+    .line 370
+    :goto_1
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v11, "v"
+
+    invoke-virtual {v2, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    move-object/from16 v11, p1
+
+    invoke-virtual {v2, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v11, " -> "
+
+    invoke-virtual {v2, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    move-object/from16 v11, p2
+
+    invoke-virtual {v2, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v8, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 371
+    const-string v1, "#34D399"
+
+    invoke-static {v1}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+
+    move-result v1
+
+    invoke-virtual {v8, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 372
+    const/high16 v1, 0x41400000    # 12.0f
+
+    invoke-virtual {v8, v13, v1}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    .line 373
+    sget-object v2, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+
+    invoke-virtual {v8, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 374
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v14, -0x2
+
+    invoke-direct {v2, v14, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 375
+    invoke-static {v4, v13}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v15
+
+    iput v15, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 376
+    invoke-virtual {v0, v8, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 378
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
