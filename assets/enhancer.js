@@ -10360,6 +10360,38 @@
         saveAndApplyLg(patch);
       });
     });
+
+    const lgResetBtn = document.getElementById('nm-lg-reset-btn');
+    if (lgResetBtn) {
+      lgResetBtn.addEventListener('click', function () {
+        saveAndApplyLg(Object.assign({}, DEFAULT_LG_CONFIG));
+        showToast('Liquid Glass defaults restored');
+      });
+    }
+
+    const lgEnableRow = document.getElementById('nm-lg-enable-row');
+    if (lgEnableRow) {
+      lgEnableRow.addEventListener('click', function (e) {
+        if (e.target.closest('.nm-switch')) return;
+        const cur = getLgConfig();
+        saveAndApplyLg({ enabled: !cur.enabled });
+      });
+    }
+    if (liquidCb) {
+      liquidCb.addEventListener('change', function () {
+        saveAndApplyLg({ enabled: !!liquidCb.checked });
+      });
+    }
+
+    const lgScopeEntire = document.getElementById('nm-lg-scope-entire');
+    if (lgScopeEntire) {
+      lgScopeEntire.addEventListener('click', function () {
+        lgScopeEntire.classList.remove('nm-shake');
+        void lgScopeEntire.offsetWidth;
+        lgScopeEntire.classList.add('nm-shake');
+        showToast('Entire System Liquid Glass is under development');
+      });
+    }
       }
       showToast('Liquid Glass is under development');
     }
