@@ -6334,146 +6334,6 @@
 
     if-nez p0, :cond_1
 
-    move-result-object v4
-
-    invoke-direct {v5, v4}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v1, v5}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
-
-    .line 709
-    :cond_0
-    goto :goto_0
-
-    .line 710
-    :cond_1
-    monitor-exit v2
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    .line 711
-    :try_start_2
-    const-string v2, "items"
-
-    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-
-    .line 712
-    invoke-virtual {v0}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
-
-    move-result-object v0
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
-
-    return-object v0
-
-    .line 710
-    :catchall_0
-    move-exception v0
-
-    :try_start_3
-    monitor-exit v2
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
-
-    :try_start_4
-    throw v0
-    :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_1
-
-    .line 713
-    :catchall_1
-    move-exception v0
-
-    .line 714
-    const-string v0, "{\"serverUrl\":\"\",\"items\":[]}"
-
-    return-object v0
-.end method
-
-.method public static getServerUrl()Ljava/lang/String;
-    .locals 2
-
-    .line 283
-    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->ensureServer()V
-
-    .line 284
-    sget v0, Lcom/reactnativecommunity/webview/NMDownloadManager;->sPort:I
-
-    if-lez v0, :cond_0
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v1, "http://127.0.0.1:"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    sget v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sPort:I
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    goto :goto_0
-
-    :cond_0
-    const-string v0, ""
-
-    :goto_0
-    return-object v0
-.end method
-
-.method public static getSubtitleVtt(Ljava/lang/String;)Ljava/lang/String;
-    .locals 4
-
-    .line 720
-    const-string v0, ""
-
-    :try_start_0
-    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->sanitizeName(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 721
-    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v1
-
-    if-nez v1, :cond_2
-
-    sget-object v1, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
-
-    if-nez v1, :cond_0
-
-    goto :goto_0
-
-    .line 722
-    :cond_0
-    new-instance v1, Ljava/io/File;
-
-    new-instance v2, Ljava/io/File;
-
-    sget-object v3, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
-
-    invoke-direct {v2, v3, p0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
-
-    const-string p0, "sub.vtt"
-
-    invoke-direct {v1, v2, p0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
-
-    .line 723
-    invoke-virtual {v1}, Ljava/io/File;->exists()Z
-
-    move-result p0
-
-    if-nez p0, :cond_1
-
     return-object v0
 
     .line 724
@@ -7364,6 +7224,172 @@
     :cond_8
     :goto_1
     return v0
+
+    .line 1486
+    :cond_9
+    :goto_2
+    return v0
+
+    .line 1485
+    :cond_a
+    :goto_3
+    return v0
+.end method
+
+.method private static httpGetText(Ljava/lang/String;I)Ljava/lang/String;
+    .locals 5
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 1647
+    nop
+
+    .line 1649
+    const/4 v0, 0x0
+
+    :try_start_0
+    new-instance v1, Ljava/net/URL;
+
+    invoke-direct {v1, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+
+    .line 1650
+    invoke-virtual {v1}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/net/HttpURLConnection;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_4
+
+    .line 1651
+    const/4 v0, 0x1
+
+    :try_start_1
+    invoke-virtual {p0, v0}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
+
+    .line 1652
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Ljava/net/HttpURLConnection;->setUseCaches(Z)V
+
+    .line 1653
+    invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+
+    .line 1654
+    invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+
+    .line 1655
+    const-string p1, "User-Agent"
+
+    const-string v1, "Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+
+    invoke-virtual {p0, p1, v1}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 1656
+    const-string p1, "Accept"
+
+    const-string v1, "application/atom+xml,text/html,application/xhtml+xml,*/*"
+
+    invoke-virtual {p0, p1, v1}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 1657
+    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
+
+    move-result p1
+
+    .line 1658
+    const/16 v1, 0xc8
+
+    if-lt p1, v1, :cond_2
+
+    const/16 v1, 0x12c
+
+    if-ge p1, v1, :cond_2
+
+    .line 1661
+    new-instance p1, Ljava/io/ByteArrayOutputStream;
+
+    invoke-direct {p1}, Ljava/io/ByteArrayOutputStream;-><init>()V
+
+    .line 1662
+    new-instance v1, Ljava/io/BufferedInputStream;
+
+    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object v2
+
+    const/16 v3, 0x4000
+
+    invoke-direct {v1, v2, v3}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;I)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_3
+
+    .line 1663
+    :try_start_2
+    new-array v2, v3, [B
+
+    .line 1665
+    :goto_0
+    invoke-virtual {v1, v2}, Ljava/io/InputStream;->read([B)I
+
+    move-result v3
+
+    const/4 v4, -0x1
+
+    if-eq v3, v4, :cond_0
+
+    invoke-virtual {p1, v2, v0, v3}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    goto :goto_0
+
+    .line 1666
+    :cond_0
+    :try_start_3
+    invoke-virtual {v1}, Ljava/io/InputStream;->close()V
+
+    .line 1667
+    new-instance v0, Ljava/lang/String;
+
+    invoke-virtual {p1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+
+    move-result-object p1
+
+    sget-object v1, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-direct {v0, p1, v1}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_3
+
+    .line 1669
+    if-eqz p0, :cond_1
+
+    :try_start_4
+    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception p0
+
+    .line 1667
+    :cond_1
+    :goto_1
+    return-object v0
+
+    .line 1662
+    :catchall_1
+    move-exception p1
+
+    :try_start_5
+    invoke-virtual {v1}, Ljava/io/InputStream;->close()V
+    :try_end_5
 
     .line 1486
     :cond_9
