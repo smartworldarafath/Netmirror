@@ -1955,18 +1955,37 @@
     .nm-slider:before {
       position: absolute;
       content: "";
-      height: 24px;
-      width: 24px;
-      left: 4px;
-      bottom: 4px;
+      height: 22px;
+      width: 36px;
+      left: 3px;
+      bottom: 3px;
       background-color: #ffffff;
-      transition: 300ms cubic-bezier(0.16, 1, 0.3, 1);
-      border-radius: 50%;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition:
+        transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 180ms ease,
+        box-shadow 180ms ease,
+        backdrop-filter 180ms ease;
+      border-radius: 999px;
+      box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.28),
+        0 0 0 0.5px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.90);
+      will-change: transform;
     }
-    .nm-switch input:checked + .nm-slider {
-      background-color: var(--nm-switch-on);
-      box-shadow: 0 0 14px rgba(47, 124, 246, 0.45);
+    .nm-switch input:checked + .nm-slider,
+    .nm-switch.nm-sw-dragging.nm-sw-on-preview .nm-slider {
+      background-color: #30d158;
+      box-shadow:
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.22),
+        0 0 14px rgba(48, 209, 88, 0.32);
+    }
+    .nm-switch.nm-sw-dragging.nm-sw-off-preview .nm-slider {
+      background-color: var(--nm-switch-off);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+    }
+    html.nm-theme-light .nm-switch input:checked + .nm-slider,
+    html.nm-theme-light .nm-switch.nm-sw-dragging.nm-sw-on-preview .nm-slider {
+      background-color: #34c759;
     }
     .nm-switch input:checked + .nm-slider:before {
       transform: translateX(22px);
