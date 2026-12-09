@@ -3325,7 +3325,7 @@
       inset: 0;
       background: rgba(0, 0, 0, 0.34);
       opacity: 0;
-      transition: opacity 240ms ease;
+      transition: opacity 280ms ease;
     }
     #nm-season-popup.open #nm-season-backdrop {
       opacity: 1;
@@ -3338,14 +3338,17 @@
       max-height: 70vh;
       display: flex;
       flex-direction: column;
-      background: rgba(24, 24, 28, var(--nm-glass-alpha, 0.46));
-      backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
-      border-radius: 18px;
+      background: rgba(28, 30, 38, var(--nm-glass-alpha, 0.66));
+      backdrop-filter: blur(var(--nm-blur-px, 28px)) saturate(175%);
+      -webkit-backdrop-filter: blur(var(--nm-blur-px, 28px)) saturate(175%);
+      border: 0.5px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 24px 56px rgba(0, 0, 0, 0.64);
+      border-radius: 22px;
       overflow: hidden;
-      transform: scale(0.92) translateY(10px);
+      transform: scale(0.86) translate3d(0, 12px, 0);
       opacity: 0;
       transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
     }
