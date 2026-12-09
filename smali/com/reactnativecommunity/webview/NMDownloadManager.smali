@@ -9502,6 +9502,15 @@
     .line 842
     invoke-virtual {v8}, Ljava/io/File;->length()J
 
+    move-result-wide v7
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_0
+
+    move-wide/from16 v1, v40
+
+    add-long v40, v1, v7
+
+    .line 843
     add-int/lit8 v4, v4, 0x1
 
     move-object/from16 v21, v10
@@ -10532,6 +10541,23 @@
 
     sget-object v3, Lcom/reactnativecommunity/webview/NMDownloadManager;->sRootDir:Ljava/io/File;
 
+    const-string v4, "index.json"
+
+    invoke-direct {v2, v3, v4}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 1453
+    invoke-virtual {v0}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->writeUtf8(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 1454
+    invoke-virtual {v2}, Ljava/io/File;->exists()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
     const-string v4, "index.json"
 
     invoke-direct {v2, v3, v4}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
