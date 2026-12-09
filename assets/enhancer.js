@@ -3748,6 +3748,30 @@
       display: inline-flex;
       align-items: center;
       padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+      flex-shrink: 0;
+    }
+    html.nm-theme-light .nm-lg-badge-dev {
+      color: #b45309;
+    }
+    html.nm-liquid-glass .nm-sub-dropdown,
+    html.nm-liquid-glass #nm-season-sheet,
+    html.nm-liquid-glass #nm-blur-preview-box .nm-blur-preview-panel {
+      backdrop-filter: url(#nm-lg-filter) blur(var(--nm-lg-frost, 2.4px)) saturate(1.55) brightness(1.06) !important;
+      -webkit-backdrop-filter: url(#nm-lg-filter) blur(var(--nm-lg-frost, 2.4px)) saturate(1.55) brightness(1.06) !important;
+      box-shadow:
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.42),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.30),
+        0 14px 36px rgba(0, 0, 0, 0.52) !important;
+    }
+    html.nm-liquid-glass #nm-floating-dock,
+    html.nm-liquid-glass #nm-dock-preview-el {
+      background: rgba(255, 255, 255, 0.06) !important;
     }
     .nm-blur-preview-box {
       position: relative;
