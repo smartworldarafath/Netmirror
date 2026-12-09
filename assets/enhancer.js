@@ -10889,21 +10889,15 @@
               : 'Unable to check updates (Offline or unreachable).');
           });
       }
-            .then(processRelease)
-            .catch(function () {
-              const rateErr = err && err.message === 'http_403';
-              renderUpdateError(rateErr
-                ? 'GitHub API rate limit reached. Try again later or View on GitHub.'
-                : 'Unable to check updates (Offline or rate limit).');
-            });
-        });
+
+      fallbackJsFetch();
     }
 
-    document.getElementById('nm-check-update-btn').addEventListener('click', fetchLatestGitHubRelease);
+    document.getElementById('nm-check-update-btn').addEventListener('click', function () { fetchLatestGitHubRelease(true); });
 
     // Advanced Refresh Rate UI
     function initRefreshRateUI() {
-      const savedRate = localStorage.getItem('nm_pref_hz') || '120';
+      const savedRate = localStorage.getItem('nm_pref_hz') || '0';
       highlightRefreshRate(savedRate);
       document.querySelectorAll('#nm-refresh-options .nm-radio-item').forEach(function (item) {
         if (item._nmBound) return;
