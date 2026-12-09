@@ -1988,7 +1988,27 @@
       background-color: #34c759;
     }
     .nm-switch input:checked + .nm-slider:before {
-      transform: translateX(22px);
+      transform: translate3d(20px, 0, 0);
+    }
+    .nm-switch:active:not(.nm-sw-dragging) .nm-slider:before,
+    .nm-switch.nm-sw-dragging .nm-slider:before {
+      background-color: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(1px) brightness(1.16) saturate(1.85);
+      -webkit-backdrop-filter: blur(1px) brightness(1.16) saturate(1.85);
+      box-shadow:
+        inset 0 0 0 1.25px rgba(255, 255, 255, 0.78),
+        inset 0 2px 2px rgba(255, 255, 255, 0.58),
+        0 6px 22px rgba(0, 0, 0, 0.30);
+    }
+    .nm-switch:active:not(.nm-sw-dragging) .nm-slider:before {
+      transform: translate3d(0, 0, 0) scale(1.36);
+    }
+    .nm-switch:active:not(.nm-sw-dragging) input:checked + .nm-slider:before {
+      transform: translate3d(20px, 0, 0) scale(1.36);
+    }
+    .nm-switch.nm-sw-dragging .nm-slider:before {
+      transition: background-color 140ms ease, box-shadow 140ms ease !important;
+      transform: translate3d(calc(var(--nm-sw-pos, 0) * 20px), 0, 0) scale(1.36) !important;
     }
 
     /* Capsule Segmented Bar (Likes, Saved, Video Quality) */
@@ -2223,9 +2243,11 @@
       margin-top: 22px;
       height: 54px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 120, 140, 0.35);
-      background: linear-gradient(180deg, #6d0c1f 0%, #9b1030 100%);
-      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      color: var(--nm-text);
       font-size: 16px;
       font-weight: 700;
       display: flex;
