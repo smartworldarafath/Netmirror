@@ -9527,7 +9527,38 @@
         </div>
       </div>
       <div class="nm-content">
-        <div class="nm-section-title">Transparent Blur</div>
+        <div class="nm-section-title">Visual Material Controls</div>
+        <div class="nm-card-group">
+          <div class="nm-item" id="nm-btn-si-blur">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #0ea5e9, #2563eb);">${ICONS.blur}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Transparent Blur</div>
+              <div class="nm-item-subtitle" id="nm-si-blur-sub">Blur intensity, transparency &amp; window preview</div>
+            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
+          </div>
+          <div class="nm-item" id="nm-btn-si-dock">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #f43f5e, #be123c);">${ICONS.appearanceHub}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Home Floating Bar</div>
+              <div class="nm-item-subtitle" id="nm-si-dock-sub">Dock blur, transparency &amp; live dock preview</div>
+            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
+          </div>
+          <div class="nm-item" id="nm-btn-si-liquid">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #38bdf8, #818cf8);">${ICONS.quality}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Liquid Glass</div>
+              <div class="nm-item-subtitle" id="nm-si-lg-sub">Refraction, dispersion &amp; live optical preview</div>
+            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
+          </div>
+        </div>
+      </div>
+    `;
         <div class="nm-card-group" style="padding:18px 16px;">
           <div class="nm-intensity-head">
             <div>
