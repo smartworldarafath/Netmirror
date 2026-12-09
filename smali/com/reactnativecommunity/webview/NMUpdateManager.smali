@@ -375,3 +375,129 @@
     check-cast p0, Landroid/app/NotificationManager;
 
     .line 215
+    if-nez p0, :cond_0
+
+    return-void
+
+    .line 216
+    :cond_0
+    const-string v0, "nm_updates"
+
+    invoke-virtual {p0, v0}, Landroid/app/NotificationManager;->getNotificationChannel(Ljava/lang/String;)Landroid/app/NotificationChannel;
+
+    move-result-object v1
+
+    .line 217
+    if-nez v1, :cond_1
+
+    .line 218
+    new-instance v1, Landroid/app/NotificationChannel;
+
+    const-string v2, "App Updates"
+
+    const/4 v3, 0x4
+
+    invoke-direct {v1, v0, v2, v3}, Landroid/app/NotificationChannel;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
+
+    .line 219
+    const-string v0, "Alerts when a new NetMirror update is ready"
+
+    invoke-virtual {v1, v0}, Landroid/app/NotificationChannel;->setDescription(Ljava/lang/String;)V
+
+    .line 220
+    const/4 v0, 0x1
+
+    invoke-virtual {v1, v0}, Landroid/app/NotificationChannel;->enableVibration(Z)V
+
+    .line 221
+    invoke-virtual {p0, v1}, Landroid/app/NotificationManager;->createNotificationChannel(Landroid/app/NotificationChannel;)V
+
+    .line 224
+    :cond_1
+    return-void
+.end method
+
+.method private static extractApkDownloadUrl(Lorg/json/JSONObject;Ljava/lang/String;)Ljava/lang/String;
+    .locals 3
+
+    .line 864
+    const-string v0, ""
+
+    :try_start_0
+    const-string v1, "assets"
+
+    invoke-virtual {p0, v1}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v1
+
+    .line 865
+    invoke-static {v1}, Lcom/reactnativecommunity/webview/NMUpdateManager;->findApkAsset(Lorg/json/JSONArray;)Lorg/json/JSONObject;
+
+    move-result-object v1
+
+    .line 866
+    if-eqz v1, :cond_0
+
+    .line 867
+    const-string v2, "browser_download_url"
+
+    invoke-virtual {v1, v2, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 868
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    if-nez v2, :cond_0
+
+    return-object v1
+
+    .line 870
+    :catchall_0
+    move-exception v1
+
+    :cond_0
+    nop
+
+    .line 871
+    const-string v1, "html_url"
+
+    invoke-virtual {p0, v1, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 872
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v0, "https://github.com/smartworldarafath/Netmirror/releases/tag/"
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    :cond_1
+    return-object p0
+.end method
+
+.method private static extractApkSize(Lorg/json/JSONObject;)J
+    .locals 3
