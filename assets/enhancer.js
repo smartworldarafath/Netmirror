@@ -3573,6 +3573,30 @@
       box-shadow: 0 2px 10px rgba(47, 124, 246, 0.55);
       cursor: pointer;
     }
+
+    /* Glisse Manual Controls (Size, Depth, Bend, Dispersion, Zoom, Frost) & Live Refraction Preview */
+    .nm-lg-manual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 14px;
+    }
+    @media (min-width: 680px) {
+      .nm-lg-manual-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .nm-lg-ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nm-lg-ctrl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
     .nm-blur-preview-box {
       position: relative;
       height: 196px;
