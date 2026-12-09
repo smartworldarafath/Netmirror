@@ -342,6 +342,30 @@
           __nmSpringRaf = requestAnimationFrame(__nmSpringTick);
         }
       },
+      tune: function (k, d) { s.stiffness = k; s.damping = d; },
+      stop: function () { __nmSpringSet.delete(s); },
+      get: function () { return s.value; }
+    };
+  }
+
+  // Exact Glisse Menu FALL / INSET / TILT morphing curve from 0kzh/glisse/src/menu.tsx
+  const GLISSE_MENU_FALL = [0, 0.02, 0.07, 0.13, 0.21, 0.3, 0.38, 0.47, 0.56, 0.65, 0.73, 0.82, 0.89, 0.95, 0.99, 1, 0.98, 0.92, 0.78, 0.5, 0];
+  const GLISSE_MENU_INSET = [0, 0.07, 0.24, 0.46, 0.69, 0.88, 1, 0.98, 0.89, 0.8, 0.72, 0.64, 0.57, 0.52, 0.42, 0.31, 0.21, 0.1, 0, 0, 0];
+  const GLISSE_MENU_TILT = [0, 0.4, 0.8, 4.5, 9.5, 11.1, 10.1, 8.4, 6.8, 4.9, 2.9, 1.9, 1.1, 0.2, 0, 0, 0, 0, 0, 0, 0];
+  function sampleCurve(pts, t) {
+    const c = Math.max(0, Math.min(1, t));
+    const idx = Math.min(pts.length - 2, Math.floor(c * (pts.length - 1)));
+    const frac = c * (pts.length - 1) - idx;
+    return pts[idx] + (pts[idx + 1] - pts[idx]) * frac;
+  }
+  function ensureGlisseDropdownDom(el) {
+    if (!el || el._nmGlisseWrapped) return;
+    el._nmGlisseWrapped = true;
+    const content = document.createElement('div');
+    content.className = 'nm-menu-content';
+    while (el.firstChild) {
+      content.appendChild(el.firstChild);
+    }
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
