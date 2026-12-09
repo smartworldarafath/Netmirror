@@ -3019,3 +3019,129 @@
 
     goto :goto_1
 
+    .line 924
+    :cond_4
+    invoke-virtual {p0, v10}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_5
+
+    aput v3, v0, v6
+
+    goto :goto_1
+
+    .line 925
+    :cond_5
+    invoke-virtual {p0, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_6
+
+    aput v4, v0, v6
+
+    goto :goto_1
+
+    .line 926
+    :cond_6
+    aput v1, v0, v6
+
+    .line 927
+    :goto_1
+    const-string v1, "(?:alpha|beta|rc|pre)[.\\s_-]*(\\d+)"
+
+    invoke-static {v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object p0
+
+    .line 928
+    invoke-virtual {p0}, Ljava/util/regex/Matcher;->find()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_7
+
+    invoke-virtual {p0, v2}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result p0
+
+    aput p0, v0, v5
+
+    .line 930
+    :cond_7
+    return-object v0
+.end method
+
+.method private static postUpdateNotification(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 6
+
+    .line 228
+    :try_start_0
+    sget p3, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v0, 0x21
+
+    if-lt p3, v0, :cond_0
+
+    .line 229
+    const-string p3, "android.permission.POST_NOTIFICATIONS"
+
+    invoke-virtual {p0, p3}, Landroid/content/Context;->checkSelfPermission(Ljava/lang/String;)I
+
+    move-result p3
+
+    if-eqz p3, :cond_0
+
+    .line 230
+    return-void
+
+    .line 233
+    :cond_0
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->ensureNotificationChannel(Landroid/content/Context;)V
+
+    .line 234
+    const-string p3, "notification"
+
+    invoke-virtual {p0, p3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p3
+
+    check-cast p3, Landroid/app/NotificationManager;
+
+    .line 235
+    if-nez p3, :cond_1
+
+    return-void
+
+    .line 237
+    :cond_1
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/content/pm/PackageManager;->getLaunchIntentForPackage(Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v0
+
+    .line 238
+    if-nez v0, :cond_2
+
+    .line 239
+    new-instance v0, Landroid/content/Intent;
+
+    const-string v1, "android.intent.action.MAIN"
+
+    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
