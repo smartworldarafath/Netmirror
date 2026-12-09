@@ -249,3 +249,129 @@
     invoke-static {p0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->unescapeHtml(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
+
+    const-string v0, "\n{3,}"
+
+    const-string v1, "\n\n"
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 984
+    return-object p0
+
+    .line 979
+    :cond_1
+    :goto_0
+    return-object v0
+.end method
+
+.method public static compareSemver(Ljava/lang/String;Ljava/lang/String;)I
+    .locals 4
+
+    .line 901
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->parseSemver(Ljava/lang/String;)[I
+
+    move-result-object p0
+
+    .line 902
+    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMUpdateManager;->parseSemver(Ljava/lang/String;)[I
+
+    move-result-object p1
+
+    .line 903
+    const/4 v0, 0x0
+
+    move v1, v0
+
+    :goto_0
+    array-length v2, p0
+
+    if-ge v1, v2, :cond_2
+
+    .line 904
+    aget v2, p0, v1
+
+    aget v3, p1, v1
+
+    if-le v2, v3, :cond_0
+
+    const/4 p0, 0x1
+
+    return p0
+
+    .line 905
+    :cond_0
+    aget v2, p0, v1
+
+    aget v3, p1, v1
+
+    if-ge v2, v3, :cond_1
+
+    const/4 p0, -0x1
+
+    return p0
+
+    .line 903
+    :cond_1
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    .line 907
+    :cond_2
+    return v0
+.end method
+
+.method private static dp(Landroid/content/Context;I)I
+    .locals 1
+
+    .line 315
+    int-to-float p1, p1
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object p0
+
+    const/4 v0, 0x1
+
+    invoke-static {v0, p1, p0}, Landroid/util/TypedValue;->applyDimension(IFLandroid/util/DisplayMetrics;)F
+
+    move-result p0
+
+    invoke-static {p0}, Ljava/lang/Math;->round(F)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method private static ensureNotificationChannel(Landroid/content/Context;)V
+    .locals 4
+
+    .line 213
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1a
+
+    if-lt v0, v1, :cond_1
+
+    .line 214
+    const-string v0, "notification"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/app/NotificationManager;
+
+    .line 215
