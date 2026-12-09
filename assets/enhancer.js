@@ -5409,18 +5409,24 @@
     .nm-odm-hero { height: 260px; }
     .nm-odm-back {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      min-width: 44px;
-      min-height: 44px;
+      top: 20px;
+      left: 20px;
+      min-width: 34px;
+      min-height: 34px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(0,0,0,0.62);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 22px rgba(0, 0, 0, 0.34);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
     }
     .nm-odm-match {
       color: #46d369;
