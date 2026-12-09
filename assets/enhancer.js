@@ -10464,6 +10464,30 @@
             ctx.shadowColor = 'rgba(0, 0, 0, 0.62)';
             ctx.shadowBlur = 20;
             ctx.shadowOffsetX = -7;
+            ctx.shadowOffsetY = 4;
+            ctx.fill();
+
+            ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.45)' : 'rgba(186,230,253,0.28)';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+            ctx.restore();
+          }
+        } else if (kind === 'crimson') {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, '#450a0a');
+          g.addColorStop(0.5, '#dc2626');
+          g.addColorStop(1, '#f97316');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+          for (let i = 0; i < 9; i++) {
+            ctx.beginPath();
+            ctx.moveTo(-40, i * 62);
+            ctx.bezierCurveTo(w * 0.35, i * 62 - 60, w * 0.65, i * 62 + 80, w + 40, i * 52);
+            ctx.lineTo(w + 40, h);
+            ctx.lineTo(-40, h);
+            ctx.fillStyle = i % 2 ? 'rgba(255, 237, 213, 0.14)' : 'rgba(69, 10, 10, 0.30)';
+            ctx.fill();
+          }
       }
       showToast('Liquid Glass is under development');
     }
