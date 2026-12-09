@@ -5926,6 +5926,30 @@
     #search .btn-search-close:active,
     #player .btn-payer-back:active,
     #nm-offline-player #nm-op-back:active {
+      transform: none !important;
+    }
+
+    /* Glisse Season Button inside Modal */
+    #exampleModalScrollable .model-ep-box .season-box {
+      background-color: rgba(255, 255, 255, 0.10) !important;
+      backdrop-filter: blur(16px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 14px rgba(0, 0, 0, 0.20) !important;
+      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease !important;
+    }
+    html.nm-theme-light #exampleModalScrollable .model-ep-box .season-box {
+      background-color: rgba(255, 255, 255, 0.76) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+    #exampleModalScrollable .model-ep-box .season-box:active {
+      transform: scale(0.95) !important;
+    }
+
+    /* 800ms 60fps Butter-Smooth Movie/Series Modal Open & Close */
+    #exampleModalScrollable.fade {
+      transition: opacity 640ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+      will-change: opacity !important;
   `;
   try {
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
