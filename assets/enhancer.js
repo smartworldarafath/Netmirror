@@ -1775,11 +1775,28 @@
         0 18px 44px rgba(0, 0, 0, 0.55);
       padding: 6px;
       z-index: 60;
-      transform-origin: top right;
+      overflow: hidden;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translate3d(0, -8px, 0) scale(0.88);
+      will-change: transform, clip-path, opacity;
+    }
+    .nm-menu-glyph {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      color: var(--nm-text);
+      z-index: 2;
+      will-change: opacity, transform, filter;
+    }
+    .nm-menu-content {
+      position: relative;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, visibility 0s linear 240ms;
     }
     .nm-sub-dropdown.open {
