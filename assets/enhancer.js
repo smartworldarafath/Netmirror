@@ -5822,6 +5822,38 @@
       background-position: center center !important;
       display: block !important;
     }
+    html.nm-theme-light .search-container .searchIcon {
+      background: rgba(255, 255, 255, 0.74) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 6px 16px rgba(15, 23, 42, 0.10) !important;
+    }
+    .search-container .searchIcon:active {
+      transform: none !important;
+    }
+
+    /* Top-left App Icon Brand Logo (.nav-logo img.brand-logo & Offline Header) */
+    .nav-logo img.brand-logo[data-nm-app-icon="1"] {
+      width: 40px !important;
+      height: 40px !important;
+      min-width: 40px !important;
+      min-height: 40px !important;
+      object-fit: cover !important;
+      border-radius: 11px !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+      background: transparent !important;
+      display: block !important;
+    }
+    .nm-off-brand img.nm-app-brand-img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: block;
+    }
+
+    /* Top 3 Home Buttons (TV Shows, Movies, Categories2) - Original compact size */
+    .cat-row {
   `;
   try {
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
