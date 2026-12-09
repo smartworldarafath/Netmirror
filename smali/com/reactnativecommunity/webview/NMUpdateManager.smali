@@ -2641,3 +2641,129 @@
 
     return-void
 
+    .line 293
+    :cond_0
+    new-instance v12, Lcom/reactnativecommunity/webview/NMUpdateManager$3;
+
+    move-object v0, v12
+
+    move-object v1, p0
+
+    move/from16 v2, p8
+
+    move-object v3, p1
+
+    move-object v4, p2
+
+    move-object/from16 v5, p3
+
+    move-object/from16 v6, p4
+
+    move-object/from16 v7, p5
+
+    move-wide/from16 v8, p6
+
+    move/from16 v10, p9
+
+    invoke-direct/range {v0 .. v10}, Lcom/reactnativecommunity/webview/NMUpdateManager$3;-><init>(Landroid/app/Activity;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+
+    invoke-virtual {p0, v12}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    .line 312
+    return-void
+.end method
+
+.method public static onAppCreate(Landroid/app/Activity;Landroid/content/Intent;)V
+    .locals 3
+
+    .line 72
+    if-nez p0, :cond_0
+
+    return-void
+
+    .line 74
+    :cond_0
+    :try_start_0
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->ensureNotificationChannel(Landroid/content/Context;)V
+
+    .line 75
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->requestNotificationPermissionIfNeeded(Landroid/app/Activity;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 76
+    :catchall_0
+    move-exception v0
+
+    :goto_0
+    nop
+
+    .line 78
+    const/4 v0, 0x0
+
+    sput-boolean v0, Lcom/reactnativecommunity/webview/NMUpdateManager;->sPromptedThisSession:Z
+
+    .line 79
+    const/4 v1, 0x1
+
+    if-eqz p1, :cond_1
+
+    const-string v2, "nm_open_update_dialog"
+
+    invoke-virtual {p1, v2, v0}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    move p1, v1
+
+    goto :goto_1
+
+    :cond_1
+    move p1, v0
+
+    .line 80
+    :goto_1
+    if-eqz p1, :cond_2
+
+    .line 81
+    invoke-static {p0, v0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->checkNowAndPrompt(Landroid/app/Activity;Z)V
+
+    .line 82
+    return-void
+
+    .line 85
+    :cond_2
+    new-instance p1, Ljava/lang/Thread;
+
+    new-instance v0, Lcom/reactnativecommunity/webview/NMUpdateManager$1;
+
+    invoke-direct {v0, p0}, Lcom/reactnativecommunity/webview/NMUpdateManager$1;-><init>(Landroid/app/Activity;)V
+
+    const-string p0, "nm-update-boot"
+
+    invoke-direct {p1, v0, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
+
+    .line 107
+    invoke-virtual {p1, v1}, Ljava/lang/Thread;->setDaemon(Z)V
+
+    .line 108
+    invoke-virtual {p1}, Ljava/lang/Thread;->start()V
+
+    .line 109
+    return-void
+.end method
+
+.method public static onNewIntent(Landroid/app/Activity;Landroid/content/Intent;)V
+    .locals 2
+
+    .line 112
+    if-eqz p0, :cond_2
+
+    if-nez p1, :cond_0
+
+    goto :goto_0
+
