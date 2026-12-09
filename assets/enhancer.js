@@ -10304,14 +10304,37 @@
           ? 'Enabled - Selected elements refractive glass active'
           : 'Off - Standard blur & transparency';
       }
-      if (liquidCb) liquidCb.checked = false;
-      const row = document.getElementById('nm-liquid-glass-row');
-      if (row) {
-        const sw = row.querySelector('.nm-switch');
-        if (sw) {
-          sw.classList.remove('nm-shake');
-          void sw.offsetWidth;
-          sw.classList.add('nm-shake');
+      const hubSub = document.getElementById('nm-si-lg-sub');
+      if (hubSub) {
+        hubSub.textContent = lgOn
+          ? ('Selected elements • Size ' + cfg.size + ' • Depth ' + cfg.depth.toFixed(2))
+          : 'Off (Tap to enable & customize)';
+      }
+      const blurRow = document.getElementById('nm-btn-si-blur');
+      const dockRow = document.getElementById('nm-btn-si-dock');
+      const blurCard = document.getElementById('nm-si-blur-card');
+      const dockCard = document.getElementById('nm-si-dock-card');
+      const blurLockMsg = document.getElementById('nm-si-blur-lock-msg');
+      const dockLockMsg = document.getElementById('nm-si-dock-lock-msg');
+      if (blurRow) blurRow.classList.toggle('nm-si-row-off', lgOn);
+      if (dockRow) dockRow.classList.toggle('nm-si-row-off', lgOn);
+      if (blurCard) blurCard.classList.toggle('nm-si-controls-off', lgOn);
+      if (dockCard) dockCard.classList.toggle('nm-si-controls-off', lgOn);
+      if (blurLockMsg) blurLockMsg.classList.toggle('show', lgOn);
+      if (dockLockMsg) dockLockMsg.classList.toggle('show', lgOn);
+      const blurSub = document.getElementById('nm-si-blur-sub');
+      if (blurSub) blurSub.textContent = lgOn ? 'Off • Disabled while Liquid Glass is On' : ('Blur ' + getBlurIntensityPx() + 'px • Transparency ' + getTransparencyPct() + '%');
+      const dockSub = document.getElementById('nm-si-dock-sub');
+      if (dockSub) dockSub.textContent = lgOn ? 'Off • Disabled while Liquid Glass is On' : ('Blur ' + getDockBlurIntensityPx() + 'px • Transparency ' + getDockTransparencyPct() + '%');
+
+      lgSliderDefs.forEach(function (d) {
+        const inp = document.getElementById(d.id);
+        const valEl = document.getElementById(d.valId);
+        const v = Number(cfg[d.key]);
+        if (inp) {
+          inp.value = d.dec ? v.toFixed(d.dec) : String(Math.round(v));
+          const pct = Math.max(0, Math.min(100, ((v - d.min) / (d.max - d.min)) * 100));
+          inp.style.setProperty('--nm-sl-pct', pct.toFixed(1) + '%');
         }
       }
       showToast('Liquid Glass is under development');
