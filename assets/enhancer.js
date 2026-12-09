@@ -366,6 +366,30 @@
     while (el.firstChild) {
       content.appendChild(el.firstChild);
     }
+    const trig = el.parentElement && el.parentElement.querySelector('.nm-top-icon-btn');
+    const glyph = document.createElement('div');
+    glyph.className = 'nm-menu-glyph';
+    glyph.innerHTML = trig ? trig.innerHTML : '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+    el.appendChild(glyph);
+    el.appendChild(content);
+  }
+  function animateGlisseMenuEl(el, opening, isCenterModal) {
+    if (!el) return;
+    el.style.transition = 'none';
+    if (!isCenterModal) ensureGlisseDropdownDom(el);
+    if (!isCenterModal && opening) {
+      const prevVis = el.style.visibility;
+      el.style.clipPath = 'none';
+      el.style.webkitClipPath = 'none';
+      el.style.visibility = 'visible';
+      const mw = Math.max(196, el.offsetWidth || el.scrollWidth || 196);
+      const mh = Math.max(54, el.offsetHeight || el.scrollHeight || 54);
+      el._nmMenuW = mw;
+      el._nmMenuH = mh;
+      el.style.visibility = prevVis;
+    }
+    if (!el._nmMenuSpring) {
+      el._nmMenuSpring = createGlisseSpring(0, 390, 24, function (p) {
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
