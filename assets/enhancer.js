@@ -1731,13 +1731,23 @@
       justify-content: center;
       color: var(--nm-text);
       cursor: pointer;
-      background: transparent;
-      border: none;
-      transition: background 180ms ease, transform 180ms ease;
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(0, 0, 0, 0.24);
+      position: relative;
+      overflow: hidden;
+      transition: background-color 180ms ease, transform 240ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    html.nm-theme-light .nm-sub-back {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 14px rgba(15, 23, 42, 0.08);
     }
     .nm-sub-back:active {
-      background: var(--nm-pill-bg);
-      transform: scale(0.9);
+      background: rgba(255, 255, 255, 0.18);
+      transform: scale(0.92);
     }
     .nm-sub-title {
       font-size: 26px;
@@ -1752,14 +1762,17 @@
     .nm-sub-dropdown {
       position: absolute;
       right: 0;
-      top: 48px;
-      min-width: 176px;
-      background: var(--nm-surface);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
-      border: 1px solid var(--nm-border);
-      border-radius: 16px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+      top: 46px;
+      min-width: 196px;
+      background: rgba(28, 30, 38, 0.76);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 0.5px solid rgba(255, 255, 255, 0.24);
+      border-radius: 20px;
+      box-shadow:
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 18px 44px rgba(0, 0, 0, 0.55);
       padding: 6px;
       z-index: 60;
       transform-origin: top right;
