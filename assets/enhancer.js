@@ -6078,6 +6078,30 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.42),
         0 10px 26px rgba(229, 9, 20, 0.36) !important;
+    }
+    /* Cancel legacy :active shrink so Glisse springs GROW + FLEX on tap/drag */
+    .nm-top-icon-btn:active,
+    .nm-sub-back:active,
+    .nm-dl-chip:active,
+    .nm-dl-hdr-btn:active,
+    .nm-dl-icon-btn:active,
+    .nm-upd-action-btn:active,
+    .nm-dl-start-btn:active:not(:disabled),
+    .nm-dl-ep-select:active,
+    .nm-off-iconbtn:active,
+    .nm-modal-back:active,
+    #exampleModalScrollable .btn-close2:active,
+    .nm-odm-back:active,
+    .nm-odm-close:active,
+    .search-container .searchIcon:active,
+    .cat-row:active,
+    #exampleModalScrollable .model-rating-box .btn-main:active,
+    #exampleModalScrollable .model-ep-box .season-box:active,
+    .nm-odm-act-btn:active,
+    #search .btn-search-close:active,
+    #player .btn-payer-back:active,
+    #nm-offline-player #nm-op-back:active {
+      transform: none !important;
   `;
   try {
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
