@@ -3876,6 +3876,15 @@
       -webkit-backdrop-filter: url(#nm-lg-filter) blur(var(--nm-lg-frost, 2px)) saturate(1.7) brightness(1.10) !important;
       backdrop-filter: url(#nm-lg-filter) blur(var(--nm-lg-frost, 2px)) saturate(1.7) brightness(1.10) !important;
       border: 0.5px solid rgba(255, 255, 255, 0.24) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+        0 4px 16px rgba(0, 0, 0, 0.24) !important;
+    }
+    html.nm-liquid-glass.nm-theme-light #exampleModalScrollable .model-btn-download {
+      background: rgba(252, 252, 252, 0.58) !important;
+      color: #111827 !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
     }
     .nm-blur-preview-box {
       position: relative;
@@ -4032,6 +4041,8 @@
     }
     .nm-dock-preview-box .nm-demo-card {
       height: 152px;
+      justify-content: flex-start;
+      gap: 8px;
     }
     .nm-dock-preview-el {
       position: absolute;
