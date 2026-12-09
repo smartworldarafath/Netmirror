@@ -1886,3 +1886,129 @@
     .line 766
     :catchall_0
     move-exception p0
+
+    :cond_3
+    nop
+
+    .line 767
+    return-object v4
+.end method
+
+.method public static getInstalledVersion(Landroid/content/Context;)Ljava/lang/String;
+    .locals 2
+
+    .line 889
+    if-eqz p0, :cond_1
+
+    .line 891
+    :try_start_0
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object p0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, p0, v1}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+
+    move-result-object p0
+
+    .line 892
+    if-eqz p0, :cond_0
+
+    iget-object v0, p0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    .line 893
+    iget-object p0, p0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-object p0
+
+    .line 895
+    :catchall_0
+    move-exception p0
+
+    :cond_0
+    nop
+
+    .line 897
+    :cond_1
+    const-string p0, "3.6.8"
+
+    return-object p0
+.end method
+
+.method public static handleUpdateClick(Landroid/app/Activity;Ljava/lang/String;)V
+    .locals 12
+
+    .line 172
+    const-string v0, ""
+
+    if-eqz p0, :cond_7
+
+    if-eqz p1, :cond_7
+
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    goto/16 :goto_3
+
+    .line 173
+    :cond_0
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 174
+    sget-object p1, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-virtual {v7, p1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 175
+    const-string v1, ".apk"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_2
+
+    const-string v1, ".apk?"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
