@@ -627,3 +627,129 @@
     move-result-object v10
 
     const-string v11, "["
+
+    invoke-virtual {v10, v11}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_6
+
+    .line 703
+    new-instance v10, Lorg/json/JSONArray;
+
+    invoke-direct {v10, v9}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
+
+    .line 704
+    move v9, v7
+
+    :goto_0
+    invoke-virtual {v10}, Lorg/json/JSONArray;->length()I
+
+    move-result v11
+
+    if-ge v9, v11, :cond_6
+
+    .line 705
+    invoke-virtual {v10, v9}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v11
+
+    .line 706
+    if-eqz v11, :cond_5
+
+    const-string v12, "draft"
+
+    invoke-virtual {v11, v12, v7}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result v12
+
+    if-eqz v12, :cond_0
+
+    goto/16 :goto_1
+
+    .line 707
+    :cond_0
+    invoke-virtual {v11, v4, v6}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v11, v5, v12}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v12}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v12
+
+    .line 708
+    invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v13
+
+    if-eqz v13, :cond_1
+
+    goto/16 :goto_1
+
+    .line 710
+    :cond_1
+    invoke-virtual {v11, v3}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v13
+
+    .line 711
+    invoke-static {v13}, Lcom/reactnativecommunity/webview/NMUpdateManager;->findApkAsset(Lorg/json/JSONArray;)Lorg/json/JSONObject;
+
+    move-result-object v13
+
+    .line 712
+    if-nez v13, :cond_2
+
+    goto :goto_1
+
+    .line 714
+    :cond_2
+    if-eqz v8, :cond_3
+
+    invoke-virtual {v8, v5, v6}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v14
+
+    invoke-static {v12, v14}, Lcom/reactnativecommunity/webview/NMUpdateManager;->compareSemver(Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v14
+
+    if-lez v14, :cond_5
+
+    .line 715
+    :cond_3
+    new-instance v14, Lorg/json/JSONObject;
+
+    invoke-direct {v14}, Lorg/json/JSONObject;-><init>()V
+
+    .line 716
+    const-string v15, "ok"
+
+    const/4 v7, 0x1
+
+    invoke-virtual {v14, v15, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    .line 717
+    invoke-virtual {v14, v5, v12}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 718
+    invoke-virtual {v11, v4, v6}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 719
+    invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v15
+
+    if-eqz v15, :cond_4
+
+    new-instance v7, Ljava/lang/StringBuilder;
