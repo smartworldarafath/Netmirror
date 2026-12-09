@@ -12,7 +12,7 @@
   <a href="https://smartworldarafath.github.io/Netmirror/">Project Website</a> &bull;
   <a href="https://github.com/smartworldarafath/Netmirror/releases">Download Official APK</a> &bull;
   <a href="#-specifications--security-overview">Specifications</a> &bull;
-  <a href="#-whats-new-in-v350-beta-1">Changelog</a> &bull;
+  <a href="#-whats-new-in-v368">Changelog</a> &bull;
   <a href="#-frequently-asked-questions-faq">FAQ</a> &bull;
   <a href="#%EF%B8%8F-how-to-build-from-source">Build Guide</a> &bull;
   <a href="llms.txt">llms.txt</a>
@@ -27,7 +27,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="art/badges/dark/pill-version.svg" />
     <source media="(prefers-color-scheme: light)" srcset="art/badges/light/pill-version.svg" />
-    <img src="art/badges/dark/pill-version.svg" alt="Version v3.5.5 (Beta 2)" />
+    <img src="art/badges/dark/pill-version.svg" alt="Version v3.6.8" />
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="art/badges/dark/pill-sdk.svg" />
@@ -101,7 +101,23 @@
 | **Ad-Free & Privacy** | Automated verification bypass; 0 location tracking, 0 audio capture, 0 screen projection |
 | **Official Downloads** | [GitHub Releases](https://github.com/smartworldarafath/Netmirror/releases) &amp; In-App Semver Updater |
 
-## 🚀 What's New in v3.5.5 (Beta 2)
+## 🚀 What's New in v3.6.8
+
+### 1. 🎨 Unified App Icon Branding Inside App
+* **Top-Left Liquid Glass `'N'` Logo:** Replaces the legacy flat header icon inside the app (both Online home/browse views and Offline Mode header) with the official 3D Liquid Glass `'N'` app icon matching the Android launcher.
+
+### 2. 🔔 Instant Mini Update Popup, Notifications & Resilient Updater
+* **Android 13+ Notification Permission & Update Alerts:** Requests runtime `POST_NOTIFICATIONS` cleanly on Android 13–15 and pushes a high-priority notification whenever a newer GitHub release is available.
+* **Startup Mini Update Popup Window:** Checks for new APK releases natively right when the app opens — independent of WebView or streaming domain state — showing a compact dark-glass popup with live download progress and direct in-app APK installation.
+* **Resilient Multi-Source GitHub Checker:** Combines GitHub Releases API + rate-limit-proof `.atom` / `expanded_assets` fallback so **App Updates** always works even if the web catalog is offline or having issues.
+
+### 3. ⚡ Permanent Domain-Rotation & Cold-Start Session Bypass Fix
+* **Dynamic Gateway Resolver:** Automatically resolves the active verification host (`Vsite2` / `userver.<domain>`) and endpoint directly from the live page instead of hardcoded domains, eliminating endless loading after upstream domain rotations.
+* **Full Verification Window & Persistent Session Cookies:** Extends the session activation polling window up to 90s with live progress and explicit `CookieManager.flush()` / third-party cookie support so warm launches transition directly from onboarding animation to content.
+
+---
+
+## 🌟 Previous: v3.5.5 (Beta 2)
 
 ### 1. 🎬 Details Modal, Seasons Popup & Animated Actions
 * **Smooth Sliding Tab Pill:** Animated crimson selection pill gliding seamlessly between `Episodes`, `More Like This`, and `More Details`.
@@ -190,7 +206,7 @@
 ```
 NetMirror/
 ├── AndroidManifest.xml          # Cleaned manifest (SDK 35, tablet support, minimum permissions)
-├── apktool.yml                  # Apktool v3.5.5 build configuration (versionCode: 355)
+├── apktool.yml                  # Apktool v3.6.8 build configuration (versionCode: 368)
 ├── art/
 │   ├── badges/                  # Animated Liquid Glass dark & light pill SVGs
 │   └── icon.png                 # High-resolution application launcher logo
