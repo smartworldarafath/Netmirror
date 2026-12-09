@@ -9739,10 +9739,10 @@
       <div class="nm-content">
         <div class="nm-section-title">Material</div>
         <div class="nm-card-group">
-          <div class="nm-item" id="nm-liquid-glass-row">
+          <div class="nm-item" id="nm-lg-enable-row">
             <div class="nm-item-text">
               <div class="nm-item-title">Liquid Glass</div>
-              <div class="nm-item-subtitle">Dynamic refractive glass effect (Under development)</div>
+              <div class="nm-item-subtitle" id="nm-lg-enable-status">Enabled - Glisse optical refraction active</div>
             </div>
             <label class="nm-switch">
               <input type="checkbox" id="nm-liquid-glass-checkbox">
@@ -9750,6 +9750,14 @@
             </label>
           </div>
         </div>
+
+        <div class="nm-section-title">Apply To</div>
+        <div class="nm-card-group">
+          <div class="nm-radio-item" id="nm-lg-scope-entire">
+            <div class="nm-radio-circle"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Entire System</div>
+              <div class="nm-item-subtitle">Full-app glass shell across all surfaces</div>
       </div>
     `;
     document.body.appendChild(intensitySub);
