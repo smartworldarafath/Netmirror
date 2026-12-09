@@ -1760,3 +1760,129 @@
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
+
+    invoke-virtual {v3, v12, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 854
+    const-string v0, "assets"
+
+    invoke-virtual {v3, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_3
+
+    .line 855
+    return-object v3
+
+    .line 858
+    :catchall_3
+    move-exception v0
+
+    :cond_d
+    nop
+
+    .line 859
+    const/4 v1, 0x0
+
+    return-object v1
+.end method
+
+.method private static findApkAsset(Lorg/json/JSONArray;)Lorg/json/JSONObject;
+    .locals 10
+
+    .line 752
+    const-string v0, "size"
+
+    const-string v1, "browser_download_url"
+
+    const-string v2, ""
+
+    const-string v3, "name"
+
+    const/4 v4, 0x0
+
+    if-nez p0, :cond_0
+
+    return-object v4
+
+    .line 754
+    :cond_0
+    const/4 v5, 0x0
+
+    :goto_0
+    :try_start_0
+    invoke-virtual {p0}, Lorg/json/JSONArray;->length()I
+
+    move-result v6
+
+    if-ge v5, v6, :cond_3
+
+    .line 755
+    invoke-virtual {p0, v5}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v6
+
+    .line 756
+    if-nez v6, :cond_1
+
+    goto :goto_1
+
+    .line 757
+    :cond_1
+    invoke-virtual {v6, v3, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 758
+    sget-object v8, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v8
+
+    const-string v9, ".apk"
+
+    invoke-virtual {v8, v9}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_2
+
+    .line 759
+    new-instance p0, Lorg/json/JSONObject;
+
+    invoke-direct {p0}, Lorg/json/JSONObject;-><init>()V
+
+    .line 760
+    invoke-virtual {p0, v3, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 761
+    invoke-virtual {v6, v1, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {p0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 762
+    const-wide/16 v1, 0x0
+
+    invoke-virtual {v6, v0, v1, v2}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+
+    move-result-wide v1
+
+    invoke-virtual {p0, v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 763
+    return-object p0
+
+    .line 754
+    :cond_2
+    :goto_1
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_0
+
+    .line 766
+    :catchall_0
+    move-exception p0
