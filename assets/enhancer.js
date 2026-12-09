@@ -294,6 +294,30 @@
       s.value = s.target + a * Math.exp(r1 * dt) + b * Math.exp(r2 * dt);
       s.velocity = a * r1 * Math.exp(r1 * dt) + b * r2 * Math.exp(r2 * dt);
     } else {
+      const omega = Math.sqrt(-disc);
+      const decay = Math.exp(-half * dt);
+      const cos = Math.cos(omega * dt);
+      const sin = Math.sin(omega * dt);
+      s.value = s.target + decay * (x * cos + ((v + half * x) / omega) * sin);
+      s.velocity = decay * (v * cos - ((half * v + s.stiffness * x) / omega) * sin);
+    }
+  }
+  function __nmSpringTick(time) {
+    __nmSpringRaf = 0;
+    if (document.hidden) return;
+    const dt = Math.min(0.064, Math.max(0, (time - __nmSpringLast) / 1000));
+    __nmSpringLast = time;
+    __nmSpringSet.forEach(function (s) {
+      __nmAdvanceSpring(s, dt);
+      if (Math.abs(s.value - s.target) < 1e-4 && Math.abs(s.velocity) < 1e-3) {
+        s.value = s.target;
+        s.velocity = 0;
+        __nmSpringSet.delete(s);
+      }
+      s.paint(s.value);
+    });
+    if (__nmSpringSet.size && !document.hidden) __nmSpringRaf = requestAnimationFrame(__nmSpringTick);
+  }
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
