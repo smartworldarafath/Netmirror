@@ -1005,3 +1005,129 @@
 
     const-string v10, ".apk"
 
+    move-object/from16 v20, v12
+
+    const/4 v12, 0x1
+
+    if-eqz v9, :cond_a
+
+    const/16 v9, 0x8
+
+    if-ge v0, v9, :cond_a
+
+    .line 779
+    add-int/lit8 v9, v0, 0x1
+
+    .line 780
+    :try_start_2
+    invoke-virtual {v6, v12}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 781
+    const-string v12, "/releases/tag/([^\"<\\s]+)"
+
+    invoke-static {v0, v12}, Lcom/reactnativecommunity/webview/NMUpdateManager;->matchFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v12}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v12
+
+    .line 782
+    invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v21
+
+    if-eqz v21, :cond_1
+
+    move-object/from16 v24, v1
+
+    move-object/from16 v21, v6
+
+    move/from16 v22, v9
+
+    goto/16 :goto_2
+
+    .line 783
+    :cond_1
+    move-object/from16 v21, v6
+
+    const-string v6, "<title[^>]*>([\\s\\S]*?)</title>"
+
+    invoke-static {v0, v6}, Lcom/reactnativecommunity/webview/NMUpdateManager;->matchFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-static {v6}, Lcom/reactnativecommunity/webview/NMUpdateManager;->unescapeHtml(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v6
+
+    .line 784
+    move/from16 v22, v9
+
+    const-string v9, "<content[^>]*>([\\s\\S]*?)</content>"
+
+    invoke-static {v0, v9}, Lcom/reactnativecommunity/webview/NMUpdateManager;->matchFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->unescapeHtml(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 785
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->cleanHtmlNotes(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v9
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_3
+
+    .line 787
+    nop
+
+    .line 789
+    move-object/from16 v23, v9
+
+    const/16 v9, 0x1f40
+
+    :try_start_3
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0, v9}, Lcom/reactnativecommunity/webview/NMUpdateManager;->httpGetString(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 790
+    const-string v9, "href=\"(/smartworldarafath/Netmirror/releases/download/[^\"]+\\.apk)\""
+
+    invoke-static {v0, v9}, Lcom/reactnativecommunity/webview/NMUpdateManager;->matchFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+
+    .line 791
+    move-object v9, v0
+
+    goto :goto_1
+
