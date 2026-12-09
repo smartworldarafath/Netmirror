@@ -10776,7 +10776,7 @@
 
       function processRelease(release) {
         if (!release || (!release.tag_name && !release.name)) {
-          renderUpdateError('Unable to check updates (Offline or rate limit).');
+          renderUpdateError('Unable to check updates (Offline or unavailable).');
           return;
         }
         const latestTag = release.tag_name || release.name;
@@ -10793,7 +10793,7 @@
             </div>
           `;
           const recheckBtn = document.getElementById('nm-upd-recheck-inline');
-          if (recheckBtn) recheckBtn.addEventListener('click', fetchLatestGitHubRelease);
+          if (recheckBtn) recheckBtn.addEventListener('click', function () { fetchLatestGitHubRelease(true); });
           return;
         }
 
@@ -10829,17 +10829,15 @@
         });
       }
 
-      // Keep simple GET without custom Cache-Control headers so api.github.com CORS never preflights/blocks
-      fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases?per_page=15&_t=' + nowTs)
-        .then(function (r) {
-          if (!r.ok) throw new Error('http_' + r.status);
-          return r.json();
-        })
-        .then(function (releases) {
-          if (!Array.isArray(releases) || releases.length === 0) {
-            return fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases/latest?_t=' + nowTs)
-              .then(function (r2) { return r2.json(); })
-              .then(processRelease);
+      if (forceFresh !== true) {
+        try {
+          const cachedRaw = localStorage.getItem('nm_cached_gh_release');
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (cached && cached.ts && (nowTs - cached.ts) < 180000 && cached.data && cached.data.tag_name) {
+              processRelease(cached.data);
+              return;
+            }
           }
           const valid = releases.filter(function (rel) { return rel && !rel.draft; });
           if (!valid.length) {
