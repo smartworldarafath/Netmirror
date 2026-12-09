@@ -202,6 +202,20 @@
     move-result-object v1
 
     iget-object v1, v1, Landroid/content/pm/ApplicationInfo;->sourceDir:Ljava/lang/String;
+
+    if-nez v1, :cond_1
+
+    return-object v0
+
+    :cond_1
+    new-instance v2, Ljava/io/File;
+
+    invoke-direct {v2, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2}, Ljava/io/File;->length()J
+
+    move-result-wide v1
+
     long-to-double v1, v1
 
     const-wide/high16 v3, 0x4130000000000000L    # 1048576.0
@@ -244,7 +258,7 @@
     .end annotation
 
     .line 33
-    const-string v0, "3.5.5"
+    const-string v0, "3.6.8"
 
     return-object v0
 .end method
@@ -391,12 +405,6 @@
     :cond_0
     :try_start_0
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
-
-    invoke-virtual {v0}, Landroid/app/Activity;->getWindowManager()Landroid/view/WindowManager;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Landroid/view/WindowManager;->getDefaultDisplay()Landroid/view/Display;
 
     move-result-object v0
 
