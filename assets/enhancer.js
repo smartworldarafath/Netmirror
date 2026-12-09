@@ -1683,11 +1683,20 @@
       -webkit-backdrop-filter: blur(20px) saturate(160%);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 6px 20px rgba(0, 0, 0, 0.22);
       color: var(--nm-text);
-      padding: 0 40px 0 16px;
+      padding: 0 40px 0 18px;
       font-size: 15px;
       outline: none;
+      transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
       -webkit-user-select: text !important;
       user-select: text !important;
+    }
+    html.nm-theme-light .nm-search-input {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(15, 23, 42, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+    .nm-search-input:focus {
+      border-color: rgba(255, 255, 255, 0.36);
     }
     .nm-search-input::placeholder {
       color: var(--nm-subtext);
