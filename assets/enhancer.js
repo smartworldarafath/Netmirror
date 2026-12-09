@@ -3668,6 +3668,30 @@
       align-items: center;
       gap: 8px;
     }
+    .nm-lg-swatch {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      position: relative;
+      transition: transform 200ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 200ms ease;
+    }
+    .nm-lg-swatch.active {
+      box-shadow: 0 0 0 2px var(--nm-bg), 0 0 0 3.5px var(--nm-text);
+      transform: scale(1.08);
+    }
+    .nm-lg-swatch[data-wp="crimson"] { background: linear-gradient(135deg, #f97316, #b91c1c); }
+    .nm-lg-swatch[data-wp="aurora"] { background: linear-gradient(135deg, #22c55e, #1d4ed8); }
+    .nm-lg-swatch[data-wp="ocean"] { background: linear-gradient(135deg, #06b6d4, #0f172a); }
+    .nm-lg-swatch[data-wp="ribbons"] { background: conic-gradient(from 40deg, #082f49, #bae6fd, #0c4a6e, #e0f2fe, #082f49); }
+    .nm-lg-swatch[data-wp="light"] { background: linear-gradient(135deg, #f8fafc, #e2e8f0); border-color: rgba(148, 163, 184, 0.45); }
+    .nm-lg-preview-stage {
+      position: relative;
+      height: 248px;
+      overflow: hidden;
+      background: #061624;
     }
     .nm-blur-preview-box {
       position: relative;
