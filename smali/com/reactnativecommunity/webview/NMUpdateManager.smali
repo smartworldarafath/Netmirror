@@ -3774,3 +3774,129 @@
     .line 378
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
+    const/high16 v8, 0x3f800000    # 1.0f
+
+    invoke-direct {v2, v7, v14, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v6, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 379
+    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 382
+    const/high16 v0, 0x41580000    # 13.5f
+
+    if-eqz p3, :cond_2
+
+    invoke-virtual/range {p3 .. p3}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_2
+
+    .line 383
+    new-instance v2, Landroid/widget/TextView;
+
+    invoke-direct {v2, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 384
+    invoke-virtual/range {p3 .. p3}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v2, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 385
+    const-string v6, "#F4F4F6"
+
+    invoke-static {v6}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+
+    move-result v6
+
+    invoke-virtual {v2, v6}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 386
+    invoke-virtual {v2, v13, v0}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    .line 387
+    sget-object v6, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+
+    invoke-virtual {v2, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 388
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 389
+    sget-object v6, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v2, v6}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    .line 390
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v6, v10, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 391
+    invoke-static {v4, v9}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v15
+
+    iput v15, v6, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 392
+    invoke-virtual {v5, v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 396
+    :cond_2
+    new-instance v2, Landroid/widget/ScrollView;
+
+    invoke-direct {v2, v4}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    .line 397
+    new-instance v6, Landroid/widget/TextView;
+
+    invoke-direct {v6, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 398
+    if-eqz p4, :cond_3
+
+    invoke-virtual/range {p4 .. p4}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v15
+
+    invoke-virtual {v15}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v15
+
+    if-nez v15, :cond_3
+
+    invoke-virtual/range {p4 .. p4}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v15
+
+    goto :goto_2
+
+    :cond_3
+    const-string v15, "Bug fixes, improvements, and latest NetMirror updates."
+
+    .line 399
+    :goto_2
+    invoke-virtual {v6, v15}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 400
+    const-string v15, "#B4B4C2"
+
+    invoke-static {v15}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+
+    move-result v15
+
+    invoke-virtual {v6, v15}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 401
+    const/high16 v15, 0x41480000    # 12.5f
+
+    invoke-virtual {v6, v13, v15}, Landroid/widget/TextView;->setTextSize(IF)V
