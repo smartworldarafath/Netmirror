@@ -10958,6 +10958,30 @@
       const ids = [
         'nm-blur-slider', 'nm-trans-slider',
         'nm-dock-blur-slider', 'nm-dock-trans-slider',
+        'nm-lg-size', 'nm-lg-depth', 'nm-lg-bend',
+        'nm-lg-dispersion', 'nm-lg-zoom', 'nm-lg-frost'
+      ];
+      ids.forEach(function (id) {
+        const inp = document.getElementById(id);
+        if (!inp || !inp.parentElement || inp.parentElement.classList.contains('nm-gs-wrap')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'nm-gs-wrap';
+        wrap.innerHTML = '<div class="nm-gs-track"><div class="nm-gs-fill"></div></div><div class="nm-gs-thumb"></div>';
+        inp.parentElement.insertBefore(wrap, inp);
+        wrap.appendChild(inp);
+        syncOneGlisseSlider(inp);
+
+        const stepStr = String(inp.step || '1');
+        const step = parseFloat(stepStr) || 1;
+        const dotIdx = stepStr.indexOf('.');
+        const dec = dotIdx !== -1 ? Math.max(0, stepStr.length - dotIdx - 1) : 0;
+        const min = parseFloat(inp.min) || 0;
+        const max = parseFloat(inp.max) || 100;
+        let dragId = null;
+
+        function scrubTo(clientX) {
+          const track = wrap.querySelector('.nm-gs-track');
+          const rect = (track || wrap).getBoundingClientRect();
   }
 
   // ==========================================
