@@ -170,13 +170,26 @@
     move-result-object v0
 
     invoke-static {p0, v0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->onAppCreate(Landroid/app/Activity;Landroid/content/Intent;)V
-    .line 65
-    invoke-virtual {p1, v0}, Landroid/view/Window;->setStatusBarColor(I)V
 
-    .line 66
-    .line 67
-    .line 68
-    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->checkLaunchOffline(Landroid/app/Activity;)V
+    return-void
+.end method
+
+.method protected onNewIntent(Landroid/content/Intent;)V
+    .locals 0
+
+    invoke-super {p0, p1}, Ld1/s;->onNewIntent(Landroid/content/Intent;)V
+
+    invoke-static {p0, p1}, Lcom/reactnativecommunity/webview/NMUpdateManager;->onNewIntent(Landroid/app/Activity;Landroid/content/Intent;)V
+
+    return-void
+.end method
+
+.method protected onPause()V
+    .locals 0
+
+    invoke-static {}, Lcom/reactnativecommunity/webview/UIEnhancer;->flushCookies()V
+
+    invoke-super {p0}, Ld1/s;->onPause()V
 
     return-void
 .end method
@@ -245,13 +258,6 @@
 
 .method protected p0()Ld1/w;
     .locals 7
-
-    .line 1
-    new-instance v6, Lcom/facebook/react/defaults/b;
-
-    .line 2
-    .line 3
-    invoke-virtual {p0}, Lapp/netmirror/nmv2/MainActivity;->q0()Ljava/lang/String;
 
     .line 4
     .line 5
