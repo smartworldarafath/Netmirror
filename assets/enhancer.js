@@ -6762,6 +6762,23 @@
         function bindEpSelects() {
           const sSel = bodyEl.querySelector('#nm-dl-season-sel');
           const eSel = bodyEl.querySelector('#nm-dl-ep-sel');
+          function hookGlisseMenuSelect(sel, menuTitle) {
+            if (!sel || sel._nmGlisseMenuHooked) return;
+            sel._nmGlisseMenuHooked = true;
+            function interceptDlMenu(ev) {
+              if (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'ArrowDown') return;
+              ev.preventDefault();
+              ev.stopPropagation();
+              if (typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
+              try { sel.blur(); } catch (err) {}
+              if (ev.type === 'click' || ev.type === 'keydown') {
+                openSeasonPopup(sel, menuTitle);
+              }
+            }
+            sel.addEventListener('mousedown', interceptDlMenu, true);
+            sel.addEventListener('click', interceptDlMenu, true);
+            sel.addEventListener('keydown', interceptDlMenu, true);
+          }
           if (sSel) {
             sSel.addEventListener('change', async function () {
               curSeasonIdx = Number(sSel.value);
