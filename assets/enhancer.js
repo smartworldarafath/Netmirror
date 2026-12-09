@@ -6054,6 +6054,30 @@
     html.nm-theme-light .nm-odm-act-btn,
     html.nm-theme-light .nm-reset-btn {
       background-color: rgba(252, 252, 252, 0.56) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.48),
+        0 0 0 0.5px rgba(0, 0, 0, 0.08),
+        0 3px 10px rgba(15, 23, 42, 0.09) !important;
+    }
+    /* Keep red highlight crisp on selected/danger states while preserving Glisse glass sheen */
+    .nm-dl-chip.selected {
+      background-color: rgba(229, 9, 20, 0.28) !important;
+      border-color: rgba(255, 75, 85, 0.72) !important;
+    }
+    .nm-dl-hdr-btn.danger {
+      background-color: rgba(229, 9, 20, 0.24) !important;
+      border-color: rgba(255, 75, 85, 0.55) !important;
+      color: #ff5b64 !important;
+    }
+    .nm-dl-start-btn {
+      background-color: rgba(229, 9, 20, 0.78) !important;
+      -webkit-backdrop-filter: blur(3px) saturate(1.7) !important;
+      backdrop-filter: blur(3px) saturate(1.7) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 10px 26px rgba(229, 9, 20, 0.36) !important;
   `;
   try {
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
