@@ -3522,3 +3522,129 @@
 
     int-to-float v6, v6
 
+    invoke-virtual {v0, v6}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    .line 341
+    invoke-static {v4, v3}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v6
+
+    const-string v7, "#30FFFFFF"
+
+    invoke-static {v7}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+
+    move-result v7
+
+    invoke-virtual {v0, v6, v7}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+
+    .line 342
+    invoke-virtual {v5, v0}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 345
+    new-instance v6, Landroid/widget/LinearLayout;
+
+    invoke-direct {v6, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 346
+    const/4 v7, 0x0
+
+    invoke-virtual {v6, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 347
+    const/16 v0, 0x10
+
+    invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 349
+    new-instance v8, Landroid/widget/ImageView;
+
+    invoke-direct {v8, v4}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    .line 351
+    :try_start_0
+    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
+
+    move-result-object v0
+
+    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v9
+
+    invoke-virtual {v0, v9}, Landroid/content/pm/ApplicationInfo;->loadIcon(Landroid/content/pm/PackageManager;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    .line 352
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v8, v0}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 353
+    :catchall_0
+    move-exception v0
+
+    :cond_0
+    :goto_0
+    nop
+
+    .line 354
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/16 v9, 0x2a
+
+    invoke-static {v4, v9}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v10
+
+    invoke-static {v4, v9}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v9
+
+    invoke-direct {v0, v10, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 355
+    const/16 v9, 0xc
+
+    invoke-static {v4, v9}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v10
+
+    iput v10, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
+    .line 356
+    invoke-virtual {v6, v8, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 358
+    new-instance v0, Landroid/widget/LinearLayout;
+
+    invoke-direct {v0, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 359
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 361
+    new-instance v8, Landroid/widget/TextView;
+
+    invoke-direct {v8, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 362
+    const-string v10, "Update Available"
+
+    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 363
+    const/4 v10, -0x1
+
+    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 364
+    const/high16 v11, 0x41840000    # 16.5f
+
+    const/4 v13, 0x2
+
+    invoke-virtual {v8, v13, v11}, Landroid/widget/TextView;->setTextSize(IF)V
+
