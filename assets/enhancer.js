@@ -39,7 +39,7 @@
         const raw = window.NetMirrorNative.getUiPrefs();
         if (raw && raw.trim().startsWith('{')) {
           const p = JSON.parse(raw);
-          ['nm_theme_dark', 'nm_theme_follow_system', 'nm_theme_amoled', 'nm_blur_px', 'nm_trans_pct', 'nm_dock_blur_px', 'nm_dock_trans_pct'].forEach(function (k) {
+          ['nm_theme_dark', 'nm_theme_follow_system', 'nm_theme_amoled', 'nm_blur_px', 'nm_transparency_pct', 'nm_trans_pct', 'nm_dock_blur_px', 'nm_dock_transparency_pct', 'nm_dock_trans_pct', 'nm_lg_config'].forEach(function (k) {
             if (p[k] !== undefined && p[k] !== null && localStorage.getItem(k) === null) {
               localStorage.setItem(k, String(p[k]));
             }
@@ -53,7 +53,7 @@
     try {
       if (window.NetMirrorNative && typeof window.NetMirrorNative.saveUiPrefs === 'function') {
         const out = {};
-        ['nm_theme_dark', 'nm_theme_follow_system', 'nm_theme_amoled', 'nm_blur_px', 'nm_trans_pct', 'nm_dock_blur_px', 'nm_dock_trans_pct'].forEach(function (k) {
+        ['nm_theme_dark', 'nm_theme_follow_system', 'nm_theme_amoled', 'nm_blur_px', 'nm_transparency_pct', 'nm_trans_pct', 'nm_dock_blur_px', 'nm_dock_transparency_pct', 'nm_dock_trans_pct', 'nm_lg_config'].forEach(function (k) {
           const v = localStorage.getItem(k);
           if (v !== null) out[k] = v;
         });
@@ -61,6 +61,7 @@
       }
     } catch (e) {}
   }
+  window.__NM_SAVE_PREFS_TO_NATIVE__ = savePrefsToNative;
 
   function getThemeState() {
     hydratePrefsFromNative();
