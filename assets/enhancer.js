@@ -6102,6 +6102,30 @@
     #player .btn-payer-back:active,
     #nm-offline-player #nm-op-back:active {
       transform: none !important;
+    }
+    .nm-glisse-press:not(#nm-lg-lens)[data-pressed] {
+      filter: brightness(1.06);
+      transition-duration: 0s !important;
+    }
+    html.nm-theme-light .nm-glisse-press:not(#nm-lg-lens)[data-pressed] {
+      filter: brightness(0.98);
+      transition-duration: 0s !important;
+    }
+    .nm-glisse-press:not(#nm-lg-lens)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle 160px at var(--lg-x, 50%) var(--lg-y, 50%),
+        rgba(255, 255, 255, 0.065),
+        rgba(255, 255, 255, 0.018) 52%,
+        transparent
+      );
+      transition: opacity 220ms ease-in-out;
+    }
   `;
   try {
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
