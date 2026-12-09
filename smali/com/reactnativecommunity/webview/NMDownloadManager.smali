@@ -8446,6 +8446,40 @@
     .line 1476
     new-instance v1, Ljava/io/FileInputStream;
 
+    invoke-direct {v1, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+
+    .line 1477
+    const/16 p0, 0x4000
+
+    :try_start_0
+    new-array p0, p0, [B
+
+    .line 1479
+    :goto_0
+    invoke-virtual {v1, p0}, Ljava/io/FileInputStream;->read([B)I
+
+    move-result v2
+
+    const/4 v3, -0x1
+
+    if-eq v2, v3, :cond_0
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, p0, v3, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 1480
+    :cond_0
+    invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
+
+    .line 1481
+    new-instance p0, Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object v0
 
@@ -8887,7 +8921,7 @@
     .line 766
     const-string v2, "referer"
 
-    const-string v3, "https://net52.cc/"
+    const-string v3, "https://net89.cc/"
 
     invoke-virtual {v13, v2, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -9468,15 +9502,6 @@
     .line 842
     invoke-virtual {v8}, Ljava/io/File;->length()J
 
-    move-result-wide v7
-    :try_end_9
-    .catchall {:try_start_9 .. :try_end_9} :catchall_0
-
-    move-wide/from16 v1, v40
-
-    add-long v40, v1, v7
-
-    .line 843
     add-int/lit8 v4, v4, 0x1
 
     move-object/from16 v21, v10
