@@ -7988,11 +7988,17 @@
             } else {
               createSettingsDOM();
               openSubpage('nm-sub-updates');
+              fetchLatestGitHubRelease(true);
+            }
+          };
+        }
         hdr.querySelector('#nm-off-online-btn').onclick = function () {
-          if (window.NetMirrorNative && typeof window.NetMirrorNative.tryGoOnline === 'function') {
+          if (typeof window.__NM_TRY_GO_ONLINE__ === 'function') {
+            window.__NM_TRY_GO_ONLINE__();
+          } else if (window.NetMirrorNative && typeof window.NetMirrorNative.tryGoOnline === 'function') {
             window.NetMirrorNative.tryGoOnline();
           } else {
-            window.location.href = 'https://net52.cc/mobile/home?app=1';
+            window.location.href = getSavedOnlineHomeUrl();
           }
         };
         hdr.querySelectorAll('.nm-off-cat').forEach(function (btn) {
@@ -8027,7 +8033,7 @@
             <div class="nm-empty-icon">${ICONS.download}</div>
             <div style="font-size:18px;font-weight:800;color:var(--nm-text);margin-bottom:8px;">${offlineSearchQuery ? 'No Matching Downloads' : 'No Offline Downloads Yet'}</div>
             <div style="font-size:13.5px;color:var(--nm-subtext);max-width:300px;margin:0 auto 20px;">${offlineSearchQuery ? 'Try searching another title.' : 'Download any movie or series while online and it will appear right here cleanly.'}</div>
-            <button type="button" class="nm-off-onlinebtn" onclick="window.location.href='https://net52.cc/mobile/home?app=1';">Go Online</button>
+            <button type="button" class="nm-off-onlinebtn" onclick="if(window.__NM_TRY_GO_ONLINE__){window.__NM_TRY_GO_ONLINE__();}else{window.location.href='https://net89.cc/mobile/home?app=1';}">Go Online</button>
           </div>
         `;
         return;
