@@ -4026,3 +4026,129 @@
     const-string v3, "#D6D6E0"
 
     invoke-static {v3}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+
+    move-result v3
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 427
+    invoke-virtual {v2, v13, v1}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    .line 428
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v1, v10, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 429
+    const/4 v3, 0x4
+
+    invoke-static {v4, v3}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v3
+
+    iput v3, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 430
+    invoke-virtual {v15, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 432
+    invoke-virtual {v5, v15, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 435
+    new-instance v1, Landroid/widget/LinearLayout;
+
+    invoke-direct {v1, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 436
+    invoke-virtual {v1, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 437
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v3, v10, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 438
+    const/16 v6, 0xe
+
+    invoke-static {v4, v6}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v6
+
+    iput v6, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 440
+    new-instance v6, Landroid/widget/Button;
+
+    invoke-direct {v6, v4}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+
+    .line 441
+    const-string v14, "Later"
+
+    invoke-virtual {v6, v14}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    .line 442
+    invoke-virtual {v6, v7}, Landroid/widget/Button;->setAllCaps(Z)V
+
+    .line 443
+    invoke-virtual {v6, v7, v7, v7, v7}, Landroid/widget/Button;->setPadding(IIII)V
+
+    .line 444
+    const-string v14, "#E2E2EC"
+
+    invoke-static {v14}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+
+    move-result v14
+
+    invoke-virtual {v6, v14}, Landroid/widget/Button;->setTextColor(I)V
+
+    .line 445
+    invoke-virtual {v6, v13, v0}, Landroid/widget/Button;->setTextSize(IF)V
+
+    .line 446
+    new-instance v14, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v14}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 447
+    const-string v16, "#2A2A34"
+
+    invoke-static/range {v16 .. v16}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+
+    move-result v0
+
+    invoke-virtual {v14, v0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    .line 448
+    const/16 v0, 0x3e7
+
+    invoke-static {v4, v0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v13
+
+    int-to-float v13, v13
+
+    invoke-virtual {v14, v13}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    .line 449
+    invoke-virtual {v6, v14}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 450
+    const/4 v13, 0x0
+
+    invoke-virtual {v6, v13}, Landroid/widget/Button;->setStateListAnimator(Landroid/animation/StateListAnimator;)V
+
+    .line 451
+    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/16 v14, 0x28
+
+    invoke-static {v4, v14}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v0
+
+    const/high16 v14, 0x3f800000    # 1.0f
+
+    invoke-direct {v13, v7, v0, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    .line 452
+    const/16 v0, 0x8
