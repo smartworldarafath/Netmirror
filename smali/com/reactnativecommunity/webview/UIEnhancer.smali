@@ -599,6 +599,35 @@
 
     invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, "; expires=Thu, 01-Jan-1970 00:00:00 GMT"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, p0, v2}, Landroid/webkit/CookieManager;->setCookie(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_1
+    invoke-virtual {v0}, Landroid/webkit/CookieManager;->flush()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v0
+
+    :cond_2
+    :goto_0
+    return-void
+.end method
+
+.method public static inject(Landroid/webkit/WebView;Ljava/lang/String;)V
+    .locals 4
 
     .line 121
     if-nez p0, :cond_0
@@ -609,6 +638,8 @@
     :cond_0
     :try_start_0
     invoke-static {}, Lcom/reactnativecommunity/webview/UIEnhancer;->initCookies()V
+
+    invoke-static {p1}, Lcom/reactnativecommunity/webview/UIEnhancer;->initCookiesForUrl(Ljava/lang/String;)V
 
     .line 125
     invoke-virtual {p0}, Landroid/webkit/WebView;->getContext()Landroid/content/Context;
@@ -670,22 +701,6 @@
     move-result-object p1
 
     .line 147
-    new-instance v0, Ljava/io/ByteArrayOutputStream;
-
-    invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
-
-    .line 148
-    const/16 v1, 0x1000
-
-    new-array v1, v1, [B
-
-    .line 150
-    :goto_1
-    invoke-virtual {p1, v1}, Ljava/io/InputStream;->read([B)I
-
-    move-result v2
-
-    const/4 v3, -0x1
 
     if-eq v2, v3, :cond_3
 
