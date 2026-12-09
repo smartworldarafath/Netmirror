@@ -11006,6 +11006,19 @@
           if (dragId !== e.pointerId) return;
           e.stopPropagation();
           scrubTo(e.clientX);
+        });
+        function endScrub(e) {
+          if (dragId === null || (e && e.pointerId !== dragId)) return;
+          const pid = dragId;
+          dragId = null;
+          try { wrap.releasePointerCapture(pid); } catch (err) {}
+          wrap.classList.remove('nm-gs-dragging');
+        }
+        wrap.addEventListener('pointerup', endScrub);
+        wrap.addEventListener('pointercancel', endScrub);
+      });
+      window.__NM_SYNC_GLISSE_SLIDERS__();
+    })();
   }
 
   // ==========================================
@@ -11225,6 +11238,8 @@
     const pop = document.getElementById('nm-season-popup');
     if (pop) {
       pop.classList.remove('open');
+      const sheet = pop.querySelector('#nm-season-sheet');
+      if (sheet) animateGlisseMenuEl(sheet, false, true);
       setTimeout(function () {
         if (!pop.classList.contains('open')) {
           pop.classList.remove('visible');
