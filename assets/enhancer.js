@@ -10142,6 +10142,7 @@
     });
     document.getElementById('nm-btn-sys-intensity').addEventListener('click', function () {
       syncIntensityUI();
+      if (typeof syncLiquidGlassUI === 'function') syncLiquidGlassUI();
       openSubpage('nm-sub-system-intensity');
     });
     document.getElementById('nm-btn-beta-testing').addEventListener('click', function () {
@@ -10204,7 +10205,8 @@
       if (dockBlurBadge) dockBlurBadge.textContent = dpx + 'px';
       if (dockTransSlider) dockTransSlider.value = String(dpct);
       if (dockTransBadge) dockTransBadge.textContent = dpct + '%';
-      if (liquidCb) liquidCb.checked = false;
+      if (typeof window.__NM_SYNC_GLISSE_SLIDERS__ === 'function') window.__NM_SYNC_GLISSE_SLIDERS__();
+      if (typeof syncLiquidGlassUI === 'function') syncLiquidGlassUI();
     }
     if (blurSlider) {
       blurSlider.addEventListener('input', function () {
@@ -10266,7 +10268,14 @@
         showToast('Floating bar transparency reset to default (' + DEFAULT_DOCK_TRANSPARENCY_PCT + '%)');
       });
     }
-    function handleLiquidGlassAttempt(e) {
+    document.getElementById('nm-btn-si-blur').addEventListener('click', function () {
+      syncIntensityUI();
+      openSubpage('nm-sub-si-blur');
+    });
+    document.getElementById('nm-btn-si-dock').addEventListener('click', function () {
+      syncIntensityUI();
+      openSubpage('nm-sub-si-dock');
+    });
       if (e) {
         e.preventDefault();
         e.stopPropagation();
