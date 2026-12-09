@@ -7945,11 +7945,12 @@
         hdr.innerHTML = `
           <div class="nm-off-toprow">
             <div class="nm-off-brand">
-              <svg width="26" height="28" viewBox="0 0 100 110" fill="none"><path d="M18 14h21v82H18z" fill="#e50914"/><path d="M61 14h21v82H61z" fill="#b80710"/><path d="M18 14h21l43 82H61z" fill="#ff2430"/></svg>
+              <img src="${NM_APP_ICON_URI}" alt="NetMirror" class="nm-app-brand-img" />
               <div class="nm-off-badge"><span class="nm-off-dot"></span><span>Offline Mode</span></div>
             </div>
             <div class="nm-off-actions">
               <button type="button" class="nm-off-iconbtn" id="nm-off-search-btn" aria-label="Search downloads">${ICONS.search}</button>
+              <button type="button" class="nm-off-iconbtn" id="nm-off-update-btn" aria-label="App Updates" title="App Updates">${ICONS.updates}</button>
               <button type="button" class="nm-off-onlinebtn" id="nm-off-online-btn">${ICONS.updates}<span>Online</span></button>
             </div>
           </div>
@@ -7979,6 +7980,14 @@
           offlineSearchQuery = (e.target.value || '').trim().toLowerCase();
           renderOfflineAppShell();
         };
+        const offUpdBtn = hdr.querySelector('#nm-off-update-btn');
+        if (offUpdBtn) {
+          offUpdBtn.onclick = function () {
+            if (window.NetMirrorNative && typeof window.NetMirrorNative.openAppUpdates === 'function') {
+              window.NetMirrorNative.openAppUpdates();
+            } else {
+              createSettingsDOM();
+              openSubpage('nm-sub-updates');
         hdr.querySelector('#nm-off-online-btn').onclick = function () {
           if (window.NetMirrorNative && typeof window.NetMirrorNative.tryGoOnline === 'function') {
             window.NetMirrorNative.tryGoOnline();
