@@ -10863,20 +10863,32 @@
           .then(function (r) {
             if (!r.ok) throw new Error('http_' + r.status);
             return r.json();
-          }
-          valid.sort(function (a, b) {
-            const cmp = compareSemver(b.tag_name || b.name, a.tag_name || a.name);
-            if (cmp !== 0) return cmp;
-            return new Date(b.published_at || b.created_at || 0).getTime() - new Date(a.published_at || a.created_at || 0).getTime();
+          })
+          .then(function (releases) {
+            if (!Array.isArray(releases) || releases.length === 0) {
+              return fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases/latest?_t=' + nowTs)
+                .then(function (r2) { return r2.json(); })
+                .then(processRelease);
+            }
+            const valid = releases.filter(function (rel) { return rel && !rel.draft; });
+            if (!valid.length) {
+              renderUpdateError('No published releases found on GitHub.');
+              return;
+            }
+            valid.sort(function (a, b) {
+              const cmp = compareSemver(b.tag_name || b.name, a.tag_name || a.name);
+              if (cmp !== 0) return cmp;
+              return new Date(b.published_at || b.created_at || 0).getTime() - new Date(a.published_at || a.created_at || 0).getTime();
+            });
+            try { localStorage.setItem('nm_cached_gh_release', JSON.stringify({ ts: Date.now(), data: valid[0] })); } catch (e) {}
+            processRelease(valid[0]);
+          })
+          .catch(function (err) {
+            renderUpdateError((err && err.message === 'http_403')
+              ? 'GitHub API limit reached. Tap Retry or View on GitHub.'
+              : 'Unable to check updates (Offline or unreachable).');
           });
-          processRelease(valid[0]);
-        })
-        .catch(function (err) {
-          fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases/latest?_t=' + nowTs)
-            .then(function (r) {
-              if (!r.ok) throw new Error('http_' + r.status);
-              return r.json();
-            })
+      }
             .then(processRelease)
             .catch(function () {
               const rateErr = err && err.message === 'http_403';
