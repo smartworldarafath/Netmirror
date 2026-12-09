@@ -3383,18 +3383,22 @@
       letter-spacing: 0.1px;
     }
     .nm-season-close {
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--nm-text);
       font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: transform 200ms cubic-bezier(0.32, 0.72, 0, 1);
     }
+    .nm-season-close:active { transform: scale(0.90); }
     .nm-season-list {
       overflow-y: auto;
       padding: 6px 0;
