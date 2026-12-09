@@ -2012,3 +2012,129 @@
 
     move-result v1
 
+    if-nez v1, :cond_2
+
+    const-string v1, "/releases/download/"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    move p1, v2
+
+    goto :goto_1
+
+    :cond_2
+    :goto_0
+    const/4 p1, 0x1
+
+    .line 176
+    :goto_1
+    if-nez p1, :cond_3
+
+    .line 177
+    invoke-static {p0, v7}, Lcom/reactnativecommunity/webview/NMUpdateManager;->openExternalUrl(Landroid/app/Activity;Ljava/lang/String;)V
+
+    .line 178
+    return-void
+
+    .line 180
+    :cond_3
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->getInstalledVersion(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 181
+    invoke-static {v7}, Lcom/reactnativecommunity/webview/NMUpdateManager;->extractTagFromUrl(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 182
+    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4
+
+    const-string p1, "Latest"
+
+    .line 183
+    :cond_4
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "NetMirror "
+
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 184
+    const-string v4, "Downloading update package..."
+
+    .line 185
+    nop
+
+    .line 187
+    const-wide/16 v5, 0x0
+
+    :try_start_0
+    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v8
+
+    const-string v9, "nm_update_prefs"
+
+    .line 188
+    invoke-virtual {v8, v9, v2}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v8
+
+    const-string v9, "last_release_json"
+
+    .line 189
+    invoke-interface {v8, v9, v0}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    .line 190
+    invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v9
+
+    if-nez v9, :cond_6
+
+    .line 191
+    new-instance v9, Lorg/json/JSONObject;
+
+    invoke-direct {v9, v8}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+
+    .line 192
+    const-string v8, "ok"
+
+    invoke-virtual {v9, v8, v2}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_6
+
+    .line 193
+    const-string v2, "tag_name"
+
+    invoke-virtual {v9, v2, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
