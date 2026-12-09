@@ -196,36 +196,6 @@
 
     move-result v8
 
-
-    .line 55
-    invoke-virtual {v2}, Landroid/view/Display;->getSupportedModes()[Landroid/view/Display$Mode;
-
-    move-result-object v2
-
-    .line 56
-    if-eqz v2, :cond_4
-
-    .line 57
-    array-length v3, v2
-
-    const/4 v5, 0x0
-
-    const/16 v6, 0x3c
-
-    :goto_0
-    if-ge v1, v3, :cond_3
-
-    aget-object v7, v2, v1
-
-    .line 58
-    invoke-virtual {v7}, Landroid/view/Display$Mode;->getRefreshRate()F
-
-    move-result v8
-
-    invoke-static {v8}, Ljava/lang/Math;->round(F)I
-
-    move-result v8
-
     .line 59
     if-le v8, v6, :cond_1
 
@@ -282,6 +252,51 @@
 
     .line 71
     iput v1, v2, Landroid/view/WindowManager$LayoutParams;->preferredDisplayModeId:I
+
+    .line 73
+    :cond_5
+    if-lez v0, :cond_6
+
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x1a
+
+    if-lt v1, v3, :cond_6
+
+    .line 74
+    int-to-float v0, v0
+
+    iput v0, v2, Landroid/view/WindowManager$LayoutParams;->preferredRefreshRate:F
+
+    .line 76
+    :cond_6
+    invoke-virtual {p0, v2}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_1
+
+    .line 77
+    :catchall_0
+    move-exception p0
+
+    :goto_1
+    nop
+
+    .line 78
+    return-void
+.end method
+
+.method public static attachBridge(Landroid/webkit/WebView;)V
+    .locals 3
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    :try_start_0
+    invoke-virtual {p0}, Landroid/webkit/WebView;->getContext()Landroid/content/Context;
 
     .line 73
     :cond_5
