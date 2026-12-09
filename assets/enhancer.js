@@ -518,6 +518,30 @@
         const ax = Math.abs(dx);
         const ay = Math.abs(dy);
         if (ax > maxAbs) maxAbs = ax;
+        if (ay > maxAbs) maxAbs = ay;
+      }
+    }
+
+    const norm = maxAbs > 0.001 ? maxAbs : 1;
+    for (let p = 0; p < count; p++) {
+      const idx = p * 4;
+      data[idx] = Math.max(0, Math.min(255, Math.round(128 + (rawX[p] / norm) * 127)));
+      data[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + (rawY[p] / norm) * 127)));
+      data[idx + 2] = 128;
+      data[idx + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    try {
+      return { url: cv.toDataURL('image/png'), scale: maxAbs < 0.25 ? 0 : Math.min(120, Math.max(1, maxAbs)) };
+    } catch (e) {
+      return { url: '', scale: 0 };
+    }
+  }
+
+  function ensureLiquidGlassFilters(cfg) {
+    if (!document.body) return;
+    let svgEl = document.getElementById('nm-lg-svg-root');
+    if (svgEl) {
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
