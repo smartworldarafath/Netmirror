@@ -5428,6 +5428,7 @@
       cursor: pointer;
       transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
     }
+    .nm-odm-back:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.22); }
     .nm-odm-match {
       color: #46d369;
       font-weight: 800;
@@ -5437,10 +5438,12 @@
       display: flex;
       align-items: center;
       justify-content: space-around;
+      gap: 8px;
       margin: 14px 0 12px;
       padding: 4px 0;
     }
     .nm-odm-act-btn {
+      flex: 1;
       min-width: 68px;
       min-height: 48px;
       border: none;
