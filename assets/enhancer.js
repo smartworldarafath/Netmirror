@@ -5189,6 +5189,7 @@
       white-space: nowrap;
       transition: background-color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.32, 0.72, 0, 1);
     }
+    .nm-off-cat:active { transform: scale(0.95); }
     .nm-off-cat.active {
       background: #ffffff;
       color: #111827;
@@ -5200,10 +5201,22 @@
       border-color: #111827;
     }
     .nm-off-search-wrap {
-      display: none;
-      margin-top: 10px;
+      display: block;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-top: 0;
+      transform: translate3d(0, -6px, 0) scale(0.98);
+      pointer-events: none;
+      transition: max-height 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1), margin-top 260ms ease;
     }
-    .nm-off-search-wrap.open { display: block; }
+    .nm-off-search-wrap.open {
+      max-height: 64px;
+      opacity: 1;
+      margin-top: 10px;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
     .nm-off-main {
       padding-top: 104px;
       padding-bottom: 112px;
