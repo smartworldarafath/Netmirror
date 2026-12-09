@@ -4841,7 +4841,7 @@
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transition: opacity 280ms ease, visibility 0s linear 0s;
+      transition: opacity 480ms ease, visibility 0s linear 0s;
     }
     @media (min-width: 680px) {
       #nm-offline-detail-modal { align-items: center; padding: 20px; }
@@ -4856,14 +4856,16 @@
       border-radius: 24px 24px 0 0;
       border: 1px solid var(--nm-border);
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
-      transform: translate3d(0, 42px, 0);
-      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translate3d(0, 64px, 0) scale(0.955);
+      transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+      backface-visibility: hidden;
     }
     @media (min-width: 680px) {
       .nm-odm-card { border-radius: 24px; }
     }
     #nm-offline-detail-modal.active .nm-odm-card {
-      transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0) scale(1);
     }
     .nm-odm-hero {
       position: relative;
@@ -4884,10 +4886,12 @@
     }
     .nm-odm-close {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      min-width: 44px;
-      min-height: 44px;
+      top: 20px;
+      right: 20px;
+      min-width: 34px;
+      min-height: 34px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.2);
       background: rgba(0,0,0,0.62);
