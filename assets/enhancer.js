@@ -4751,7 +4751,8 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(15, 23, 42, 0.08);
     }
     .nm-dl-icon-btn:active {
-      transform: scale(0.88);
+      transform: scale(0.90);
+      background: rgba(255, 255, 255, 0.18);
     }
     .nm-dl-icon-btn svg {
       transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -4824,15 +4825,17 @@
       position: fixed;
       inset: 0;
       z-index: 1000015;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 260ms ease, visibility 0s linear 260ms;
+      transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 520ms;
+      will-change: opacity;
     }
     #nm-offline-detail-modal.active {
       opacity: 1;
