@@ -1926,10 +1926,17 @@
     .nm-switch {
       position: relative;
       display: inline-block;
-      width: 54px;
-      height: 32px;
+      width: 62px;
+      height: 28px;
       flex-shrink: 0;
       margin-left: 10px;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nm-switch::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
     }
     .nm-switch input {
       opacity: 0;
@@ -1941,7 +1948,8 @@
       cursor: pointer;
       inset: 0;
       background-color: var(--nm-switch-off);
-      transition: 300ms cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+      transition: background-color 280ms cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 280ms ease;
       border-radius: 999px;
     }
     .nm-slider:before {
