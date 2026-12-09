@@ -12642,6 +12642,30 @@
         const rubber = 1 - 1 / (1 + len / h / (5 * aspect));
         const stretch = 1 + (6 / h) * rubber * Math.abs(Math.abs(nx) - Math.abs(ny));
         const horiz = Math.abs(nx) > Math.abs(ny);
+        setPressTarget(
+          springs,
+          [
+            base * (horiz ? stretch : 1 / stretch),
+            base * (horiz ? 1 / stretch : stretch),
+            nx * 8 * rubber,
+            ny * 8 * rubber
+          ],
+          feel.press
+        );
+      }
+
+      function releasePress(e) {
+        if (!activePress) return;
+        if (e && e.pointerId !== activePress.id) return;
+        const { el, feel, springs } = activePress;
+        activePress = null;
+        delete el.dataset.pressed;
+        setPressTarget(springs, [1, 1, 0, 0], feel.release);
+      }
+
+      document.addEventListener('pointerdown', function (e) {
+        if (!e.isPrimary || e.button !== 0 || activePress) return;
+        const btn = e.target && e.target.closest && e.target.closest(GLISSE_SEL);
     }
   }
 
