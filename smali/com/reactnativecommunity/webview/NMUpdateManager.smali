@@ -1508,3 +1508,129 @@
     move-object/from16 v9, v19
 
     move-object/from16 v6, v20
+
+    .line 824
+    if-eqz v8, :cond_b
+
+    return-object v8
+
+    .line 827
+    :cond_b
+    new-instance v0, Ljava/net/URL;
+
+    const-string v5, "https://github.com/smartworldarafath/Netmirror/releases/latest"
+
+    invoke-direct {v0, v5}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+
+    .line 828
+    invoke-virtual {v0}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/net/HttpURLConnection;
+
+    .line 829
+    const/4 v5, 0x0
+
+    invoke-virtual {v0, v5}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
+
+    .line 830
+    const/16 v5, 0x2710
+
+    invoke-virtual {v0, v5}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+
+    .line 831
+    invoke-virtual {v0, v5}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+
+    .line 832
+    const-string v5, "User-Agent"
+
+    const-string v8, "NetMirror-Android"
+
+    invoke-virtual {v0, v5, v8}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 833
+    invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getResponseCode()I
+
+    .line 834
+    const-string v5, "Location"
+
+    invoke-virtual {v0, v5}, Ljava/net/HttpURLConnection;->getHeaderField(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    .line 835
+    invoke-virtual {v0}, Ljava/net/HttpURLConnection;->disconnect()V
+
+    .line 836
+    if-eqz v5, :cond_d
+
+    move-object/from16 v8, v16
+
+    invoke-virtual {v5, v8}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_d
+
+    .line 837
+    invoke-virtual {v5, v8}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, 0xe
+
+    invoke-virtual {v5, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 838
+    const/16 v5, 0x3f
+
+    invoke-virtual {v0, v5}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v5
+
+    .line 839
+    if-ltz v5, :cond_c
+
+    const/4 v8, 0x0
+
+    invoke-virtual {v0, v8, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 840
+    :cond_c
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-nez v5, :cond_d
+
+    .line 841
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
