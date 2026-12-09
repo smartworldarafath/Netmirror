@@ -8427,8 +8427,8 @@
 
     setTimeout(function () {
       pollVerify();
-      poller = setInterval(pollVerify, 2600);
-    }, 1800);
+      poller = setInterval(pollVerify, 2000);
+    }, 600);
   }
 
   // ==========================================
@@ -8867,7 +8867,6 @@
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) checkSysChange();
     });
-    setInterval(checkSysChange, 1500);
   }
 
   function syncVideoQualityUI(instant) {
@@ -9516,7 +9515,7 @@
     `;
     document.body.appendChild(hzSub);
 
-    // Subpage 8B: System Intensity (Blur + Transparency Sliders + Shared Live Media Window Preview + Liquid Glass)
+    // Subpage 8B: System Intensity Hub (3 Dedicated Full-Screen Sections)
     const intensitySub = document.createElement('div');
     intensitySub.id = 'nm-sub-system-intensity';
     intensitySub.className = 'nm-subpage';
