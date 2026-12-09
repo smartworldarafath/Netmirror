@@ -1797,27 +1797,33 @@
     }
     .nm-menu-content {
       position: relative;
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, visibility 0s linear 240ms;
+      z-index: 1;
+      will-change: opacity, filter;
+    }
+    html.nm-theme-light .nm-sub-dropdown {
+      background: rgba(255, 255, 255, 0.84);
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 16px 40px rgba(15, 23, 42, 0.18);
     }
     .nm-sub-dropdown.open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transform: translate3d(0, 0, 0) scale(1);
-      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, visibility 0s linear 0s;
     }
     .nm-sub-dropdown-item {
       display: flex;
       align-items: center;
       gap: 10px;
       min-height: 44px;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
       font-size: 14px;
       font-weight: 600;
       color: var(--nm-text);
       cursor: pointer;
-      transition: background-color 150ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 150ms ease, transform 160ms cubic-bezier(0.32, 0.72, 0, 1);
     }
     .nm-sub-dropdown-item:active {
       background: var(--nm-pill-bg);
