@@ -6006,6 +6006,30 @@
     }
     .nm-glisse-press[data-pressed] {
       will-change: scale, translate;
+    }
+    /* Deep Thermal Optimization: zero GPU backdrop-filter composition inside hidden overlays */
+    #nm-settings-screen:not(.active), #nm-settings-screen:not(.active) *,
+    .nm-subpage:not(.active), .nm-subpage:not(.active) *,
+    .nm-sub-dropdown:not(.open), .nm-sub-dropdown:not(.open) *,
+    #exampleModalScrollable:not(.show), #exampleModalScrollable:not(.show) *,
+    #nm-dl-modal:not(.open), #nm-dl-modal:not(.open) *,
+    #nm-offline-detail-modal:not(.open), #nm-offline-detail-modal:not(.open) *,
+    #nm-season-backdrop:not(.open), #nm-season-backdrop:not(.open) *,
+    #nm-profile-modal:not(.open), #nm-profile-modal:not(.open) * {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+    html.nm-liquid-glass .nm-top-icon-btn,
+    html.nm-liquid-glass .nm-sub-back,
+    html.nm-liquid-glass .nm-dl-chip,
+    html.nm-liquid-glass .nm-dl-hdr-btn,
+    html.nm-liquid-glass .nm-dl-icon-btn,
+    html.nm-liquid-glass .nm-upd-action-btn,
+    html.nm-liquid-glass .nm-dl-ep-select,
+    html.nm-liquid-glass .nm-off-iconbtn,
+    html.nm-liquid-glass .nm-modal-back,
+    html.nm-liquid-glass #exampleModalScrollable .btn-close2,
+    html.nm-liquid-glass .nm-odm-back,
   `;
   try {
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
