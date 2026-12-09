@@ -414,6 +414,38 @@
           const rad = 19 + Math.max(0, Math.min(1, p));
           const tx = Math.round(-inset * 7);
           const ty = Math.round(-46 * (1 - p) + fall * 10);
+          const isVis = p > 0.025;
+          el.style.transformOrigin = (w - btnSize * 0.5) + 'px ' + (btnSize * 0.5) + 'px';
+          el.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) rotate(' + (-tilt * 0.42).toFixed(2) + 'deg)';
+          const cp = 'inset(0px 0px ' + clipBottom.toFixed(1) + 'px ' + clipLeft.toFixed(1) + 'px round ' + rad.toFixed(1) + 'px)';
+          el.style.clipPath = cp;
+          el.style.webkitClipPath = cp;
+          el.style.visibility = isVis ? 'visible' : 'hidden';
+          el.style.opacity = isVis ? '1' : '0';
+          el.style.pointerEvents = (p > 0.25 && el.classList.contains('open')) ? 'auto' : 'none';
+          if (glyph) {
+            const gOp = Math.max(0, 1 - clamped * 2.5);
+            glyph.style.opacity = gOp.toFixed(3);
+            glyph.style.filter = 'blur(' + (Math.min(1, clamped * 2.2) * 4).toFixed(2) + 'px)';
+            glyph.style.transform = 'translate3d(0,' + (fall * 6).toFixed(1) + 'px,0) scale(' + (1 - clamped * 0.12).toFixed(3) + ')';
+          }
+          if (content) {
+            const cProg = Math.max(0, Math.min(1, (clamped - 0.22) / 0.65));
+            content.style.opacity = cProg.toFixed(3);
+            content.style.filter = 'blur(' + ((1 - cProg) * 7).toFixed(2) + 'px)';
+          }
+          if (trig) {
+            if (isVis && p < 0.72) {
+              trig.style.opacity = '0';
+              trig.style.pointerEvents = 'none';
+            } else if (el.classList.contains('open')) {
+              trig.style.opacity = Math.max(0, Math.min(1, (p - 0.72) / 0.28)).toFixed(3);
+              trig.style.pointerEvents = 'auto';
+            } else {
+              trig.style.opacity = '';
+              trig.style.pointerEvents = '';
+            }
+          }
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
