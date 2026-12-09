@@ -10839,10 +10839,30 @@
               return;
             }
           }
-          const valid = releases.filter(function (rel) { return rel && !rel.draft; });
-          if (!valid.length) {
-            renderUpdateError('No published releases found on GitHub.');
-            return;
+        } catch (e) {}
+      }
+
+      if (window.NetMirrorNative && typeof window.NetMirrorNative.checkGithubReleases === 'function') {
+        setTimeout(function () {
+          try {
+            const raw = window.NetMirrorNative.checkGithubReleases();
+            const parsed = JSON.parse(raw || '{}');
+            if (parsed && parsed.ok && parsed.tag_name) {
+              try { localStorage.setItem('nm_cached_gh_release', JSON.stringify({ ts: Date.now(), data: parsed })); } catch (e) {}
+              processRelease(parsed);
+              return;
+            }
+          } catch (e) {}
+          fallbackJsFetch();
+        }, 30);
+        return;
+      }
+
+      function fallbackJsFetch() {
+        fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases?per_page=15&_t=' + nowTs)
+          .then(function (r) {
+            if (!r.ok) throw new Error('http_' + r.status);
+            return r.json();
           }
           valid.sort(function (a, b) {
             const cmp = compareSemver(b.tag_name || b.name, a.tag_name || a.name);
