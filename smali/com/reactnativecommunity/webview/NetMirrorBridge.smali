@@ -60,6 +60,18 @@
 
 
 # virtual methods
+.method public checkGithubReleases()Ljava/lang/String;
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->checkGithubReleasesNative()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
 .method public deleteMediaDownloads(Ljava/lang/String;)V
     .locals 1
     .annotation runtime Landroid/webkit/JavascriptInterface;
@@ -160,6 +172,16 @@
     return-void
 .end method
 
+.method public flushCookies()V
+    .locals 0
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    invoke-static {}, Lcom/reactnativecommunity/webview/UIEnhancer;->flushCookies()V
+
+    return-void
+.end method
+
 .method public getApkSizeMb()Ljava/lang/String;
     .locals 6
     .annotation runtime Landroid/webkit/JavascriptInterface;
@@ -180,20 +202,6 @@
     move-result-object v1
 
     iget-object v1, v1, Landroid/content/pm/ApplicationInfo;->sourceDir:Ljava/lang/String;
-
-    if-nez v1, :cond_1
-
-    return-object v0
-
-    :cond_1
-    new-instance v2, Ljava/io/File;
-
-    invoke-direct {v2, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v2}, Ljava/io/File;->length()J
-
-    move-result-wide v1
-
     long-to-double v1, v1
 
     const-wide/high16 v3, 0x4130000000000000L    # 1048576.0
