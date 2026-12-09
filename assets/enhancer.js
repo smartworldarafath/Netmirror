@@ -3425,19 +3425,25 @@
       transition: background-color 160ms ease, transform 160ms cubic-bezier(0.32, 0.72, 0, 1);
     }
     .nm-season-opt:active {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.12);
+      transform: scale(0.97);
     }
     .nm-season-opt.active {
-      background: rgba(255, 255, 255, 0.11);
-      border-left: 3px solid #e50914;
-      color: #46d369;
+      background: rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      color: var(--nm-text);
       font-weight: 700;
     }
-    .nm-season-opt.active::before {
-      content: "\\25B6";
-      margin-right: 11px;
-      font-size: 11px;
-      color: #46d369;
+    html.nm-theme-light .nm-season-opt.active {
+      background: rgba(15, 23, 42, 0.08);
+      box-shadow: none;
+    }
+    .nm-season-opt.active::after {
+      content: "\\2713";
+      font-size: 14px;
+      font-weight: 800;
+      color: #34c759;
+      flex-shrink: 0;
     }
 
     /* System Intensity Slider & Live Media Preview Box */
