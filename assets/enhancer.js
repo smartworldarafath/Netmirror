@@ -237,6 +237,30 @@
 
   function getLgConfig() {
     try {
+      const raw = localStorage.getItem('nm_lg_config');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Number(parsed.v) !== 365) {
+          const migrated = Object.assign({}, DEFAULT_LG_CONFIG, {
+            enabled: typeof parsed.enabled === 'boolean' ? parsed.enabled : true
+          });
+          localStorage.setItem('nm_lg_config', JSON.stringify(migrated));
+          return migrated;
+        }
+        return {
+          v: 365,
+          enabled: typeof parsed.enabled === 'boolean' ? parsed.enabled : DEFAULT_LG_CONFIG.enabled,
+          scope: 'selected',
+          size: Math.max(60, Math.min(240, Number(parsed.size) || DEFAULT_LG_CONFIG.size)),
+          depth: Math.max(0.05, Math.min(1.0, Number(parsed.depth) || DEFAULT_LG_CONFIG.depth)),
+          bend: Math.max(0, Math.min(3.0, Number.isFinite(Number(parsed.bend)) ? Number(parsed.bend) : DEFAULT_LG_CONFIG.bend)),
+          dispersion: Math.max(0, Math.min(3.0, Number.isFinite(Number(parsed.dispersion)) ? Number(parsed.dispersion) : DEFAULT_LG_CONFIG.dispersion)),
+          zoom: Math.max(0.8, Math.min(1.8, Number(parsed.zoom) || DEFAULT_LG_CONFIG.zoom)),
+          frost: Math.max(0, Math.min(12.0, Number.isFinite(Number(parsed.frost)) ? Number(parsed.frost) : DEFAULT_LG_CONFIG.frost))
+        };
+      } else {
+        localStorage.setItem('nm_lg_config', JSON.stringify(DEFAULT_LG_CONFIG));
+      }
   }
 
   applyThemeClasses(false);
