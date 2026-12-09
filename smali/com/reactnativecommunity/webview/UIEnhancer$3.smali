@@ -66,6 +66,14 @@
 
     invoke-static {v0}, Lcom/reactnativecommunity/webview/UIEnhancer;->-$$Nest$sfputsBridgeAttached(Z)V
 
+    invoke-static {}, Landroid/webkit/CookieManager;->getInstance()Landroid/webkit/CookieManager;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/reactnativecommunity/webview/UIEnhancer$3;->val$webView:Landroid/webkit/WebView;
+
+    invoke-virtual {v1, v2, v0}, Landroid/webkit/CookieManager;->setAcceptThirdPartyCookies(Landroid/webkit/WebView;Z)V
+
     .line 139
     iget-object v0, p0, Lcom/reactnativecommunity/webview/UIEnhancer$3;->val$act:Landroid/app/Activity;
 
