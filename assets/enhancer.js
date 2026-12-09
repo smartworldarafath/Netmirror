@@ -10575,11 +10575,15 @@
     })();
 
     syncIntensityUI();
+    syncLiquidGlassUI();
 
     // History clear dropdown
     document.getElementById('nm-hist-menu-btn').addEventListener('click', function (e) {
       e.stopPropagation();
-      document.getElementById('nm-hist-dropdown').classList.toggle('open');
+      const dd = document.getElementById('nm-hist-dropdown');
+      const willOpen = !dd.classList.contains('open');
+      closeDropdowns();
+      if (willOpen) { dd.classList.add('open'); animateGlisseMenuEl(dd, true, false); }
     });
     document.getElementById('nm-hist-clear-btn').addEventListener('click', function () {
       closeDropdowns();
@@ -10711,7 +10715,10 @@
     });
     document.getElementById('nm-info-menu-btn').addEventListener('click', function (e) {
       e.stopPropagation();
-      document.getElementById('nm-info-dropdown').classList.toggle('open');
+      const dd = document.getElementById('nm-info-dropdown');
+      const willOpen = !dd.classList.contains('open');
+      closeDropdowns();
+      if (willOpen) { dd.classList.add('open'); animateGlisseMenuEl(dd, true, false); }
     });
     document.getElementById('nm-info-copy-all').addEventListener('click', function () {
       closeDropdowns();
