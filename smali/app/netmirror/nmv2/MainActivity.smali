@@ -82,6 +82,13 @@
 
     .line 24
     .line 25
+
+    .line 22
+    .line 23
+    invoke-virtual {p1, v1, v1}, Landroid/view/Window;->setFlags(II)V
+
+    .line 24
+    .line 25
     .line 26
     new-instance p1, Landroidx/core/view/M0;
 
