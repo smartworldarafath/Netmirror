@@ -10544,11 +10544,36 @@
           const kind = sw.getAttribute('data-wp') || 'ribbons';
           swatchWrap.querySelectorAll('.nm-lg-swatch').forEach(function (el) {
             el.classList.toggle('active', el === sw);
-    }
-    document.getElementById('nm-liquid-glass-row').addEventListener('click', handleLiquidGlassAttempt);
-    if (liquidCb) {
-      liquidCb.addEventListener('change', handleLiquidGlassAttempt);
-    }
+          });
+          bgImg.src = renderWallpaperDataUrl(kind);
+        });
+      }
+
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let curX = 0;
+      let curY = 0;
+      lens.addEventListener('pointerdown', function (e) {
+        dragging = true;
+        startX = e.clientX - curX;
+        startY = e.clientY - curY;
+        try { lens.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      lens.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        const sr = stage.getBoundingClientRect();
+        const maxDx = Math.max(20, (sr.width - lens.offsetWidth) * 0.5 - 6);
+        const maxDy = Math.max(20, (sr.height - lens.offsetHeight) * 0.5 - 6);
+        curX = Math.max(-maxDx, Math.min(maxDx, e.clientX - startX));
+        curY = Math.max(-maxDy, Math.min(maxDy, e.clientY - startY));
+        lens.style.transform = 'translate(calc(-50% + ' + Math.round(curX) + 'px), calc(-50% + ' + Math.round(curY) + 'px))';
+      });
+      function endDrag() { dragging = false; }
+      lens.addEventListener('pointerup', endDrag);
+      lens.addEventListener('pointercancel', endDrag);
+    })();
+
     syncIntensityUI();
 
     // History clear dropdown
