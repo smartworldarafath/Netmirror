@@ -566,6 +566,38 @@
         svgEl.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none;overflow:hidden;';
         __nmLgSvgDefs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
         svgEl.appendChild(__nmLgSvgDefs);
+        document.body.appendChild(svgEl);
+      } else {
+        __nmLgSvgDefs = svgEl.querySelector('defs') || svgEl.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'defs'));
+      }
+    }
+
+    const sig = ['on', cfg.size, cfg.depth.toFixed(2), cfg.bend.toFixed(2), cfg.dispersion.toFixed(2), cfg.zoom.toFixed(2), cfg.frost.toFixed(1)].join('|');
+    if (sig === __nmLgLastSig && document.getElementById('nm-lg-filter')) return;
+    __nmLgLastSig = sig;
+
+    const pillRes = buildDisplacementDataUrl(120, 64, 32, cfg.depth, cfg.bend, cfg.zoom);
+    const dockRes = buildDisplacementDataUrl(240, 48, 24, cfg.depth, cfg.bend, cfg.zoom);
+    const orbSize = Math.max(72, Math.min(180, Math.round(cfg.size)));
+    const orbRes = buildDisplacementDataUrl(orbSize, orbSize, orbSize * 0.5, cfg.depth, cfg.bend, cfg.zoom);
+    if (!pillRes.url || !dockRes.url || !orbRes.url) return;
+
+    const pillScale = Math.round(pillRes.scale);
+    const dockScale = Math.round(dockRes.scale);
+    const orbScale = Math.round(orbRes.scale);
+    const hasDispersion = cfg.dispersion > 0.02;
+    const pillSpread = hasDispersion ? Math.max(1, Math.round(cfg.dispersion * Math.max(2, pillScale * 0.14))) : 0;
+    const dockSpread = hasDispersion ? Math.max(1, Math.round(cfg.dispersion * Math.max(2, dockScale * 0.14))) : 0;
+    const orbSpread = hasDispersion ? Math.max(1, Math.round(cfg.dispersion * Math.max(2, orbScale * 0.16))) : 0;
+    const blurDev = (cfg.frost * 0.45).toFixed(2);
+    const hasFrost = cfg.frost > 0.05;
+
+    function makeFilterMarkup(id, mapHref, scaleVal, spreadVal) {
+      const blurNode = hasFrost
+        ? `<feGaussianBlur in="SourceGraphic" stdDeviation="${blurDev}" result="src"/>`
+        : '';
+      const dispInput = hasFrost ? 'src' : 'SourceGraphic';
+      if (!hasDispersion) {
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
