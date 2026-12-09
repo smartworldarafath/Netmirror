@@ -5854,6 +5854,30 @@
 
     /* Top 3 Home Buttons (TV Shows, Movies, Categories2) - Original compact size */
     .cat-row {
+      border-radius: 20px !important;
+      background: rgba(255, 255, 255, 0.11) !important;
+      backdrop-filter: blur(18px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.20) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px rgba(0, 0, 0, 0.26) !important;
+      padding: 5px 15px !important;
+      line-height: 1.25 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1), background-color 200ms ease !important;
+    }
+    html.nm-theme-light .cat-row {
+      background: rgba(255, 255, 255, 0.76) !important;
+      color: #111827 !important;
+      border: 1px solid rgba(15, 23, 42, 0.13) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 6px 16px rgba(15, 23, 42, 0.08) !important;
+    }
+    .cat-row:active {
+      transform: none !important;
+    }
+
+    /* Glisse SearchField Overlay & Smooth Animation */
   `;
   try {
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
