@@ -12553,6 +12553,7 @@
     ensureToast();
     checkAndBypassAd();
     cleanupTelegramBanner();
+    syncTopLeftBrandLogo();
     NMDownloads.renderOfflineAppShell();
     createSettingsDOM();
     createFloatingDock();
@@ -12574,9 +12575,17 @@
           try { sessionStorage.removeItem('nm_ott_entering'); } catch (e) {}
           setTimeout(function () {
             if (document.documentElement) document.documentElement.classList.remove('nm-ott-boot-enter');
-          }, 520);
+          }, 860);
         });
       });
+    }
+    if (!window.__NM_GLISSE_PRESS_HOOKED__) {
+      window.__NM_GLISSE_PRESS_HOOKED__ = true;
+      const GLISSE_SEL =
+        '.nm-top-icon-btn, .nm-sub-back, .nm-dl-chip, .nm-dl-hdr-btn, .nm-dl-icon-btn, .nm-upd-action-btn, ' +
+        '.nm-dl-start-btn, .cat-row, .search-container .searchIcon, #exampleModalScrollable .model-rating-box .btn-main, ' +
+        '#exampleModalScrollable .model-btn-play, #exampleModalScrollable .model-btn-download, #nm-offline-detail-modal #nm-odm-watch, ' +
+        '.nm-odm-act-btn, .nm-off-iconbtn, .nm-off-onlinebtn, .nm-modal-back, #exampleModalScrollable .btn-close2, ' +
     }
   }
 
