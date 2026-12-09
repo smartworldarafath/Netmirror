@@ -8351,10 +8351,20 @@
     let attempts = 0;
     let rehitCount = 0;
     let poller = null;
+    const maxAttempts = 45; // Up to ~90s to reliably cover upstream ~35-38s server verification timer
+
+    function updateLoaderProgress(statusMsg) {
+      const lbl = document.getElementById('nm-loader-text');
+      if (lbl && statusMsg) lbl.textContent = statusMsg;
+    }
+
     function pollVerify() {
       attempts++;
-      fetch('/mobile/verify2.php', {
+      const elapsedSec = Math.max(1, Math.round((Date.now() - bypassStartTs) / 1000));
+      fetch(cfg.verifyUrl, {
         method: 'POST',
+        credentials: 'same-origin',
+        cache: 'no-store',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
           'X-Requested-With': 'XMLHttpRequest'
