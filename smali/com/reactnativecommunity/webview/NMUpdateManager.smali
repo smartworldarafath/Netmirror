@@ -501,3 +501,129 @@
 
 .method private static extractApkSize(Lorg/json/JSONObject;)J
     .locals 3
+
+    .line 877
+    const-wide/16 v0, 0x0
+
+    :try_start_0
+    const-string v2, "assets"
+
+    invoke-virtual {p0, v2}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->findApkAsset(Lorg/json/JSONArray;)Lorg/json/JSONObject;
+
+    move-result-object p0
+
+    .line 878
+    if-eqz p0, :cond_0
+
+    const-string v2, "size"
+
+    invoke-virtual {p0, v2, v0, v1}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+
+    move-result-wide v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-wide v0
+
+    .line 879
+    :catchall_0
+    move-exception p0
+
+    :cond_0
+    nop
+
+    .line 880
+    return-wide v0
+.end method
+
+.method private static extractTagFromUrl(Ljava/lang/String;)Ljava/lang/String;
+    .locals 1
+
+    .line 884
+    const-string v0, "/releases/download/([^/]+)/"
+
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object p0
+
+    .line 885
+    invoke-virtual {p0}, Ljava/util/regex/Matcher;->find()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, v0}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    goto :goto_0
+
+    :cond_0
+    const-string p0, ""
+
+    :goto_0
+    return-object p0
+.end method
+
+.method public static fetchLatestReleaseJson(Landroid/content/Context;)Ljava/lang/String;
+    .locals 0
+
+    .line 168
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->fetchLatestReleaseJsonInternal(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static fetchLatestReleaseJsonInternal(Landroid/content/Context;)Ljava/lang/String;
+    .locals 16
+
+    .line 699
+    move-object/from16 v1, p0
+
+    const-string v0, "html_url"
+
+    const-string v2, "body"
+
+    const-string v3, "assets"
+
+    const-string v4, "name"
+
+    const-string v5, "tag_name"
+
+    const-string v6, ""
+
+    .line 701
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    :try_start_0
+    const-string v9, "https://api.github.com/repos/smartworldarafath/Netmirror/releases?per_page=10"
+
+    const/16 v10, 0x2710
+
+    invoke-static {v9, v10}, Lcom/reactnativecommunity/webview/NMUpdateManager;->httpGetString(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v9
+
+    .line 702
+    if-eqz v9, :cond_6
+
+    invoke-virtual {v9}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v10
+
+    const-string v11, "["
