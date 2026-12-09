@@ -3900,3 +3900,129 @@
     const/high16 v15, 0x41480000    # 12.5f
 
     invoke-virtual {v6, v13, v15}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    .line 402
+    const/4 v15, 0x0
+
+    const/high16 v8, 0x3fa00000    # 1.25f
+
+    invoke-virtual {v6, v15, v8}, Landroid/widget/TextView;->setLineSpacing(FF)V
+
+    .line 403
+    invoke-virtual {v2, v6}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
+    .line 404
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/16 v8, 0x58
+
+    invoke-static {v4, v8}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v8
+
+    invoke-direct {v6, v10, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 405
+    const/4 v8, 0x6
+
+    invoke-static {v4, v8}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v8
+
+    iput v8, v6, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 406
+    invoke-virtual {v5, v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 409
+    new-instance v15, Landroid/widget/LinearLayout;
+
+    invoke-direct {v15, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 410
+    invoke-virtual {v15, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 411
+    const/16 v2, 0x8
+
+    invoke-virtual {v15, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 412
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v6, v10, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 413
+    invoke-static {v4, v9}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v8
+
+    iput v8, v6, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 415
+    new-instance v9, Landroid/widget/ProgressBar;
+
+    const v8, 0x1010078
+
+    const/4 v3, 0x0
+
+    invoke-direct {v9, v4, v3, v8}, Landroid/widget/ProgressBar;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+
+    .line 416
+    const/16 v8, 0x64
+
+    invoke-virtual {v9, v8}, Landroid/widget/ProgressBar;->setMax(I)V
+
+    .line 417
+    invoke-virtual {v9, v7}, Landroid/widget/ProgressBar;->setProgress(I)V
+
+    .line 418
+    nop
+
+    .line 419
+    const-string v8, "#E50914"
+
+    invoke-static {v8}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+
+    move-result v16
+
+    invoke-static/range {v16 .. v16}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v2
+
+    invoke-virtual {v9, v2}, Landroid/widget/ProgressBar;->setProgressTintList(Landroid/content/res/ColorStateList;)V
+
+    .line 420
+    const-string v2, "#33FFFFFF"
+
+    invoke-static {v2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+
+    move-result v2
+
+    invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v2
+
+    invoke-virtual {v9, v2}, Landroid/widget/ProgressBar;->setProgressBackgroundTintList(Landroid/content/res/ColorStateList;)V
+
+    .line 422
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v2, v10, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v15, v9, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 424
+    new-instance v2, Landroid/widget/TextView;
+
+    invoke-direct {v2, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 425
+    const-string v3, "Preparing download..."
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 426
+    const-string v3, "#D6D6E0"
+
+    invoke-static {v3}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
