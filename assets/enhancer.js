@@ -6030,6 +6030,30 @@
     html.nm-liquid-glass .nm-modal-back,
     html.nm-liquid-glass #exampleModalScrollable .btn-close2,
     html.nm-liquid-glass .nm-odm-back,
+    html.nm-liquid-glass .nm-odm-close,
+    html.nm-liquid-glass .search-container .searchIcon,
+    html.nm-liquid-glass .cat-row,
+    html.nm-liquid-glass #exampleModalScrollable .model-rating-box .btn-main,
+    html.nm-liquid-glass #exampleModalScrollable .model-ep-box .season-box,
+    html.nm-liquid-glass .nm-odm-act-btn {
+      -webkit-backdrop-filter: url(#nm-lg-filter) blur(var(--nm-lg-frost, 2px)) saturate(1.7) brightness(1.10) !important;
+      backdrop-filter: url(#nm-lg-filter) blur(var(--nm-lg-frost, 2px)) saturate(1.7) brightness(1.10) !important;
+    }
+    html.nm-theme-light .nm-top-icon-btn,
+    html.nm-theme-light .nm-sub-back,
+    html.nm-theme-light .nm-dl-chip,
+    html.nm-theme-light .nm-dl-hdr-btn,
+    html.nm-theme-light .nm-dl-icon-btn,
+    html.nm-theme-light .nm-upd-action-btn,
+    html.nm-theme-light .nm-dl-ep-select,
+    html.nm-theme-light .nm-off-iconbtn,
+    html.nm-theme-light .search-container .searchIcon,
+    html.nm-theme-light .cat-row,
+    html.nm-theme-light #exampleModalScrollable .model-rating-box .btn-main,
+    html.nm-theme-light #exampleModalScrollable .model-ep-box .season-box,
+    html.nm-theme-light .nm-odm-act-btn,
+    html.nm-theme-light .nm-reset-btn {
+      background-color: rgba(252, 252, 252, 0.56) !important;
   `;
   try {
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
