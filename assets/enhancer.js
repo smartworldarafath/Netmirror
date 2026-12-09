@@ -8253,12 +8253,27 @@
         }
         const mVerify = cleanLines.match(/url\s*:\s*["']([^"']*verify[^"']*\.php)["']/i);
         if (mVerify && mVerify[1]) verifyUrl = mVerify[1].trim();
+        break;
+      }
+    } catch (e) {}
+
+    return { vsite: vsite, qury: qury, msite: msite, verifyUrl: verifyUrl };
+  }
+
   function checkAndBypassAd() {
+    const hasCatalog = !!document.querySelector('.tray-container, .bottom-navigation-container');
+    if (hasCatalog) {
+      getActiveOnlineOrigin();
+      const staleLoader = document.getElementById('nm-seamless-loader');
+      if (staleLoader) staleLoader.remove();
+      return;
+    }
+
     const isUnverified = document.body && (
       document.body.hasAttribute('data-addhash') ||
       document.querySelector('.open-support') ||
       document.querySelector('.info2')
-    ) && !document.querySelector('.tray-container, .bottom-navigation-container');
+    );
 
     if (!isUnverified) return;
 
