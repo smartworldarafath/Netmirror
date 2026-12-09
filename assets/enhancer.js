@@ -4224,13 +4224,13 @@
 
     .nm-ott-surface {
       will-change: transform, opacity;
-      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+      transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1), opacity 520ms ease;
     }
     .nm-ott-exit-down {
-      transform: translate3d(0, 72px, 0) !important;
+      transform: translate3d(0, 76px, 0) !important;
       opacity: 0 !important;
       pointer-events: none !important;
-      transition: transform 280ms cubic-bezier(0.4, 0, 1, 1), opacity 230ms ease !important;
+      transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1), opacity 240ms ease !important;
     }
     .nm-ott-enter-ready {
       transform: translate3d(0, -64px, 0) !important;
