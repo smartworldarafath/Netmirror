@@ -8284,10 +8284,28 @@
         <svg class="nm-logo-glow" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M26 15V85L74 15V85" stroke="#E50914" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <div class="nm-progress-bar"><div class="nm-progress-fill"></div></div>
-        <div class="nm-loader-text" id="nm-loader-text">Loading NetMirror v${NM_VERSION}</div>
+        <div class="nm-progress-bar"><div class="nm-progress-fill" id="nm-loader-fill"></div></div>
+        <div class="nm-loader-text" id="nm-loader-text">Connecting NetMirror v${NM_VERSION}...</div>
+        <button type="button" id="nm-loader-retry" style="display:none;margin-top:16px;padding:9px 18px;border:none;border-radius:999px;background:#e50914;color:#fff;font-size:13px;font-weight:700;cursor:pointer;">Retry Connection</button>
+        <button type="button" id="nm-loader-updates" style="margin-top:14px;padding:7px 14px;border:1px solid rgba(255,255,255,0.18);border-radius:999px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.88);font-size:12px;font-weight:600;cursor:pointer;">Check App Updates</button>
       `;
       document.body.appendChild(loader);
+      const retryBtn = document.getElementById('nm-loader-retry');
+      if (retryBtn) {
+        retryBtn.onclick = function () {
+          window.location.reload();
+        };
+      }
+      const updLoaderBtn = document.getElementById('nm-loader-updates');
+      if (updLoaderBtn) {
+        updLoaderBtn.onclick = function () {
+          if (window.NetMirrorNative && typeof window.NetMirrorNative.openAppUpdates === 'function') {
+            window.NetMirrorNative.openAppUpdates();
+          } else {
+            createSettingsDOM();
+            openSubpage('nm-sub-updates');
+            fetchLatestGitHubRelease(true);
+          }
     }
 
     const addhash = document.body.getAttribute('data-addhash');
