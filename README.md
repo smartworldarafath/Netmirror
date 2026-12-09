@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/smartworldarafath/Netmirror/releases"><img src="https://img.shields.io/github/downloads/smartworldarafath/Netmirror/total?style=for-the-badge&logo=github&color=0ea5e9&label=Downloads" alt="Total Downloads" /></a>
+  <a href="https://github.com/smartworldarafath/Netmirror/graphs/traffic"><img src="https://raw.githubusercontent.com/smartworldarafath/smartworldarafath/main/assets/visits/Netmirror.svg" alt="Total Visits" /></a>
   <a href="https://github.com/smartworldarafath/Netmirror/watchers"><img src="https://img.shields.io/github/watchers/smartworldarafath/Netmirror?style=for-the-badge&logo=github&color=10b981&label=Watching" alt="Watching" /></a>
 </p>
 
