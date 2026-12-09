@@ -7390,16 +7390,75 @@
     :try_start_5
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
     :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_2
 
-    .line 1486
-    :cond_9
+    goto :goto_2
+
+    :catchall_2
+    move-exception v0
+
+    :try_start_6
+    invoke-virtual {p1, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
     :goto_2
-    return v0
+    throw p1
 
-    .line 1485
-    :cond_a
+    .line 1659
+    :cond_2
+    new-instance v0, Ljava/lang/Exception;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "HTTP "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {v0, p1}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
+
+    throw v0
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_3
+
+    .line 1669
+    :catchall_3
+    move-exception p1
+
+    move-object v0, p0
+
+    goto :goto_3
+
+    :catchall_4
+    move-exception p1
+
     :goto_3
-    return v0
+    if-eqz v0, :cond_3
+
+    :try_start_7
+    invoke-virtual {v0}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_5
+
+    goto :goto_4
+
+    :catchall_5
+    move-exception p0
+
+    .line 1670
+    :cond_3
+    :goto_4
+    throw p1
 .end method
 
 .method public static declared-synchronized init(Landroid/content/Context;)V
@@ -8387,40 +8446,6 @@
     .line 1476
     new-instance v1, Ljava/io/FileInputStream;
 
-    invoke-direct {v1, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
-
-    .line 1477
-    const/16 p0, 0x4000
-
-    :try_start_0
-    new-array p0, p0, [B
-
-    .line 1479
-    :goto_0
-    invoke-virtual {v1, p0}, Ljava/io/FileInputStream;->read([B)I
-
-    move-result v2
-
-    const/4 v3, -0x1
-
-    if-eq v2, v3, :cond_0
-
-    const/4 v3, 0x0
-
-    invoke-virtual {v0, p0, v3, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_0
-
-    .line 1480
-    :cond_0
-    invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
-
-    .line 1481
-    new-instance p0, Ljava/lang/String;
-
-    invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object v0
 
