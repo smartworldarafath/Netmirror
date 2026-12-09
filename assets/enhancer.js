@@ -3415,12 +3415,14 @@
       color: var(--nm-text);
       background: transparent;
       border: none;
-      border-left: 3px solid transparent;
+      border-radius: 14px;
       text-align: left;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       cursor: pointer;
-      transition: background 150ms ease;
+      transition: background-color 160ms ease, transform 160ms cubic-bezier(0.32, 0.72, 0, 1);
     }
     .nm-season-opt:active {
       background: rgba(255, 255, 255, 0.08);
