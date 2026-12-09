@@ -9559,7 +9559,23 @@
         </div>
       </div>
     `;
-        <div class="nm-card-group" style="padding:18px 16px;">
+    document.body.appendChild(intensitySub);
+
+    // Subpage 8B-1: Transparent Blur (Full Screen)
+    const siBlurSub = document.createElement('div');
+    siBlurSub.id = 'nm-sub-si-blur';
+    siBlurSub.className = 'nm-subpage';
+    siBlurSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Transparent Blur</div>
+        </div>
+      </div>
+      <div class="nm-content">
+        <div class="nm-si-lock-banner" id="nm-si-blur-lock-msg">Transparent Blur is Off while Liquid Glass is active. Turn off Liquid Glass to customize.</div>
+        <div class="nm-section-title">Media Window Blur &amp; Transparency</div>
+        <div class="nm-card-group" id="nm-si-blur-card" style="padding:18px 16px;">
           <div class="nm-intensity-head">
             <div>
               <div class="nm-item-title" style="margin-bottom:2px;">Blur Intensity</div>
@@ -9614,6 +9630,9 @@
             </div>
           </div>
         </div>
+      </div>
+    `;
+    document.body.appendChild(siBlurSub);
 
         <div class="nm-section-title">Home Floating Bar</div>
         <div class="nm-card-group" style="padding:18px 16px;">
