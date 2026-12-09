@@ -3620,6 +3620,30 @@
       appearance: none;
       width: 36px;
       height: 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 0.5px solid rgba(0, 0, 0, 0.14);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nm-lg-slider:active::-webkit-slider-thumb {
+      transform: scale(1.12);
+    }
+    /* Screenshot-accurate Glisse Live Preview Card + Wallpaper Swatches + Circular Refractive Orb */
+    .nm-lg-preview-card {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--nm-border);
+      background: var(--nm-surface);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    .nm-lg-preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--nm-divider);
     }
     .nm-blur-preview-box {
       position: relative;
