@@ -3821,6 +3821,30 @@
     .nm-si-row-off {
       opacity: 0.52;
     }
+    .nm-si-row-off .nm-item-subtitle {
+      color: #f59e0b;
+    }
+    .nm-si-controls-off {
+      opacity: 0.45;
+      pointer-events: none;
+      filter: grayscale(0.25);
+    }
+    .nm-si-lock-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #fbbf24;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .nm-si-lock-banner.show {
+    }
     .nm-blur-preview-box {
       position: relative;
       height: 196px;
