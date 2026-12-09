@@ -7813,6 +7813,16 @@
       if (document.hidden) return;
       const dlSub = document.getElementById('nm-sub-downloads');
       const dlOpen = !!(dlSub && dlSub.classList.contains('active'));
+      const curList = Array.isArray(list) ? list : fetchListNative();
+      const hasActive = curList.some(function (i) {
+        return i.status === 'downloading' || i.status === 'queued' || i.status === 'pending';
+      });
+      if (dlOpen || hasActive) {
+        pollTimer = setTimeout(function () {
+          pollTimer = 0;
+          refreshDownloadsUI();
+        }, 1000);
+      }
     }
 
     function startPolling() {
@@ -7820,8 +7830,17 @@
       if (b && typeof window.Hls !== 'function') {
         ensureHlsLoaded(b, function () {});
       }
-      if (pollTimer) return;
-      pollTimer = setInterval(refreshDownloadsUI, 650);
+      if (!window.__NM_DL_VIS__) {
+        window.__NM_DL_VIS__ = true;
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            if (pollTimer) { clearTimeout(pollTimer); pollTimer = 0; }
+          } else {
+            refreshDownloadsUI();
+          }
+        });
+      }
+      refreshDownloadsUI();
     }
 
     function setTab(cat, dir) {
