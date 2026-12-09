@@ -1826,13 +1826,15 @@
       transition: background-color 150ms ease, transform 160ms cubic-bezier(0.32, 0.72, 0, 1);
     }
     .nm-sub-dropdown-item:active {
-      background: var(--nm-pill-bg);
+      background: rgba(255, 255, 255, 0.14);
       transform: scale(0.96);
     }
 
     .nm-content {
       position: relative;
       z-index: 2;
+      flex-shrink: 0;
+      min-height: calc(100% + 2px);
       padding: 6px 18px 90px 18px;
       max-width: 720px;
       margin: 0 auto;
@@ -1920,7 +1922,7 @@
       flex-shrink: 0;
     }
 
-    /* Blue iOS/OneUI style Capsule Switch */
+    /* Glisse Liquid Glass Pill Switch (exact 0kzh/glisse lens lift + hold-and-slide drag) */
     .nm-switch {
       position: relative;
       display: inline-block;
