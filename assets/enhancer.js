@@ -10982,6 +10982,30 @@
         function scrubTo(clientX) {
           const track = wrap.querySelector('.nm-gs-track');
           const rect = (track || wrap).getBoundingClientRect();
+          if (rect.width <= 0) return;
+          const rawRatio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          const stepped = Math.max(min, Math.min(max, min + Math.round(((rawRatio * (max - min))) / step) * step));
+          const nextStr = dec > 0 ? stepped.toFixed(dec) : String(Math.round(stepped));
+          const visualRatio = Math.max(0, Math.min(1, (parseFloat(nextStr) - min) / (max - min || 1)));
+          wrap.style.setProperty('--nm-sl-ratio', visualRatio.toFixed(4));
+          if (inp.value !== nextStr) {
+            inp.value = nextStr;
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        }
+
+        wrap.addEventListener('pointerdown', function (e) {
+          if (!e.isPrimary || e.button !== 0) return;
+          e.stopPropagation();
+          dragId = e.pointerId;
+          try { wrap.setPointerCapture(dragId); } catch (err) {}
+          wrap.classList.add('nm-gs-dragging');
+          scrubTo(e.clientX);
+        });
+        wrap.addEventListener('pointermove', function (e) {
+          if (dragId !== e.pointerId) return;
+          e.stopPropagation();
+          scrubTo(e.clientX);
   }
 
   // ==========================================
