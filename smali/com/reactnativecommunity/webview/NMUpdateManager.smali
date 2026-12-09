@@ -2767,3 +2767,129 @@
 
     goto :goto_0
 
+    .line 113
+    :cond_0
+    const-string v0, "nm_open_update_dialog"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    .line 114
+    sput-boolean v1, Lcom/reactnativecommunity/webview/NMUpdateManager;->sPromptedThisSession:Z
+
+    .line 115
+    invoke-static {p0, v1}, Lcom/reactnativecommunity/webview/NMUpdateManager;->checkNowAndPrompt(Landroid/app/Activity;Z)V
+
+    .line 117
+    :cond_1
+    return-void
+
+    .line 112
+    :cond_2
+    :goto_0
+    return-void
+.end method
+
+.method private static openExternalUrl(Landroid/app/Activity;Ljava/lang/String;)V
+    .locals 2
+
+    .line 678
+    :try_start_0
+    new-instance v0, Landroid/content/Intent;
+
+    const-string v1, "android.intent.action.VIEW"
+
+    invoke-static {p1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object p1
+
+    invoke-direct {v0, v1, p1}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
+
+    .line 679
+    const/high16 p1, 0x10000000
+
+    invoke-virtual {v0, p1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    .line 680
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 683
+    goto :goto_0
+
+    .line 681
+    :catchall_0
+    move-exception p1
+
+    .line 682
+    const-string p1, "Failed to open update link"
+
+    invoke-static {p0, p1}, Lcom/reactnativecommunity/webview/NMUpdateManager;->showToastOnUi(Landroid/app/Activity;Ljava/lang/String;)V
+
+    .line 684
+    :goto_0
+    return-void
+.end method
+
+.method private static parseSemver(Ljava/lang/String;)[I
+    .locals 11
+
+    .line 912
+    const/4 v0, 0x6
+
+    new-array v0, v0, [I
+
+    const/4 v1, 0x0
+
+    aput v1, v0, v1
+
+    const/4 v2, 0x1
+
+    aput v1, v0, v2
+
+    const/4 v3, 0x2
+
+    aput v1, v0, v3
+
+    const/4 v4, 0x3
+
+    aput v2, v0, v4
+
+    const/16 v5, 0x63
+
+    const/4 v6, 0x4
+
+    aput v5, v0, v6
+
+    const/4 v5, 0x5
+
+    aput v1, v0, v5
+
+    .line 913
+    if-nez p0, :cond_0
+
+    return-object v0
+
+    .line 914
+    :cond_0
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v7, "^[vV]"
+
+    const-string v8, ""
+
+    invoke-virtual {p0, v7, v8}, Ljava/lang/String;->replaceFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 915
+    const-string v7, "(\\d+)\\.(\\d+)(?:\\.(\\d+))?"
+
