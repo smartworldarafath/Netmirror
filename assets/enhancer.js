@@ -128,9 +128,14 @@
       : getBlurIntensityPx();
     const root = document.documentElement;
     if (root) {
-      const soft = Math.round(val * 0.55);
-      root.style.setProperty('--nm-blur-px', val + 'px');
-      root.style.setProperty('--nm-blur-soft-px', soft + 'px');
+      if (getLgConfig().enabled) {
+        root.style.removeProperty('--nm-blur-px');
+        root.style.removeProperty('--nm-blur-soft-px');
+      } else {
+        const soft = Math.round(val * 0.55);
+        root.style.setProperty('--nm-blur-px', val + 'px');
+        root.style.setProperty('--nm-blur-soft-px', soft + 'px');
+      }
     }
     return val;
   }
@@ -150,10 +155,15 @@
       : getTransparencyPct();
     const root = document.documentElement;
     if (root) {
-      const alpha = (0.96 - (val / 100) * 0.92).toFixed(3);
-      const topAlpha = (0.92 - (val / 100) * 0.86).toFixed(3);
-      root.style.setProperty('--nm-glass-alpha', alpha);
-      root.style.setProperty('--nm-glass-top-alpha', topAlpha);
+      if (getLgConfig().enabled) {
+        root.style.removeProperty('--nm-glass-alpha');
+        root.style.removeProperty('--nm-glass-top-alpha');
+      } else {
+        const alpha = (0.96 - (val / 100) * 0.92).toFixed(3);
+        const topAlpha = (0.92 - (val / 100) * 0.86).toFixed(3);
+        root.style.setProperty('--nm-glass-alpha', alpha);
+        root.style.setProperty('--nm-glass-top-alpha', topAlpha);
+      }
     }
     return val;
   }
@@ -176,7 +186,11 @@
       : getDockBlurIntensityPx();
     const root = document.documentElement;
     if (root) {
-      root.style.setProperty('--nm-dock-blur-px', val + 'px');
+      if (getLgConfig().enabled) {
+        root.style.removeProperty('--nm-dock-blur-px');
+      } else {
+        root.style.setProperty('--nm-dock-blur-px', val + 'px');
+      }
     }
     return val;
   }
