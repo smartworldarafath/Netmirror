@@ -1697,6 +1697,7 @@
     }
     .nm-search-input:focus {
       border-color: rgba(255, 255, 255, 0.36);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.26), 0 8px 24px rgba(0, 0, 0, 0.30);
     }
     .nm-search-input::placeholder {
       color: var(--nm-subtext);
@@ -1706,6 +1707,7 @@
       position: sticky;
       top: 0;
       z-index: 15;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1721,6 +1723,8 @@
     .nm-sub-back {
       width: 38px;
       height: 38px;
+      min-width: 38px;
+      min-height: 38px;
       border-radius: 50%;
       display: flex;
       align-items: center;
