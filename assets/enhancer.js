@@ -390,6 +390,30 @@
     }
     if (!el._nmMenuSpring) {
       el._nmMenuSpring = createGlisseSpring(0, 390, 24, function (p) {
+        const clamped = Math.max(0, Math.min(1.06, p));
+        const fall = sampleCurve(GLISSE_MENU_FALL, clamped);
+        const inset = sampleCurve(GLISSE_MENU_INSET, clamped);
+        const tilt = sampleCurve(GLISSE_MENU_TILT, clamped);
+        if (isCenterModal) {
+          const sy = 0.84 + 0.16 * p + inset * 0.03;
+          const sx = 0.86 + 0.14 * p - inset * 0.025;
+          const ty = Math.round((1 - p) * 18 - fall * 6);
+          el.style.transform = 'translate3d(0,' + ty + 'px,0) rotate(' + (tilt * 0.22).toFixed(2) + 'deg) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
+          el.style.opacity = String(Math.max(0, Math.min(1, p * 1.35)));
+        } else {
+          const trig = el.parentElement && el.parentElement.querySelector('.nm-top-icon-btn');
+          const glyph = el.querySelector('.nm-menu-glyph');
+          const content = el.querySelector('.nm-menu-content');
+          const btnSize = 38;
+          const w = el._nmMenuW || 196;
+          const h = el._nmMenuH || 54;
+          const curW = btnSize + (w - btnSize) * Math.max(0, Math.min(1.04, p));
+          const curH = btnSize + (h - btnSize) * Math.max(0, Math.min(1.04, p));
+          const clipLeft = Math.max(0, w - curW);
+          const clipBottom = Math.max(0, h - curH);
+          const rad = 19 + Math.max(0, Math.min(1, p));
+          const tx = Math.round(-inset * 7);
+          const ty = Math.round(-46 * (1 - p) + fall * 10);
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
