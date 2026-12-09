@@ -498,48 +498,6 @@
 
     invoke-virtual {v1, v2}, Landroid/webkit/CookieManager;->setAcceptCookie(Z)V
 
-    goto :goto_0
-
-    .line 117
-    :catchall_0
-    move-exception p0
-
-    :goto_0
-    nop
-
-    .line 118
-    return-void
-
-    .line 97
-    :cond_3
-    :goto_1
-    return-void
-.end method
-
-.method public static initCookies()V
-    .locals 5
-
-    .line 29
-    const-string v0, "https://net52.cc"
-
-    sget-boolean v1, Lcom/reactnativecommunity/webview/UIEnhancer;->sCookieInitialized:Z
-
-    if-eqz v1, :cond_0
-
-    return-void
-
-    .line 31
-    :cond_0
-    :try_start_0
-    invoke-static {}, Landroid/webkit/CookieManager;->getInstance()Landroid/webkit/CookieManager;
-
-    move-result-object v1
-
-    .line 32
-    const/4 v2, 0x1
-
-    invoke-virtual {v1, v2}, Landroid/webkit/CookieManager;->setAcceptCookie(Z)V
-
     .line 33
     invoke-virtual {v1, v0}, Landroid/webkit/CookieManager;->getCookie(Ljava/lang/String;)Ljava/lang/String;
 
@@ -582,8 +540,65 @@
     return-void
 .end method
 
-.method public static inject(Landroid/webkit/WebView;Ljava/lang/String;)V
-    .locals 4
+.method public static initCookiesForUrl(Ljava/lang/String;)V
+    .locals 5
+
+    if-eqz p0, :cond_2
+
+    const-string v0, "http"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    :try_start_0
+    invoke-static {}, Landroid/webkit/CookieManager;->getInstance()Landroid/webkit/CookieManager;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/webkit/CookieManager;->setAcceptCookie(Z)V
+
+    invoke-virtual {v0, p0}, Landroid/webkit/CookieManager;->getCookie(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_2
+
+    const-string v2, "1e004325b9ede3cb0e3a563eff057331"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    const-string v1, "t_hash_t=; path=/; expires=Thu, 01-Jan-1970 00:00:00 GMT"
+
+    invoke-virtual {v0, p0, v1}, Landroid/webkit/CookieManager;->setCookie(Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-static {p0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/net/Uri;->getHost()Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_1
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "t_hash_t=; path=/; domain="
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
 
     .line 121
     if-nez p0, :cond_0
