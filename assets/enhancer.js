@@ -470,6 +470,30 @@
     const img = ctx.createImageData(w, h);
     const data = img.data;
     const hw = w * 0.5;
+    const hh = h * 0.5;
+    const rad = Math.min(r, Math.min(hw, hh));
+    const bezelPx = Math.max(2, Math.min(hw, hh) * depth);
+    // Exact Glisse optics.ts zoom equation: 1 / zoom - 1 (< 0 for zoom > 1 -> optical magnification)
+    const zoomFactor = (1 / Math.max(0.5, zoom)) - 1;
+    const count = w * h;
+    const rawX = new Float32Array(count);
+    const rawY = new Float32Array(count);
+    let maxAbs = 0;
+
+    for (let y = 0; y < h; y++) {
+      const py = y + 0.5 - hh;
+      for (let x = 0; x < w; x++) {
+        const px = x + 0.5 - hw;
+        const qx = Math.abs(px) - hw + rad;
+        const qy = Math.abs(py) - hh + rad;
+        const dist = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - rad;
+        const p = y * w + x;
+        if (dist > 0.5) continue;
+
+        const inside = Math.max(0, -dist);
+        let dx = px * zoomFactor;
+        let dy = py * zoomFactor;
+
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
