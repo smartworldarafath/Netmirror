@@ -4452,10 +4452,12 @@
     .nm-dl-start-btn {
       margin-top: 18px;
       width: 100%;
-      min-height: 48px;
-      border: none;
+      min-height: 50px;
+      border: 1px solid rgba(255, 130, 140, 0.42);
       border-radius: 999px;
-      background: #e50914;
+      background: rgba(229, 9, 20, 0.72);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
       color: #ffffff;
       font-size: 15px;
       font-weight: 700;
@@ -4464,8 +4466,10 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 8px 22px rgba(229, 9, 20, 0.38);
-      transition: transform 140ms ease, opacity 140ms ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 26px rgba(229, 9, 20, 0.38);
+      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), opacity 140ms ease, background-color 180ms ease;
     }
     .nm-dl-start-btn:disabled {
       opacity: 0.45;
