@@ -10934,6 +10934,30 @@
         closeDropdowns();
       }
     });
+
+    // Exact 0kzh/glisse Sliders (Magnifying Lens-Lift Thumb + Pointer Scrubbing across all 10 sliders)
+    function getGlisseSliderRatio(inp) {
+      const min = parseFloat(inp.min);
+      const max = parseFloat(inp.max);
+      const v = parseFloat(inp.value);
+      const lo = Number.isFinite(min) ? min : 0;
+      const hi = Number.isFinite(max) ? max : 100;
+      const span = hi - lo || 1;
+      const cur = Number.isFinite(v) ? v : lo;
+      return Math.max(0, Math.min(1, (cur - lo) / span));
+    }
+    function syncOneGlisseSlider(inp) {
+      const wrap = inp && inp.parentElement;
+      if (!wrap || !wrap.classList.contains('nm-gs-wrap')) return;
+      wrap.style.setProperty('--nm-sl-ratio', getGlisseSliderRatio(inp).toFixed(4));
+    }
+    window.__NM_SYNC_GLISSE_SLIDERS__ = function () {
+      document.querySelectorAll('.nm-gs-wrap input[type="range"]').forEach(syncOneGlisseSlider);
+    };
+    (function upgradeGlisseSliders() {
+      const ids = [
+        'nm-blur-slider', 'nm-trans-slider',
+        'nm-dock-blur-slider', 'nm-dock-trans-slider',
   }
 
   // ==========================================
