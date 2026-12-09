@@ -3401,14 +3401,18 @@
     .nm-season-close:active { transform: scale(0.90); }
     .nm-season-list {
       overflow-y: auto;
-      padding: 6px 0;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .nm-season-opt {
       width: 100%;
-      padding: 14px 20px;
-      font-size: 15.5px;
+      min-height: 44px;
+      padding: 11px 14px;
+      font-size: 15px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.90);
+      color: var(--nm-text);
       background: transparent;
       border: none;
       border-left: 3px solid transparent;
