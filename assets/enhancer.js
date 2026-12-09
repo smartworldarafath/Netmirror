@@ -3796,6 +3796,30 @@
       opacity: 0.38;
     }
     html.nm-liquid-glass #nm-floating-dock .nm-dock-item:not(.active) .nm-dock-icon,
+    html.nm-liquid-glass #nm-floating-dock .nm-dock-item:not(.active) .nm-dock-label {
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+    html.nm-liquid-glass.nm-theme-amoled #nm-floating-dock,
+    html.nm-liquid-glass.nm-theme-amoled #nm-dock-preview-el {
+      background: rgba(255, 255, 255, 0.05) !important;
+    }
+    html.nm-liquid-glass.nm-theme-light #nm-floating-dock,
+    html.nm-liquid-glass.nm-theme-light #nm-dock-preview-el {
+      background: rgba(255, 255, 255, 0.30) !important;
+      border-color: rgba(255, 255, 255, 0.72) !important;
+      box-shadow:
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.65),
+        inset 1.5px 2px 3px rgba(255, 255, 255, 0.88),
+        0 14px 36px rgba(15, 23, 42, 0.16) !important;
+    }
+    html.nm-liquid-glass.nm-theme-light #nm-floating-dock .nm-dock-item:not(.active) .nm-dock-icon,
+    html.nm-liquid-glass.nm-theme-light #nm-floating-dock .nm-dock-item:not(.active) .nm-dock-label {
+      color: #0f172a;
+      text-shadow: none;
+    }
+    .nm-si-row-off {
+      opacity: 0.52;
     }
     .nm-blur-preview-box {
       position: relative;
