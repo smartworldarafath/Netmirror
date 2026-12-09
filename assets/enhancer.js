@@ -2255,12 +2255,22 @@
       justify-content: center;
       gap: 10px;
       cursor: pointer;
-      box-shadow: 0 8px 26px rgba(155, 16, 48, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      transition: transform 180ms ease, filter 180ms ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
+        0 10px 26px rgba(0, 0, 0, 0.28);
+      transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1), background-color 200ms ease, filter 200ms ease;
+    }
+    html.nm-theme-light .nm-upd-action-btn {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(15, 23, 42, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 8px 22px rgba(15, 23, 42, 0.10);
     }
     .nm-upd-action-btn:active {
-      transform: scale(0.98);
-      filter: brightness(1.1);
+      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.18);
     }
 
     /* Radio Items in Advanced */
@@ -2547,6 +2557,8 @@
       top: 22px !important;
       width: 34px !important;
       height: 34px !important;
+      min-width: 34px !important;
+      min-height: 34px !important;
       border-radius: 50% !important;
       background-color: rgba(20, 20, 24, 0.62) !important;
       backdrop-filter: blur(10px) !important;
