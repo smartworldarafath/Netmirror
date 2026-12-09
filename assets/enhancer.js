@@ -11431,9 +11431,10 @@
           e.preventDefault();
           e.stopPropagation();
           const item = getModalCurrentItem();
+          const shareOrigin = getActiveOnlineOrigin();
           const shareMsg = item
-            ? 'Watch "' + item.title + '" on NetMirror: https://net52.cc/mobile/home'
-            : 'Watch on NetMirror: https://net52.cc/mobile/home';
+            ? 'Watch "' + item.title + '" on NetMirror: ' + shareOrigin + '/mobile/home'
+            : 'Watch on NetMirror: ' + shareOrigin + '/mobile/home';
           if (window.NetMirrorNative && window.NetMirrorNative.shareText) {
             window.NetMirrorNative.shareText(shareMsg);
           } else {
@@ -11955,7 +11956,7 @@
     mainContainer.style.transform = 'translate3d(0, 8px, 0)';
 
     fetch(targetUrl, {
-      headers: { 'X-Requested-With': 'https://net52.cc/streamtape.php' }
+      headers: { 'X-Requested-With': getActiveOnlineOrigin() + '/streamtape.php' }
     })
     .then(function (r) { return r.text(); })
     .then(function (html) {
