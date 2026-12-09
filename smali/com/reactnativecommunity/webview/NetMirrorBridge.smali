@@ -814,6 +814,13 @@
 
     const/4 v8, 0x2
 
+    if-gt v7, v8, :cond_1
+
+    .line 106
+    nop
+
+    .line 107
+    invoke-virtual {v6}, Landroid/view/Display$Mode;->getModeId()I
 
     move-result v0
 
