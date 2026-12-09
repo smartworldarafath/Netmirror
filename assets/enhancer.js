@@ -11968,6 +11968,7 @@
         mainContainer.innerHTML = newTray.innerHTML;
         window.history.pushState(null, '', targetUrl);
         window.scrollTo({ top: 0, behavior: 'instant' });
+        syncTopLeftBrandLogo();
         if (window.lazyLazy && typeof window.lazyLazy.update === 'function') {
           try { window.lazyLazy.update(); } catch (err) {}
         }
@@ -12459,6 +12460,22 @@
     }
   }
 
+  function syncTopLeftBrandLogo() {
+    try {
+      const logos = document.querySelectorAll('.nav-logo img.brand-logo, .header .nav-logo img, header .nav-logo img');
+      for (let i = 0; i < logos.length; i++) {
+        const img = logos[i];
+        if (!img) continue;
+        const orig = img.getAttribute('data-nm-orig-src') || img.getAttribute('src') || '';
+        const isDefaultN = !orig || /nf2|icon_x192|netflix|netmirror|n-logo/i.test(orig) || orig.indexOf('data:image/webp;base64,') === 0;
+        if (!isDefaultN) {
+          if (img.hasAttribute('data-nm-app-icon')) img.removeAttribute('data-nm-app-icon');
+          continue;
+        }
+        if (!img.getAttribute('data-nm-orig-src') && orig && orig.indexOf('data:') !== 0) {
+          img.setAttribute('data-nm-orig-src', orig);
+        }
+        if (img.getAttribute('src') !== NM_APP_ICON_URI) {
   function setupDockObserver() {
     if (window.__NM_DOCK_OBSERVER__ || !document.body || typeof MutationObserver !== 'function') return;
     let rafPending = false;
