@@ -623,6 +623,30 @@
       `;
     }
 
+    __nmLgSvgDefs.innerHTML =
+      makeFilterMarkup('nm-lg-filter', pillRes.url, pillScale, pillSpread) +
+      makeFilterMarkup('nm-lg-dock-filter', dockRes.url, dockScale, dockSpread) +
+      makeFilterMarkup('nm-lg-preview-filter', orbRes.url, orbScale, orbSpread);
+  }
+
+  function applyLiquidGlass(cfg) {
+    const c = cfg || getLgConfig();
+    const root = document.documentElement;
+    if (root) {
+      root.classList.toggle('nm-liquid-glass', !!c.enabled && c.scope === 'selected');
+      root.style.setProperty('--nm-lg-size', c.size + 'px');
+      root.style.setProperty('--nm-lg-frost', c.frost.toFixed(1) + 'px');
+      root.style.setProperty('--nm-lg-zoom', String(c.zoom));
+      root.style.setProperty('--nm-lg-bend', String(c.bend));
+      root.style.setProperty('--nm-lg-depth', String(c.depth));
+      root.style.setProperty('--nm-lg-dispersion', String(c.dispersion));
+    }
+    if (document.body) {
+      ensureLiquidGlassFilters(c);
+    } else {
+      document.addEventListener('DOMContentLoaded', function () { ensureLiquidGlassFilters(c); }, { once: true });
+    }
+
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
     window.__NM_REASSERT__();
