@@ -82,13 +82,6 @@
 
     .line 24
     .line 25
-
-    .line 22
-    .line 23
-    invoke-virtual {p1, v1, v1}, Landroid/view/Window;->setFlags(II)V
-
-    .line 24
-    .line 25
     .line 26
     new-instance p1, Landroidx/core/view/M0;
 
@@ -164,6 +157,19 @@
     .line 64
     move-result-object p1
 
+    .line 65
+    invoke-virtual {p1, v0}, Landroid/view/Window;->setStatusBarColor(I)V
+
+    .line 66
+    .line 67
+    .line 68
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->checkLaunchOffline(Landroid/app/Activity;)V
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->onAppCreate(Landroid/app/Activity;Landroid/content/Intent;)V
     .line 65
     invoke-virtual {p1, v0}, Landroid/view/Window;->setStatusBarColor(I)V
 
