@@ -5175,17 +5175,19 @@
       overflow-x: auto;
     }
     .nm-off-cat {
-      min-height: 36px;
-      padding: 6px 14px;
+      min-height: 40px;
+      padding: 6px 15px;
       border-radius: 999px;
-      border: 1px solid var(--nm-border);
-      background: var(--nm-card-glass);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
       color: var(--nm-text);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 180ms ease, border-color 180ms ease;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.32, 0.72, 0, 1);
     }
     .nm-off-cat.active {
       background: #ffffff;
