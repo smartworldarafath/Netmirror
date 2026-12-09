@@ -318,6 +318,30 @@
     });
     if (__nmSpringSet.size && !document.hidden) __nmSpringRaf = requestAnimationFrame(__nmSpringTick);
   }
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && __nmSpringSet.size && !__nmSpringRaf) {
+      __nmSpringLast = (document.timeline && Number(document.timeline.currentTime)) || performance.now();
+      __nmSpringRaf = requestAnimationFrame(__nmSpringTick);
+    }
+  });
+  function createGlisseSpring(initial, stiffness, damping, paint) {
+    const s = { value: initial, target: initial, velocity: 0, stiffness: stiffness, damping: damping, paint: paint };
+    return {
+      set: function (target, instant) {
+        s.target = target;
+        if (instant || document.hidden) {
+          s.value = target;
+          s.velocity = 0;
+          __nmSpringSet.delete(s);
+          paint(target);
+          return;
+        }
+        __nmSpringSet.add(s);
+        if (!__nmSpringRaf) {
+          __nmSpringLast = (document.timeline && Number(document.timeline.currentTime)) || performance.now();
+          __nmSpringRaf = requestAnimationFrame(__nmSpringTick);
+        }
+      },
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
