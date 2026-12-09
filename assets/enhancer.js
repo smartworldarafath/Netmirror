@@ -3725,6 +3725,30 @@
       z-index: 3;
       will-change: transform, scale;
     }
+    .nm-lg-lens::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, transparent 32%, transparent 72%, rgba(255, 255, 255, 0.12) 100%) !important;
+      opacity: 1 !important;
+    }
+    .nm-lg-lens[data-pressed],
+    .nm-lg-lens:active {
+      cursor: grabbing;
+      background: transparent !important;
+      box-shadow:
+        inset 0 0 0 0.85px rgba(255, 255, 255, 0.68),
+        inset 1.5px 2.5px 3.5px rgba(255, 255, 255, 0.48),
+        inset -1.5px -2px 5px rgba(0, 0, 0, 0.22),
+        0 24px 52px rgba(0, 0, 0, 0.52);
+    }
+    .nm-lg-badge-dev {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+    }
     .nm-blur-preview-box {
       position: relative;
       height: 196px;
