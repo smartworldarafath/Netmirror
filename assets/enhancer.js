@@ -6158,6 +6158,16 @@
       -webkit-backdrop-filter: blur(4px) saturate(1.7) brightness(1.10) !important;
       backdrop-filter: blur(4px) saturate(1.7) brightness(1.10) !important;
       border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+        0 8px 24px rgba(0, 0, 0, 0.28) !important;
+    }
+    html.nm-theme-light #search .search-box,
+    html.nm-theme-light .nm-search-input {
+      background-color: rgba(252, 252, 252, 0.62) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
   `;
   try {
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
@@ -6211,7 +6221,7 @@
     search: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>',
     chevLeft: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
     chevRight: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
-    dots: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>',
+    dots: '<svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><circle cx="3" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="13" cy="8" r="1.4"/></svg>',
     libraryHub: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="nonzero" d="M13.96,6.5392C13.546,6.5392 13.21,6.2032 13.21,5.7892C13.21,5.3752 13.546,5.0392 13.96,5.0392L18.816,5.0392C19.23,5.0392 19.566,5.3752 19.566,5.7892C19.566,6.2032 19.23,6.5392 18.816,6.5392ZM13.96,10.8392C13.546,10.8392 13.21,10.5032 13.21,10.0892C13.21,9.6752 13.546,9.3392 13.96,9.3392L18.816,9.3392C19.23,9.3392 19.566,9.6752 19.566,10.0892C19.566,10.5032 19.23,10.8392 18.816,10.8392ZM4.65,15.1392C4.236,15.1392 3.9,14.8042 3.9,14.3892C3.9,13.9752 4.236,13.6392 4.65,13.6392L19.15,13.6392C19.564,13.6392 19.9,13.9752 19.9,14.3892C19.9,14.8042 19.564,15.1392 19.15,15.1392ZM4.65,19.4392C4.236,19.4392 3.9,19.1042 3.9,18.6892C3.9,18.2752 4.236,17.9392 4.65,17.9392L19.15,17.9392C19.564,17.9392 19.9,18.2752 19.9,18.6892C19.9,19.1042 19.564,19.4392 19.15,19.4392Z"/><path fill-rule="evenodd" d="M5.96,11.1L8.96,11.1C9.926,11.1 10.71,10.316 10.71,9.35L10.71,6.35C10.71,5.383 9.926,4.6 8.96,4.6L5.96,4.6C4.993,4.6 4.21,5.383 4.21,6.35L4.21,9.35C4.21,10.316 4.993,11.1 5.96,11.1"/></svg>',
     history: '<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M15.005,12.456L12.196,12.456C11.508,12.456 10.946,11.894 10.946,11.206L10.946,7.456C10.946,7.042 11.282,6.706 11.696,6.706C12.111,6.706 12.446,7.042 12.446,7.456L12.446,10.956L15.005,10.956C15.419,10.956 15.755,11.292 15.755,11.706C15.755,12.12 15.419,12.456 15.005,12.456M12,3.625C7.382,3.625 3.625,7.382 3.625,12C3.625,16.618 7.382,20.375 12,20.375C16.618,20.375 20.375,16.618 20.375,12C20.375,7.382 16.618,3.625 12,3.625"/></svg>',
     likes: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M10.6505,18.8783C11.4275,19.5403 12.5725,19.5403 13.3505,18.8783C15.1965,17.3053 18.4085,14.4672 19.5385,12.8872C19.6415,12.7413 19.9345,12.3022 19.9345,12.3022C20.3795,11.5352 20.6355,10.6322 20.6355,9.6643C20.6355,6.8812 18.5095,4.6252 15.8855,4.6252C14.2795,4.6252 12.8595,5.4722 12.0005,6.7692C11.1405,5.4722 9.7205,4.6252 8.1135,4.6252C5.4905,4.6252 3.3645,6.8812 3.3645,9.6643C3.3645,10.6322 3.6225,11.5352 4.0665,12.3022C4.0665,12.3022 4.3585,12.7413 4.4625,12.8872C5.5915,14.4672 8.8035,17.3053 10.6505,18.8783"/></svg>',
