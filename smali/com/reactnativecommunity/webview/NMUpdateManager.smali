@@ -2893,3 +2893,129 @@
     .line 915
     const-string v7, "(\\d+)\\.(\\d+)(?:\\.(\\d+))?"
 
+    invoke-static {v7}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v7
+
+    invoke-virtual {v7, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object v7
+
+    .line 916
+    invoke-virtual {v7}, Ljava/util/regex/Matcher;->find()Z
+
+    move-result v8
+
+    if-nez v8, :cond_1
+
+    return-object v0
+
+    .line 917
+    :cond_1
+    invoke-virtual {v7, v2}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-static {v8}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v8
+
+    aput v8, v0, v1
+
+    .line 918
+    invoke-virtual {v7, v3}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-static {v8}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v8
+
+    aput v8, v0, v2
+
+    .line 919
+    invoke-virtual {v7, v4}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    if-eqz v8, :cond_2
+
+    invoke-virtual {v7, v4}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-static {v8}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v8
+
+    goto :goto_0
+
+    :cond_2
+    move v8, v1
+
+    :goto_0
+    aput v8, v0, v3
+
+    .line 920
+    invoke-virtual {v7}, Ljava/util/regex/Matcher;->end()I
+
+    move-result v7
+
+    invoke-virtual {p0, v7}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    sget-object v7, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-virtual {p0, v7}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 921
+    const-string v7, "alpha"
+
+    invoke-virtual {p0, v7}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v8
+
+    const-string v9, "rc"
+
+    const-string v10, "beta"
+
+    if-nez v8, :cond_3
+
+    invoke-virtual {p0, v10}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_3
+
+    invoke-virtual {p0, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_3
+
+    const-string v8, "pre"
+
+    invoke-virtual {p0, v8}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_7
+
+    .line 922
+    :cond_3
+    aput v1, v0, v4
+
+    .line 923
+    invoke-virtual {p0, v7}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_4
+
+    aput v2, v0, v6
+
+    goto :goto_1
+
