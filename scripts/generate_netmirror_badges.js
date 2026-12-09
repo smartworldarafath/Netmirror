@@ -231,7 +231,7 @@ async function main() {
     {
       id: 'version',
       file: 'pill-version.svg',
-      label: 'v3.5.5 (Beta 2)',
+      label: 'v3.6.8',
       c1: '#3b82f6',
       c2: '#1d4ed8',
       spinDelay: '1.05',
