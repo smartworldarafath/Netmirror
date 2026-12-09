@@ -3596,6 +3596,30 @@
       justify-content: space-between;
       font-size: 13px;
       font-weight: 600;
+      color: var(--nm-text);
+    }
+    .nm-lg-ctrl-val {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--nm-subtext);
+      font-variant-numeric: tabular-nums;
+    }
+    .nm-lg-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #007aff 0%, #007aff var(--nm-sl-pct, 50%), rgba(140, 145, 160, 0.34) var(--nm-sl-pct, 50%), rgba(140, 145, 160, 0.34) 100%);
+      outline: none;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+    .nm-lg-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 36px;
+      height: 22px;
     }
     .nm-blur-preview-box {
       position: relative;
