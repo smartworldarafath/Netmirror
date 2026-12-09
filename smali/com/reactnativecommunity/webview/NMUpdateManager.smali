@@ -123,3 +123,129 @@
     .line 58
     sget-object v0, Lcom/reactnativecommunity/webview/NMUpdateManager;->sActiveDialog:Ljava/lang/ref/WeakReference;
 
+    return-object v0
+.end method
+
+.method static synthetic access$600()Z
+    .locals 1
+
+    .line 58
+    sget-boolean v0, Lcom/reactnativecommunity/webview/NMUpdateManager;->sPromptedThisSession:Z
+
+    return v0
+.end method
+
+.method static synthetic access$602(Z)Z
+    .locals 0
+
+    .line 58
+    sput-boolean p0, Lcom/reactnativecommunity/webview/NMUpdateManager;->sPromptedThisSession:Z
+
+    return p0
+.end method
+
+.method static synthetic access$700(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+    .locals 0
+
+    .line 58
+    invoke-static/range {p0 .. p8}, Lcom/reactnativecommunity/webview/NMUpdateManager;->showMiniDialogInternal(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+
+    return-void
+.end method
+
+.method static synthetic access$800(Landroid/app/Activity;Ljava/io/File;Ljava/lang/String;)V
+    .locals 0
+
+    .line 58
+    invoke-static {p0, p1, p2}, Lcom/reactnativecommunity/webview/NMUpdateManager;->installApkFile(Landroid/app/Activity;Ljava/io/File;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$900(Landroid/app/Activity;Ljava/lang/String;)V
+    .locals 0
+
+    .line 58
+    invoke-static {p0, p1}, Lcom/reactnativecommunity/webview/NMUpdateManager;->openExternalUrl(Landroid/app/Activity;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public static checkNowAndPrompt(Landroid/app/Activity;Z)V
+    .locals 2
+
+    .line 120
+    if-nez p0, :cond_0
+
+    return-void
+
+    .line 121
+    :cond_0
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lcom/reactnativecommunity/webview/NMUpdateManager$2;
+
+    invoke-direct {v1, p0, p1}, Lcom/reactnativecommunity/webview/NMUpdateManager$2;-><init>(Landroid/app/Activity;Z)V
+
+    const-string p0, "nm-update-manual"
+
+    invoke-direct {v0, v1, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
+
+    .line 163
+    const/4 p0, 0x1
+
+    invoke-virtual {v0, p0}, Ljava/lang/Thread;->setDaemon(Z)V
+
+    .line 164
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 165
+    return-void
+.end method
+
+.method private static cleanHtmlNotes(Ljava/lang/String;)Ljava/lang/String;
+    .locals 3
+
+    .line 979
+    const-string v0, ""
+
+    if-eqz p0, :cond_1
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    goto :goto_0
+
+    .line 980
+    :cond_0
+    const-string v1, "(?i)<li[^>]*>"
+
+    const-string v2, "\n- "
+
+    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 981
+    const-string v1, "(?i)</?(h[1-6]|p|div|ul|ol|tr|br\\s*/?)>"
+
+    const-string v2, "\n"
+
+    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 982
+    const-string v1, "<[^>]+>"
+
+    invoke-virtual {p0, v1, v0}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 983
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->unescapeHtml(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
