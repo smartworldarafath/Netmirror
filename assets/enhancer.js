@@ -9782,6 +9782,30 @@
             </div>
             <div class="nm-lg-ctrl">
               <div class="nm-lg-ctrl-top"><span>Depth</span><span class="nm-lg-ctrl-val" id="nm-lg-val-depth">0.21</span></div>
+              <input type="range" class="nm-lg-slider" id="nm-lg-depth" min="0.05" max="1.00" step="0.01" value="0.21">
+            </div>
+            <div class="nm-lg-ctrl">
+              <div class="nm-lg-ctrl-top"><span>Bend</span><span class="nm-lg-ctrl-val" id="nm-lg-val-bend">0.88</span></div>
+              <input type="range" class="nm-lg-slider" id="nm-lg-bend" min="0" max="3.00" step="0.01" value="0.88">
+            </div>
+            <div class="nm-lg-ctrl">
+              <div class="nm-lg-ctrl-top"><span>Dispersion</span><span class="nm-lg-ctrl-val" id="nm-lg-val-dispersion">0.00</span></div>
+              <input type="range" class="nm-lg-slider" id="nm-lg-dispersion" min="0" max="3.00" step="0.01" value="0.00">
+            </div>
+            <div class="nm-lg-ctrl">
+              <div class="nm-lg-ctrl-top"><span>Zoom</span><span class="nm-lg-ctrl-val" id="nm-lg-val-zoom">1.41</span></div>
+              <input type="range" class="nm-lg-slider" id="nm-lg-zoom" min="0.80" max="1.80" step="0.01" value="1.41">
+            </div>
+            <div class="nm-lg-ctrl">
+              <div class="nm-lg-ctrl-top"><span>Frost</span><span class="nm-lg-ctrl-val" id="nm-lg-val-frost">2.4</span></div>
+              <input type="range" class="nm-lg-slider" id="nm-lg-frost" min="0" max="12.0" step="0.1" value="2.4">
+            </div>
+          </div>
+        </div>
+
+        <div class="nm-section-title">Live Preview</div>
+        <div class="nm-lg-preview-card" id="nm-lg-preview-card">
+          <div class="nm-lg-preview-bar">
       </div>
     `;
     document.body.appendChild(intensitySub);
