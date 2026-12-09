@@ -10276,9 +10276,33 @@
       syncIntensityUI();
       openSubpage('nm-sub-si-dock');
     });
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
+    document.getElementById('nm-btn-si-liquid').addEventListener('click', function () {
+      syncLiquidGlassUI();
+      openSubpage('nm-sub-si-liquid');
+    });
+
+    const lgSliderDefs = [
+      { key: 'size', id: 'nm-lg-size', valId: 'nm-lg-val-size', min: 60, max: 240, dec: 0 },
+      { key: 'depth', id: 'nm-lg-depth', valId: 'nm-lg-val-depth', min: 0.05, max: 1.0, dec: 2 },
+      { key: 'bend', id: 'nm-lg-bend', valId: 'nm-lg-val-bend', min: 0, max: 3.0, dec: 2 },
+      { key: 'dispersion', id: 'nm-lg-dispersion', valId: 'nm-lg-val-dispersion', min: 0, max: 3.0, dec: 2 },
+      { key: 'zoom', id: 'nm-lg-zoom', valId: 'nm-lg-val-zoom', min: 0.8, max: 1.8, dec: 2 },
+      { key: 'frost', id: 'nm-lg-frost', valId: 'nm-lg-val-frost', min: 0, max: 12.0, dec: 1 }
+    ];
+
+    function syncLiquidGlassUI() {
+      const cfg = applyLiquidGlass();
+      const lgOn = !!cfg.enabled;
+      applyBlurIntensity();
+      applyTransparencyIntensity();
+      applyDockBlurIntensity();
+      applyDockTransparencyIntensity();
+      if (liquidCb) liquidCb.checked = lgOn;
+      const enableStatus = document.getElementById('nm-lg-enable-status');
+      if (enableStatus) {
+        enableStatus.textContent = lgOn
+          ? 'Enabled - Selected elements refractive glass active'
+          : 'Off - Standard blur & transparency';
       }
       if (liquidCb) liquidCb.checked = false;
       const row = document.getElementById('nm-liquid-glass-row');
