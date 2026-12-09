@@ -5974,6 +5974,38 @@
     .nm-sub-back,
     .nm-dl-chip,
     .nm-dl-hdr-btn,
+    .nm-dl-icon-btn,
+    .nm-upd-action-btn,
+    .nm-dl-ep-select,
+    .nm-off-iconbtn,
+    .nm-off-onlinebtn,
+    .nm-modal-back,
+    #exampleModalScrollable .btn-close2,
+    .nm-odm-back,
+    .nm-odm-close,
+    .search-container .searchIcon,
+    .cat-row,
+    #exampleModalScrollable .model-rating-box .btn-main,
+    #exampleModalScrollable .model-ep-box .season-box,
+    .nm-odm-act-btn,
+    #search .btn-search-close,
+    #player .btn-payer-back,
+    #nm-offline-player #nm-op-back,
+    .nm-reset-btn {
+      background-color: rgba(110, 110, 110, 0.34) !important;
+      -webkit-backdrop-filter: blur(var(--nm-lg-ctrl-blur, 3px)) saturate(1.7) brightness(1.10) !important;
+      backdrop-filter: blur(var(--nm-lg-ctrl-blur, 3px)) saturate(1.7) brightness(1.10) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+        0 0 0 0.5px rgba(0, 0, 0, 0.22),
+        0 3px 10px rgba(0, 0, 0, 0.22) !important;
+      transition: background-color 200ms ease, border-color 180ms ease, box-shadow 200ms ease !important;
+      overflow: hidden;
+    }
+    .nm-glisse-press[data-pressed] {
+      will-change: scale, translate;
   `;
   try {
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
