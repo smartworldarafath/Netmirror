@@ -446,6 +446,30 @@
               trig.style.pointerEvents = '';
             }
           }
+        }
+      });
+    }
+    if (opening) {
+      el._nmMenuSpring.tune(390, 24);
+      el._nmMenuSpring.set(1);
+    } else {
+      el._nmMenuSpring.tune(440, 34);
+      el._nmMenuSpring.set(0);
+    }
+  }
+
+  let __nmLgSvgDefs = null;
+  let __nmLgLastSig = '';
+
+  function buildDisplacementDataUrl(w, h, r, depth, bend, zoom) {
+    const cv = document.createElement('canvas');
+    cv.width = w;
+    cv.height = h;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return { url: '', scale: 0 };
+    const img = ctx.createImageData(w, h);
+    const data = img.data;
+    const hw = w * 0.5;
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
