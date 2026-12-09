@@ -259,6 +259,13 @@
 .method protected p0()Ld1/w;
     .locals 7
 
+    .line 1
+    new-instance v6, Lcom/facebook/react/defaults/b;
+
+    .line 2
+    .line 3
+    invoke-virtual {p0}, Lapp/netmirror/nmv2/MainActivity;->q0()Ljava/lang/String;
+
     .line 4
     .line 5
     .line 6
