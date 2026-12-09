@@ -10488,6 +10488,30 @@
             ctx.fillStyle = i % 2 ? 'rgba(255, 237, 213, 0.14)' : 'rgba(69, 10, 10, 0.30)';
             ctx.fill();
           }
+        } else if (kind === 'aurora') {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, '#052e16');
+          g.addColorStop(0.5, '#0f766e');
+          g.addColorStop(1, '#1d4ed8');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+          for (let i = 0; i < 7; i++) {
+            const rad = ctx.createRadialGradient(w * (0.2 + i * 0.12), h * 0.45, 20, w * (0.2 + i * 0.12), h * 0.45, 260);
+            rad.addColorStop(0, i % 2 ? 'rgba(74, 222, 128, 0.50)' : 'rgba(56, 189, 248, 0.45)');
+            rad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = rad;
+            ctx.fillRect(0, 0, w, h);
+          }
+        } else if (kind === 'ocean') {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, '#082f49');
+          g.addColorStop(0.55, '#0284c7');
+          g.addColorStop(1, '#090d16');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+          for (let i = 0; i < 12; i++) {
+            ctx.beginPath();
+            ctx.moveTo(0, h * 0.2 + i * 28);
       }
       showToast('Liquid Glass is under development');
     }
