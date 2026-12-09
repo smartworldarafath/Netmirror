@@ -8411,15 +8411,17 @@
       .catch(function (err) {
         if (err && err.message === 'rate_limit') {
           clearInterval(poller);
-          const lbl = document.getElementById('nm-loader-text');
-          if (lbl) lbl.textContent = 'Too many requests. Wait 1-2 minutes and retry.';
+          updateLoaderProgress('Too many requests. Wait 1-2 minutes and tap Retry.');
+          const rb = document.getElementById('nm-loader-retry');
+          if (rb) rb.style.display = 'inline-block';
         }
       });
 
-      if (attempts >= 12) {
+      if (attempts >= maxAttempts) {
         clearInterval(poller);
-        const lbl = document.getElementById('nm-loader-text');
-        if (lbl) lbl.textContent = 'Session handshake timed out. Tap back or reopen.';
+        updateLoaderProgress('Verification timed out. Tap Retry Connection.');
+        const rb = document.getElementById('nm-loader-retry');
+        if (rb) rb.style.display = 'inline-block';
       }
     }
 
