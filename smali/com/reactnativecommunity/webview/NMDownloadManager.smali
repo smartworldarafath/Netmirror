@@ -10558,23 +10558,6 @@
     move-result v0
 
     if-eqz v0, :cond_3
-    const-string v4, "index.json"
-
-    invoke-direct {v2, v3, v4}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
-
-    .line 1453
-    invoke-virtual {v0}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-static {v1, v0}, Lcom/reactnativecommunity/webview/NMDownloadManager;->writeUtf8(Ljava/io/File;Ljava/lang/String;)V
-
-    .line 1454
-    invoke-virtual {v2}, Ljava/io/File;->exists()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_3
 
     invoke-virtual {v2}, Ljava/io/File;->delete()Z
 
@@ -11588,6 +11571,48 @@
 
     :cond_6
     move v6, v4
+
+    :goto_2
+    add-int/2addr v1, v6
+
+    .line 525
+    const-string v6, "isMp4"
+
+    invoke-virtual {v0, v6, v4}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_7
+
+    if-nez v1, :cond_7
+
+    move v1, v3
+
+    .line 527
+    :cond_7
+    sget-object v6, Lcom/reactnativecommunity/webview/NMDownloadManager;->sContext:Landroid/content/Context;
+
+    invoke-static {v6}, Lcom/reactnativecommunity/webview/NMDownloadManager;->checkNetworkBlockReason(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v6
+
+    .line 528
+    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v7
+
+    if-nez v7, :cond_8
+
+    move v7, v3
+
+    goto :goto_3
+
+    :cond_8
+    move v7, v4
+
+    .line 530
+    :goto_3
+    new-instance v8, Lorg/json/JSONObject;
 
     :goto_2
     add-int/2addr v1, v6
