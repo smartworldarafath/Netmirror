@@ -5878,6 +5878,30 @@
     }
 
     /* Glisse SearchField Overlay & Smooth Animation */
+    #search {
+      transition: left 440ms cubic-bezier(0.16, 1, 0.3, 1), transform 440ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease !important;
+      will-change: left, transform, opacity !important;
+    }
+    #search .search-box {
+      border-radius: 9999px !important;
+      background: rgba(255, 255, 255, 0.09) !important;
+      backdrop-filter: blur(22px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.20) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 10px 28px rgba(0, 0, 0, 0.34) !important;
+      padding: 4px 12px !important;
+      overflow: hidden !important;
+      transition: border-color 220ms ease, box-shadow 220ms ease !important;
+    }
+    html.nm-theme-light #search .search-box {
+      background: rgba(255, 255, 255, 0.80) !important;
+      border-color: rgba(15, 23, 42, 0.13) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 8px 22px rgba(15, 23, 42, 0.10) !important;
+    }
+    #search .search-box input {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
   `;
   try {
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
