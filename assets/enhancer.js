@@ -8165,7 +8165,7 @@
         document.cookie = 'ott=' + encodeURIComponent(ott) + '; path=/; max-age=31536000';
 
         await Promise.all([
-          new Promise(function (res) { setTimeout(res, 290); }),
+          new Promise(function (res) { setTimeout(res, 310); }),
           fetch('/mobile/setting.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -8195,8 +8195,16 @@
   }
 
   // ==========================================
-  // 5. STARTUP AD BYPASS & HANDSHAKE
+  // 5. STARTUP AD BYPASS & HANDSHAKE (FUTURE-PROOF)
   // ==========================================
+  function getActiveOnlineOrigin() {
+    try {
+      const origin = window.location && window.location.origin;
+      const host = window.location && window.location.hostname;
+      if (origin && /^https?:/i.test(origin) && host && !/^(127\.0\.0\.1|localhost)$/i.test(host)) {
+        try { localStorage.setItem('nm_last_origin', origin); } catch (e) {}
+        return origin;
+      }
   function checkAndBypassAd() {
     const isUnverified = document.body && (
       document.body.hasAttribute('data-addhash') ||
