@@ -12476,14 +12476,33 @@
           img.setAttribute('data-nm-orig-src', orig);
         }
         if (img.getAttribute('src') !== NM_APP_ICON_URI) {
+          img.setAttribute('src', NM_APP_ICON_URI);
+        }
+        img.setAttribute('data-nm-app-icon', '1');
+        img.alt = 'NetMirror';
+      }
+    } catch (e) {}
+  }
+
   function setupDockObserver() {
     if (window.__NM_DOCK_OBSERVER__ || !document.body || typeof MutationObserver !== 'function') return;
-    let rafPending = false;
-    window.__NM_DOCK_OBSERVER__ = new MutationObserver(function () {
-      if (rafPending) return;
-      rafPending = true;
-      requestAnimationFrame(function () {
-        rafPending = false;
+    let timerId = 0;
+    window.__NM_DOCK_OBSERVER__ = new MutationObserver(function (mutations) {
+      if (document.hidden) return;
+      let relevant = false;
+      for (let i = 0; i < mutations.length; i++) {
+        const t = mutations[i].target;
+        if (!t || t.nodeType !== 1) continue;
+        if (t.id === 'exampleModalScrollable') { relevant = true; break; }
+        if (t.closest && (t.closest('[id^="nm-"]') || t.closest('#player') || t.closest('.jwplayer'))) continue;
+        relevant = true;
+        break;
+      }
+      if (!relevant) return;
+      if (timerId) clearTimeout(timerId);
+      timerId = setTimeout(function () {
+        timerId = 0;
+        if (document.hidden) return;
         cleanupTelegramBanner();
         createSettingsDOM();
         createFloatingDock();
