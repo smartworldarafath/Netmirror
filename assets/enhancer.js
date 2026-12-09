@@ -8306,16 +8306,27 @@
             openSubpage('nm-sub-updates');
             fetchLatestGitHubRelease(true);
           }
+        };
+      }
     }
 
     const addhash = document.body.getAttribute('data-addhash');
     if (!addhash) return;
 
-    // Strict single-flight guard so duplicate init()/load never spams userver or verify2.php
+    // Strict single-flight guard per addhash so duplicate init()/load never spams userver or verify2.php
     if (window.__NM_BYPASS_HASH__ === addhash) return;
     window.__NM_BYPASS_HASH__ = addhash;
+    const bypassStartTs = Date.now();
 
-    const userverUrl = 'https://userver.net52.cc/?ffr455=' + encodeURIComponent(addhash) + '&a=y&t=' + Math.random();
+    const cfg = resolveVerificationConfig();
+    function buildVerifyUrl() {
+      return cfg.msite + '?' + encodeURIComponent(cfg.qury) + '=' + encodeURIComponent(addhash) + '&a=y&t=' + Math.random();
+    }
+
+    let activeIframe = null;
+    function triggerVerificationHit() {
+      const targetUrl = buildVerifyUrl();
+      // Primary HTTP GET reaches subdomain even if subsequent 301 ad target is blocked/throttled
     const ifr = document.createElement('iframe');
     ifr.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0.01;bottom:-999px;pointer-events:none;';
     ifr.src = userverUrl;
