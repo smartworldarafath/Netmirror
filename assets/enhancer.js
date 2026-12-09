@@ -8229,6 +8229,30 @@
       ? rawHost
       : getActiveOnlineOrigin().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
     let vsite = 'userver';
+    let qury = 'ffr455';
+    let msite = 'https://' + vsite + '.' + baseDomain + '/';
+    let verifyUrl = '/mobile/verify2.php';
+
+    try {
+      const scripts = document.scripts ? Array.prototype.slice.call(document.scripts) : [];
+      for (let i = 0; i < scripts.length; i++) {
+        const text = scripts[i] && scripts[i].textContent;
+        if (!text || text.indexOf('verify') === -1) continue;
+        const cleanLines = text.split(/\r?\n/).filter(function (ln) {
+          return !/^\s*\/\//.test(ln);
+        }).join('\n');
+        const mV = cleanLines.match(/var\s+Vsite2\s*=\s*["']([^"']+)["']/);
+        if (mV && mV[1]) vsite = mV[1].trim();
+        const mQ = cleanLines.match(/var\s+Qury\s*=\s*["']([^"']+)["']/);
+        if (mQ && mQ[1]) qury = mQ[1].trim();
+        msite = 'https://' + vsite + '.' + baseDomain + '/';
+        const mM = cleanLines.match(/var\s+Msite\s*=\s*["'](https?:\/\/[^"']+)["']/);
+        if (mM && mM[1]) {
+          msite = mM[1].trim();
+          if (!msite.endsWith('/')) msite += '/';
+        }
+        const mVerify = cleanLines.match(/url\s*:\s*["']([^"']*verify[^"']*\.php)["']/i);
+        if (mVerify && mVerify[1]) verifyUrl = mVerify[1].trim();
   function checkAndBypassAd() {
     const isUnverified = document.body && (
       document.body.hasAttribute('data-addhash') ||
