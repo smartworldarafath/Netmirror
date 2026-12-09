@@ -6126,6 +6126,38 @@
       );
       transition: opacity 220ms ease-in-out;
     }
+    .nm-glisse-press:not(#nm-lg-lens)[data-pressed]::after,
+    .nm-glisse-press:not(#nm-lg-lens):active::after {
+      opacity: 1;
+      transition-duration: 0s;
+    }
+    /* Crisp crystal-clear Glisse Menus (.nm-sub-dropdown & #nm-season-sheet) */
+    .nm-sub-dropdown,
+    #nm-season-sheet {
+      background: rgba(34, 36, 44, 0.56) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(1.75) brightness(1.08) !important;
+      backdrop-filter: blur(18px) saturate(1.75) brightness(1.08) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.26) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+        0 20px 52px rgba(0, 0, 0, 0.52) !important;
+    }
+    html.nm-theme-light .nm-sub-dropdown,
+    html.nm-theme-light #nm-season-sheet {
+      background: rgba(252, 252, 254, 0.78) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 18px 46px rgba(15, 23, 42, 0.20) !important;
+    }
+    /* Crisp Glisse SearchField crystal glass */
+    #search .search-box,
+    .nm-search-input {
+      background-color: rgba(110, 110, 110, 0.32) !important;
+      -webkit-backdrop-filter: blur(4px) saturate(1.7) brightness(1.10) !important;
+      backdrop-filter: blur(4px) saturate(1.7) brightness(1.10) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
   `;
   try {
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
