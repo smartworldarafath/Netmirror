@@ -1563,16 +1563,17 @@
       will-change: transform;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      contain: layout style paint;
       visibility: hidden;
       pointer-events: none;
       overflow-y: auto;
       overflow-x: hidden;
+      overscroll-behavior-y: contain;
       -webkit-overflow-scrolling: touch;
     }
 
     #nm-settings-screen.active, .nm-subpage.active {
       transform: translate3d(0, 0, 0);
+      will-change: auto;
       transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
       visibility: visible;
       pointer-events: auto;
