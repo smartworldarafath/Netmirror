@@ -9634,8 +9634,21 @@
     `;
     document.body.appendChild(siBlurSub);
 
-        <div class="nm-section-title">Home Floating Bar</div>
-        <div class="nm-card-group" style="padding:18px 16px;">
+    // Subpage 8B-2: Home Floating Bar (Full Screen)
+    const siDockSub = document.createElement('div');
+    siDockSub.id = 'nm-sub-si-dock';
+    siDockSub.className = 'nm-subpage';
+    siDockSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Home Floating Bar</div>
+        </div>
+      </div>
+      <div class="nm-content">
+        <div class="nm-si-lock-banner" id="nm-si-dock-lock-msg">Home Floating Bar blur &amp; transparency is Off while Liquid Glass is active. Turn off Liquid Glass to customize.</div>
+        <div class="nm-section-title">Dock Glass &amp; Transparency</div>
+        <div class="nm-card-group" id="nm-si-dock-card" style="padding:18px 16px;">
           <div class="nm-intensity-head">
             <div>
               <div class="nm-item-title" style="margin-bottom:2px;">Floating Bar Blur</div>
@@ -9708,8 +9721,23 @@
             </div>
           </div>
         </div>
+      </div>
+    `;
+    document.body.appendChild(siDockSub);
 
-        <div class="nm-section-title">Experimental Material</div>
+    // Subpage 8B-3: Liquid Glass (Glisse Material + Scope + Manual Controls + Live Preview)
+    const siLiquidSub = document.createElement('div');
+    siLiquidSub.id = 'nm-sub-si-liquid';
+    siLiquidSub.className = 'nm-subpage';
+    siLiquidSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Liquid Glass</div>
+        </div>
+      </div>
+      <div class="nm-content">
+        <div class="nm-section-title">Material</div>
         <div class="nm-card-group">
           <div class="nm-item" id="nm-liquid-glass-row">
             <div class="nm-item-text">
