@@ -3478,6 +3478,30 @@
     .nm-reset-btn:active {
       transform: scale(0.95);
     }
+    /* Exact 0kzh/glisse Slider Track + Magnifying Lens-Lift Thumb */
+    .nm-gs-wrap {
+      position: relative;
+      width: 100%;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      margin: 2px 0 14px 0;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+    .nm-lg-ctrl .nm-gs-wrap {
+      margin: 0;
+    }
+    .nm-gs-wrap .nm-range-input,
+    .nm-gs-wrap .nm-lg-slider {
+      position: absolute !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      margin: 0 !important;
     .nm-range-input {
       -webkit-appearance: none;
       appearance: none;
