@@ -56,35 +56,19 @@
 
 # virtual methods
 .method public run()V
-    .locals 3
+    .locals 2
 
     .line 155
     :try_start_0
-    new-instance v0, Landroid/content/Intent;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge$3;->this$0:Lcom/reactnativecommunity/webview/NetMirrorBridge;
 
-    const-string v1, "android.intent.action.VIEW"
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/NetMirrorBridge;->-$$Nest$fgetmActivity(Lcom/reactnativecommunity/webview/NetMirrorBridge;)Landroid/app/Activity;
 
-    iget-object v2, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge$3;->val$downloadUrl:Ljava/lang/String;
+    move-result-object v0
 
-    invoke-static {v2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    iget-object v1, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge$3;->val$downloadUrl:Ljava/lang/String;
 
-    move-result-object v2
-
-    invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-
-    .line 156
-    const/high16 v1, 0x10000000
-
-    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-
-    .line 157
-    iget-object v1, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge$3;->this$0:Lcom/reactnativecommunity/webview/NetMirrorBridge;
-
-    invoke-static {v1}, Lcom/reactnativecommunity/webview/NetMirrorBridge;->-$$Nest$fgetmActivity(Lcom/reactnativecommunity/webview/NetMirrorBridge;)Landroid/app/Activity;
-
-    move-result-object v1
-
-    invoke-virtual {v1, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    invoke-static {v0, v1}, Lcom/reactnativecommunity/webview/NMUpdateManager;->handleUpdateClick(Landroid/app/Activity;Ljava/lang/String;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
