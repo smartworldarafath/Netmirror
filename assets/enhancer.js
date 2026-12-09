@@ -8205,6 +8205,30 @@
         try { localStorage.setItem('nm_last_origin', origin); } catch (e) {}
         return origin;
       }
+      const saved = localStorage.getItem('nm_last_origin');
+      if (saved && /^https?:/i.test(saved)) return saved;
+    } catch (e) {}
+    return 'https://net89.cc';
+  }
+
+  function getSavedOnlineHomeUrl() {
+    return getActiveOnlineOrigin() + '/mobile/home?app=1';
+  }
+
+  window.__NM_TRY_GO_ONLINE__ = function () {
+    if (window.NetMirrorNative && typeof window.NetMirrorNative.tryGoOnline === 'function') {
+      window.NetMirrorNative.tryGoOnline();
+    } else {
+      window.location.href = getSavedOnlineHomeUrl();
+    }
+  };
+
+  function resolveVerificationConfig() {
+    const rawHost = ((window.location && window.location.hostname) || '').replace(/^(www|m)\./i, '');
+    const baseDomain = (rawHost && !/^(127\.0\.0\.1|localhost)$/i.test(rawHost))
+      ? rawHost
+      : getActiveOnlineOrigin().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+    let vsite = 'userver';
   function checkAndBypassAd() {
     const isUnverified = document.body && (
       document.body.hasAttribute('data-addhash') ||
