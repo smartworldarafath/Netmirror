@@ -10731,7 +10731,10 @@
     // App Updates Menu & GitHub Checker
     document.getElementById('nm-upd-menu-btn').addEventListener('click', function (e) {
       e.stopPropagation();
-      document.getElementById('nm-upd-dropdown').classList.toggle('open');
+      const dd = document.getElementById('nm-upd-dropdown');
+      const willOpen = !dd.classList.contains('open');
+      closeDropdowns();
+      if (willOpen) { dd.classList.add('open'); animateGlisseMenuEl(dd, true, false); }
     });
     document.getElementById('nm-upd-github-btn').addEventListener('click', function () {
       closeDropdowns();
@@ -10759,7 +10762,7 @@
       document.getElementById('nm-upd-retry-inline').addEventListener('click', fetchLatestGitHubRelease);
     }
 
-    function fetchLatestGitHubRelease() {
+    function fetchLatestGitHubRelease(forceFresh) {
       const resultGroup = document.getElementById('nm-update-result');
       resultGroup.innerHTML = `
         <div class="nm-item" style="justify-content:center; padding: 24px;">
@@ -10769,7 +10772,7 @@
 
       const nowTs = Date.now();
       localStorage.setItem('nm_last_update_check', String(nowTs));
-      const installedVerStr = NM_VERSION + (NM_CHANNEL ? '-' + NM_CHANNEL.replace(/\s+/g, '.') : '');
+      const installedVerStr = (NM_CHANNEL && NM_CHANNEL.toLowerCase() !== 'stable') ? (NM_VERSION + '-' + NM_CHANNEL.replace(/\s+/g, '.')) : NM_VERSION;
 
       function processRelease(release) {
         if (!release || (!release.tag_name && !release.name)) {
