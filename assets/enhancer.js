@@ -9806,9 +9806,23 @@
         <div class="nm-section-title">Live Preview</div>
         <div class="nm-lg-preview-card" id="nm-lg-preview-card">
           <div class="nm-lg-preview-bar">
+            <span class="nm-lg-preview-pill">Preview</span>
+            <div class="nm-lg-swatches" id="nm-lg-swatches">
+              <button type="button" class="nm-lg-swatch" data-wp="crimson" aria-label="Crimson swirl"></button>
+              <button type="button" class="nm-lg-swatch" data-wp="aurora" aria-label="Aurora waves"></button>
+              <button type="button" class="nm-lg-swatch" data-wp="ocean" aria-label="Ocean silk"></button>
+              <button type="button" class="nm-lg-swatch active" data-wp="ribbons" aria-label="Blue sculptural ribbons"></button>
+              <button type="button" class="nm-lg-swatch" data-wp="light" aria-label="Soft studio light"></button>
+            </div>
+          </div>
+          <div class="nm-lg-preview-stage" id="nm-lg-preview-stage">
+            <img id="nm-lg-bg-img" alt="">
+            <div class="nm-lg-lens" id="nm-lg-lens"></div>
+          </div>
+        </div>
       </div>
     `;
-    document.body.appendChild(intensitySub);
+    document.body.appendChild(siLiquidSub);
 
     // Subpage 9: Beta Testing
     const betaSub = document.createElement('div');
@@ -9827,7 +9841,7 @@
           <div class="nm-item" id="nm-beta-toggle-row">
             <div class="nm-item-text">
               <div class="nm-item-title">Enable Beta Testing</div>
-              <div class="nm-item-subtitle" id="nm-beta-status">Off — Enable to access upcoming beta features</div>
+              <div class="nm-item-subtitle" id="nm-beta-status">Off - Enable to access upcoming beta features</div>
             </div>
             <label class="nm-switch">
               <input type="checkbox" id="nm-beta-checkbox">
