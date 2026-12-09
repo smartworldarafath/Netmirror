@@ -610,8 +610,6 @@
 
     :cond_0
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
-    :cond_0
-    iget-object v1, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v1, :cond_1
 
@@ -644,6 +642,23 @@
     move-exception v1
 
     return v0
+.end method
+
+.method public openAppUpdates()V
+    .locals 2
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+
+    if-eqz v0, :cond_0
+
+    const/4 v1, 0x1
+
+    invoke-static {v0, v1}, Lcom/reactnativecommunity/webview/NMUpdateManager;->checkNowAndPrompt(Landroid/app/Activity;Z)V
+
+    :cond_0
+    return-void
 .end method
 
 .method public pauseMediaDownload(Ljava/lang/String;)V
@@ -799,13 +814,6 @@
 
     const/4 v8, 0x2
 
-    if-gt v7, v8, :cond_1
-
-    .line 106
-    nop
-
-    .line 107
-    invoke-virtual {v6}, Landroid/view/Display$Mode;->getModeId()I
 
     move-result v0
 
