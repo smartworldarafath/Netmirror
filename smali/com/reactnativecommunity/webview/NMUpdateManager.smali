@@ -879,3 +879,129 @@
 
     move-result-object v0
 
+    const-string v1, "last_check_ms"
+
+    .line 742
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v3
+
+    invoke-interface {v0, v1, v3, v4}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    .line 743
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    goto :goto_2
+
+    .line 744
+    :catchall_1
+    move-exception v0
+
+    :goto_2
+    nop
+
+    .line 746
+    :cond_8
+    return-object v2
+
+    .line 748
+    :cond_9
+    const-string v0, "{\"ok\":false,\"error\":\"No published releases found on GitHub.\"}"
+
+    return-object v0
+.end method
+
+.method private static fetchViaAtomFallback()Lorg/json/JSONObject;
+    .locals 25
+
+    .line 772
+    const-string v1, "https://github.com/smartworldarafath/Netmirror/releases/expanded_assets/"
+
+    const-string v2, "/releases/tag/"
+
+    :try_start_0
+    const-string v0, "https://github.com/smartworldarafath/Netmirror/releases.atom"
+
+    const/16 v4, 0x2710
+
+    invoke-static {v0, v4}, Lcom/reactnativecommunity/webview/NMUpdateManager;->httpGetString(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_3
+
+    .line 773
+    const-string v5, ""
+
+    if-nez v0, :cond_0
+
+    move-object v0, v5
+
+    .line 774
+    :cond_0
+    :try_start_1
+    const-string v6, "<entry>([\\s\\S]*?)</entry>"
+
+    invoke-static {v6}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v6
+
+    .line 775
+    invoke-virtual {v6, v0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object v6
+
+    .line 776
+    nop
+
+    .line 777
+    const/4 v0, 0x0
+
+    const/4 v8, 0x0
+
+    .line 778
+    :goto_0
+    invoke-virtual {v6}, Ljava/util/regex/Matcher;->find()Z
+
+    move-result v9
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_3
+
+    const-string v10, "Release "
+
+    const-string v11, "html_url"
+
+    const-string v12, "NetMirror "
+
+    const-string v13, "body"
+
+    const-string v14, "ok"
+
+    const-string v15, "size"
+
+    const-string v7, "browser_download_url"
+
+    const-string v3, "NetMirror_"
+
+    const-string v4, "/NetMirror_"
+
+    move-object/from16 v16, v2
+
+    const-string v2, "https://github.com/smartworldarafath/Netmirror/releases/download/"
+
+    move-object/from16 v17, v11
+
+    const-string v11, "tag_name"
+
+    move-object/from16 v18, v13
+
+    const-string v13, "name"
+
+    move-object/from16 v19, v10
+
+    const-string v10, ".apk"
+
