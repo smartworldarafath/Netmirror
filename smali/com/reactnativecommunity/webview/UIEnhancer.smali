@@ -701,6 +701,22 @@
     move-result-object p1
 
     .line 147
+    new-instance v0, Ljava/io/ByteArrayOutputStream;
+
+    invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
+
+    .line 148
+    const/16 v1, 0x1000
+
+    new-array v1, v1, [B
+
+    .line 150
+    :goto_1
+    invoke-virtual {p1, v1}, Ljava/io/InputStream;->read([B)I
+
+    move-result v2
+
+    const/4 v3, -0x1
 
     if-eq v2, v3, :cond_3
 
