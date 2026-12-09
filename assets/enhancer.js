@@ -10440,6 +10440,30 @@
               ox + Math.cos(a0) * r * 0.70 - 18, oy + Math.sin(a0) * r * 0.70 + 18,
               ox + Math.cos(a0) * r, oy + Math.sin(a0) * r
             );
+            ctx.arc(ox, oy, r, a0, a1);
+            ctx.bezierCurveTo(
+              ox + Math.cos(a1) * r * 0.70 - 10, oy + Math.sin(a1) * r * 0.70 + 10,
+              ox + Math.cos(a1) * r * 0.34 + 22, oy + Math.sin(a1) * r * 0.34 - 16,
+              ox, oy
+            );
+            ctx.closePath();
+
+            const grad = ctx.createLinearGradient(ox + Math.cos(a0) * r * 0.78, oy + Math.sin(a0) * r * 0.78, ox, oy);
+            if (i % 2 === 0) {
+              grad.addColorStop(0.0, '#f4fbff');
+              grad.addColorStop(0.24, '#92d8f2');
+              grad.addColorStop(0.58, '#0c435d');
+              grad.addColorStop(1.0, '#020b12');
+            } else {
+              grad.addColorStop(0.0, '#d8f3fc');
+              grad.addColorStop(0.20, '#44a9cf');
+              grad.addColorStop(0.52, '#072a3e');
+              grad.addColorStop(1.0, '#01070d');
+            }
+            ctx.fillStyle = grad;
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.62)';
+            ctx.shadowBlur = 20;
+            ctx.shadowOffsetX = -7;
       }
       showToast('Liquid Glass is under development');
     }
