@@ -3397,3 +3397,128 @@
 
     .line 274
     invoke-virtual {p0, v2}, Landroid/app/Notification$Builder;->setAutoCancel(Z)Landroid/app/Notification$Builder;
+
+    move-result-object p0
+
+    .line 275
+    invoke-virtual {p0, v0}, Landroid/app/Notification$Builder;->setContentIntent(Landroid/app/PendingIntent;)Landroid/app/Notification$Builder;
+
+    .line 277
+    invoke-virtual {p4}, Landroid/app/Notification$Builder;->build()Landroid/app/Notification;
+
+    move-result-object p0
+
+    invoke-virtual {p3, v1, p0}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_2
+
+    .line 278
+    :catchall_0
+    move-exception p0
+
+    :goto_2
+    nop
+
+    .line 279
+    return-void
+.end method
+
+.method private static requestNotificationPermissionIfNeeded(Landroid/app/Activity;)V
+    .locals 2
+
+    .line 205
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x21
+
+    if-lt v0, v1, :cond_0
+
+    .line 206
+    const-string v0, "android.permission.POST_NOTIFICATIONS"
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->checkSelfPermission(Ljava/lang/String;)I
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    .line 207
+    filled-new-array {v0}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v1, 0x2498
+
+    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->requestPermissions([Ljava/lang/String;I)V
+
+    .line 210
+    :cond_0
+    return-void
+.end method
+
+.method private static showMiniDialogInternal(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JZ)V
+    .locals 17
+
+    .line 328
+    move-object/from16 v4, p0
+
+    move-wide/from16 v1, p6
+
+    new-instance v12, Landroid/app/Dialog;
+
+    invoke-direct {v12, v4}, Landroid/app/Dialog;-><init>(Landroid/content/Context;)V
+
+    .line 329
+    const/4 v3, 0x1
+
+    invoke-virtual {v12, v3}, Landroid/app/Dialog;->requestWindowFeature(I)Z
+
+    .line 330
+    invoke-virtual {v12, v3}, Landroid/app/Dialog;->setCancelable(Z)V
+
+    .line 331
+    invoke-virtual {v12, v3}, Landroid/app/Dialog;->setCanceledOnTouchOutside(Z)V
+
+    .line 333
+    new-instance v5, Landroid/widget/LinearLayout;
+
+    invoke-direct {v5, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 334
+    invoke-virtual {v5, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 335
+    const/16 v0, 0x12
+
+    invoke-static {v4, v0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v0
+
+    .line 336
+    invoke-virtual {v5, v0, v0, v0, v0}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 338
+    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 339
+    const-string v6, "#18181F"
+
+    invoke-static {v6}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+
+    move-result v6
+
+    invoke-virtual {v0, v6}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    .line 340
+    const/16 v6, 0x14
+
+    invoke-static {v4, v6}, Lcom/reactnativecommunity/webview/NMUpdateManager;->dp(Landroid/content/Context;I)I
+
+    move-result v6
+
+    int-to-float v6, v6
+
