@@ -646,6 +646,10 @@
     } else {
       document.addEventListener('DOMContentLoaded', function () { ensureLiquidGlassFilters(c); }, { once: true });
     }
+    return c;
+  }
+
+  applyLiquidGlass();
 
   // Re-assert back handler & theme whenever UIEnhancer.inject() runs again
   if (typeof window.__NM_REASSERT__ === 'function') {
@@ -1003,7 +1007,7 @@
 
     html, body {
       scroll-behavior: smooth !important;
-      overscroll-behavior-y: contain !important;
+      overscroll-behavior-y: auto !important;
       background-color: var(--nm-bg-site) !important;
       color: var(--nm-text) !important;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
@@ -1077,7 +1081,7 @@
         0 20px 44px rgba(0, 0, 0, 0.85),
         inset 0 1px 1px rgba(255, 255, 255, 0.12),
         inset 0 -1px 1px rgba(255, 255, 255, 0.04);
-      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, visibility 0s linear 0s;
+      transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1), opacity 380ms ease, visibility 0s linear 0s;
       will-change: transform, opacity;
     }
 
