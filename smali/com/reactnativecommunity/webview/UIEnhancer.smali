@@ -298,51 +298,6 @@
     :try_start_0
     invoke-virtual {p0}, Landroid/webkit/WebView;->getContext()Landroid/content/Context;
 
-    .line 73
-    :cond_5
-    if-lez v0, :cond_6
-
-    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v3, 0x1a
-
-    if-lt v1, v3, :cond_6
-
-    .line 74
-    int-to-float v0, v0
-
-    iput v0, v2, Landroid/view/WindowManager$LayoutParams;->preferredRefreshRate:F
-
-    .line 76
-    :cond_6
-    invoke-virtual {p0, v2}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_1
-
-    .line 77
-    :catchall_0
-    move-exception p0
-
-    :goto_1
-    nop
-
-    .line 78
-    return-void
-.end method
-
-.method public static attachBridge(Landroid/webkit/WebView;)V
-    .locals 3
-
-    if-nez p0, :cond_0
-
-    return-void
-
-    :cond_0
-    :try_start_0
-    invoke-virtual {p0}, Landroid/webkit/WebView;->getContext()Landroid/content/Context;
-
     move-result-object v0
 
     instance-of v1, v0, Landroid/app/Activity;
@@ -384,7 +339,68 @@
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/webkit/WebSettings;->setMediaPlaybackRequiresUserGesture(Z)V
+
+    const/4 v2, 0x1
+
+    invoke-static {v2}, Landroid/webkit/WebView;->setWebContentsDebuggingEnabled(Z)V
+
+    invoke-static {}, Landroid/webkit/CookieManager;->getInstance()Landroid/webkit/CookieManager;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p0, v2}, Landroid/webkit/CookieManager;->setAcceptThirdPartyCookies(Landroid/webkit/WebView;Z)V
     :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :cond_2
+    goto :goto_1
+
+    :catchall_0
+    move-exception v0
+
+    :goto_1
+    return-void
+.end method
+
+.method private static boostToMax(Landroid/app/Activity;)V
+    .locals 3
+
+    .line 97
+    if-eqz p0, :cond_3
+
+    sget v0, Lcom/reactnativecommunity/webview/UIEnhancer;->sMaxRate:I
+
+    const/16 v1, 0x3c
+
+    if-gt v0, v1, :cond_0
+
+    goto :goto_1
+
+    .line 99
+    :cond_0
+    :try_start_0
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1a
+
+    if-lt v0, v1, :cond_1
+
+    .line 100
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+
+    move-result-object v0
+
+    sget v1, Lcom/reactnativecommunity/webview/UIEnhancer;->sMaxRate:I
+
+    int-to-float v1, v1
+
+    iput v1, v0, Landroid/view/WindowManager$LayoutParams;->preferredRefreshRate:F
+
+    .line 102
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     :cond_2
