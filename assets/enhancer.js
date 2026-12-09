@@ -2587,7 +2587,7 @@
       background-repeat: no-repeat !important;
     }
     #exampleModalScrollable .nm-modal-back {
-      left: 22px !important;
+      left: 20px !important;
     }
     #exampleModalScrollable .btn-play-trailer {
       position: absolute !important;
@@ -2723,9 +2723,17 @@
     }
     #exampleModalScrollable .model-rating-box {
       margin: 16px 0 18px 0 !important;
+      gap: 8px !important;
     }
     #exampleModalScrollable .model-rating-box .btn-main {
-      background: transparent !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      backdrop-filter: blur(16px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 4px 14px rgba(0, 0, 0, 0.18) !important;
+      border-radius: 16px !important;
+      min-height: 44px !important;
+      padding: 6px 8px !important;
       color: var(--nm-subtext) !important;
       font-weight: 500 !important;
       cursor: pointer !important;
