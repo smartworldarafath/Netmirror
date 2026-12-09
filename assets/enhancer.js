@@ -11244,18 +11244,20 @@
         if (!pop.classList.contains('open')) {
           pop.classList.remove('visible');
         }
-      }, 240);
+      }, 280);
     }
     _activeSeasonSelect = null;
   }
 
-  function openSeasonPopup(selectEl) {
+  function openSeasonPopup(selectEl, titleText) {
     if (!selectEl) return;
     const options = Array.from(selectEl.options || []);
     if (!options.length) return;
     applyBlurIntensity(getBlurIntensityPx());
     applyTransparencyIntensity(getTransparencyPct());
     const pop = ensureSeasonPopupDOM();
+    const titleEl = pop.querySelector('.nm-season-top-title');
+    if (titleEl) titleEl.textContent = titleText || 'Select Season';
     const list = pop.querySelector('#nm-season-list');
     _activeSeasonSelect = selectEl;
     list.innerHTML = '';
@@ -11281,6 +11283,8 @@
     void pop.offsetWidth;
     requestAnimationFrame(function () {
       pop.classList.add('open');
+      const sheet = pop.querySelector('#nm-season-sheet');
+      if (sheet) animateGlisseMenuEl(sheet, true, true);
     });
   }
 
