@@ -4404,3 +4404,129 @@
     .locals 1
 
     .line 687
+    if-nez p0, :cond_0
+
+    return-void
+
+    .line 688
+    :cond_0
+    new-instance v0, Lcom/reactnativecommunity/webview/NMUpdateManager$7;
+
+    invoke-direct {v0, p0, p1}, Lcom/reactnativecommunity/webview/NMUpdateManager$7;-><init>(Landroid/app/Activity;Ljava/lang/String;)V
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    .line 696
+    return-void
+.end method
+
+.method private static startApkDownload(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Landroid/widget/ProgressBar;Landroid/widget/TextView;Landroid/widget/Button;[Z[Ljava/io/File;)V
+    .locals 11
+
+    .line 541
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v10, Lcom/reactnativecommunity/webview/NMUpdateManager$6;
+
+    move-object v1, v10
+
+    move-object v2, p1
+
+    move-object v3, p0
+
+    move-object v4, p2
+
+    move-object v5, p3
+
+    move-object v6, p4
+
+    move-object/from16 v7, p7
+
+    move-object/from16 v8, p6
+
+    move-object/from16 v9, p5
+
+    invoke-direct/range {v1 .. v9}, Lcom/reactnativecommunity/webview/NMUpdateManager$6;-><init>(Ljava/lang/String;Landroid/app/Activity;Ljava/lang/String;Landroid/widget/ProgressBar;Landroid/widget/TextView;[Ljava/io/File;[ZLandroid/widget/Button;)V
+
+    const-string v1, "nm-apk-download"
+
+    invoke-direct {v0, v10, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
+
+    .line 647
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Ljava/lang/Thread;->setDaemon(Z)V
+
+    .line 648
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 649
+    return-void
+.end method
+
+.method private static unescapeHtml(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    .line 969
+    if-nez p0, :cond_0
+
+    const-string p0, ""
+
+    return-object p0
+
+    .line 970
+    :cond_0
+    const-string v0, "&amp;"
+
+    const-string v1, "&"
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 971
+    const-string v0, "&lt;"
+
+    const-string v1, "<"
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 972
+    const-string v0, "&gt;"
+
+    const-string v1, ">"
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 973
+    const-string v0, "&quot;"
+
+    const-string v1, "\""
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 974
+    const-string v0, "&#39;"
+
+    const-string v1, "\'"
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 975
+    const-string v0, "&apos;"
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 970
+    return-object p0
+.end method
