@@ -6780,6 +6780,7 @@
             sel.addEventListener('keydown', interceptDlMenu, true);
           }
           if (sSel) {
+            hookGlisseMenuSelect(sSel, 'Select Season');
             sSel.addEventListener('change', async function () {
               curSeasonIdx = Number(sSel.value);
               const sObj = seasons[curSeasonIdx];
@@ -6799,6 +6800,7 @@
             });
           }
           if (eSel) {
+            hookGlisseMenuSelect(eSel, 'Select Episode');
             eSel.addEventListener('change', function () {
               const chosen = episodes.find(function (e) { return String(e.id) === String(eSel.value); });
               if (chosen) {
@@ -7803,6 +7805,14 @@
           renderOfflineAppShell();
         }
       }
+      scheduleDlPoll(list);
+    }
+
+    function scheduleDlPoll(list) {
+      if (pollTimer) { clearTimeout(pollTimer); pollTimer = 0; }
+      if (document.hidden) return;
+      const dlSub = document.getElementById('nm-sub-downloads');
+      const dlOpen = !!(dlSub && dlSub.classList.contains('active'));
     }
 
     function startPolling() {
