@@ -10512,8 +10512,38 @@
           for (let i = 0; i < 12; i++) {
             ctx.beginPath();
             ctx.moveTo(0, h * 0.2 + i * 28);
+            ctx.bezierCurveTo(w * 0.3, h * 0.1 + i * 26, w * 0.65, h * 0.42 + i * 26, w, h * 0.18 + i * 24);
+            ctx.strokeStyle = i % 2 ? 'rgba(186, 230, 253, 0.42)' : 'rgba(14, 165, 233, 0.32)';
+            ctx.lineWidth = 14;
+            ctx.stroke();
+          }
+        } else {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, '#f1f5f9');
+          g.addColorStop(0.5, '#cbd5e1');
+          g.addColorStop(1, '#e2e8f0');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.10)';
+          ctx.lineWidth = 2;
+          for (let x = 20; x < w; x += 28) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+          }
+          for (let y = 20; y < h; y += 28) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+          }
+        }
+        try { return cv.toDataURL('image/png'); } catch (e) { return ''; }
       }
-      showToast('Liquid Glass is under development');
+
+      bgImg.src = renderWallpaperDataUrl('ribbons');
+      if (swatchWrap) {
+        swatchWrap.addEventListener('click', function (e) {
+          const sw = e.target.closest('.nm-lg-swatch');
+          if (!sw) return;
+          const kind = sw.getAttribute('data-wp') || 'ribbons';
+          swatchWrap.querySelectorAll('.nm-lg-swatch').forEach(function (el) {
+            el.classList.toggle('active', el === sw);
     }
     document.getElementById('nm-liquid-glass-row').addEventListener('click', handleLiquidGlassAttempt);
     if (liquidCb) {
