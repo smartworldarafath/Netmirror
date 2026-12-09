@@ -1605,6 +1605,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1622,11 +1623,16 @@
     }
 
     .nm-top-icon-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      min-height: 38px;
       border-radius: 50%;
-      background: var(--nm-pill-bg);
-      border: 1px solid var(--nm-pill-border);
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 6px 18px rgba(0, 0, 0, 0.28);
       color: var(--nm-text);
       display: flex;
       align-items: center;
