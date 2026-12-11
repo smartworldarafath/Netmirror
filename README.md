@@ -18,7 +18,7 @@
   <a href="https://smartworldarafath.github.io/Netmirror/">Project Website</a> &bull;
   <a href="https://github.com/smartworldarafath/Netmirror/releases">Download Official APK</a> &bull;
   <a href="#-specifications--security-overview">Specifications</a> &bull;
-  <a href="#-whats-new-in-v368">Changelog</a> &bull;
+  <a href="#-whats-new-in-v370">Changelog</a> &bull;
   <a href="#-frequently-asked-questions-faq">FAQ</a> &bull;
   <a href="#%EF%B8%8F-how-to-build-from-source">Build Guide</a> &bull;
   <a href="llms.txt">llms.txt</a>
@@ -33,7 +33,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="art/badges/dark/pill-version.svg" />
     <source media="(prefers-color-scheme: light)" srcset="art/badges/light/pill-version.svg" />
-    <img src="art/badges/dark/pill-version.svg" alt="Version v3.6.8" />
+    <img src="art/badges/dark/pill-version.svg" alt="Version v3.7.0" />
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="art/badges/dark/pill-sdk.svg" />
@@ -106,7 +106,24 @@
 | **Ad-Free & Privacy** | Automated verification bypass; 0 location tracking, 0 audio capture, 0 screen projection |
 | **Official Downloads** | [GitHub Releases](https://github.com/smartworldarafath/Netmirror/releases) &amp; In-App Semver Updater |
 
-## 🚀 What's New in v3.6.8
+## 🚀 What's New in v3.7.0
+
+### 1. 🎬 New Cinematic Intro, Loading & Offline Animations
+* **Cold-Start 3D `'N'` Intro Overlay:** Native `NMDisplayController` plays a 5.2s 3-part animated `'N'` logo build with crimson/violet light streaks and synthesized WebAudio sound on launch before smoothly fading into the app.
+* **Animated Canvas Loading Screen & 24h Verification Notice:** Replaces the static loader with a diagonal shimmer sweep, gradient progress bar tracking real elapsed time, accurate 1-second session activation counter, timeout/retry guards, and an inline notice explaining the once-per-24h (~35s) verification vs. instant subsequent launches.
+* **Animated No Internet Connection Screen:** Full-screen AMOLED Canvas offline screen with animated Wi-Fi arcs, glowing crimson slash, shake feedback on failed retry, and streak zoom-out recovery upon reconnecting.
+
+### 2. 📱 90Hz Default, Dynamic VRR & Zero-Background Execution
+* **Accurate Display Mode & Dynamic VRR Engine:** Defaults to `90Hz` (`Display.Mode` resolution-matched) and switches cleanly across `60Hz`, `90Hz`, `120Hz`, and **`Dynamic / Variable (VRR)`** (touch boosts to max Hz; idle drops after 1.5s to the lowest supported display rate such as 60Hz / 48Hz / 30Hz / 1Hz).
+* **Zero Background Execution & Glitch-Free UI:** Automatically pauses WebView timers and media when backgrounded, cleanly removes the task and terminates the process on exit (`finishAndRemoveTask()`), and guards style mounting against runtime DOM clears.
+
+### 3. 🎛️ Assistive `S-Button` & Smoother Settings Exit Motion
+* **Dedicated `Assistive` Section:** Added under `Settings -> Advanced` with a persistent `S-Button` toggle (default **OFF**) to show or hide the floating quick-settings icon on demand.
+* **Fluid Settings Subpage Exit Transitions:** Tuned exit easing (`440ms cubic-bezier(0.32, 0.72, 0, 1)`) for symmetric smoothness entering and leaving Settings panels.
+
+---
+
+## 🌟 Previous: v3.6.8
 
 ### 1. 🎨 Unified App Icon Branding Inside App
 * **Top-Left Liquid Glass `'N'` Logo:** Replaces the legacy flat header icon inside the app (both Online home/browse views and Offline Mode header) with the official 3D Liquid Glass `'N'` app icon matching the Android launcher.
@@ -211,7 +228,7 @@
 ```
 NetMirror/
 ├── AndroidManifest.xml          # Cleaned manifest (SDK 35, tablet support, minimum permissions)
-├── apktool.yml                  # Apktool v3.6.8 build configuration (versionCode: 368)
+├── apktool.yml                  # Apktool v3.7.0 build configuration (versionCode: 370)
 ├── art/
 │   ├── badges/                  # Animated Liquid Glass dark & light pill SVGs
 │   └── icon.png                 # High-resolution application launcher logo

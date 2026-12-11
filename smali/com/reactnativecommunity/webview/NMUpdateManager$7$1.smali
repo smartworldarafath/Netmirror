@@ -1,4 +1,4 @@
-.class Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;
+.class Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;
 .super Ljava/lang/Object;
 .source "NMUpdateManager.java"
 
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/reactnativecommunity/webview/NMUpdateManager$6;->run()V
+    value = Lcom/reactnativecommunity/webview/NMUpdateManager$7;->run()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,7 +18,7 @@
 
 
 # instance fields
-.field final synthetic this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$6;
+.field final synthetic this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$7;
 
 .field final synthetic val$cur:J
 
@@ -26,7 +26,7 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/reactnativecommunity/webview/NMUpdateManager$6;JJ)V
+.method constructor <init>(Lcom/reactnativecommunity/webview/NMUpdateManager$7;JJ)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
@@ -47,12 +47,12 @@
         }
     .end annotation
 
-    .line 593
-    iput-object p1, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$6;
+    .line 713
+    iput-object p1, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$7;
 
-    iput-wide p2, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;->val$total:J
+    iput-wide p2, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$total:J
 
-    iput-wide p4, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;->val$cur:J
+    iput-wide p4, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$cur:J
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -64,8 +64,8 @@
 .method public run()V
     .locals 9
 
-    .line 596
-    iget-wide v0, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;->val$total:J
+    .line 716
+    iget-wide v0, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$total:J
 
     const-wide/16 v2, 0x0
 
@@ -75,14 +75,14 @@
 
     if-lez v0, :cond_0
 
-    .line 597
-    iget-wide v3, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;->val$cur:J
+    .line 717
+    iget-wide v3, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$cur:J
 
     const-wide/16 v5, 0x64
 
     mul-long/2addr v3, v5
 
-    iget-wide v7, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;->val$total:J
+    iget-wide v7, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$total:J
 
     div-long/2addr v3, v7
 
@@ -92,26 +92,26 @@
 
     long-to-int v0, v3
 
-    .line 598
-    iget-object v3, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$6;
+    .line 718
+    iget-object v3, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$7;
 
-    iget-object v3, v3, Lcom/reactnativecommunity/webview/NMUpdateManager$6;->val$progBar:Landroid/widget/ProgressBar;
+    iget-object v3, v3, Lcom/reactnativecommunity/webview/NMUpdateManager$7;->val$progBar:Landroid/widget/ProgressBar;
 
     const/4 v4, 0x0
 
     invoke-virtual {v3, v4}, Landroid/widget/ProgressBar;->setIndeterminate(Z)V
 
-    .line 599
-    iget-object v3, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$6;
+    .line 719
+    iget-object v3, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$7;
 
-    iget-object v3, v3, Lcom/reactnativecommunity/webview/NMUpdateManager$6;->val$progBar:Landroid/widget/ProgressBar;
+    iget-object v3, v3, Lcom/reactnativecommunity/webview/NMUpdateManager$7;->val$progBar:Landroid/widget/ProgressBar;
 
     invoke-virtual {v3, v0}, Landroid/widget/ProgressBar;->setProgress(I)V
 
-    .line 600
-    iget-object v3, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$6;
+    .line 720
+    iget-object v3, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$7;
 
-    iget-object v3, v3, Lcom/reactnativecommunity/webview/NMUpdateManager$6;->val$progText:Landroid/widget/TextView;
+    iget-object v3, v3, Lcom/reactnativecommunity/webview/NMUpdateManager$7;->val$progText:Landroid/widget/TextView;
 
     sget-object v4, Ljava/util/Locale;->US:Ljava/util/Locale;
 
@@ -119,7 +119,7 @@
 
     move-result-object v0
 
-    iget-wide v5, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;->val$cur:J
+    iget-wide v5, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$cur:J
 
     long-to-double v5, v5
 
@@ -129,7 +129,7 @@
 
     move-result-object v5
 
-    iget-wide v6, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;->val$total:J
+    iget-wide v6, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$total:J
 
     long-to-double v6, v6
 
@@ -151,27 +151,27 @@
 
     invoke-virtual {v3, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 601
+    .line 721
     goto :goto_0
 
-    .line 602
+    .line 722
     :cond_0
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$6;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$7;
 
-    iget-object v0, v0, Lcom/reactnativecommunity/webview/NMUpdateManager$6;->val$progBar:Landroid/widget/ProgressBar;
+    iget-object v0, v0, Lcom/reactnativecommunity/webview/NMUpdateManager$7;->val$progBar:Landroid/widget/ProgressBar;
 
     const/4 v3, 0x1
 
     invoke-virtual {v0, v3}, Landroid/widget/ProgressBar;->setIndeterminate(Z)V
 
-    .line 603
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$6;
+    .line 723
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$7;
 
-    iget-object v0, v0, Lcom/reactnativecommunity/webview/NMUpdateManager$6;->val$progText:Landroid/widget/TextView;
+    iget-object v0, v0, Lcom/reactnativecommunity/webview/NMUpdateManager$7;->val$progText:Landroid/widget/TextView;
 
     sget-object v3, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    iget-wide v4, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$6$1;->val$cur:J
+    iget-wide v4, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$cur:J
 
     long-to-double v4, v4
 
@@ -193,7 +193,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 605
+    .line 725
     :goto_0
     return-void
 .end method

@@ -258,9 +258,49 @@
     .end annotation
 
     .line 33
-    const-string v0, "3.6.8"
+    const-string v0, "3.7.0"
 
     return-object v0
+.end method
+
+.method public getPreferredRefreshRate()I
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMDisplayController;->getPreferredRefreshRate(Landroid/app/Activity;)I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public isAssistiveButtonEnabled()Z
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMDisplayController;->isAssistiveButtonEnabled(Landroid/content/Context;)Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public setAssistiveButtonEnabled(Z)V
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+
+    invoke-static {v0, p1}, Lcom/reactnativecommunity/webview/NMDisplayController;->setAssistiveButtonEnabled(Landroid/app/Activity;Z)V
+
+    return-void
 .end method
 
 .method public getCurrentRefreshRate()I
@@ -735,11 +775,10 @@
 .end method
 
 .method public setRefreshRate(I)Z
-    .locals 9
+    .locals 3
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    .line 94
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
 
     const/4 v1, 0x0
@@ -748,175 +787,64 @@
 
     return v1
 
-    .line 96
     :cond_0
-    :try_start_0
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
-
-    invoke-virtual {v0}, Landroid/app/Activity;->getWindowManager()Landroid/view/WindowManager;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Landroid/view/WindowManager;->getDefaultDisplay()Landroid/view/Display;
-
-    move-result-object v0
-
-    .line 97
-    nop
-
-    .line 98
-    nop
-
-    .line 100
-    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v3, 0x17
-
-    const/16 v4, 0x3c
-
-    const/4 v5, 0x1
-
-    if-lt v2, v3, :cond_3
-
-    .line 101
-    invoke-virtual {v0}, Landroid/view/Display;->getSupportedModes()[Landroid/view/Display$Mode;
-
-    move-result-object v0
-
-    .line 102
-    if-eqz v0, :cond_2
-
-    .line 103
-    array-length v2, v0
-
-    const/4 v3, 0x0
-
-    :goto_0
-    if-ge v3, v2, :cond_2
-
-    aget-object v6, v0, v3
-
-    .line 104
-    invoke-virtual {v6}, Landroid/view/Display$Mode;->getRefreshRate()F
-
-    move-result v7
-
-    invoke-static {v7}, Ljava/lang/Math;->round(F)I
-
-    move-result v7
-
-    .line 105
-    sub-int/2addr v7, p1
-
-    invoke-static {v7}, Ljava/lang/Math;->abs(I)I
-
-    move-result v7
-
-    const/4 v8, 0x2
-
-    if-gt v7, v8, :cond_1
-
-    .line 106
-    nop
-
-    .line 107
-    invoke-virtual {v6}, Landroid/view/Display$Mode;->getModeId()I
+    invoke-static {v0, p1}, Lcom/reactnativecommunity/webview/NMDisplayController;->setUserRefreshRate(Landroid/app/Activity;I)Z
 
     move-result v0
 
-    .line 108
-    const/4 v2, 0x1
+    if-eqz v0, :cond_2
 
-    goto :goto_1
+    if-nez p1, :cond_1
 
-    .line 103
-    :cond_1
-    add-int/lit8 v3, v3, 0x1
+    const-string v1, "Display Refresh Rate Set to Dynamic (VRR)"
+
+    invoke-virtual {p0, v1}, Lcom/reactnativecommunity/webview/NetMirrorBridge;->showToast(Ljava/lang/String;)V
 
     goto :goto_0
 
-    .line 112
+    :cond_1
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "Display Refresh Rate Set to "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, "Hz"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Lcom/reactnativecommunity/webview/NetMirrorBridge;->showToast(Ljava/lang/String;)V
+
+    :goto_0
+    const/4 v1, 0x1
+
+    return v1
+
     :cond_2
-    const/4 v0, 0x0
-
-    const/4 v2, 0x0
-
-    :goto_1
-    goto :goto_3
-
-    .line 113
-    :cond_3
-    if-ne p1, v4, :cond_4
-
-    const/4 v2, 0x1
-
-    goto :goto_2
-
-    :cond_4
-    const/4 v2, 0x0
-
-    :goto_2
-    const/4 v0, 0x0
-
-    .line 116
-    :goto_3
-    if-nez v2, :cond_5
-
-    if-le p1, v4, :cond_5
-
-    .line 117
     new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v2, "Your Device Doesn\'t Support "
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move-result-object p1
+    const-string v2, "Hz"
 
-    const-string v0, "Hz"
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object v0
 
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {p0, v0}, Lcom/reactnativecommunity/webview/NetMirrorBridge;->showToast(Ljava/lang/String;)V
 
-    move-result-object p1
-
-    invoke-virtual {p0, p1}, Lcom/reactnativecommunity/webview/NetMirrorBridge;->showToast(Ljava/lang/String;)V
-
-    .line 118
-    return v1
-
-    .line 121
-    :cond_5
-    nop
-
-    .line 122
-    iget-object v2, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
-
-    new-instance v3, Lcom/reactnativecommunity/webview/NetMirrorBridge$2;
-
-    invoke-direct {v3, p0, v0, p1}, Lcom/reactnativecommunity/webview/NetMirrorBridge$2;-><init>(Lcom/reactnativecommunity/webview/NetMirrorBridge;II)V
-
-    invoke-virtual {v2, v3}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    .line 142
-    return v5
-
-    .line 143
-    :catchall_0
-    move-exception p1
-
-    .line 144
     return v1
 .end method
 

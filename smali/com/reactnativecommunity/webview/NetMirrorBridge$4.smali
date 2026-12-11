@@ -54,7 +54,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v0}, Landroid/app/Activity;->finish()V
+    invoke-virtual {v0}, Landroid/app/Activity;->finishAndRemoveTask()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 

@@ -187,11 +187,53 @@
 .method protected onPause()V
     .locals 0
 
-    invoke-static {}, Lcom/reactnativecommunity/webview/UIEnhancer;->flushCookies()V
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDisplayController;->onAppPause(Landroid/app/Activity;)V
 
     invoke-super {p0}, Ld1/s;->onPause()V
 
     return-void
+.end method
+
+.method protected onResume()V
+    .locals 0
+
+    invoke-super {p0}, Ld1/s;->onResume()V
+
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDisplayController;->onAppResume(Landroid/app/Activity;)V
+
+    return-void
+.end method
+
+.method protected onStop()V
+    .locals 0
+
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDisplayController;->onAppStop(Landroid/app/Activity;)V
+
+    invoke-super {p0}, Ld1/s;->onStop()V
+
+    return-void
+.end method
+
+.method protected onDestroy()V
+    .locals 0
+
+    invoke-super {p0}, Ld1/s;->onDestroy()V
+
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDisplayController;->onAppDestroy(Landroid/app/Activity;)V
+
+    return-void
+.end method
+
+.method public dispatchTouchEvent(Landroid/view/MotionEvent;)Z
+    .locals 0
+
+    invoke-static {p0, p1}, Lcom/reactnativecommunity/webview/NMDisplayController;->onUserTouch(Landroid/app/Activity;Landroid/view/MotionEvent;)V
+
+    invoke-super {p0, p1}, Ld1/s;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z
+
+    move-result p1
+
+    return p1
 .end method
 
 .method public onWindowFocusChanged(Z)V

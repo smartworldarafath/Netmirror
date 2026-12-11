@@ -107,183 +107,12 @@
 .end method
 
 .method public static applyInitialRefreshRate(Landroid/app/Activity;)V
-    .locals 10
+    .locals 0
 
-    .line 45
-    if-nez p0, :cond_0
-
-    return-void
-
-    .line 47
-    :cond_0
     sput-object p0, Lcom/reactnativecommunity/webview/UIEnhancer;->sActivity:Landroid/app/Activity;
 
-    const/4 v0, 0x0
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDisplayController;->applyInitialRefreshRate(Landroid/app/Activity;)V
 
-    sput-boolean v0, Lcom/reactnativecommunity/webview/UIEnhancer;->sBridgeAttached:Z
-
-    :try_start_0
-    const-string v0, "NetMirrorSettings"
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
-
-    move-result-object v0
-
-    .line 48
-    const-string v2, "display_refresh_rate"
-
-    const/4 v3, 0x0
-
-    invoke-interface {v0, v2, v3}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-
-    move-result v0
-
-    .line 49
-    sput v0, Lcom/reactnativecommunity/webview/UIEnhancer;->sUserPreferredRate:I
-
-    .line 51
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindowManager()Landroid/view/WindowManager;
-
-    move-result-object v2
-
-    invoke-interface {v2}, Landroid/view/WindowManager;->getDefaultDisplay()Landroid/view/Display;
-
-    move-result-object v2
-
-    .line 52
-    nop
-
-    .line 53
-    nop
-
-    .line 54
-    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v4, 0x17
-
-    const/16 v5, 0x3c
-
-    if-lt v3, v4, :cond_4
-
-    .line 55
-    invoke-virtual {v2}, Landroid/view/Display;->getSupportedModes()[Landroid/view/Display$Mode;
-
-    move-result-object v2
-
-    .line 56
-    if-eqz v2, :cond_4
-
-    .line 57
-    array-length v3, v2
-
-    const/4 v5, 0x0
-
-    const/16 v6, 0x3c
-
-    :goto_0
-    if-ge v1, v3, :cond_3
-
-    aget-object v7, v2, v1
-
-    .line 58
-    invoke-virtual {v7}, Landroid/view/Display$Mode;->getRefreshRate()F
-
-    move-result v8
-
-    invoke-static {v8}, Ljava/lang/Math;->round(F)I
-
-    move-result v8
-
-    .line 59
-    if-le v8, v6, :cond_1
-
-    move v6, v8
-
-    .line 60
-    :cond_1
-    sub-int/2addr v8, v0
-
-    invoke-static {v8}, Ljava/lang/Math;->abs(I)I
-
-    move-result v8
-
-    const/4 v9, 0x2
-
-    if-gt v8, v9, :cond_2
-
-    .line 61
-    invoke-virtual {v7}, Landroid/view/Display$Mode;->getModeId()I
-
-    move-result v5
-
-    .line 57
-    :cond_2
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_0
-
-    :cond_3
-    move v1, v5
-
-    move v5, v6
-
-    .line 66
-    :cond_4
-    sput v5, Lcom/reactnativecommunity/webview/UIEnhancer;->sMaxRate:I
-
-    .line 68
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    move-result-object p0
-
-    .line 69
-    invoke-virtual {p0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
-
-    move-result-object v2
-
-    .line 70
-    if-eqz v1, :cond_5
-
-    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    if-lt v3, v4, :cond_5
-
-    .line 71
-    iput v1, v2, Landroid/view/WindowManager$LayoutParams;->preferredDisplayModeId:I
-
-    .line 73
-    :cond_5
-    if-lez v0, :cond_6
-
-    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v3, 0x1a
-
-    if-lt v1, v3, :cond_6
-
-    .line 74
-    int-to-float v0, v0
-
-    iput v0, v2, Landroid/view/WindowManager$LayoutParams;->preferredRefreshRate:F
-
-    .line 76
-    :cond_6
-    invoke-virtual {p0, v2}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_1
-
-    .line 77
-    :catchall_0
-    move-exception p0
-
-    :goto_1
-    nop
-
-    .line 78
     return-void
 .end method
 
@@ -641,6 +470,8 @@
 
     invoke-static {p1}, Lcom/reactnativecommunity/webview/UIEnhancer;->initCookiesForUrl(Ljava/lang/String;)V
 
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDisplayController;->registerWebView(Landroid/webkit/WebView;)V
+
     .line 125
     invoke-virtual {p0}, Landroid/webkit/WebView;->getContext()Landroid/content/Context;
 
@@ -780,27 +611,11 @@
 .end method
 
 .method private static setupVrr(Landroid/app/Activity;Landroid/webkit/WebView;)V
-    .locals 1
+    .locals 0
 
-    .line 82
-    :try_start_0
-    new-instance v0, Lcom/reactnativecommunity/webview/UIEnhancer$1;
+    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMDisplayController;->registerWebView(Landroid/webkit/WebView;)V
 
-    invoke-direct {v0, p0}, Lcom/reactnativecommunity/webview/UIEnhancer$1;-><init>(Landroid/app/Activity;)V
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMDisplayController;->syncAssistiveButton(Landroid/app/Activity;)V
 
-    invoke-virtual {p1, v0}, Landroid/webkit/WebView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_0
-
-    .line 93
-    :catchall_0
-    move-exception p0
-
-    :goto_0
-    nop
-
-    .line 94
     return-void
 .end method
