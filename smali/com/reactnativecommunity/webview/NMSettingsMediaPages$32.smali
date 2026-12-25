@@ -46,7 +46,7 @@
     .line 1250
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$32;->val$ctx:Landroid/content/Context;
 
-    const-string v0, "NetMirror v3.8.5 (Beta 1)"
+    const-string v0, "NetMirror v3.8.6 (Beta 2)"
 
     const/4 v1, 0x0
 
