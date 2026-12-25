@@ -5866,19 +5866,19 @@
       font-weight: 800;
       font-size: 13px;
     }
-      border-radius: 10px;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: var(--nm-surface-2);
+    .nm-odm-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 8px;
+      margin: 14px 0 12px;
+      padding: 4px 0;
     }
-    .nm-odm-ep-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .nm-odm-ep-play {
-      position: absolute;
+    .nm-odm-act-btn {
+      flex: 1;
+      min-width: 68px;
+      min-height: 44px;
+      padding: 6px 8px;
       inset: 0;
       margin: auto;
       width: 34px;
