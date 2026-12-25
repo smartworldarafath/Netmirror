@@ -12982,19 +12982,19 @@
       canBtn.addEventListener('click', function () {
         const jid = _activeHoldJobId;
         closeDlHoldModal();
-      const curTxt = labelSpan.textContent.trim();
-      if (curTxt && curTxt !== 'Pause') {
-        playBtn.dataset.origLabel = curTxt;
-      } else if (!playBtn.dataset.origLabel) {
-        playBtn.dataset.origLabel = 'Play';
-      }
+        if (!jid) return;
+        const br = window.NetMirrorNative;
+        if (br && typeof br.deleteMediaDownloads === 'function') {
+          try { br.deleteMediaDownloads(JSON.stringify([jid])); } catch (e) {}
+        }
+        NMDownloads.refresh();
+        if (typeof window.__NM_SYNC_DOWNLOAD_BTN__ === 'function') window.__NM_SYNC_DOWNLOAD_BTN__();
+        showToast('Download cancelled');
+      });
     }
-
-    let dynIcon = playBtn.querySelector('.nm-playbtn-dyn-icon');
-    if (!dynIcon && labelSpan) {
-      dynIcon = document.createElement('span');
-      dynIcon.className = 'nm-playbtn-dyn-icon';
-      dynIcon.style.cssText = 'display:inline-flex;align-items:center;margin-right:10px;';
+    if (document.body) document.body.appendChild(holdModal);
+    return holdModal;
+  }
       playBtn.insertBefore(dynIcon, labelSpan);
     }
     if (origImg) origImg.style.display = 'none';
