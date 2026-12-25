@@ -5918,19 +5918,19 @@
       padding: 4px;
       background: var(--nm-card-glass);
       border: 1px solid var(--nm-border);
-      height: var(--nm-op-height, 232px) !important;
-      border-radius: 18px !important;
-      overflow: hidden !important;
-      z-index: 1000040 !important;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
-      transition: top 260ms cubic-bezier(0.22, 1, 0.36, 1), left 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1), height 260ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+      border-radius: 999px;
     }
-    body.nm-op-landscape #nm-offline-player.active {
-      inset: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-      border-radius: 0 !important;
-      z-index: 1000040 !important;
+    .nm-odm-tabs .nm-capsule-pill {
+      z-index: 0;
+    }
+    .nm-odm-tab {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
     }
     #nm-offline-player .nm-op-overlay {
       padding: 10px 12px 8px;
