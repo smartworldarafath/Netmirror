@@ -12423,19 +12423,19 @@
     syncLiquidGlassUI();
 
     // History clear dropdown
-              ? 'GitHub API limit reached. Tap Retry or View on GitHub.'
-              : 'Unable to check updates (Offline or unreachable).');
-          });
-      }
-
-      fallbackJsFetch();
-    }
-
-    document.getElementById('nm-check-update-btn').addEventListener('click', function () { fetchLatestGitHubRelease(true); });
-
-    // Advanced Refresh Rate UI
-    function initRefreshRateUI() {
-      let savedRate = '90';
+    document.getElementById('nm-hist-menu-btn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      const dd = document.getElementById('nm-hist-dropdown');
+      const willOpen = !dd.classList.contains('open');
+      closeDropdowns();
+      if (willOpen) { dd.classList.add('open'); animateGlisseMenuEl(dd, true, false); }
+    });
+    document.getElementById('nm-hist-clear-btn').addEventListener('click', function () {
+      closeDropdowns();
+      NMLibrary.clearHistory();
+      renderHistoryList();
+      showToast('Watch history cleared');
+    });
       try {
         if (window.NetMirrorNative && typeof window.NetMirrorNative.getPreferredRefreshRate === 'function') {
           savedRate = String(window.NetMirrorNative.getPreferredRefreshRate());
