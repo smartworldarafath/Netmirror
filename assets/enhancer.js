@@ -5412,19 +5412,19 @@
     #nm-offline-player.active {
       display: flex;
     }
-      background: var(--nm-bg-site) !important;
-      color: var(--nm-text) !important;
-      overflow-x: hidden;
+    #nm-op-video {
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      object-fit: contain;
     }
-    .nm-off-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      padding: 12px 16px 10px;
-      background: linear-gradient(180deg, rgba(12, 12, 16, 0.94) 0%, rgba(12, 12, 16, 0.72) 70%, transparent 100%);
-      backdrop-filter: blur(12px);
+    .nm-op-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 18px 22px;
       -webkit-backdrop-filter: blur(12px);
     }
     html.nm-theme-light .nm-off-header {
