@@ -12619,18 +12619,18 @@
       localStorage.setItem('nm_last_update_check', String(nowTs));
       const installedVerStr = (NM_CHANNEL && NM_CHANNEL.toLowerCase() !== 'stable') ? (NM_VERSION + '-' + NM_CHANNEL.replace(/\s+/g, '.')) : NM_VERSION;
 
-  function getModalRatingButtons(modal) {
-    if (!modal) return [];
-    let btns = Array.from(modal.querySelectorAll('.model-rating-box .btn-main'));
-    if (!btns.length) {
-      const box = modal.querySelector('.model-rating-box');
-      if (box) {
-        btns = Array.from(box.children).filter(function (el) {
-          return el && el.nodeType === 1 && !/^(script|style)$/i.test(el.tagName);
-        });
-      }
-    }
-    return btns;
+      function processRelease(release) {
+        if (!release || (!release.tag_name && !release.name)) {
+          renderUpdateError('Unable to check updates (Offline or unavailable).');
+          return;
+        }
+        const latestTag = release.tag_name || release.name;
+        const cmp = compareSemver(latestTag, installedVerStr);
+        if (cmp <= 0) {
+          resultGroup.innerHTML = `
+            <div class="nm-item" style="cursor:default;">
+              <div class="nm-upd-circle ok">${ICONS.check}</div>
+              <div class="nm-item-text">
   }
 
   function setRatingActionIcon(btn, svgMarkup) {
