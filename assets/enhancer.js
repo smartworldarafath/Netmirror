@@ -11125,19 +11125,19 @@
         </button>
       </div>
     `;
-            <div>
-              <div class="nm-item-title" style="margin-bottom:2px;">Floating Bar Blur</div>
-              <div class="nm-item-subtitle">Adjust backdrop blur behind the home navigation dock</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-              <span class="nm-blur-badge" id="nm-dock-blur-val-badge">22px</span>
-              <button type="button" class="nm-reset-btn" id="nm-dock-blur-reset-btn">Reset</button>
-            </div>
-          </div>
+    document.body.appendChild(updatesSub);
 
-          <input type="range" class="nm-range-input" id="nm-dock-blur-slider" min="0" max="40" step="1" value="${getDockBlurIntensityPx()}">
-
-          <div style="height:1px;background:var(--nm-divider);margin:2px 0 14px 0;"></div>
+    // Subpage 8: Advanced Hub (Screen Refresh Rate & System Intensity)
+    const advSub = document.createElement('div');
+    advSub.id = 'nm-sub-advanced';
+    advSub.className = 'nm-subpage';
+    advSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Advanced</div>
+        </div>
+      </div>
 
           <div class="nm-intensity-head">
             <div>
