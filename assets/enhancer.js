@@ -14371,19 +14371,19 @@
         }, 90);
         setTimeout(function () {
           syncPlayerOrientationClasses();
-    safeRun(mountStyleEl);
-    safeRun(syncOttPlatformClasses);
-    safeRun(function () { window.__NM_LAST_ROUTE_IDX__ = getRouteSectionIndex(); });
-    safeRun(function () { applyThemeClasses(false); });
-    safeRun(function () { applyBlurIntensity(getBlurIntensityPx()); });
-    safeRun(function () { applyTransparencyIntensity(getTransparencyPct()); });
-    safeRun(function () { applyDockBlurIntensity(getDockBlurIntensityPx()); });
-    safeRun(function () { applyDockTransparencyIntensity(getDockTransparencyPct()); });
-    safeRun(neutralizeLegacyRotation);
-    safeRun(syncPlayerOrientationClasses);
-    safeRun(installBackHandler);
-    safeRun(ensureToast);
-    safeRun(checkAndBypassAd);
+          syncJwSettingsTabIndicator(true);
+          if (typeof window.jwplayer === 'function') {
+            try { window.jwplayer().resize('100%', '100%'); } catch (err) {}
+          }
+        }, 280);
+        return;
+      }
+
+      if (e.target.closest('.model-btn-play2, .btn-play2, .playerstart, .model-btn-play, .ep-img')) {
+        const pEl = document.getElementById('player');
+        const alreadyActive = pEl && !pEl.classList.contains('hide');
+        if (alreadyActive && e.target.closest('.model-btn-play')) return;
+        neutralizeLegacyRotation();
     safeRun(cleanupTelegramBanner);
     safeRun(syncTopLeftBrandLogo);
     safeRun(function () { NMDownloads.renderOfflineAppShell(); });
