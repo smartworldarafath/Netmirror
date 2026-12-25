@@ -109,3 +109,7 @@
     '}',
     '#nm-tv-topbar .nm-tv-right { display: flex; align-items: center; gap: 12px; }',
     '#nm-tv-topbar .nm-tv-icon-btn {',
+    '  width: 40px; height: 40px; border-radius: 999px;',
+    '  background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16);',
+    '  color: #ffffff; display: inline-flex; align-items: center; justify-content: center;',
+    '  cursor: pointer;',
