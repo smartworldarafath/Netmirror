@@ -12073,19 +12073,19 @@
         const pct = parseInt(transSlider.value, 10);
         const applied = applyTransparencyIntensity(pct);
         localStorage.setItem('nm_transparency_pct', String(applied));
-
-      bgImg.src = renderWallpaperDataUrl('ribbons');
-      if (swatchWrap) {
-        swatchWrap.addEventListener('click', function (e) {
-          const sw = e.target.closest('.nm-lg-swatch');
-          if (!sw) return;
-          const kind = sw.getAttribute('data-wp') || 'ribbons';
-          swatchWrap.querySelectorAll('.nm-lg-swatch').forEach(function (el) {
-            el.classList.toggle('active', el === sw);
-          });
-          bgImg.src = renderWallpaperDataUrl(kind);
-        });
-      }
+        if (transBadge) transBadge.textContent = applied + '%';
+      });
+    }
+    if (transResetBtn) {
+      transResetBtn.addEventListener('click', function () {
+        localStorage.setItem('nm_transparency_pct', String(DEFAULT_TRANSPARENCY_PCT));
+        syncIntensityUI();
+        showToast('Transparency reset to default (' + DEFAULT_TRANSPARENCY_PCT + '%)');
+      });
+    }
+    if (dockBlurSlider) {
+      dockBlurSlider.addEventListener('input', function () {
+        const px = parseInt(dockBlurSlider.value, 10);
 
       let dragging = false;
       let startX = 0;
