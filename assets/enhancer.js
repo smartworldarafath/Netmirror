@@ -12579,19 +12579,19 @@
       const dd = document.getElementById('nm-upd-dropdown');
       const willOpen = !dd.classList.contains('open');
       closeDropdowns();
-    return {
-      id: id,
-      title: title,
-      poster: 'https://imgcdn.kim/poster/h/' + id + '.jpg',
-      vPoster: 'https://imgcdn.kim/nf/v/200/' + id + '.jpg',
-      type: type
-    };
-  }
+      if (willOpen) { dd.classList.add('open'); animateGlisseMenuEl(dd, true, false); }
+    });
+    document.getElementById('nm-upd-github-btn').addEventListener('click', function () {
+      closeDropdowns();
+      const url = 'https://github.com/smartworldarafath/Netmirror/releases';
+      if (window.NetMirrorNative && window.NetMirrorNative.downloadUpdate) {
+        window.NetMirrorNative.downloadUpdate(url);
+      } else {
+        window.open(url, '_blank');
+      }
+    });
 
-  function setActionButtonLabel(btn, text) {
-    if (!btn) return;
-    const secondSpan = btn.querySelector('span.btn:nth-child(2)');
-    if (secondSpan) {
+    function renderUpdateError(msg) {
       secondSpan.textContent = text;
       return;
     }
