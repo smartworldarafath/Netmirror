@@ -9372,19 +9372,19 @@
       }
 
       hdr.querySelectorAll('.nm-off-cat').forEach(function (btn) {
-  }
+        btn.classList.toggle('active', btn.getAttribute('data-osec') === offlineSection);
+      });
 
-  let loaderAnimControl = null;
+      const main = document.getElementById('nm-off-main');
+      if (!main) return;
 
-  function startLoaderCanvasAnimation(loaderEl) {
-    if (loaderAnimControl && typeof loaderAnimControl.stop === 'function') {
-      loaderAnimControl.stop();
-    }
-    const cv = document.getElementById('nm-loader-canvas');
-    const t1 = document.getElementById('nm-loader-t1');
-    const tw = document.getElementById('nm-loader-tw');
-    const dt = document.getElementById('nm-loader-dt');
-    const eng = createNCanvasEngine(cv);
+      const filterFn = function (it) {
+        if (!offlineSearchQuery) return true;
+        return ((it.seriesTitle || it.title || '') + ' ' + (it.audioLabel || '') + ' ' + (it.desc || '')).toLowerCase().indexOf(offlineSearchQuery) !== -1;
+      };
+
+      const fSeries = grouped.series.filter(filterFn);
+      const fMovies = grouped.movies.filter(filterFn);
     if (!eng || typeof Image !== 'function') {
       if (t1) t1.classList.add('show');
       return {
