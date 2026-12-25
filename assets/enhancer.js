@@ -15121,3 +15121,5 @@
       '  text-transform: uppercase !important;',
       '}'
     ].join('\n');
+    (document.head || document.documentElement).appendChild(st);
+  }
