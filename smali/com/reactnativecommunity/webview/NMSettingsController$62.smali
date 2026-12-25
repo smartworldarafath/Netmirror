@@ -51,7 +51,7 @@
         }
     .end annotation
 
-    .line 1777
+    .line 1773
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->val$matSub:Landroid/widget/TextView;
@@ -70,7 +70,7 @@
 .method public onToggle(Z)V
     .locals 2
 
-    .line 1780
+    .line 1776
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
@@ -79,7 +79,7 @@
 
     iput-boolean p1, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgEnabled:Z
 
-    .line 1781
+    .line 1777
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->val$matSub:Landroid/widget/TextView;
 
     if-eqz p1, :cond_0
@@ -94,12 +94,12 @@
     :goto_0
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1782
+    .line 1778
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->val$pushPreviewOnly:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 1783
+    .line 1779
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->val$ctx:Landroid/content/Context;
 
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
@@ -112,6 +112,6 @@
 
     invoke-static {p1, v0, v1}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
 
-    .line 1784
+    .line 1780
     return-void
 .end method
