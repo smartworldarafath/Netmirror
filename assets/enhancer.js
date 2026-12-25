@@ -14658,3 +14658,5 @@
     st.id = 'nm-app-ui-style';
     st.textContent = [
       '@font-face {',
+      '  font-family: "NdotNM";',
+      '  src: url("/__nm__/ndot.ttf") format("truetype");',
