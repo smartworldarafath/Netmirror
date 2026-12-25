@@ -14949,3 +14949,5 @@
 
       /* Nothing Details Modal (matched to 1797928664137.jpg & 1797932520550.jpg) */
       'html[data-nm-ui="nothing"] #exampleModalScrollable .modal-content {',
+      '  background-color: #000000 !important;',
+      '  background-image:',
