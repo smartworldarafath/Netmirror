@@ -8606,19 +8606,19 @@
       const curEl = el.querySelector('#nm-op-cur');
       const durEl = el.querySelector('#nm-op-dur');
       const ccBtn = el.querySelector('#nm-op-cc');
-            activeHls.on(HlsCtor.Events.MANIFEST_PARSED, function () {
-              vid.play().catch(function () {});
-            });
-          } else {
-            vid.src = streamUrl;
-            vid.play().catch(function () {});
-          }
-        });
-      }
-      bumpOverlay();
-    }
+      const gearBtn = el.querySelector('#nm-op-gear');
+      const muteBtn = el.querySelector('#nm-op-mute');
+      const subBox = el.querySelector('#nm-op-subbox');
+      const menuEl = el.querySelector('#nm-op-menu');
+      const menuHdr = el.querySelector('#nm-op-menu-hdr');
+      const menuList = el.querySelector('#nm-op-menu-list');
+      const nextBtn = el.querySelector('#nm-op-next');
 
-    let lastRenderSig = '';
+      el.querySelector('#nm-op-title').textContent = item.seriesTitle || item.title || 'Offline Playback';
+      el.querySelector('#nm-op-meta-ep').textContent = (item.type === 'series' && item.epNum) ? (item.epNum + ' • ') : '';
+      el.querySelector('#nm-op-meta-rest').textContent = (item.qualityLabel || 'HD') + ' • ' + (item.audioLabel || 'Audio') + ' • Offline';
+      playBtn.innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+      vid.playbackRate = 1.0;
 
     function computeRenderSig(items) {
       return activeTab + '|' + items.map(function (it) { return it.id + ':' + it.status; }).join(';');
