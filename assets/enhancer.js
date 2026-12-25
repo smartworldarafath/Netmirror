@@ -7074,19 +7074,19 @@
         rafId = 0;
         return;
       }
-            msg.classList.add('shake');
-            setTimeout(function () { msg.classList.remove('shake'); }, 500);
-          }
-        });
-      }, 900);
-    };
-
-    offlineAnimCleanup = function () {
-      alive = false;
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      window.removeEventListener('resize', onResize);
-      window.removeEventListener('online', onOnlineEvt);
-      document.removeEventListener('visibilitychange', onVisChange);
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
+      rafId = requestAnimationFrame(loop);
+      eng.clearFrame();
+      if (!ready || mode === 'done') return;
+      const m = eng.getMetrics();
+      const W = m.W, H = m.H;
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      if (!iw || !ih) return;
+      const bs0 = Math.min(W * 0.6 / iw, H * 0.5 / ih);
+      const bs1 = Math.min(W * 0.42 / iw, H * 0.27 / ih);
     };
 
     img.onload = function () {
