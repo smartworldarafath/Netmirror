@@ -9242,19 +9242,19 @@
 
     function toggleSelectAll() {
       selectionMode = true;
-  function setupOttSmoothSwitcher() {
-    if (window.__NM_OTT_HOOKED__) return;
-    window.__NM_OTT_HOOKED__ = true;
+      const items = fetchListNative().filter(function (it) {
+        return (it.type === 'series' ? 'series' : 'movie') === activeTab;
+      });
+      if (selectedIds.size >= items.length) {
+        selectedIds.clear();
+        selectionMode = false;
+      } else {
+        items.forEach(function (it) { selectedIds.add(it.id); });
+      }
+      renderDownloadsList(0);
+    }
 
-    async function switchOttSmooth(ott, triggerEl) {
-      if (window.__NM_OTT_SWITCHING__) return;
-      window.__NM_OTT_SWITCHING__ = true;
-      let curtain = document.getElementById('nm-ott-curtain');
-      try {
-        if (!curtain && document.body) {
-          curtain = document.createElement('div');
-          curtain.id = 'nm-ott-curtain';
-          document.body.appendChild(curtain);
+    function cancelSelection() {
           void curtain.offsetWidth;
         }
         try { document.querySelectorAll('.ott-close, .modal-backdrop').forEach(function (b) { if (b.classList.contains('ott-close')) b.click(); }); } catch (e) {}
