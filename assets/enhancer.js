@@ -15140,3 +15140,6 @@
   } catch (e) {}
   window.__NM_APPLY_APP_UI__(initial);
   if (!document.body) {
+    document.addEventListener('DOMContentLoaded', ensureBackdropEl, { once: true });
+  }
+})();
