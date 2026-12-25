@@ -14293,19 +14293,19 @@
       }
       const sec = targetUrl.toLowerCase().includes('series') ? 1 : (targetUrl.toLowerCase().includes('movie') ? 2 : 0);
       updateDockIndicator(sec);
-        if (!img.getAttribute('data-nm-orig-src') && orig && orig.indexOf('data:') !== 0) {
-          img.setAttribute('data-nm-orig-src', orig);
-        }
-        if (img.getAttribute('src') !== NM_APP_ICON_URI) {
-          img.setAttribute('src', NM_APP_ICON_URI);
-        }
-        img.setAttribute('data-nm-app-icon', '1');
-        img.alt = 'NetMirror';
-      }
-    } catch (e) {}
+      navigateSectionSpa(targetUrl, sec);
+    }, true);
   }
 
-  function setupDockObserver() {
+  function syncJwSettingsTabIndicator(instant) {
+    const bar = document.querySelector('#player .jw-settings-topbar-buttons');
+    if (!bar) return;
+    let ind = bar.querySelector('.nm-jw-tab-indicator');
+    if (!ind) {
+      ind = document.createElement('div');
+      ind.className = 'nm-jw-tab-indicator';
+      bar.insertBefore(ind, bar.firstChild);
+    }
     if (window.__NM_DOCK_OBSERVER__ || !document.body || typeof MutationObserver !== 'function') return;
     let timerId = 0;
     window.__NM_DOCK_OBSERVER__ = new MutationObserver(function (mutations) {
