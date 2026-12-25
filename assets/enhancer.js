@@ -12553,19 +12553,19 @@
       e.stopPropagation();
       toggleHdQuality();
     });
-        });
-        function endScrub(e) {
-          if (dragId === null || (e && e.pointerId !== dragId)) return;
-          const pid = dragId;
-          dragId = null;
-          try { wrap.releasePointerCapture(pid); } catch (err) {}
-          wrap.classList.remove('nm-gs-dragging');
-        }
-        wrap.addEventListener('pointerup', endScrub);
-        wrap.addEventListener('pointercancel', endScrub);
-      });
-      window.__NM_SYNC_GLISSE_SLIDERS__();
-    })();
+
+    // App Info Copy & Menu
+    document.getElementById('nm-copy-pkg-row').addEventListener('click', function () {
+      copyToClipboard('app.netmirror.nmv2', 'Package name copied');
+    });
+    document.getElementById('nm-info-menu-btn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      const dd = document.getElementById('nm-info-dropdown');
+      const willOpen = !dd.classList.contains('open');
+      closeDropdowns();
+      if (willOpen) { dd.classList.add('open'); animateGlisseMenuEl(dd, true, false); }
+    });
+    document.getElementById('nm-info-copy-all').addEventListener('click', function () {
   }
 
   // ==========================================
