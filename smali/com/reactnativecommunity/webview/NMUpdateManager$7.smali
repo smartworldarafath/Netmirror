@@ -89,7 +89,7 @@
     .line 669
     const/4 v9, 0x0
 
-    move v2, v9
+    const/4 v2, 0x0
 
     :goto_0
     const/4 v3, 0x6
@@ -424,9 +424,9 @@
 
     const-wide/16 v20, 0x96
 
-    cmp-long v1, v1, v20
+    cmp-long v6, v1, v20
 
-    if-ltz v1, :cond_8
+    if-ltz v6, :cond_8
 
     .line 711
     nop
