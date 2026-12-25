@@ -15060,3 +15060,5 @@
       '  min-height: 62px !important;',
       '  font-family: var(--nt-dot-font) !important;',
       '  text-transform: uppercase !important;',
+      '  font-size: 11px !important;',
+      '  letter-spacing: 0.05em !important;',
