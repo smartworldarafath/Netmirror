@@ -13514,19 +13514,19 @@
         const sel = e.target.closest('.season-box');
         if (!sel) return;
         if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ' && e.key !== 'ArrowDown') return;
-    function syncSpotlightSaveBtn() {
-      const btn = document.querySelector('.spotlight .btn-mylist');
-      if (!btn) return;
-      const pid = getSpotlightPostId();
-      const saved = pid ? NMLibrary.isSaved(pid) : false;
-      const lbl = btn.querySelector('.btn, span');
-      if (lbl) lbl.textContent = saved ? 'Saved' : 'Save';
-      btn.classList.toggle('nm-spot-saved', saved);
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        try { sel.blur(); } catch (err) {}
+        if (e.type === 'click' || e.type === 'keydown') {
+          openSeasonPopup(sel);
+        }
+      }
+      modal.addEventListener('mousedown', interceptSeasonSelect, true);
+      modal.addEventListener('click', interceptSeasonSelect, true);
+      modal.addEventListener('keydown', interceptSeasonSelect, true);
     }
-    window.__NM_SYNC_SPOTLIGHT__ = syncSpotlightSaveBtn;
-    syncSpotlightSaveBtn();
 
-    document.addEventListener('click', function (e) {
       const spotMyList = e.target.closest('.spotlight .btn-mylist');
       if (spotMyList) {
         const pid = getSpotlightPostId();
