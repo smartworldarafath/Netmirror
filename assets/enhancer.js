@@ -14964,3 +14964,5 @@
       'html[data-nm-ui="nothing"] #exampleModalScrollable .btn-play-trailer {',
       '  border: 2px dotted rgba(255, 255, 255, 0.90) !important;',
       '  background-color: rgba(0, 0, 0, 0.48) !important;',
+      '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .nm-modal-back,',
