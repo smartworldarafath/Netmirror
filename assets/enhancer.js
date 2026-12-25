@@ -13436,19 +13436,19 @@
       backBtn.setAttribute('aria-label', 'Back');
       backBtn.innerHTML = ICONS.chevLeft;
       backBtn.addEventListener('click', function () {
-        window.suggest_data = wrappedSuggest;
-      }
+        const closeBtn = modal.querySelector('.btn-close2');
+        if (closeBtn) closeBtn.click();
+        else if (typeof window.clear_model_post === 'function') window.clear_model_post();
+      });
+      header.appendChild(backBtn);
+    }
 
-      if (typeof window.playerstart === 'function' && !window.playerstart._nmWrapped) {
-        const origPlay = window.playerstart;
-        const wrappedPlay = function (videoId) {
-          const vid = String(videoId || '');
-          const now = Date.now();
-          if (window.__NM_LAST_PLAY__ && window.__NM_LAST_PLAY__.id === vid && (now - window.__NM_LAST_PLAY__.ts) < 800) {
-            return;
-          }
-          window.__NM_LAST_PLAY__ = { id: vid, ts: now };
-          const playBtn = document.querySelector('#exampleModalScrollable .model-btn-play');
+    // Delegated action buttons inside .model-rating-box (works even after dynamic Prime/Netflix re-renders)
+    if (!modal._nmRatingHooked) {
+      modal._nmRatingHooked = true;
+      modal.addEventListener('click', function (e) {
+        const box = modal.querySelector('.model-rating-box');
+        if (!box || !box.contains(e.target)) return;
           const lbl = playBtn && playBtn.querySelector('.btn-main-play');
           if (playBtn && lbl && lbl.textContent.trim() !== 'Pause') {
             playBtn.dataset.origLabel = lbl.textContent.trim() || 'Play';
