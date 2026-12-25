@@ -13099,19 +13099,19 @@
         dlBtn.dataset.nmLongPressFired = '1';
         const j = NMDownloads.getItemById(jid) || { id: jid, status: dlBtn.dataset.nmJobStatus };
         openDlHoldModal(j);
-      modalPlayBtn._nmPlayHooked = true;
-      modalPlayBtn.addEventListener('click', function (e) {
-        const playerEl = document.getElementById('player');
-        const active = playerEl && !playerEl.classList.contains('hide');
-        if (!active || typeof window.jwplayer !== 'function') return;
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-        try {
-          const pl = window.jwplayer('jw');
-          const st = (pl && typeof pl.getState === 'function') ? pl.getState() : '';
-          if (st === 'playing' || st === 'buffering') {
-            pl.pause(true);
+      });
+    }
+  }
+  window.__NM_SYNC_DOWNLOAD_BTN__ = function () {
+    const m = document.getElementById('exampleModalScrollable');
+    if (m && m.classList.contains('show')) {
+      syncModalDownloadState(m, m.getAttribute('data-post') || '', m.getAttribute('data-type') || '');
+    }
+  };
+
+  function syncModalMyListState(animateTarget) {
+    const modal = document.getElementById('exampleModalScrollable');
+    if (!modal) return;
             syncModalPlayButtonState('paused');
           } else {
             pl.play(true);
