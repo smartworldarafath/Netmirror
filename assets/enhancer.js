@@ -10281,19 +10281,19 @@
       return pa.isPre ? -1 : 1; // stable > prerelease
     }
     if (pa.preRank !== pb.preRank) return pa.preRank > pb.preRank ? 1 : -1;
-      if (window.matchMedia) {
-        const mq = window.matchMedia('(prefers-color-scheme: dark)');
-        if (mq && typeof mq.addEventListener === 'function') {
-          mq.addEventListener('change', checkSysChange);
-        } else if (mq && typeof mq.addListener === 'function') {
-          mq.addListener(checkSysChange);
-        }
-      }
-    } catch (e) {}
+    if (pa.preNum !== pb.preNum) return pa.preNum > pb.preNum ? 1 : -1;
+    return 0;
+  }
 
-    window.addEventListener('focus', checkSysChange);
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) checkSysChange();
+  function formatLastChecked(ts) {
+    if (!ts) return 'Never checked';
+    const d = new Date(ts);
+    const now = new Date();
+    const isToday = d.toDateString() === now.toDateString();
+    const timeStr = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    return (isToday ? 'Today, ' : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ', ') + timeStr;
+  }
+
     });
   }
 
