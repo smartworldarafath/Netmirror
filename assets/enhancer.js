@@ -11748,19 +11748,19 @@
       if (wifiCb) wifiCb.checked = prefs.allowWifi;
       if (dataCb) dataCb.checked = prefs.allowCellular;
       if (wifiSt) wifiSt.textContent = prefs.allowWifi ? 'Enabled - Allow downloads over Wi-Fi' : 'Disabled - Downloads pause on Wi-Fi';
-        const px = parseInt(blurSlider.value, 10);
-        const applied = applyBlurIntensity(px);
-        localStorage.setItem('nm_blur_px', String(applied));
-        if (blurBadge) blurBadge.textContent = applied + 'px';
-      });
+      if (dataSt) dataSt.textContent = prefs.allowCellular ? 'Enabled - Allow downloads over cellular data' : 'Disabled - Downloads wait for Wi-Fi';
     }
-    if (blurResetBtn) {
-      blurResetBtn.addEventListener('click', function () {
-        localStorage.setItem('nm_blur_px', String(DEFAULT_BLUR_PX));
-        syncIntensityUI();
-        showToast('Blur intensity reset to default (' + DEFAULT_BLUR_PX + 'px)');
-      });
-    }
+
+    function saveDlNetworkPrefs(allowWifi, allowCellular) {
+      try {
+        localStorage.setItem('nm_dl_wifi', allowWifi ? '1' : '0');
+        localStorage.setItem('nm_dl_cellular', allowCellular ? '1' : '0');
+      } catch (e) {}
+      if (window.NetMirrorNative && typeof window.NetMirrorNative.setDownloadNetworkPrefs === 'function') {
+        try {
+          window.NetMirrorNative.setDownloadNetworkPrefs(JSON.stringify({
+            allowWifi: !!allowWifi,
+            allowCellular: !!allowCellular
     if (transSlider) {
       transSlider.addEventListener('input', function () {
         const pct = parseInt(transSlider.value, 10);
