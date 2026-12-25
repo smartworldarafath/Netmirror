@@ -9398,19 +9398,19 @@
             <div class="nm-empty-icon">${ICONS.download}</div>
             <div style="font-size:18px;font-weight:800;color:var(--nm-text);margin-bottom:8px;">${offlineSearchQuery ? 'No Matching Downloads' : 'No Offline Downloads Yet'}</div>
             <div style="font-size:13.5px;color:var(--nm-subtext);max-width:300px;margin:0 auto 20px;">${offlineSearchQuery ? 'Try searching another title.' : 'Download any movie or series while online and it will appear right here cleanly.'}</div>
-    let t0 = performance.now(), mode = 'load', finT = 0, pr0 = 0, ci = -1;
-    let curPr = 0, targetPr = 0.04, alive = true, rafId = 0, dotCount = 0;
+            <button type="button" class="nm-off-onlinebtn" onclick="if(window.__NM_TRY_GO_ONLINE__){window.__NM_TRY_GO_ONLINE__();}else{window.location.href='https://net89.cc/mobile/home?app=1';}">Go Online</button>
+          </div>
+        `;
+        return;
+      }
+      unmountOfflineCanvasOverlay();
 
-    const dotTimer = setInterval(function () {
-      if (!alive || !document.getElementById('nm-seamless-loader')) return;
-      dotCount = (dotCount + 1) % 4;
-      if (dt) dt.textContent = '.'.repeat(dotCount);
-    }, 400);
+      const hero = visiblePool[0];
+      const heroPoster = base ? (base + '/dl/' + encodeURIComponent(hero.id) + '/poster.jpg') : (hero.poster || '');
+      const heroTitle = hero.seriesTitle || hero.title || 'Offline Title';
+      const heroType = hero.type === 'series' ? 'SERIES' : 'FILM';
+      const heroMeta = [hero.year, hero.qualityLabel, hero.audioLabel, formatBytesHuman(hero.downloadedBytes)].filter(Boolean).join(' • ');
 
-    function sweep(bs, cy, t) {
-      if (!sw || !sx) return;
-      const ph = ((t - 2) % 2.6) / 1.5;
-      if (ph < 0 || ph >= 1) return;
       const iw = img.naturalWidth, ih = img.naturalHeight, w = sw.width, h = sw.height;
       if (!iw || !ih) return;
       sx.globalCompositeOperation = 'source-over';
