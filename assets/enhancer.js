@@ -14951,3 +14951,5 @@
       'html[data-nm-ui="nothing"] #exampleModalScrollable .modal-content {',
       '  background-color: #000000 !important;',
       '  background-image:',
+      '    radial-gradient(circle at 82% 8%, rgba(215, 25, 33, 0.15) 0%, transparent 45%),',
+      '    url("' + GRID_SVG + '") !important;',
