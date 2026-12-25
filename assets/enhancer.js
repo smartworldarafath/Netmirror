@@ -12865,19 +12865,19 @@
           if (dragId === null || (e && e.pointerId !== dragId)) return;
           const pid = dragId;
           dragId = null;
-    if (instant) {
-      pill.style.transition = 'none';
-      pill.style.width = width + 'px';
-      pill.style.transform = 'translateX(' + left + 'px)';
-      pill.style.opacity = '1';
-      void pill.offsetWidth;
-      pill.style.transition = '';
-    } else {
-      pill.style.width = width + 'px';
-      pill.style.transform = 'translateX(' + left + 'px)';
-      pill.style.opacity = '1';
-    }
+          try { wrap.releasePointerCapture(pid); } catch (err) {}
+          wrap.classList.remove('nm-gs-dragging');
+        }
+        wrap.addEventListener('pointerup', endScrub);
+        wrap.addEventListener('pointercancel', endScrub);
+      });
+      window.__NM_SYNC_GLISSE_SLIDERS__();
+    })();
   }
+
+  // ==========================================
+  // 9. DETAILS MODAL REDESIGN, LIKES/SAVE, SLIDING TABS & SEASONS POPUP
+  // ==========================================
 
   let _activeSeasonSelect = null;
   function ensureSeasonPopupDOM() {
