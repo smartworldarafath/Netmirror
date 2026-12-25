@@ -363,3 +363,7 @@
     bar.innerHTML = [
       '<div class="nm-tv-left">',
       '  <div class="nm-tv-brand"><span class="nm-tv-brand-n">N</span><span>NetMirror</span></div>',
+      '  <button type="button" class="nm-tv-nav-btn active" data-tv-nav="home">' + SVG_HOME + '<span>Home</span></button>',
+      '  <button type="button" class="nm-tv-nav-btn" data-tv-nav="series">' + SVG_SERIES + '<span>Series</span></button>',
+      '  <button type="button" class="nm-tv-nav-btn" data-tv-nav="movies">' + SVG_MOVIES + '<span>Movies</span></button>',
+      '  <button type="button" class="nm-tv-nav-btn" data-tv-nav="settings">' + SVG_SETTINGS + '<span>Setting</span></button>',
