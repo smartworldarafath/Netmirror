@@ -12229,19 +12229,19 @@
     }
 
     const lgScopeEntire = document.getElementById('nm-lg-scope-entire');
-        const isHd = (data && data.hd === 'on');
-        hdCheckbox.checked = isHd;
-        hdStatus.textContent = isHd ? 'High-bitrate 1080p active' : 'Standard definition streaming';
-        showToast(isHd ? '1080p Full HD Enabled' : '1080p Standard Quality Enabled');
-      })
-      .catch(function () {
-        showToast('Error toggling 1080p setting');
+    if (lgScopeEntire) {
+      lgScopeEntire.addEventListener('click', function () {
+        lgScopeEntire.classList.remove('nm-shake');
+        void lgScopeEntire.offsetWidth;
+        lgScopeEntire.classList.add('nm-shake');
+        showToast('Entire System Liquid Glass is under development');
       });
     }
-    document.getElementById('nm-1080p-row').addEventListener('click', function (e) {
-      if (e.target.closest('.nm-switch')) return;
-      toggleHdQuality();
-    });
+    const lgScopeSel = document.getElementById('nm-lg-scope-selected');
+    if (lgScopeSel) {
+      lgScopeSel.addEventListener('click', function () {
+        saveAndApplyLg({ scope: 'selected' });
+      });
     hdCheckbox.addEventListener('change', function (e) {
       e.stopPropagation();
       toggleHdQuality();
