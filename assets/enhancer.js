@@ -14671,3 +14671,5 @@
       '  pointer-events: none !important;',
       '  transform: translateZ(0) !important;',
       '  contain: strict !important;',
+      '}',
+      'html[data-nm-ui="default"], html:not([data-nm-ui]) { background: #080607 !important; }',
