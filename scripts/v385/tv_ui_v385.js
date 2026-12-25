@@ -303,3 +303,7 @@
     '  border-radius: 999px !important; background: rgba(255, 255, 255, 0.12) !important;',
     '  border: 1px solid rgba(255, 255, 255, 0.22) !important; color: #ffffff !important;',
     '}',
+    'html[data-nm-ui="nothing"] body.nm-tv-10ft #exampleModalScrollable .btn-play-trailer {',
+    '  border: 2px dotted rgba(255, 255, 255, 0.92) !important;',
+    '  background-color: rgba(0, 0, 0, 0.48) !important;',
+    '}',
