@@ -13423,19 +13423,19 @@
           } else {
             pl.play(true);
             syncModalPlayButtonState('playing');
-                const lbl = playBtn && playBtn.querySelector('.btn-main-play');
-                if (playBtn && lbl && lbl.textContent.trim() !== 'Pause') {
-                  playBtn.dataset.origLabel = lbl.textContent.trim() || 'Play';
-                }
-                syncModalPlayButtonState('closed');
-              }
-              syncModalMyListState();
-              syncModalTabPill(true);
-            }, 30);
-          });
-          return res;
-        };
-        wrappedSuggest._nmWrapped = true;
+          }
+        } catch (err) {}
+      }, true);
+    }
+
+    const header = modal.querySelector('.modal-header');
+    if (header && !header.querySelector('.nm-modal-back')) {
+      const backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.className = 'nm-modal-back';
+      backBtn.setAttribute('aria-label', 'Back');
+      backBtn.innerHTML = ICONS.chevLeft;
+      backBtn.addEventListener('click', function () {
         window.suggest_data = wrappedSuggest;
       }
 
