@@ -13034,19 +13034,19 @@
       dlBtn.style.setProperty('display', 'none', 'important');
       dlBtn.dataset.nmJobId = '';
       dlBtn.dataset.nmJobStatus = '';
-        document.querySelectorAll('.modal-backdrop').forEach(function (bd) {
-          try { bd.remove(); } catch (e) {}
-        });
-        if (document.body) {
-          document.body.classList.remove('modal-open', 'nm-modal-open');
-          if (document.body.style.overflow === 'hidden') document.body.style.overflow = '';
-          if (document.body.style.paddingRight) document.body.style.paddingRight = '';
-        }
-        if (modal && !isShown) {
-          modal.style.display = 'none';
-          try {
-            const bs = window.bootstrap && window.bootstrap.Modal && window.bootstrap.Modal.getInstance(modal);
-            if (bs) bs._isTransitioning = false;
+      return;
+    }
+    dlBtn.style.removeProperty('display');
+
+    const activeJob = id ? NMDownloads.findModalJob(id) : null;
+    let lblEl = dlBtn.querySelector('.nm-dl-btn-lbl') || dlBtn.querySelector('span');
+    if (!lblEl) {
+      dlBtn.innerHTML = '<span class="nm-dl-btn-lbl">Download</span>';
+      lblEl = dlBtn.querySelector('span');
+    }
+
+    if (activeJob) {
+      const st = activeJob.status || '';
           } catch (e) {}
         }
       } else {
