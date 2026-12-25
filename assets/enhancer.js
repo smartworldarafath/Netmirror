@@ -12436,19 +12436,19 @@
       renderHistoryList();
       showToast('Watch history cleared');
     });
-      try {
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.getPreferredRefreshRate === 'function') {
-          savedRate = String(window.NetMirrorNative.getPreferredRefreshRate());
-        } else {
-          savedRate = localStorage.getItem('nm_pref_hz') || '90';
-        }
-      } catch (e) {
-        savedRate = '90';
-      }
-      highlightRefreshRate(savedRate);
-      document.querySelectorAll('#nm-refresh-options .nm-radio-item').forEach(function (item) {
-        if (item._nmBound) return;
-        item._nmBound = true;
+
+    // Likes & Saved capsule tabs (smooth sliding pill + directional grid slide)
+    document.querySelectorAll('#nm-likes-tabs .nm-capsule-opt').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const target = el.getAttribute('data-cat');
+        const prev = window.__NM_LIKES_TAB__ || 'series';
+        if (target === prev) return;
+        renderLikesGrid(target, target === 'movie' ? 1 : -1);
+      });
+    });
+    document.querySelectorAll('#nm-saved-tabs .nm-capsule-opt').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const target = el.getAttribute('data-cat');
         item.addEventListener('click', function () {
           const target = item.getAttribute('data-rate');
           const intRate = parseInt(target, 10);
