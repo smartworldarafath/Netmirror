@@ -14618,19 +14618,19 @@
     window.__NM_DOCK_OBSERVER__ = new MutationObserver(function (mutations) {
       if (document.hidden || (document.body && document.body.classList.contains('nm-player-active'))) return;
       let relevant = false;
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible') {
-      if (typeof window.__NM_REASSERT__ === 'function') {
-        window.__NM_REASSERT__();
+      for (let i = 0; i < mutations.length; i++) {
+        const t = mutations[i].target;
+        if (!t || t.nodeType !== 1) continue;
+        if (t.id === 'exampleModalScrollable') { relevant = true; break; }
+        if (t.closest && (t.closest('[id^="nm-"]') || t.closest('#player') || t.closest('.jwplayer'))) continue;
+        relevant = true;
+        break;
       }
-    } else if (__nmSpringRaf) {
-      cancelAnimationFrame(__nmSpringRaf);
-      __nmSpringRaf = 0;
-    }
-  });
-})();
-
-
+      if (!relevant) return;
+      if (timerId) clearTimeout(timerId);
+      timerId = setTimeout(function () {
+        timerId = 0;
+        if (document.hidden || (document.body && document.body.classList.contains('nm-player-active'))) return;
 // ==========================================
 // 12. v3.8.5 APP UI ENGINE (NEW DEFAULT + NOTHING UI - PIXEL PARITY & ZERO LAG)
 // ==========================================
