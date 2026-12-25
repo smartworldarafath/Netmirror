@@ -15106,3 +15106,6 @@
       '  border-left: 1px dotted rgba(255, 255, 255, 0.24) !important;',
       '}',
       'html[data-nm-ui="nothing"] #player .jw-settings-item-active {',
+      '  border-left: 3px solid #d71921 !important;',
+      '  color: #4ade80 !important;',
+      '  background: rgba(255, 255, 255, 0.06) !important;',
