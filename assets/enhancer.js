@@ -14657,19 +14657,19 @@
     safeRun(mountStyleEl);
     safeRun(function () { applyThemeClasses(false); });
     safeRun(function () { applyBlurIntensity(getBlurIntensityPx()); });
-      '@font-face {',
-      '  font-family: "NdotNM";',
-      '  src: url("/__nm__/ndot.ttf") format("truetype");',
-      '  font-display: swap;',
-      '}',
-
-      /* ---- GPU-PROMOTED SINGLE FIXED BACKDROP (replaces background-attachment: fixed) ---- */
-      '#nm-ui-backdrop {',
-      '  position: fixed !important;',
-      '  inset: 0 !important;',
-      '  z-index: -1 !important;',
-      '  pointer-events: none !important;',
-      '  transform: translateZ(0) !important;',
+    safeRun(function () { applyTransparencyIntensity(getTransparencyPct()); });
+    safeRun(function () { applyDockBlurIntensity(getDockBlurIntensityPx()); });
+    safeRun(function () { applyDockTransparencyIntensity(getDockTransparencyPct()); });
+    safeRun(neutralizeLegacyRotation);
+    safeRun(syncPlayerOrientationClasses);
+    safeRun(installBackHandler);
+    safeRun(ensureToast);
+    safeRun(checkAndBypassAd);
+    safeRun(cleanupTelegramBanner);
+    safeRun(syncTopLeftBrandLogo);
+    safeRun(function () { NMDownloads.renderOfflineAppShell(); });
+    safeRun(createSettingsDOM);
+    safeRun(createFloatingDock);
       '  contain: strict !important;',
       '}',
       'html[data-nm-ui="default"], html:not([data-nm-ui]) { background: #080607 !important; }',
