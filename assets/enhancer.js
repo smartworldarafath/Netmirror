@@ -5100,19 +5100,19 @@
     }
     .nm-dl-card-body {
       flex: 1;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      margin-top: 0;
-      transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, margin-top 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      min-width: 0;
     }
-    .nm-dl-drawer-inner {
+    .nm-dl-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--nm-text);
+      white-space: nowrap;
       overflow: hidden;
-      min-height: 0;
+      text-overflow: ellipsis;
     }
-    .nm-dl-drawer-grid {
-      padding-top: 10px;
-      border-top: 1px solid var(--nm-divider);
-      display: grid;
+    .nm-dl-card-sub {
+      font-size: 12.5px;
+      color: var(--nm-subtext);
       grid-template-columns: repeat(2, 1fr);
       gap: 8px 12px;
       transform: translate3d(0, -6px, 0);
