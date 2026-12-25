@@ -13891,19 +13891,19 @@
 
         let applied = false;
         let userManual = false;
-        <span class="nm-dock-label">Setting</span>
-      </button>
-    `;
-    document.body.appendChild(dock);
 
-    window.__NM_SYNC_DOCK__ = updateDockIndicator;
-    window.__NM_LAST_ROUTE_IDX__ = getRouteSectionIndex();
+        // Detect manual quality selection
+        const menu = document.getElementById('jw-jw-settings-menu');
+        if (menu && !menu._nmQualBound) {
+          menu._nmQualBound = true;
+          menu.addEventListener('click', function (ev) {
+            if (ev.target.closest('#jw-jw-settings-submenu-quality .jw-settings-content-item')) {
+              userManual = true;
+            }
+          }, true);
+        }
 
-    dock.querySelectorAll('.nm-dock-item').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        const sec = Number(btn.getAttribute('data-section'));
+        function applyPreferredQuality() {
         if (sec === 3) {
           window.__NM_LAST_ROUTE_IDX__ = getRouteSectionIndex();
           if (window.NetMirrorNative && typeof window.NetMirrorNative.openNativeSettings === 'function') {
