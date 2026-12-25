@@ -53,3 +53,7 @@
     '  padding-top: 72px !important;',
     '  padding-bottom: 36px !important;',
     '}',
+
+    /* ---- TOP HORIZONTAL TV NAV BAR (ZERO BLUR FOR 60FPS) ---- */
+    '#nm-tv-topbar {',
+    '  position: fixed;',
