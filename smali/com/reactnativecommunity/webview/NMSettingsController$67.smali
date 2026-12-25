@@ -51,7 +51,7 @@
         }
     .end annotation
 
-    .line 1853
+    .line 1849
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->val$act:Landroid/app/Activity;
@@ -70,7 +70,7 @@
 .method public onToggle(Z)V
     .locals 2
 
-    .line 1856
+    .line 1852
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->val$act:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
@@ -79,7 +79,7 @@
 
     invoke-static {v0, p1}, Lcom/reactnativecommunity/webview/NMDisplayController;->setAssistiveButtonEnabled(Landroid/app/Activity;Z)V
 
-    .line 1857
+    .line 1853
     :cond_0
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->val$sub:Landroid/widget/TextView;
 
@@ -95,7 +95,7 @@
     :goto_0
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1858
+    .line 1854
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->val$ctx:Landroid/content/Context;
 
     if-eqz p1, :cond_2
@@ -116,6 +116,6 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 1859
+    .line 1855
     return-void
 .end method
