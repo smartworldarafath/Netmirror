@@ -14705,3 +14705,5 @@
       '#exampleModalScrollable .btn-play-trailer,',
       '#exampleModalScrollable .nm-modal-back,',
       '#exampleModalScrollable .btn-close2 {',
+      '  backdrop-filter: none !important;',
+      '  -webkit-backdrop-filter: none !important;',
