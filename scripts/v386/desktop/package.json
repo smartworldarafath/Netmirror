@@ -1,0 +1,56 @@
+{
+  "name": "netmirror-desktop",
+  "productName": "NetMirror",
+  "version": "3.8.6",
+  "description": "NetMirror Desktop (Windows v3.8.6, Linux v3.8.6, macOS v3.8.7) with TV Widescreen UI, Multi-Episode Downloads & Group Enjoy Beta",
+  "main": "main.js",
+  "author": "smartworldarafath",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable --x64 --arm64",
+    "build:linux": "electron-builder --linux tar.gz --x64 --arm64",
+    "build:mac": "electron-builder --mac zip --x64 --arm64"
+  },
+  "build": {
+    "appId": "app.netmirror.desktop",
+    "productName": "NetMirror",
+    "directories": {
+      "output": "dist_win"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer_bootstrap.js",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        { "target": "portable", "arch": ["x64", "arm64"] }
+      ],
+      "artifactName": "NetMirror-v${version}-win-${arch}.${ext}"
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "category": "AudioVideo",
+      "target": [
+        { "target": "tar.gz", "arch": ["x64", "arm64"] }
+      ],
+      "artifactName": "NetMirror-v${version}-linux-${arch}.${ext}"
+    },
+    "mac": {
+      "icon": "assets/icon.png",
+      "category": "public.app-category.entertainment",
+      "target": [
+        { "target": "zip", "arch": ["x64", "arm64"] }
+      ],
+      "artifactName": "NetMirror-v${version}-mac-${arch}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
