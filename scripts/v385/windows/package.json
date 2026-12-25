@@ -1,0 +1,46 @@
+{
+  "name": "netmirror-windows",
+  "productName": "NetMirror",
+  "version": "3.8.5-beta.1",
+  "description": "NetMirror Desktop v3.8.5 (Beta 1) for Windows (x64 & ARM64) with TV Widescreen UI",
+  "main": "main.js",
+  "author": "smartworldarafath",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "build:x64": "electron-builder --win portable --x64",
+    "build:arm64": "electron-builder --win portable --arm64",
+    "build:all": "electron-builder --win portable --x64 --arm64"
+  },
+  "build": {
+    "appId": "app.netmirror.desktop",
+    "productName": "NetMirror",
+    "directories": {
+      "output": "dist_win"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer_bootstrap.js",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "NetMirror-v${version}-win-${arch}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
