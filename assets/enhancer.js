@@ -14540,19 +14540,19 @@
       return true;
     }
 
-        if (!cb || cb.disabled) return;
-        try { sw.setPointerCapture(e.pointerId); } catch (err) {}
-        const startVal = cb.checked ? 1 : 0;
-        swDrag = { sw: sw, cb: cb, id: e.pointerId, startX: e.clientX, startVal: startVal, pos: startVal, moved: false };
-        sw.style.setProperty('--nm-sw-pos', String(startVal));
-        sw.classList.add('nm-sw-dragging');
-        sw.classList.toggle('nm-sw-on-preview', startVal >= 0.5);
-        sw.classList.toggle('nm-sw-off-preview', startVal < 0.5);
-      }, true);
-      window.addEventListener('pointermove', function (e) {
-        if (!swDrag || e.pointerId !== swDrag.id) return;
-        const dx = e.clientX - swDrag.startX;
-        if (Math.abs(dx) > 4) swDrag.moved = true;
+    // 6. Search overlay open?
+    const searchEl = document.getElementById('search');
+    if (searchEl && getComputedStyle(searchEl).display !== 'none' && getComputedStyle(searchEl).left === '0px') {
+      const sClose = document.querySelector('.btn-search-close');
+      if (sClose) sClose.click();
+      return true;
+    }
+
+    // 7. Normal browser history back?
+    const isHome = window.location.pathname.includes('/mobile/home') || window.location.pathname === '/';
+    if (window.history.length > 1 && !isHome) {
+      window.history.back();
+      return true;
         const pos = Math.max(0, Math.min(1, swDrag.startVal + dx / 24));
         swDrag.pos = pos;
         swDrag.sw.style.setProperty('--nm-sw-pos', pos.toFixed(3));
