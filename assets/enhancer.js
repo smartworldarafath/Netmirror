@@ -6334,19 +6334,19 @@
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
-      background-color: rgba(110, 110, 110, 0.34) !important;
-      -webkit-backdrop-filter: blur(var(--nm-lg-ctrl-blur, 3px)) saturate(1.7) brightness(1.10) !important;
-      backdrop-filter: blur(var(--nm-lg-ctrl-blur, 3px)) saturate(1.7) brightness(1.10) !important;
-      border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.36),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.14),
-        0 0 0 0.5px rgba(0, 0, 0, 0.22),
-        0 3px 10px rgba(0, 0, 0, 0.22) !important;
-      transition: background-color 200ms ease, border-color 180ms ease, box-shadow 200ms ease !important;
-      overflow: hidden;
+      border-radius: 9999px !important;
+      min-height: 44px !important;
     }
-    .nm-glisse-press[data-pressed] {
+    html.nm-theme-light #search .search-box input {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    #search .btn-search-close,
+    #player .btn-payer-back,
+    #nm-offline-player #nm-op-back {
+      min-width: 36px !important;
+      min-height: 36px !important;
       will-change: scale, translate;
     }
     /* Deep Thermal Optimization: zero GPU backdrop-filter composition inside hidden overlays */
