@@ -11268,19 +11268,19 @@
     // Subpage 8B: System Intensity Hub (3 Dedicated Full-Screen Sections)
     const intensitySub = document.createElement('div');
     intensitySub.id = 'nm-sub-system-intensity';
-              <div class="nm-lg-ctrl-top"><span>Zoom</span><span class="nm-lg-ctrl-val" id="nm-lg-val-zoom">1.41</span></div>
-              <input type="range" class="nm-lg-slider" id="nm-lg-zoom" min="0.80" max="1.80" step="0.01" value="1.41">
-            </div>
-            <div class="nm-lg-ctrl">
-              <div class="nm-lg-ctrl-top"><span>Frost</span><span class="nm-lg-ctrl-val" id="nm-lg-val-frost">2.4</span></div>
-              <input type="range" class="nm-lg-slider" id="nm-lg-frost" min="0" max="12.0" step="0.1" value="2.4">
-            </div>
-          </div>
+    intensitySub.className = 'nm-subpage';
+    intensitySub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">System Intensity</div>
         </div>
-
-        <div class="nm-section-title">Live Preview</div>
-        <div class="nm-lg-preview-card" id="nm-lg-preview-card">
-          <div class="nm-lg-preview-bar">
+      </div>
+      <div class="nm-content">
+        <div class="nm-section-title">Visual Material Controls</div>
+        <div class="nm-card-group">
+          <div class="nm-item" id="nm-btn-si-blur">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #0ea5e9, #2563eb);">${ICONS.blur}</div>
             <span class="nm-lg-preview-pill">Preview</span>
             <div class="nm-lg-swatches" id="nm-lg-swatches">
               <button type="button" class="nm-lg-swatch" data-wp="crimson" aria-label="Crimson swirl"></button>
