@@ -3,7 +3,7 @@
 .source "NMSettingsController.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch$OnToggleListener;
 
 
 # annotations
@@ -20,18 +20,26 @@
 # instance fields
 .field final synthetic this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-.field final synthetic val$sw:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
+.field final synthetic val$act:Landroid/app/Activity;
+
+.field final synthetic val$ctx:Landroid/content/Context;
+
+.field final synthetic val$sub:Landroid/widget/TextView;
 
 
 # direct methods
-.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;)V
+.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/app/Activity;Landroid/widget/TextView;Landroid/content/Context;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
+            0x1010,
+            0x1010,
             0x1010
         }
         names = {
+            null,
+            null,
             null,
             null
         }
@@ -43,10 +51,14 @@
         }
     .end annotation
 
-    .line 1776
+    .line 1853
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->val$sw:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
+    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->val$act:Landroid/app/Activity;
+
+    iput-object p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->val$sub:Landroid/widget/TextView;
+
+    iput-object p4, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -55,23 +67,55 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public onToggle(Z)V
     .locals 2
 
-    .line 1777
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->val$sw:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
+    .line 1856
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->val$act:Landroid/app/Activity;
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->val$sw:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
+    if-eqz v0, :cond_0
 
-    invoke-virtual {v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;->isChecked()Z
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->val$act:Landroid/app/Activity;
 
-    move-result v0
+    invoke-static {v0, p1}, Lcom/reactnativecommunity/webview/NMDisplayController;->setAssistiveButtonEnabled(Landroid/app/Activity;Z)V
 
-    const/4 v1, 0x1
+    .line 1857
+    :cond_0
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->val$sub:Landroid/widget/TextView;
 
-    xor-int/2addr v0, v1
+    if-eqz p1, :cond_1
 
-    invoke-virtual {p1, v0, v1, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;->setChecked(ZZZ)V
+    const-string v1, "On \u2014 Floating settings icon visible on screen"
 
+    goto :goto_0
+
+    :cond_1
+    const-string v1, "Off \u2014 Floating settings icon is hidden"
+
+    :goto_0
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1858
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$67;->val$ctx:Landroid/content/Context;
+
+    if-eqz p1, :cond_2
+
+    const-string p1, "S-Button turned on"
+
+    goto :goto_1
+
+    :cond_2
+    const-string p1, "S-Button turned off"
+
+    :goto_1
+    const/4 v1, 0x0
+
+    invoke-static {v0, p1, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+
+    .line 1859
     return-void
 .end method
