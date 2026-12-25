@@ -42,10 +42,10 @@
 .method public constructor <init>(Landroid/content/Context;FFF)V
     .locals 1
 
-    .line 878
+    .line 889
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 867
+    .line 878
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 v0, 0x1
@@ -54,34 +54,34 @@
 
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->bgTrack:Landroid/graphics/Paint;
 
-    .line 868
+    .line 879
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->activeTrack:Landroid/graphics/Paint;
 
-    .line 869
+    .line 880
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->thumbPaint:Landroid/graphics/Paint;
 
-    .line 870
+    .line 881
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->thumbShadow:Landroid/graphics/Paint;
 
-    .line 879
+    .line 890
     iput p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->minVal:F
 
-    .line 880
+    .line 891
     iput p3, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->maxVal:F
 
-    .line 881
+    .line 892
     invoke-static {p3, p4}, Ljava/lang/Math;->min(FF)F
 
     move-result p1
@@ -92,42 +92,42 @@
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->value:F
 
-    .line 882
+    .line 893
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->bgTrack:Landroid/graphics/Paint;
 
     const p2, -0xc5c0b5
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 883
+    .line 894
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->activeTrack:Landroid/graphics/Paint;
 
     const p2, -0xf57b01
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 884
+    .line 895
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->thumbPaint:Landroid/graphics/Paint;
 
     const/4 p2, -0x1
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 885
+    .line 896
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->thumbShadow:Landroid/graphics/Paint;
 
     const/high16 p2, 0x44000000    # 512.0f
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 886
+    .line 897
     return-void
 .end method
 
 .method private updateFromX(FFFZ)V
     .locals 1
 
-    .line 938
+    .line 949
     sub-float/2addr p1, p2
 
     div-float/2addr p1, p3
@@ -144,7 +144,7 @@
 
     move-result p1
 
-    .line 939
+    .line 950
     iget p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->minVal:F
 
     iget p3, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->maxVal:F
@@ -157,25 +157,25 @@
 
     add-float/2addr p2, p1
 
-    .line 940
+    .line 951
     iput p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->value:F
 
-    .line 941
+    .line 952
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->invalidate()V
 
-    .line 942
+    .line 953
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->listener:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider$OnSliderChangeListener;
 
     if-eqz p1, :cond_0
 
-    .line 943
+    .line 954
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->listener:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider$OnSliderChangeListener;
 
     const/4 p3, 0x1
 
     invoke-interface {p1, p2, p3, p4}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider$OnSliderChangeListener;->onChanged(FZZ)V
 
-    .line 945
+    .line 956
     :cond_0
     return-void
 .end method
@@ -185,7 +185,7 @@
 .method public getValue()F
     .locals 1
 
-    .line 898
+    .line 909
     iget v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->value:F
 
     return v0
@@ -194,26 +194,26 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .locals 12
 
-    .line 949
+    .line 960
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->getWidth()I
 
     move-result v0
 
     int-to-float v0, v0
 
-    .line 950
+    .line 961
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->getHeight()I
 
     move-result v1
 
     int-to-float v1, v1
 
-    .line 951
+    .line 962
     const/high16 v2, 0x3f000000    # 0.5f
 
     mul-float v1, v1, v2
 
-    .line 952
+    .line 963
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->getContext()Landroid/content/Context;
 
     move-result-object v3
@@ -224,7 +224,7 @@
 
     move-result v3
 
-    .line 953
+    .line 964
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->getContext()Landroid/content/Context;
 
     move-result-object v4
@@ -235,7 +235,7 @@
 
     move-result v4
 
-    .line 954
+    .line 965
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->getContext()Landroid/content/Context;
 
     move-result-object v5
@@ -246,10 +246,10 @@
 
     move-result v5
 
-    .line 955
+    .line 966
     mul-float v4, v4, v2
 
-    .line 956
+    .line 967
     const/high16 v6, 0x40000000    # 2.0f
 
     mul-float v6, v6, v4
@@ -262,7 +262,7 @@
 
     move-result v6
 
-    .line 957
+    .line 968
     iget v8, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->maxVal:F
 
     iget v9, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->minVal:F
@@ -295,13 +295,13 @@
 
     move-result v10
 
-    .line 958
+    .line 969
     :cond_0
     mul-float v6, v6, v10
 
     add-float/2addr v6, v4
 
-    .line 960
+    .line 971
     new-instance v7, Landroid/graphics/RectF;
 
     const v8, 0x3eb33333    # 0.35f
@@ -318,12 +318,12 @@
 
     invoke-direct {v7, v8, v10, v0, v11}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 961
+    .line 972
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->bgTrack:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v7, v9, v9, v0}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 963
+    .line 974
     new-instance v0, Landroid/graphics/RectF;
 
     iget v8, v7, Landroid/graphics/RectF;->left:F
@@ -342,12 +342,12 @@
 
     invoke-direct {v0, v8, v10, v3, v7}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 964
+    .line 975
     iget-object v3, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->activeTrack:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v9, v9, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 966
+    .line 977
     new-instance v0, Landroid/graphics/RectF;
 
     sub-float v3, v6, v4
@@ -384,34 +384,34 @@
 
     invoke-direct {v0, v3, v7, v6, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 967
+    .line 978
     iget-object v4, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->thumbShadow:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v5, v5, v4}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 969
+    .line 980
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0, v3, v2, v6, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 970
+    .line 981
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->thumbPaint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v5, v5, v1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 971
+    .line 982
     return-void
 .end method
 
 .method protected onMeasure(II)V
     .locals 1
 
-    .line 911
+    .line 922
     invoke-static {p1}, Landroid/view/View$MeasureSpec;->getSize(I)I
 
     move-result p1
 
-    .line 912
+    .line 923
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->getContext()Landroid/content/Context;
 
     move-result-object p2
@@ -424,14 +424,14 @@
 
     invoke-virtual {p0, p1, p2}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->setMeasuredDimension(II)V
 
-    .line 913
+    .line 924
     return-void
 .end method
 
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
     .locals 6
 
-    .line 917
+    .line 928
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->isEnabled()Z
 
     move-result v0
@@ -442,7 +442,7 @@
 
     return v1
 
-    .line 918
+    .line 929
     :cond_0
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->getContext()Landroid/content/Context;
 
@@ -454,12 +454,12 @@
 
     move-result v0
 
-    .line 919
+    .line 930
     const/high16 v2, 0x3f000000    # 0.5f
 
     mul-float v0, v0, v2
 
-    .line 920
+    .line 931
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->getWidth()I
 
     move-result v2
@@ -478,17 +478,17 @@
 
     move-result v2
 
-    .line 921
+    .line 932
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v3
 
-    .line 922
+    .line 933
     const/4 v4, 0x1
 
     if-nez v3, :cond_2
 
-    .line 923
+    .line 934
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->getParent()Landroid/view/ViewParent;
 
     move-result-object v3
@@ -501,7 +501,7 @@
 
     invoke-interface {v3, v4}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
 
-    .line 924
+    .line 935
     :cond_1
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
@@ -509,26 +509,26 @@
 
     invoke-direct {p0, p1, v0, v2, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->updateFromX(FFFZ)V
 
-    .line 925
+    .line 936
     return v4
 
-    .line 926
+    .line 937
     :cond_2
     const/4 v5, 0x2
 
     if-ne v3, v5, :cond_3
 
-    .line 927
+    .line 938
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result p1
 
     invoke-direct {p0, p1, v0, v2, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->updateFromX(FFFZ)V
 
-    .line 928
+    .line 939
     return v4
 
-    .line 929
+    .line 940
     :cond_3
     if-eq v3, v4, :cond_5
 
@@ -538,7 +538,7 @@
 
     goto :goto_0
 
-    .line 934
+    .line 945
     :cond_4
     invoke-super {p0, p1}, Landroid/view/View;->onTouchEvent(Landroid/view/MotionEvent;)Z
 
@@ -546,7 +546,7 @@
 
     return p1
 
-    .line 930
+    .line 941
     :cond_5
     :goto_0
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->getParent()Landroid/view/ViewParent;
@@ -561,7 +561,7 @@
 
     invoke-interface {v3, v1}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
 
-    .line 931
+    .line 942
     :cond_6
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
@@ -569,39 +569,39 @@
 
     invoke-direct {p0, p1, v0, v2, v4}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->updateFromX(FFFZ)V
 
-    .line 932
+    .line 943
     return v4
 .end method
 
 .method public setActiveTrackColor(I)V
     .locals 1
 
-    .line 889
+    .line 900
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->activeTrack:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 890
+    .line 901
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->invalidate()V
 
-    .line 891
+    .line 902
     return-void
 .end method
 
 .method public setOnSliderChangeListener(Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider$OnSliderChangeListener;)V
     .locals 0
 
-    .line 894
+    .line 905
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->listener:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider$OnSliderChangeListener;
 
-    .line 895
+    .line 906
     return-void
 .end method
 
 .method public setValue(F)V
     .locals 2
 
-    .line 902
+    .line 913
     iget v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->minVal:F
 
     iget v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->maxVal:F
@@ -614,7 +614,7 @@
 
     move-result p1
 
-    .line 903
+    .line 914
     iget v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->value:F
 
     sub-float v0, p1, v0
@@ -629,13 +629,13 @@
 
     if-lez v0, :cond_0
 
-    .line 904
+    .line 915
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->value:F
 
-    .line 905
+    .line 916
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->invalidate()V
 
-    .line 907
+    .line 918
     :cond_0
     return-void
 .end method
