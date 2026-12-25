@@ -10320,19 +10320,19 @@
 
   function renderHistoryList() {
     const container = document.getElementById('nm-history-list');
-    settingsDiv.id = 'nm-settings-screen';
-    settingsDiv.innerHTML = `
-      <div class="nm-settings-topbar">
-        <div class="nm-settings-title-lg">Settings</div>
-        <button type="button" class="nm-top-icon-btn" id="nm-settings-search-btn" aria-label="Search Settings">${ICONS.search}</button>
-      </div>
-      <div class="nm-search-bar-wrap" id="nm-settings-search-wrap">
-        <input type="search" class="nm-search-input" id="nm-settings-search-input" placeholder="Search settings...">
-      </div>
-      <div class="nm-content" id="nm-settings-content">
-        <div class="nm-section-title" data-sec="library">Library &amp; Personalization</div>
-        <div class="nm-card-group" data-sec="library">
-          <div class="nm-item" id="nm-btn-library-hub" data-keywords="history likes saved library watch my list">
+    if (!container) return;
+    const items = NMLibrary.getHistory();
+    if (!items.length) {
+      container.innerHTML = `
+        <div class="nm-empty-state">
+          <div class="nm-empty-icon">${ICONS.history}</div>
+          <div style="font-size:16px;font-weight:700;color:var(--nm-text);margin-bottom:6px;">No Watch History Yet</div>
+          <div style="font-size:13px;">Movies and series you watch will appear here for up to 15 days.</div>
+        </div>
+      `;
+      return;
+    }
+
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #f97316, #ef4444);">${ICONS.libraryHub}</div>
             <div class="nm-item-vsep"></div>
             <div class="nm-item-text">
