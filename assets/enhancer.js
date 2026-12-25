@@ -14664,3 +14664,6 @@
       '}',
 
       /* ---- GPU-PROMOTED SINGLE FIXED BACKDROP (replaces background-attachment: fixed) ---- */
+      '#nm-ui-backdrop {',
+      '  position: fixed !important;',
+      '  inset: 0 !important;',
