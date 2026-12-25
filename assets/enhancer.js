@@ -5840,19 +5840,19 @@
     /* Online-Matching Modal Polish (#nm-offline-detail-modal) */
     .nm-odm-hero { height: 260px; }
     .nm-odm-back {
-      transition: color 220ms ease;
-    }
-    .nm-odm-tab.active {
-      background: transparent;
-      color: #ffffff;
-    }
-    .nm-odm-tabs:not(.nm-has-pill) .nm-odm-tab.active {
-      background: #c81020;
-    }
-    .nm-odm-ep-card {
-      display: flex;
-      gap: 12px;
-      padding: 10px;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      min-width: 34px;
+      min-height: 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 22px rgba(0, 0, 0, 0.34);
       border-radius: 14px;
       background: var(--nm-card);
       border: 1px solid var(--nm-border);
