@@ -7113,19 +7113,19 @@
           cancelAnimationFrame(rafId);
           rafId = 0;
         }
-    let lastOpenedKey = '';
-
-    function getBridge() {
-      return window.NetMirrorNative || null;
-    }
-
-    function fetchListNative() {
-      const br = getBridge();
-      if (br && typeof br.getMediaDownloads === 'function') {
-        try {
-          const raw = br.getMediaDownloads();
-          const parsed = JSON.parse(raw || '[]');
-          const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
+      } else if (mode === 'ok') {
+        const u = (now - okT) / 1000;
+        const mv = eng.out(eng.seg(u, 0, 0.8));
+        const zu = eng.seg(u, 0.8, 2.2);
+        const bs = (bs1 + (bs0 - bs1) * mv) * Math.exp(Math.log(9) * Math.pow(zu, 2.2));
+        const cy = cy1 + (H * 0.5 - cy1) * mv;
+        const fo = 1 - eng.seg(u, 1.6, 2.2);
+        const a = (0.3 + 0.7 * mv) * fo;
+        eng.drawN(img, glow, bs, cy, a, (0.15 + 0.65 * mv) * fo, [1, 1, 1], 0);
+        eng.drawStreaks(eng.seg(u, 0.9, 1.6) * (1 - eng.seg(u, 1.9, 2.5)), zu, u);
+        const f = eng.seg(u, 2.0, 2.5);
+        if (f > 0) {
+          ctx.fillStyle = 'rgba(0,0,0,' + f + ')';
           if (arr) {
             cachedList = arr;
             return cachedList;
