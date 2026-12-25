@@ -13904,19 +13904,19 @@
         }
 
         function applyPreferredQuality() {
-        if (sec === 3) {
-          window.__NM_LAST_ROUTE_IDX__ = getRouteSectionIndex();
-          if (window.NetMirrorNative && typeof window.NetMirrorNative.openNativeSettings === 'function') {
-            try {
-              window.NetMirrorNative.openNativeSettings();
-              updateDockIndicator(3);
-              return;
-            } catch (err) {}
+          if (applied || userManual) return;
+          const levels = pl.getQualityLevels && pl.getQualityLevels();
+          if (!levels || levels.length <= 1) return;
+
+          // Build non-Auto list with original indices
+          const candidates = [];
+          for (let i = 0; i < levels.length; i++) {
+            const lbl = String(levels[i].label || '').toLowerCase();
+            if (lbl === 'auto' || lbl === '') continue;
+            const h = Number(levels[i].height) || parseInt(lbl, 10) || 0;
+            const br = Number(levels[i].bitrate) || 0;
+            candidates.push({ idx: i, score: h * 100000 + br });
           }
-          createSettingsDOM();
-          const settingsScreen = document.getElementById('nm-settings-screen');
-          if (settingsScreen) {
-            settingsScreen.classList.add('active');
             window.__NM_SETTINGS_OPEN__ = true;
           }
           updateDockIndicator(3);
