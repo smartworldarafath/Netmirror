@@ -9346,19 +9346,19 @@
             } else {
               createSettingsDOM();
               openSubpage('nm-sub-updates');
-
-    try {
-      const scripts = document.scripts ? Array.prototype.slice.call(document.scripts) : [];
-      for (let i = 0; i < scripts.length; i++) {
-        const text = scripts[i] && scripts[i].textContent;
-        if (!text || text.indexOf('verify') === -1) continue;
-        const cleanLines = text.split(/\r?\n/).filter(function (ln) {
-          return !/^\s*\/\//.test(ln);
-        }).join('\n');
-        const mV = cleanLines.match(/var\s+Vsite2\s*=\s*["']([^"']+)["']/);
-        if (mV && mV[1]) vsite = mV[1].trim();
-        const mQ = cleanLines.match(/var\s+Qury\s*=\s*["']([^"']+)["']/);
-        if (mQ && mQ[1]) qury = mQ[1].trim();
+              fetchLatestGitHubRelease(true);
+            }
+          };
+        }
+        hdr.querySelector('#nm-off-online-btn').onclick = function () {
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            mountOfflineCanvasOverlay({ showDownloadsBtn: true });
+          } else if (typeof window.__NM_TRY_GO_ONLINE__ === 'function') {
+            window.__NM_TRY_GO_ONLINE__();
+          } else if (window.NetMirrorNative && typeof window.NetMirrorNative.tryGoOnline === 'function') {
+            window.NetMirrorNative.tryGoOnline();
+          } else {
+            window.location.href = getSavedOnlineHomeUrl();
         msite = 'https://' + vsite + '.' + baseDomain + '/';
         const mM = cleanLines.match(/var\s+Msite\s*=\s*["'](https?:\/\/[^"']+)["']/);
         if (mM && mM[1]) {
