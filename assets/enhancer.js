@@ -5035,19 +5035,19 @@
       border: 1px solid var(--nm-border);
       border-radius: 18px;
       padding: 12px;
-    .nm-dl-card-stats {
-      margin-top: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--nm-subtext);
-      font-variant-numeric: tabular-nums;
-      gap: 6px;
+      transition: border-color 220ms ease, background-color 220ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, box-shadow 220ms ease;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
     }
-    .nm-dl-speed-badge {
-      color: #4ade80;
+    .nm-dl-card.anim-in {
+      animation: nm-dl-card-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .nm-dl-card:active {
+      transform: scale(0.978);
+    }
+    .nm-dl-card.removing {
+      opacity: 0;
     }
     .nm-dl-wait-badge {
       color: #fbbf24;
