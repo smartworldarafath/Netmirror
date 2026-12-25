@@ -14677,3 +14677,5 @@
       'html[data-nm-ui="default"] body, html:not([data-nm-ui]) body, html[data-nm-ui="nothing"] body {',
       '  background: transparent !important;',
       '  background-image: none !important;',
+      '  background-attachment: scroll !important;',
+      '}',
