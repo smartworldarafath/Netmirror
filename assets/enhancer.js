@@ -12008,19 +12008,19 @@
     trueLgSub.innerHTML = `<div class="nm-sub-header"><button type="button" class="nm-sub-back" id="nm-back-true-lg">${ICONS.chevLeft}</button><div class="nm-sub-title">True Liquid Glass</div></div><div class="nm-sub-body"><div class="nm-card-group" style="padding:20px 18px;"><div style="font-size:16px;font-weight:700;color:var(--nm-text);margin-bottom:8px;">True Liquid Glass <span style="font-size:10px;padding:2px 6px;border-radius:6px;background:#06b6d4;color:#fff;margin-left:6px;">BETA</span></div><div class="nm-item-subtitle">Dedicated experimental section ready for upcoming True Liquid Glass optical refraction controls. Current Liquid Glass defaults remain unchanged.</div></div></div>`;
     document.body.appendChild(trueLgSub);
     const groupEnjoySub = document.createElement('div');
-            ctx.restore();
-          }
-        } else if (kind === 'crimson') {
-          const g = ctx.createLinearGradient(0, 0, w, h);
-          g.addColorStop(0, '#450a0a');
-          g.addColorStop(0.5, '#dc2626');
-          g.addColorStop(1, '#f97316');
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, w, h);
-          for (let i = 0; i < 9; i++) {
-            ctx.beginPath();
-            ctx.moveTo(-40, i * 62);
-            ctx.bezierCurveTo(w * 0.35, i * 62 - 60, w * 0.65, i * 62 + 80, w + 40, i * 52);
+    groupEnjoySub.id = 'nm-sub-group-enjoy';
+    groupEnjoySub.className = 'nm-subpage';
+    groupEnjoySub.innerHTML = `<div class="nm-sub-header"><button type="button" class="nm-sub-back" id="nm-back-group-enjoy">${ICONS.chevLeft}</button><div class="nm-sub-title">Group Enjoy</div></div><div class="nm-sub-body"><div class="nm-card-group" style="padding:20px 18px;"><div style="font-size:16px;font-weight:700;color:var(--nm-text);margin-bottom:8px;">Group Enjoy <span style="font-size:10px;padding:2px 6px;border-radius:6px;background:#7c3aed;color:#fff;margin-left:6px;">BETA</span></div><div class="nm-item-subtitle">Synchronized watch-party rooms for enjoying movies and series together in real time. Room codes and live playback sync are coming in upcoming beta builds.</div></div></div>`;
+    document.body.appendChild(groupEnjoySub);
+    const btnTrueLg = document.getElementById('nm-btn-true-lg');
+    if (btnTrueLg) btnTrueLg.addEventListener('click', function () { trueLgSub.classList.add('active'); });
+    const backTrueLg = document.getElementById('nm-back-true-lg');
+    if (backTrueLg) backTrueLg.addEventListener('click', function () { trueLgSub.classList.remove('active'); });
+    const btnGroupEnjoy = document.getElementById('nm-btn-group-enjoy');
+    if (btnGroupEnjoy) btnGroupEnjoy.addEventListener('click', function () { groupEnjoySub.classList.add('active'); });
+    const backGroupEnjoy = document.getElementById('nm-back-group-enjoy');
+    if (backGroupEnjoy) backGroupEnjoy.addEventListener('click', function () { groupEnjoySub.classList.remove('active'); });
+
             ctx.lineTo(w + 40, h);
             ctx.lineTo(-40, h);
             ctx.fillStyle = i % 2 ? 'rgba(255, 237, 213, 0.14)' : 'rgba(69, 10, 10, 0.30)';
