@@ -462,3 +462,7 @@
       if (score < bestScore) { bestScore = score; best = el; }
     }
     return best || curFocus;
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var tag = document.activeElement && document.activeElement.tagName;
