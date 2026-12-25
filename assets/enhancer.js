@@ -14673,3 +14673,5 @@
       '  contain: strict !important;',
       '}',
       'html[data-nm-ui="default"], html:not([data-nm-ui]) { background: #080607 !important; }',
+      'html[data-nm-ui="nothing"] { background: #000000 !important; }',
+      'html[data-nm-ui="default"] body, html:not([data-nm-ui]) body, html[data-nm-ui="nothing"] body {',
