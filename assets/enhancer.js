@@ -14662,3 +14662,5 @@
       '  src: url("/__nm__/ndot.ttf") format("truetype");',
       '  font-display: swap;',
       '}',
+
+      /* ---- GPU-PROMOTED SINGLE FIXED BACKDROP (replaces background-attachment: fixed) ---- */
