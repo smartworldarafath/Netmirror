@@ -6048,19 +6048,19 @@
       gap: 34px;
       margin: auto 0;
     }
-      z-index: 5;
+    #nm-offline-player .nm-op-jw-icon {
+      min-width: 44px;
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7));
+      transition: transform 120ms ease;
     }
-    .nm-op-seek-pop.left { left: 16%; }
-    .nm-op-seek-pop.right { right: 16%; }
-    .nm-op-seek-pop.show { opacity: 1; transform: translateY(-50%) scale(1.06); }
-    .nm-op-menu {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(64%, 340px);
-      background: rgba(24, 24, 28, var(--nm-glass-alpha, 0.62));
-      backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
       -webkit-backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
       border-left: 1px solid rgba(255, 255, 255, 0.14);
       z-index: 12;
