@@ -12995,19 +12995,19 @@
     if (document.body) document.body.appendChild(holdModal);
     return holdModal;
   }
-      playBtn.insertBefore(dynIcon, labelSpan);
-    }
-    if (origImg) origImg.style.display = 'none';
-    if (dynIcon) dynIcon.style.display = 'inline-flex';
 
-    let st = forceState;
-    if (!st && typeof window.jwplayer === 'function') {
-      try {
-        const pl = window.jwplayer('jw');
-        if (pl && typeof pl.getState === 'function') st = pl.getState();
-      } catch (err) {}
-    }
-    if (!st) st = 'playing';
+  function closeDlHoldModal() {
+    const holdModal = document.getElementById('nm-dl-hold-modal');
+    if (holdModal) holdModal.classList.remove('active');
+    _activeHoldJobId = '';
+  }
+
+  function openDlHoldModal(job) {
+    if (!job || !job.id) return;
+    _activeHoldJobId = String(job.id);
+    const holdModal = ensureDlHoldModal();
+    const titleEl = holdModal.querySelector('#nm-dl-hold-title');
+    const subEl = holdModal.querySelector('#nm-dl-hold-sub');
 
     if (st === 'playing' || st === 'buffering') {
       if (dynIcon) {
