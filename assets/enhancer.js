@@ -12917,19 +12917,19 @@
         return;
       }
     }
+  }
 
-  function openSeasonPopup(selectEl, titleText) {
-    if (!selectEl) return;
-    const options = Array.from(selectEl.options || []);
-    if (!options.length) return;
-    const pop = ensureSeasonPopupDOM();
-    const titleEl = pop.querySelector('.nm-season-top-title');
-    if (titleEl) titleEl.textContent = titleText || 'Select Season';
-    const list = pop.querySelector('#nm-season-list');
-    _activeSeasonSelect = selectEl;
-    const frag = document.createDocumentFragment();
+  function triggerPopAnim(el) {
+    if (!el) return;
+    el.classList.remove('nm-pop-anim');
+    void el.offsetWidth;
+    el.classList.add('nm-pop-anim');
+  }
 
-    options.forEach(function (opt) {
+  function getModalRatingButtons(modal) {
+    if (!modal) return [];
+    let btns = Array.from(modal.querySelectorAll('.model-rating-box .btn-main'));
+    if (!btns.length) {
       const btn = document.createElement('button');
       btn.type = 'button';
       const isSelected = opt.value === selectEl.value || opt.selected;
