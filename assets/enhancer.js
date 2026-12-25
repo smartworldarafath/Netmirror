@@ -15124,19 +15124,19 @@
       'html[data-nm-ui="default"] #exampleModalScrollable .btn-close2 {',
       '  width: 34px !important; height: 34px !important;',
       '  background-color: rgba(32, 25, 27, 0.86) !important;',
-  window.__NM_APPLY_APP_UI__ = function (styleName) {
-    var s = styleName === 'nothing' ? 'nothing' : 'default';
-    try { localStorage.setItem('nm_app_ui_style', s); } catch (e) {}
-    ensureAppUiStyle();
-    if (document.documentElement) {
-      document.documentElement.setAttribute('data-nm-ui', s);
-    }
-    ensureBackdropEl();
-  };
-
-  var initial = 'default';
-  try {
-    if (localStorage.getItem('nm_app_ui_style') === 'nothing') initial = 'nothing';
+      '  border: 1px solid rgba(255, 255, 255, 0.18) !important;',
+      '}',
+      'html[data-nm-ui="default"] #exampleModalScrollable .model-title {',
+      '  font-size: 24px !important; font-weight: 700 !important; color: #ffffff !important;',
+      '}',
+      'html[data-nm-ui="default"] #exampleModalScrollable .model-match { color: #46d369 !important; }',
+      'html[data-nm-ui="default"] #exampleModalScrollable #audio_lang .audio_lang_list a {',
+      '  display: inline-flex !important; align-items: center !important;',
+      '  height: 32px !important; padding: 0 12px !important;',
+      '  border-radius: 9999px !important; border: 1px solid transparent !important;',
+      '  border-bottom: none !important; color: #a6a1a3 !important;',
+      '  text-decoration: none !important; margin-right: 4px !important;',
+      '}',
   } catch (e) {}
   window.__NM_APPLY_APP_UI__(initial);
   if (!document.body) {
