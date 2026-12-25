@@ -9359,19 +9359,19 @@
             window.NetMirrorNative.tryGoOnline();
           } else {
             window.location.href = getSavedOnlineHomeUrl();
-        msite = 'https://' + vsite + '.' + baseDomain + '/';
-        const mM = cleanLines.match(/var\s+Msite\s*=\s*["'](https?:\/\/[^"']+)["']/);
-        if (mM && mM[1]) {
-          msite = mM[1].trim();
-          if (!msite.endsWith('/')) msite += '/';
-        }
-        const mVerify = cleanLines.match(/url\s*:\s*["']([^"']*verify[^"']*\.php)["']/i);
-        if (mVerify && mVerify[1]) verifyUrl = mVerify[1].trim();
-        break;
+          }
+        };
+        hdr.querySelectorAll('.nm-off-cat').forEach(function (btn) {
+          btn.onclick = function () {
+            const target = btn.getAttribute('data-osec');
+            renderOfflineAppShell(target);
+            const dockIdx = target === 'series' ? 1 : (target === 'movies' ? 2 : 0);
+            updateDockIndicator(dockIdx);
+          };
+        });
       }
-    } catch (e) {}
 
-    return { vsite: vsite, qury: qury, msite: msite, verifyUrl: verifyUrl };
+      hdr.querySelectorAll('.nm-off-cat').forEach(function (btn) {
   }
 
   let loaderAnimControl = null;
