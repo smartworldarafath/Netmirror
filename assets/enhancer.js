@@ -14941,3 +14941,5 @@
       '  font-size: 10px !important;',
       '  text-shadow: none !important;',
       '  filter: none !important;',
+      '  box-shadow: none !important;',
+      '}',
