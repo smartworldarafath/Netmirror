@@ -8243,19 +8243,19 @@
         await refreshStreamsAndRender();
       } catch (err) {
         bodyEl.innerHTML = '<div class="nm-dl-state-box" style="color:#f87171;">Failed to fetch media info: ' + escapeHtml(err.message || 'Network error') +
-            <button type="button" class="nm-op-menu-tab" data-omtab="audio" aria-label="Audio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></button>
-            <button type="button" class="nm-op-jw-btn" id="nm-op-menu-close" style="margin-left:auto;">${ICONS.close}</button>
-          </div>
-          <div class="nm-op-menu-hdr" id="nm-op-menu-hdr">Subtitle Settings</div>
-          <div class="nm-op-menu-list" id="nm-op-menu-list"></div>
-        </div>
-      `;
-      document.body.appendChild(el);
-      return el;
+          '<br><button type="button" class="nm-dl-hdr-btn" onclick="window.__NM_CLOSE_DL_MODAL__()" style="margin-top:12px;">Close</button></div>';
+      }
     }
 
-    function syncOfflinePlayerBounds() {
-      const el = document.getElementById('nm-offline-player');
+    function ensureOfflineDetailDOM() {
+      let el = document.getElementById('nm-offline-detail-modal');
+      if (el || !document.body) return el;
+      el = document.createElement('div');
+      el.id = 'nm-offline-detail-modal';
+      el.innerHTML = `
+        <div class="nm-odm-card" role="dialog" aria-modal="true" aria-label="Details">
+          <div class="nm-odm-hero">
+            <img id="nm-odm-poster" src="" alt="">
       if (!el || !el.classList.contains('active')) {
         if (document.body) document.body.classList.remove('nm-op-portrait', 'nm-op-landscape', 'nm-op-inline');
         return;
