@@ -15030,3 +15030,5 @@
       '  color: #000000 !important;',
       '  border-radius: 9999px !important;',
       '  font-family: var(--nt-dot-font) !important;',
+      '  font-size: 16px !important;',
+      '  text-transform: uppercase !important;',
