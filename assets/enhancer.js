@@ -14098,19 +14098,19 @@
         setDockHidden(false);
       }
       return;
-        setDockHidden(false);
-        requestAnimationFrame(function () {
-          updateDockIndicator(window.__NM_SETTINGS_OPEN__ ? 3 : getRouteSectionIndex());
-        });
-      }
-    }, true);
+    }
 
-    window.addEventListener('resize', function () {
-      syncPlayerOrientationClasses();
-      if (typeof window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ === 'function') window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__();
-      syncModalTabPill(true);
-      syncJwSettingsTabIndicator(true);
-    });
+    const p = (window.location.pathname || '').toLowerCase();
+    const hasAppShell = !!document.querySelector('.bottom-navigation-container, .tray-container, .spotlight, #main, .app') ||
+      p.indexOf('/mobile/') !== -1 || p === '/';
+    if (!hasAppShell) return;
+
+    const dock = document.createElement('nav');
+    dock.id = 'nm-floating-dock';
+    dock.setAttribute('aria-label', 'Primary Navigation');
+    dock.innerHTML = `
+      <div id="nm-dock-ambient" class="nm-dock-follower"></div>
+      <div id="nm-dock-top-ref" class="nm-dock-follower"></div>
     window.addEventListener('orientationchange', function () {
       setTimeout(function () {
         syncPlayerOrientationClasses();
