@@ -7463,19 +7463,19 @@
         return { ott: ott, postBase: ex + '/mobile/pv/post.php', playBase: pl + '/mobile/pv/playlist.php', epBase: ex + '/mobile/pv/episodes.php' };
       }
       if (ott === 'dp' || ott === 'hs') {
-            } catch (e) {
-              return { label: v.label, height: v.height, bandwidth: v.bandwidth, uri: v.uri, parsed: null, videoBytes: 0, isMp4: false };
-            }
-          }));
-        }
+        return { ott: ott, postBase: '/mobile/hs/post.php', playBase: '/mobile/hs/playlist.php', epBase: '/mobile/hs/episodes.php' };
+      }
+      return { ott: ott, postBase: '/mobile/post.php', playBase: '/mobile/playlist.php', epBase: '/mobile/episodes.php' };
+    }
 
-        // Probe ALL audio tracks + ALL video variants using native CORS-free parallel HEAD/Range prober
-        await Promise.all(audios.map(async function (a) {
-          if (!a.uri) return;
-          try {
-            const ar = await fetch(a.uri, { mode: 'cors', credentials: 'omit' });
-            a.parsed = parseM3u8Segments(await ar.text(), a.uri);
-          } catch (e) {}
+    async function loadEpisodeOptionsAndStreams(ctx, epId) {
+      const ep = getOttEndpoints();
+      const targetId = epId || ctx.epId || ctx.postId;
+      // Ensure 1080p HD variants are always requested when probing downloadable qualities
+      try { document.cookie = 'hd=on; path=/; max-age=31536000'; } catch (e) {}
+      const playUrl = ep.playBase + '?id=' + encodeURIComponent(targetId) +
+        '&t=' + encodeURIComponent(ctx.title || '') +
+        '&tm=' + Math.floor(Date.now() / 1000) +
         }));
 
         const probeBatch = [];
