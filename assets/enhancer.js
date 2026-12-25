@@ -5373,19 +5373,19 @@
       border: none;
       border-radius: 999px;
       background: #ffffff;
-    .nm-op-bottom {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .nm-op-seek-row {
+      color: #000000;
+      font-size: 16px;
+      font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
     }
-    .nm-op-range {
+    html.nm-theme-light .nm-odm-watch-btn {
+      background: #111827;
+      color: #ffffff;
       flex: 1;
       accent-color: #e50914;
       cursor: pointer;
