@@ -13371,19 +13371,19 @@
     if (!modal) return;
     modal.classList.add('fade');
 
-            if (!modal.classList.contains('show')) {
-              cleanupStaleModalState(false);
-            }
+    if (!modal._nmClassObs && typeof MutationObserver === 'function') {
+      modal._nmClassObs = new MutationObserver(function () {
+        const isShown = modal.classList.contains('show');
+        if (document.body) {
+          document.body.classList.toggle('nm-modal-open', isShown);
+        }
+        if (isShown && !modal._nmWasShown) {
+          if (window.__NM_MODAL_SWEEP_TIMER__) {
+            clearTimeout(window.__NM_MODAL_SWEEP_TIMER__);
+            window.__NM_MODAL_SWEEP_TIMER__ = 0;
           }
-          if (document.body) document.body.classList.add('nm-modal-open');
-          const res = origSet.apply(this, arguments);
-          setTimeout(function () { syncModalMyListState(); syncModalTabPill(true); }, 180);
-          setTimeout(function () { syncModalMyListState(); syncModalTabPill(true); }, 650);
-          setTimeout(function () { syncModalMyListState(); syncModalTabPill(true); }, 1600);
-          return res;
-        };
-        wrappedSet._nmWrapped = true;
-        window.set_model_post = wrappedSet;
+          cleanupStaleModalState(false);
+        } else if (!isShown && modal._nmWasShown) {
       }
 
       if (typeof window.clear_model_post === 'function' && !window.clear_model_post._nmWrapped) {
