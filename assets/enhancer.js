@@ -12475,19 +12475,19 @@
         if (opts.amoled && localStorage.getItem('nm_theme_follow_system') !== '1') {
           localStorage.setItem('nm_theme_dark', '1');
         }
-    // Close open dropdowns when tapping outside
-    document.addEventListener('click', function (e) {
-      if (!e.target.closest('.nm-sub-menu-wrap')) {
-        closeDropdowns();
       }
-    });
+      syncAppearanceUI(true);
+      savePrefsToNative();
+    }
 
-    // Exact 0kzh/glisse Sliders (Magnifying Lens-Lift Thumb + Pointer Scrubbing across all 10 sliders)
-    function getGlisseSliderRatio(inp) {
-      const min = parseFloat(inp.min);
-      const max = parseFloat(inp.max);
-      const v = parseFloat(inp.value);
-      const lo = Number.isFinite(min) ? min : 0;
+    document.getElementById('nm-dark-row').addEventListener('click', function (e) {
+      if (e.target.closest('.nm-switch') || darkCb.disabled) return;
+      const nextDark = !darkCb.checked;
+      setThemePreferences({ dark: nextDark, amoled: nextDark ? amoledCb.checked : false });
+    });
+    darkCb.addEventListener('change', function (e) {
+      e.stopPropagation();
+      if (darkCb.disabled) return;
       const hi = Number.isFinite(max) ? max : 100;
       const span = hi - lo || 1;
       const cur = Number.isFinite(v) ? v : lo;
