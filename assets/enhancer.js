@@ -14681,3 +14681,6 @@
       '}',
       'html[data-nm-ui="default"] #nm-ui-backdrop, html:not([data-nm-ui]) #nm-ui-backdrop {',
       '  background-color: #080607 !important;',
+      '  background-image:',
+      '    radial-gradient(circle at 86% 6%, rgba(138, 12, 22, 0.35) 0%, transparent 48%),',
+      '    radial-gradient(circle at 50% 94%, rgba(138, 12, 22, 0.24) 0%, transparent 52%) !important;',
