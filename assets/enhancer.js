@@ -9749,19 +9749,19 @@
       const hx = bx + ((t * 0.8) % 1.5 - 0.3) * fw;
       const hg = ctx.createLinearGradient(hx, 0, hx + fw * 0.3, 0);
       hg.addColorStop(0, 'rgba(255,255,255,0)');
-      if (elapsedSec >= 24 && !rehitAt24Done && rehitCount < 6) {
-        rehitAt24Done = true;
-        rehitCount++;
-        triggerVerificationHit();
+      hg.addColorStop(0.5, 'rgba(255,255,255,.6)');
+      hg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = hg;
+      ctx.fillRect(bx, by, fw, h);
+      ctx.restore();
+    }
+
+    function loop(now) {
+      if (!alive || !document.getElementById('nm-seamless-loader')) {
+        stop();
+        return;
       }
-      if (elapsedSec >= 48) {
-        stopBypassTimers();
-        try { document.cookie = 'addhash=; path=/; max-age=0'; } catch (e) {}
-        let retryCount = 0;
-        try { retryCount = parseInt(sessionStorage.getItem('nm_bypass_autoretry_count') || '0', 10) || 0; } catch (e) {}
-        if (retryCount < 2) {
-          try { sessionStorage.setItem('nm_bypass_autoretry_count', String(retryCount + 1)); } catch (e) {}
-          updateLoaderProgress('Refreshing verification session...', 10);
+      rafId = requestAnimationFrame(loop);
           setTimeout(function () { window.location.reload(); }, 400);
           return;
         }
