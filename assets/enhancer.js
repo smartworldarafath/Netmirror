@@ -15041,3 +15041,5 @@
       '  border: 1px solid rgba(255, 255, 255, 0.16) !important;',
       '  color: #ffffff !important;',
       '  border-radius: 9999px !important;',
+      '  font-family: var(--nt-dot-font) !important;',
+      '  font-size: 15px !important;',
