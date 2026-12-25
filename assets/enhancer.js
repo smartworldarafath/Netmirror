@@ -11618,19 +11618,19 @@
               </div>
               <div class="nm-item-chevron">${ICONS.chevRight}</div>
             </div>
-    function readAssistiveEnabled() {
-      try {
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.isAssistiveButtonEnabled === 'function') {
-          return !!window.NetMirrorNative.isAssistiveButtonEnabled();
-        }
-      } catch (e) {}
-      try {
-        return localStorage.getItem('nm_assistive_sbutton') === '1';
-      } catch (e) {
-        return false;
-      }
-    }
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(betaSub);
 
+    // ==========================================
+    // 8. SETTINGS EVENT HANDLERS
+    // ==========================================
+    // Search toggle & live filter
+    const searchBtn = document.getElementById('nm-settings-search-btn');
+    const searchWrap = document.getElementById('nm-settings-search-wrap');
+    const searchInput = document.getElementById('nm-settings-search-input');
     function syncAssistiveUI() {
       const enabled = readAssistiveEnabled();
       try { localStorage.setItem('nm_assistive_sbutton', enabled ? '1' : '0'); } catch (e) {}
