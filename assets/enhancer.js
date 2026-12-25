@@ -8333,19 +8333,19 @@
       saveBtn.onclick = function () {
         const res = NMLibrary.toggleSaved(libItem);
         syncOdmLib('save');
-      const subBox = el.querySelector('#nm-op-subbox');
-      const menuEl = el.querySelector('#nm-op-menu');
-      const menuHdr = el.querySelector('#nm-op-menu-hdr');
-      const menuList = el.querySelector('#nm-op-menu-list');
-      const nextBtn = el.querySelector('#nm-op-next');
+        showToast(res.saved ? 'Saved' : 'Removed from Saved');
+      };
+      likeBtn.onclick = function () {
+        const res = NMLibrary.toggleLike(libItem);
+        syncOdmLib('like');
+        showToast(res.liked ? 'Added to Likes' : 'Removed from Likes');
+      };
+      shareBtn.onclick = function () {
+        const msg = 'Watch "' + libItem.title + '" on NetMirror';
+        if (window.NetMirrorNative && window.NetMirrorNative.shareText) window.NetMirrorNative.shareText(msg);
+        else copyToClipboard(msg, 'Title copied');
+      };
 
-      el.querySelector('#nm-op-title').textContent = item.seriesTitle || item.title || 'Offline Playback';
-      el.querySelector('#nm-op-meta-ep').textContent = (item.type === 'series' && item.epNum) ? (item.epNum + ' • ') : '';
-      el.querySelector('#nm-op-meta-rest').textContent = (item.qualityLabel || 'HD') + ' • ' + (item.audioLabel || 'Audio') + ' • Offline';
-      playBtn.innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
-      vid.playbackRate = 1.0;
-
-      // Check Next Episode in Series
       let nextEpItem = null;
       if (item.type === 'series' && item.postId) {
         const eps = fetchListNative().filter(function (x) {
