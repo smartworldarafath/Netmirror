@@ -13761,19 +13761,19 @@
             playBtn.dataset.origLabel = lbl.textContent.trim() || 'Play';
           }
           recordWatchHistory(videoId);
-          mainContainer.style.opacity = '1';
-          mainContainer.style.transform = 'translate3d(0, 0, 0)';
-          setTimeout(function () {
-            mainContainer.style.transform = '';
-          }, 320);
-        });
-      } else {
-        window.location.href = targetUrl;
-      }
-    })
-    .catch(function () {
-      window.location.href = targetUrl;
-    });
+          neutralizeLegacyRotation();
+          if (window.NetMirrorNative && typeof window.NetMirrorNative.enterVideoPlayer === 'function') {
+            try { window.NetMirrorNative.enterVideoPlayer(); } catch (err) {}
+          }
+          const res = origPlay.apply(this, arguments);
+          applyBlurIntensity(getBlurIntensityPx());
+          applyTransparencyIntensity(getTransparencyPct());
+          syncModalPlayButtonState('playing');
+          setTimeout(syncPlayerOrientationClasses, 60);
+          setTimeout(syncPlayerOrientationClasses, 350);
+          setTimeout(syncPlayerOrientationClasses, 800);
+          attachPlayerQualityHook();
+          return res;
   }
 
   function createFloatingDock() {
