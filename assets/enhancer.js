@@ -7528,19 +7528,19 @@
             if (ln.startsWith('#EXT-X-STREAM-INF:')) {
               foundInf++;
               const attrs = parseAttrList(ln.slice(18));
-          }
-        }
-      });
-
-      return { qualities: qualities, audios: audios, subtitles: subtitles };
-    }
-
-    function ensureDlModalDOM() {
-      let modal = document.getElementById('nm-dl-modal');
-      if (modal || !document.body) return modal;
-      modal = document.createElement('div');
-      modal.id = 'nm-dl-modal';
-      modal.innerHTML = `
+              let uriLine = '';
+              for (let j = i + 1; j < mLines.length; j++) {
+                const cand = mLines[j].trim();
+                if (cand && !cand.startsWith('#')) { uriLine = cand; i = j; break; }
+              }
+              if (!uriLine) continue;
+              let resH = 0;
+              if (attrs.RESOLUTION) resH = Number(attrs.RESOLUTION.split('x')[1] || 0);
+              let qName = attrs.NAME || '';
+              if (!qName && resH > 0) qName = resH + 'p';
+              if (!qName) qName = 'Auto';
+              if (!resH) resH = parseInt(qName, 10) || 0;
+              addOrUpgradeVariant({ label: qName, height: resH, bandwidth: Number(attrs.BANDWIDTH || 0), uri: resolveUrl(uriLine, mUrl) });
         <div class="nm-dl-sheet" role="dialog" aria-modal="true" aria-label="Download Options">
           <div class="nm-dl-head">
             <img class="nm-dl-poster" id="nm-dl-m-poster" src="" alt="">
