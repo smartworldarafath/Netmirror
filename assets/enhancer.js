@@ -8840,19 +8840,19 @@
         overlay.classList.remove('idle');
       };
       vid.onloadedmetadata = function () {
-            else selectedIds.add(it.id);
-            if (selectedIds.size === 0) selectionMode = false;
-            renderDownloadsList(0);
-            return;
-          }
-          if (isDone) {
-            openOfflineDetails(it);
-          } else {
-            if (expandedIds.has(it.id)) expandedIds.delete(it.id);
-            else expandedIds.add(it.id);
-            card.classList.toggle('expanded', expandedIds.has(it.id));
-          }
-        });
+        if (vid.duration) { seekEl.max = vid.duration; durEl.textContent = fmtTime(vid.duration); }
+      };
+      vid.ontimeupdate = function () {
+        if (!seekEl._dragging && vid.duration) { seekEl.max = vid.duration; seekEl.value = vid.currentTime; }
+        curEl.textContent = fmtTime(vid.currentTime);
+        durEl.textContent = fmtTime(vid.duration || 0);
+        if (ccEnabled && parsedSubCues.length) {
+          const t = vid.currentTime;
+          const cue = parsedSubCues.find(function (c) { return t >= c.start && t <= c.end; });
+          if (cue) { subBox.textContent = cue.text; subBox.style.display = 'block'; }
+          else subBox.style.display = 'none';
+        } else {
+          subBox.style.display = 'none';
 
         listEl.appendChild(card);
       });
