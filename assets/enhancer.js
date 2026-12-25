@@ -8879,19 +8879,19 @@
         ensureHlsLoaded(base, function (HlsCtor) {
           if (HlsCtor && HlsCtor.isSupported()) {
             activeHls = new HlsCtor({ enableWorker: true });
-        const doneCount = list.filter(function (i) { return i.status === 'completed'; }).length;
-        if (window.__NM_OFF_LAST_DONE__ !== doneCount) {
-          window.__NM_OFF_LAST_DONE__ = doneCount;
-          renderOfflineAppShell();
-        }
+            activeHls.loadSource(streamUrl);
+            activeHls.attachMedia(vid);
+            activeHls.on(HlsCtor.Events.MANIFEST_PARSED, function () {
+              vid.play().catch(function () {});
+            });
+          } else {
+            vid.src = streamUrl;
+            vid.play().catch(function () {});
+          }
+        });
       }
-      scheduleDlPoll(list);
-      if (typeof window.__NM_SYNC_DOWNLOAD_BTN__ === 'function') {
-        window.__NM_SYNC_DOWNLOAD_BTN__();
-      }
+      bumpOverlay();
     }
-
-    function scheduleDlPoll(list) {
       if (pollTimer) { clearTimeout(pollTimer); pollTimer = 0; }
       if (document.hidden) return;
       const dlSub = document.getElementById('nm-sub-downloads');
