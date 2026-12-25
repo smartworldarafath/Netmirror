@@ -10398,19 +10398,19 @@
           showToast('Removed from Likes');
           renderLikesGrid(window.__NM_LIKES_TAB__ || 'series');
         }
-          <div class="nm-item" id="nm-btn-beta-testing" data-keywords="beta testing experimental features">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #06b6d4, #0284c7);">${ICONS.beta}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">Beta Testing</div>
-              <div class="nm-item-subtitle">Experimental beta features &amp; early previews</div>
-            </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(settingsDiv);
+        syncModalMyListState();
+      });
+      card.addEventListener('click', function () {
+        openItemFromLibrary(it);
+      });
+      grid.appendChild(card);
+    });
+    container.innerHTML = '';
+    container.appendChild(grid);
+  }
+
+  function syncCapsulePill(barSelector, optSelector, instant) {
+    const bar = document.querySelector(barSelector);
 
     // Hub Subpage A: History & Library
     const libHubSub = document.createElement('div');
