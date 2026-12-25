@@ -7957,19 +7957,19 @@
         function computeTotalBytes(qIdx) {
           const q = streamState.qualities[qIdx];
           if (!q) return 0;
-                startBtn.classList.remove('nm-starting');
-                startBtn.innerHTML = ICONS.download + '<span>Start Download</span>';
-                showToast('Download failed: ' + (err.message || 'Error'));
-              }
-            });
-          }
+          if (q.isMp4) return q.videoBytes || 0;
+          let aSum = 0;
+          selAIdxs.forEach(function (ai) {
+            const ao = streamState.audios[ai];
+            if (ao && ao.bytes > 0) aSum += ao.bytes;
+          });
+          return (q.videoBytes || 0) + aSum;
         }
 
-        await refreshStreamsAndRender();
-      } catch (err) {
-        bodyEl.innerHTML = '<div class="nm-dl-state-box" style="color:#f87171;">Failed to fetch media info: ' + escapeHtml(err.message || 'Network error') +
-          '<br><button type="button" class="nm-dl-hdr-btn" onclick="window.__NM_CLOSE_DL_MODAL__()" style="margin-top:12px;">Close</button></div>';
-      }
+        function updateSelectionChipsVisuals(animBtn) {
+          if (animBtn) {
+            animBtn.classList.remove('nm-chip-pop');
+            void animBtn.offsetWidth;
     }
 
     function ensureOfflineDetailDOM() {
