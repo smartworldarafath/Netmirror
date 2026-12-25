@@ -15015,3 +15015,5 @@
       '  font-family: var(--nt-dot-font) !important;',
       '  text-transform: uppercase !important;',
       '  font-size: 12px !important;',
+      '  letter-spacing: 0.04em !important;',
+      '  margin-right: 6px !important;',
