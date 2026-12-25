@@ -9905,18 +9905,18 @@
 
       const note = document.createElement('div');
       note.className = 'nm-loader-note';
-    card.style.transition = 'none';
-    card.style.transform = 'translate(0px, 0px) scale(1)';
-    card.style.opacity = '0';
-    pop.classList.add('visible');
+      note.textContent = 'Daily session verification takes ~25-35s once every 24 hours (server check). All other launches open instantly.';
 
-    const d = getAccountOriginDelta(card);
-    card.style.transform = 'translate(' + d.dx + 'px, ' + d.dy + 'px) scale(0.06)';
-    void card.offsetHeight;
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.id = 'nm-loader-retry';
+      retryBtn.style.cssText = 'display:none;margin-top:14px;padding:9px 18px;border:none;border-radius:999px;background:#e50914;color:#fff;font-size:13px;font-weight:700;cursor:pointer;';
+      retryBtn.textContent = 'Retry Connection';
+      retryBtn.onclick = function () {
+        window.location.reload();
+      };
 
-    requestAnimationFrame(function () {
-      pop.classList.add('open');
-      card.style.transition = 'transform 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease';
+      const updLoaderBtn = document.createElement('button');
       card.style.transform = 'translate(0px, 0px) scale(1)';
       card.style.opacity = '1';
       setTimeout(function () { profileAnimLock = false; }, 430);
