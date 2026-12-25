@@ -9684,19 +9684,19 @@
 
     function sweep(bs, cy, t) {
       if (!sw || !sx) return;
-
-    const cfg = resolveVerificationConfig();
-    function buildVerifyUrl() {
-      return cfg.msite + '?' + encodeURIComponent(cfg.qury) + '=' + encodeURIComponent(addhash) + '&a=y&t=' + Math.random();
-    }
-
-    let activeIframe = null;
-    function triggerVerificationHit() {
-      const targetUrl = buildVerifyUrl();
-      // Primary HTTP GET reaches subdomain even if subsequent 301 ad target is blocked/throttled
-      try {
-        fetch(targetUrl, {
-          method: 'GET',
+      const ph = ((t - 2) % 2.6) / 1.5;
+      if (ph < 0 || ph >= 1) return;
+      const iw = img.naturalWidth, ih = img.naturalHeight, w = sw.width, h = sw.height;
+      if (!iw || !ih) return;
+      sx.globalCompositeOperation = 'source-over';
+      sx.fillStyle = '#000';
+      sx.fillRect(0, 0, w, h);
+      const x = (-0.35 + 1.7 * ph) * w;
+      const g = sx.createLinearGradient(x, 0, x + w * 0.3, h * 0.35);
+      g.addColorStop(0, '#000');
+      g.addColorStop(0.5, '#c8c8c8');
+      g.addColorStop(1, '#000');
+      sx.fillStyle = g;
           mode: 'no-cors',
           credentials: 'include',
           cache: 'no-store'
