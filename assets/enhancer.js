@@ -10865,19 +10865,19 @@
           <div class="nm-capsule-opt" data-cat="series" role="tab" tabindex="0">Series</div>
         </div>
         <div class="nm-dl-select-bar" id="nm-dl-select-bar">
-        <div class="nm-card-group">
-          <div class="nm-item" id="nm-btn-screen-hz">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #7c3aed, #5b21b6);">${ICONS.bolt}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">Screen Refresh Rate</div>
-              <div class="nm-item-subtitle" id="nm-adv-hz-sub">60Hz / 90Hz / 120Hz / Dynamic VRR</div>
+          <div class="nm-dl-select-bar-inner">
+            <div class="nm-dl-select-bar-box">
+              <span class="nm-dl-select-count" id="nm-dl-select-count">0 selected</span>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="nm-dl-hdr-btn" id="nm-dl-sel-all">All</button>
+                <button type="button" class="nm-dl-hdr-btn danger" id="nm-dl-del-sel">${ICONS.trash}<span>Delete</span></button>
+                <button type="button" class="nm-dl-hdr-btn" id="nm-dl-sel-cancel">Cancel</button>
+              </div>
             </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
         </div>
-
-        <div class="nm-section-title">Visual Effects</div>
+        <div class="nm-tab-stage" id="nm-dl-stage"><div id="nm-downloads-list" class="nm-dl-list"></div></div>
+      </div>
         <div class="nm-card-group">
           <div class="nm-item" id="nm-btn-sys-intensity">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">${ICONS.blur}</div>
