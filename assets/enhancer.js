@@ -15051,3 +15051,5 @@
       '  text-transform: uppercase !important; letter-spacing: 0.02em !important;',
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .casting {',
+      '  font-size: 12px !important; color: #9ca3af !important; text-transform: uppercase !important;',
+      '}',
