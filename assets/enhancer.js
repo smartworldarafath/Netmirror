@@ -7671,19 +7671,19 @@
           return { key: 'm_' + idx, isMp4: true, mp4Url: resolveUrl(s.file, window.location.origin) };
         });
         const nativeSizes = probeSizesWithNativeBatch(mp4Specs);
-            const label = (e.ep || ('E' + (idx + 1))) + ' - ' + (e.t || ('Episode ' + (idx + 1)));
-            return '<option value="' + escapeHtml(String(e.id)) + '"' + (active ? ' selected' : '') + '>' + escapeHtml(label) + '</option>';
-          }).join('');
-          return '<div class="nm-dl-label">Episode</div><div class="nm-dl-ep-row">' +
-            (seasons.length ? '<select class="nm-dl-ep-select" id="nm-dl-season-sel">' + sOpts + '</select>' : '') +
-            '<select class="nm-dl-ep-select" id="nm-dl-ep-sel" style="' + (seasons.length ? '' : 'grid-column:span 2;') + '">' + eOpts + '</select>' +
-            '</div>';
-        }
+        qualities = await Promise.all(sources.map(async function (s, idx) {
+          const u = resolveUrl(s.file, window.location.origin);
+          const nSz = nativeSizes ? Number(nativeSizes['m_' + idx] || 0) : 0;
+          const sz = nSz > 0 ? nSz : await probeSegLength(u);
+          return { label: s.label || ('Quality ' + (idx + 1)), uri: u, parsed: null, videoBytes: sz, isMp4: true };
+        }));
+      }
 
-        function bindEpSelects() {
-          const sSel = bodyEl.querySelector('#nm-dl-season-sel');
-          const eSel = bodyEl.querySelector('#nm-dl-ep-sel');
-          function hookGlisseMenuSelect(sel, menuTitle) {
+      qualities = qualities.filter(function (q) { return (q.parsed && q.parsed.segs.length) || q.isMp4; });
+      if (!qualities.length) throw new Error('No playable segments found in stream.');
+
+      const subtitles = [{ label: 'None (Skip Subtitles)', file: '', none: true }];
+      tracks.forEach(function (t) {
             if (!sel || sel._nmGlisseMenuHooked) return;
             sel._nmGlisseMenuHooked = true;
             function interceptDlMenu(ev) {
