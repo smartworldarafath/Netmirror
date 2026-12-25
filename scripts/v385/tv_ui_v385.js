@@ -331,3 +331,7 @@
     '}',
     'body.nm-tv-10ft button:focus, body.nm-tv-10ft button.nm-tv-focus,',
     'body.nm-tv-10ft a.ott-act:focus, body.nm-tv-10ft a.ott-act.nm-tv-focus {',
+    '  outline: 2px solid #2e9bff !important;',
+    '  outline-offset: 2px !important;',
+    '  box-shadow: 0 0 18px rgba(46, 155, 255, 0.45) !important;',
+    '  transform: scale(1.04) !important;',
