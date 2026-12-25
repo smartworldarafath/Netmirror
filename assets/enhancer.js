@@ -14752,3 +14752,5 @@
       '  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;',
       '}',
       'html[data-nm-ui="default"] .spotlight .btn-play.btn-mylist, html:not([data-nm-ui]) .spotlight .btn-play.btn-mylist {',
+      '  height: 46px !important;',
+      '  border-radius: 9999px !important;',
