@@ -12086,19 +12086,19 @@
     if (dockBlurSlider) {
       dockBlurSlider.addEventListener('input', function () {
         const px = parseInt(dockBlurSlider.value, 10);
-
-      let dragging = false;
-      let startX = 0;
-      let startY = 0;
-      let curX = 0;
-      let curY = 0;
-      lens.addEventListener('pointerdown', function (e) {
-        dragging = true;
-        startX = e.clientX - curX;
-        startY = e.clientY - curY;
-        try { lens.setPointerCapture(e.pointerId); } catch (err) {}
+        const applied = applyDockBlurIntensity(px);
+        localStorage.setItem('nm_dock_blur_px', String(applied));
+        if (dockBlurBadge) dockBlurBadge.textContent = applied + 'px';
       });
-      lens.addEventListener('pointermove', function (e) {
+    }
+    if (dockBlurResetBtn) {
+      dockBlurResetBtn.addEventListener('click', function () {
+        localStorage.setItem('nm_dock_blur_px', String(DEFAULT_DOCK_BLUR_PX));
+        syncIntensityUI();
+        showToast('Floating bar blur reset to default (' + DEFAULT_DOCK_BLUR_PX + 'px)');
+      });
+    }
+    if (dockTransSlider) {
         if (!dragging) return;
         const sr = stage.getBoundingClientRect();
         const maxDx = Math.max(20, (sr.width - lens.offsetWidth) * 0.5 - 6);
