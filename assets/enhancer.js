@@ -15100,3 +15100,5 @@
       '}',
       /* Nothing Player Menu */
       'html[data-nm-ui="nothing"] #player .jw-settings-menu {',
+      '  background-color: rgba(12, 12, 14, 0.96) !important;',
+      '  background-image: url("' + GRID_SVG + '") !important;',
