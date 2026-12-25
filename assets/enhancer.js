@@ -10982,19 +10982,19 @@
       </div>
     `;
     document.body.appendChild(appSub);
-        </div>
-        <div style="font-size:12px; color:var(--nm-subtext); margin: 12px 12px 0 12px; line-height:1.4;">
-          Turn on S-Button to show the floating quick-settings icon on the bottom right corner of the screen.
+
+    // Subpage 5: Video Quality
+    const vqSub = document.createElement('div');
+    vqSub.id = 'nm-sub-quality';
+    vqSub.className = 'nm-subpage';
+    vqSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Video Quality</div>
         </div>
       </div>
-    `;
-    document.body.appendChild(assistiveSub);
-
-    // Subpage 8B: System Intensity Hub (3 Dedicated Full-Screen Sections)
-    const intensitySub = document.createElement('div');
-    intensitySub.id = 'nm-sub-system-intensity';
-    intensitySub.className = 'nm-subpage';
-    intensitySub.innerHTML = `
+      <div class="nm-content">
       <div class="nm-sub-header">
         <div class="nm-sub-left">
           <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
