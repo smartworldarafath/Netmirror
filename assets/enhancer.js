@@ -14834,3 +14834,6 @@
       '  border: 1px solid rgba(255, 255, 255, 0.10) !important;',
       '  border-radius: 16px !important;',
       '  overflow: hidden !important;',
+      '}',
+
+      /* ---- NOTHING OS MOBILE UI (Pitch Black + Drafting Grid + Dot-Matrix + Nothing Red) ---- */
