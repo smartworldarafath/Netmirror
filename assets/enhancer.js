@@ -10138,19 +10138,19 @@
   // 6. PROFILE POPUP (BUG 2 - ICON-ORIGIN ANIMATED)
   // ==========================================
   let profileAnimLock = false;
-    if (!pill) {
-      pill = document.createElement('div');
-      pill.className = 'nm-capsule-pill';
-      bar.insertBefore(pill, bar.firstChild);
-    }
-    bar.classList.add('nm-has-pill');
-    const active = bar.querySelector((optSelector || '.nm-capsule-opt') + '.active');
-    if (!active || active.offsetWidth <= 0) {
-      pill.style.opacity = '0';
-      return;
-    }
-    const left = active.offsetLeft;
-    const width = active.offsetWidth;
+
+  function createProfilePopupDOM() {
+    if (!document.body || document.getElementById('nm-profile-pop')) return;
+    const pop = document.createElement('div');
+    pop.id = 'nm-profile-pop';
+    pop.innerHTML = `
+      <div id="nm-profile-backdrop"></div>
+      <div id="nm-profile-card">
+        <button type="button" id="nm-profile-close" aria-label="Close">✕</button>
+        <div class="nm-app-icon-box" style="width:82px;height:82px;border-radius:20px;margin-bottom:16px;">
+          <img src="${NM_APP_ICON_URI}" alt="NetMirror" />
+        </div>
+        <div id="nm-profile-title">Netmirror Activated Successfully</div>
     if (instant) {
       pill.style.transition = 'none';
       pill.style.width = width + 'px';
