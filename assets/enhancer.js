@@ -11412,18 +11412,18 @@
 
           <input type="range" class="nm-range-input" id="nm-dock-blur-slider" min="0" max="40" step="1" value="${getDockBlurIntensityPx()}">
 
-    window.__NM_CLOSE_SETTINGS__ = function () {
-      closeDropdowns();
-      subpageStack.length = 0;
-      document.querySelectorAll('.nm-subpage').forEach(function (el) { el.classList.remove('active'); });
-      window.__NM_SETTINGS_SUBPAGE_OPEN__ = false;
-      settingsDiv.classList.remove('active');
-      window.__NM_SETTINGS_OPEN__ = false;
-      document.querySelectorAll('.bottom-navigation-container .link-container').forEach(function (li) {
-        li.classList.remove('active');
-      });
-      const homeLi = document.querySelector('.bottom-navigation-container .link-container:first-child');
-      if (homeLi) homeLi.classList.add('active');
+          <div style="height:1px;background:var(--nm-divider);margin:2px 0 14px 0;"></div>
+
+          <div class="nm-intensity-head">
+            <div>
+              <div class="nm-item-title" style="margin-bottom:2px;">Floating Bar Transparency</div>
+              <div class="nm-item-subtitle">Adjust glass transparency of the home floating bar</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+              <span class="nm-blur-badge" id="nm-dock-trans-val-badge">10%</span>
+              <button type="button" class="nm-reset-btn" id="nm-dock-trans-reset-btn">Reset</button>
+            </div>
+          </div>
       if (typeof window.__NM_SYNC_DOCK__ === 'function') {
         window.__NM_SYNC_DOCK__(getRouteSectionIndex());
       }
