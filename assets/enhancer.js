@@ -14820,3 +14820,5 @@
       '  height: 46px !important;',
       '  background: rgba(255, 255, 255, 0.10) !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.14) !important;',
+      '  border-radius: 9999px !important;',
+      '}',
