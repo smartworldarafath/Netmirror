@@ -13125,19 +13125,19 @@
       setActionButtonLabel(saveBtn, saved ? 'Saved' : 'Save');
       if (animateTarget === 'save') triggerPopAnim(saveBtn);
     }
-      backBtn.className = 'nm-modal-back';
-      backBtn.setAttribute('aria-label', 'Back');
-      backBtn.innerHTML = ICONS.chevLeft;
-      backBtn.addEventListener('click', function () {
-        const closeBtn = modal.querySelector('.btn-close2');
-        if (closeBtn) closeBtn.click();
-        else if (typeof window.clear_model_post === 'function') window.clear_model_post();
-      });
-      header.appendChild(backBtn);
+
+    // 1: Like / Liked (heart)
+    const likeBtn = btns[1];
+    if (likeBtn) {
+      likeBtn.classList.add('nm-btn-like');
+      const liked = id ? NMLibrary.isLiked(id) : false;
+      likeBtn.classList.toggle('nm-liked-on', liked);
+      setRatingActionIcon(likeBtn, ICONS.heart);
+      setActionButtonLabel(likeBtn, liked ? 'Liked' : 'Like');
+      if (animateTarget === 'like') triggerPopAnim(likeBtn);
     }
 
-    // Delegated action buttons inside .model-rating-box (works even after dynamic Prime/Netflix re-renders)
-    if (!modal._nmRatingHooked) {
+    // Inject N SERIES / N MOVIE badge if empty
       modal._nmRatingHooked = true;
       modal.addEventListener('click', function (e) {
         const box = modal.querySelector('.model-rating-box');
