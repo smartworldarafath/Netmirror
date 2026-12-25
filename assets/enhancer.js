@@ -8788,19 +8788,19 @@
       };
       let lastTapR = 0;
       el.querySelector('#nm-op-tap-r').onclick = function () {
-              '</div>' +
-            '</div>' +
-            ctrlsHtml +
-          '</div>' +
-          drawerHtml;
+        const now = Date.now();
+        if (now - lastTapR < 320) {
+          vid.currentTime = Math.min(vid.duration || vid.currentTime + 10, vid.currentTime + 10);
+          flashSeekPop('r');
+          lastTapR = 0;
+        } else { lastTapR = now; toggleOverlay(); }
+      };
+      el.onclick = function (e) { if (e.target === vid || e.target === overlay) toggleOverlay(); };
 
-        const toggleBtn = card.querySelector('.nm-dl-toggle-btn');
-        if (toggleBtn) {
-          toggleBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            const br = getBridge();
-            if (!br) return;
-            if (isPaused || isErr) br.resumeMediaDownload(it.id);
+      el.querySelector('#nm-op-back').onclick = closeOfflinePlayer;
+      el.querySelector('#nm-op-fs').onclick = function () {
+        if (window.NetMirrorNative && typeof window.NetMirrorNative.toggleVideoOrientation === 'function') {
+          try { window.NetMirrorNative.toggleVideoOrientation(); } catch (e) {}
             else br.pauseMediaDownload(it.id);
             setTimeout(refreshDownloadsUI, 80);
           });
