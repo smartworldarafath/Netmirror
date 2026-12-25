@@ -140,3 +140,7 @@
     '  border: 1px solid rgba(255, 255, 255, 0.10) !important;',
     '}',
     'body.nm-tv-10ft .spotlight img,',
+    'body.nm-tv-10ft .spotlight .spotlight-img,',
+    'body.nm-tv-10ft .spotlight .box-shadow-img {',
+    '  width: 100% !important;',
+    '  height: 100% !important;',
