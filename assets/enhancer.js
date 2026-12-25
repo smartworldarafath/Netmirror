@@ -14966,3 +14966,5 @@
       '  background-color: rgba(0, 0, 0, 0.48) !important;',
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .nm-modal-back,',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .btn-close2 {',
+      '  width: 36px !important; height: 36px !important;',
