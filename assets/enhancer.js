@@ -12281,19 +12281,19 @@
             ctx.beginPath();
             ctx.moveTo(ox, oy);
             ctx.bezierCurveTo(
-      }
-    });
+              ox + Math.cos(a0) * r * 0.34 + 34, oy + Math.sin(a0) * r * 0.34 - 24,
+              ox + Math.cos(a0) * r * 0.70 - 18, oy + Math.sin(a0) * r * 0.70 + 18,
+              ox + Math.cos(a0) * r, oy + Math.sin(a0) * r
+            );
+            ctx.arc(ox, oy, r, a0, a1);
+            ctx.bezierCurveTo(
+              ox + Math.cos(a1) * r * 0.70 - 10, oy + Math.sin(a1) * r * 0.70 + 10,
+              ox + Math.cos(a1) * r * 0.34 + 22, oy + Math.sin(a1) * r * 0.34 - 16,
+              ox, oy
+            );
+            ctx.closePath();
 
-    function renderUpdateError(msg) {
-      const resultGroup = document.getElementById('nm-update-result');
-      const lastTs = parseInt(localStorage.getItem('nm_last_update_check') || '0', 10) || Date.now();
-      resultGroup.innerHTML = `
-        <div class="nm-item" style="cursor:default;">
-          <div class="nm-upd-circle err">${ICONS.alert}</div>
-          <div class="nm-item-text">
-            <div class="nm-item-title" style="font-size:15.5px;font-weight:500;">${escapeHtml(msg)}</div>
-            <div class="nm-item-subtitle" style="margin-top:4px;">Last checked: ${escapeHtml(formatLastChecked(lastTs))}</div>
-          </div>
+            const grad = ctx.createLinearGradient(ox + Math.cos(a0) * r * 0.78, oy + Math.sin(a0) * r * 0.78, ox, oy);
           <div class="nm-retry-btn" id="nm-upd-retry-inline">RETRY</div>
         </div>
       `;
