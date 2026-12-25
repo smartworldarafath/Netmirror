@@ -8385,19 +8385,19 @@
         const hasEps = item.type === 'series' && eps.length > 0;
         tabsWrap.innerHTML = '<div class="nm-odm-tabs">' +
           (hasEps ? '<div class="nm-odm-tab' + (odmTab === 'episodes' ? ' active' : '') + '" data-ot="episodes">Episodes</div>' : '') +
-          ccBtn.style.display = (subTrackList.length || parsedSubCues.length) ? 'inline-flex' : 'none';
-          return;
-        }
-        if (base) {
-          fetch(base + '/dl/' + encodeURIComponent(item.id) + '/' + encodeURIComponent(fileName))
-            .then(function (r) { return r.ok ? r.text() : ''; })
-            .then(function (txt) {
-              if (txt) {
-                parsedSubCues = parseVttCues(txt);
-                ccBtn.style.display = 'inline-flex';
-              } else if (idx === 0 && window.NetMirrorNative && typeof window.NetMirrorNative.getDownloadedSubtitleVtt === 'function') {
-                parsedSubCues = parseVttCues(window.NetMirrorNative.getDownloadedSubtitleVtt(item.id));
-              }
+          '<div class="nm-odm-tab' + (odmTab === 'details' ? ' active' : '') + '" data-ot="details">More Details</div>' +
+          '</div>';
+        syncCapsulePill('#nm-odm-tabs-wrap .nm-odm-tabs', '.nm-odm-tab', !dir);
+        tabsWrap.querySelectorAll('.nm-odm-tab').forEach(function (t) {
+          t.addEventListener('click', function () {
+            const next = t.getAttribute('data-ot');
+            if (next === odmTab) return;
+            const slideDir = next === 'details' ? 1 : -1;
+            odmTab = next;
+            renderOdmTabs(slideDir);
+          });
+        });
+
             })
             .catch(function () {});
         }
