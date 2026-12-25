@@ -10346,19 +10346,19 @@
       }
       const row = document.createElement('div');
       row.className = 'nm-hist-row';
-              <div class="nm-item-title">Downloads</div>
-              <div class="nm-item-subtitle" id="nm-dl-settings-sub">Offline movies &amp; series</div>
-            </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
-
-          <div class="nm-item" id="nm-btn-appearance-hub" data-keywords="appearance playback theme dark mode light amoled follow system video quality 1080p full hd streaming">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">${ICONS.appearanceHub}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">Appearance &amp; Playback</div>
-              <div class="nm-item-subtitle">Appearance, Themes &amp; Video Quality</div>
-            </div>
+      const typeLabel = it.type === 'series' ? 'Series' : 'Movie';
+      const extraPart = it.extra ? ' • ' + escapeHtml(it.extra) : '';
+      const timeStr = new Date(it.ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      row.innerHTML = `
+        <img class="nm-hist-thumb" src="${escapeHtml(it.poster)}" loading="lazy" alt="" onerror="this.src='${escapeHtml(it.vPoster)}'">
+        <div class="nm-hist-meta">
+          <div class="nm-hist-title">${escapeHtml(it.title)}</div>
+          <div class="nm-hist-sub">${typeLabel}${extraPart} • ${timeStr}</div>
+        </div>
+        <div class="nm-chevron">${ICONS.chevRight}</div>
+      `;
+      row.addEventListener('click', function () {
+        openItemFromLibrary(it);
             <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
         </div>
