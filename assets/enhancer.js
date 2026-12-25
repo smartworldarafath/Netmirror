@@ -9580,19 +9580,19 @@
       e.stopPropagation();
       if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
       switchOttSmooth(targetOtt, ottBtn);
-    const hasCatalog = !!document.querySelector('.tray-container, .bottom-navigation-container');
-    if (hasCatalog) {
-      getActiveOnlineOrigin();
-      if (document.documentElement) document.documentElement.classList.remove('nm-loader-active');
-      if (loaderAnimControl && typeof loaderAnimControl.stop === 'function') {
-        loaderAnimControl.stop();
-        loaderAnimControl = null;
-      }
-      const staleLoader = document.getElementById('nm-seamless-loader');
-      if (staleLoader) staleLoader.remove();
-      try { sessionStorage.removeItem('nm_bypass_autoretry'); } catch (e) {}
-      return;
-    }
+    }, true);
+  }
+
+  // ==========================================
+  // 5. STARTUP AD BYPASS & HANDSHAKE (FUTURE-PROOF)
+  // ==========================================
+  function getActiveOnlineOrigin() {
+    try {
+      const origin = window.location && window.location.origin;
+      const host = window.location && window.location.hostname;
+      if (origin && /^https?:/i.test(origin) && host && !/^(127\.0\.0\.1|localhost)$/i.test(host)) {
+        try { localStorage.setItem('nm_last_origin', origin); } catch (e) {}
+        return origin;
 
     const isUnverified = document.body && (
       document.body.hasAttribute('data-addhash') ||
