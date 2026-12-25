@@ -8035,19 +8035,19 @@
                 }
                 selAIdxs.delete(ai);
               } else {
-        id: String(item.postId || item.id),
-        title: item.seriesTitle || item.title || 'Video',
-        poster: posterImg.src,
-        vPoster: posterImg.src,
-        type: item.type === 'series' ? 'series' : 'movie'
-      };
-      const saveBtn = modal.querySelector('#nm-odm-save-btn');
-      const likeBtn = modal.querySelector('#nm-odm-like-btn');
-      const shareBtn = modal.querySelector('#nm-odm-share-btn');
-      function syncOdmLib(popWho) {
-        const saved = NMLibrary.isSaved(libItem.id);
-        const liked = NMLibrary.isLiked(libItem.id);
-        saveBtn.classList.toggle('on', saved);
+                selAIdxs.add(ai);
+              }
+              updateSelectionChipsVisuals(btn);
+            });
+          });
+          bodyEl.querySelectorAll('[data-s]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const si = Number(btn.getAttribute('data-s'));
+              if (si === 0) {
+                selSIdxs.clear();
+                selSIdxs.add(0);
+              } else {
+                selSIdxs.delete(0);
         saveBtn.querySelector('span').textContent = saved ? 'Saved' : 'Save';
         likeBtn.classList.toggle('on', liked);
         likeBtn.querySelector('span').textContent = liked ? 'Liked' : 'Like';
