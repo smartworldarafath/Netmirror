@@ -9074,18 +9074,18 @@
           toggleBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             const br = getBridge();
+            if (!br) return;
+            if (isPaused || isErr) br.resumeMediaDownload(it.id);
+            else br.pauseMediaDownload(it.id);
+            setTimeout(refreshDownloadsUI, 80);
+          });
         }
-        hdr.querySelector('#nm-off-online-btn').onclick = function () {
-          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-            mountOfflineCanvasOverlay({ showDownloadsBtn: true });
-          } else if (typeof window.__NM_TRY_GO_ONLINE__ === 'function') {
-            window.__NM_TRY_GO_ONLINE__();
-          } else if (window.NetMirrorNative && typeof window.NetMirrorNative.tryGoOnline === 'function') {
-            window.NetMirrorNative.tryGoOnline();
-          } else {
-            window.location.href = getSavedOnlineHomeUrl();
-          }
-        };
+        const expBtn = card.querySelector('.nm-dl-expand-btn');
+        if (expBtn) {
+          expBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (expandedIds.has(it.id)) expandedIds.delete(it.id);
+            else expandedIds.add(it.id);
         hdr.querySelectorAll('.nm-off-cat').forEach(function (btn) {
           btn.onclick = function () {
             const target = btn.getAttribute('data-osec');
