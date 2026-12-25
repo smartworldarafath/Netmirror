@@ -8074,19 +8074,19 @@
               try {
                 const br = getBridge();
                 if (!br || typeof br.startMediaDownload !== 'function') {
-          })
-        : [];
-      const firstEp = eps[0] || item;
+                  throw new Error('Native downloader bridge unavailable.');
+                }
 
-      const watchBtn = modal.querySelector('#nm-odm-watch');
-      window.__NM_SYNC_OFFLINE_WATCH_BTN__ = function (state) {
-        if (!watchBtn) return;
-        if (state === 'playing') {
-          watchBtn.innerHTML = ICONS.pause + '<span>Pause</span>';
-        } else if (state === 'paused') {
-          watchBtn.innerHTML = ICONS.play + '<span>Resume</span>';
-        } else {
-          watchBtn.innerHTML = ICONS.play + '<span>Watch</span>';
+                const targetEps = (isSeries && episodes.length)
+                  ? episodes.filter(function (e) { return selectedEpIds.has(String(e.id)); })
+                  : [selectedEp];
+                const prefQLabel = String(qObj.label || '');
+                const prefALabels = pickedAudios.map(function (a) { return String(a.label || '').toLowerCase(); });
+                const prefSLabels = pickedSubs.map(function (s) { return String(s.label || '').toLowerCase(); });
+
+                async function buildAndStartOne(epObj, stObj, idxNum, totalNum) {
+                  let useQ = qObj;
+                  let useAudios = pickedAudios;
         }
       };
       window.__NM_SYNC_OFFLINE_WATCH_BTN__('closed');
