@@ -5944,19 +5944,19 @@
       background: #c81020;
     }
     .nm-odm-ep-card {
-      background: rgba(12, 12, 16, 0.56);
-    }
-    #nm-offline-player .nm-op-jw-center {
-      position: relative;
       display: flex;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--nm-card);
+      border: 1px solid var(--nm-border);
+      margin-bottom: 10px;
+      cursor: pointer;
       align-items: center;
-      justify-content: center;
-      gap: 34px;
-      margin: auto 0;
+      transition: transform 120ms ease;
     }
-    #nm-offline-player .nm-op-jw-icon {
-      min-width: 44px;
-      min-height: 44px;
+    .nm-odm-ep-card:active { transform: scale(0.98); }
+    .nm-odm-ep-thumb {
       border: none;
       background: transparent;
       color: #ffffff;
