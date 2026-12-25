@@ -11761,19 +11761,19 @@
           window.NetMirrorNative.setDownloadNetworkPrefs(JSON.stringify({
             allowWifi: !!allowWifi,
             allowCellular: !!allowCellular
-    if (transSlider) {
-      transSlider.addEventListener('input', function () {
-        const pct = parseInt(transSlider.value, 10);
-        const applied = applyTransparencyIntensity(pct);
-        localStorage.setItem('nm_transparency_pct', String(applied));
-        if (transBadge) transBadge.textContent = applied + '%';
-      });
+          }));
+        } catch (e) {}
+      }
+      syncDlNetworkSettingsUI();
+      NMDownloads.refresh();
     }
-    if (transResetBtn) {
-      transResetBtn.addEventListener('click', function () {
-        localStorage.setItem('nm_transparency_pct', String(DEFAULT_TRANSPARENCY_PCT));
-        syncIntensityUI();
-        showToast('Transparency reset to default (' + DEFAULT_TRANSPARENCY_PCT + '%)');
+
+    // Force Movies tab cleanly when entering Settings -> Downloads
+    document.getElementById('nm-btn-downloads').addEventListener('click', function () {
+      NMDownloads.setTab('movie', 0);
+      openSubpage('nm-sub-downloads');
+      requestAnimationFrame(function () { syncCapsulePill('#nm-dl-tabs', '.nm-capsule-opt', true); });
+      NMDownloads.refresh();
       });
     }
     if (dockBlurSlider) {
