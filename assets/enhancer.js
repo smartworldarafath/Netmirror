@@ -15007,3 +15007,5 @@
       '  align-items: center !important;',
       '  height: 32px !important;',
       '  padding: 0 14px !important;',
+      '  border-radius: 9999px !important;',
+      '  background: #1c1c1f !important;',
