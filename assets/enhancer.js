@@ -14709,3 +14709,5 @@
       '  -webkit-backdrop-filter: none !important;',
       '}',
       '#exampleModalScrollable.show .modal-body-d > *,',
+      '#exampleModalScrollable.show .model-title,',
+      '#exampleModalScrollable.show .model-info,',
