@@ -15130,3 +15130,5 @@
     ensureAppUiStyle();
     if (document.documentElement) {
       document.documentElement.setAttribute('data-nm-ui', s);
+    }
+    ensureBackdropEl();
