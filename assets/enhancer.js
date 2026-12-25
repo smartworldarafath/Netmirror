@@ -10645,19 +10645,19 @@
             <div class="nm-item-vsep"></div>
             <div class="nm-item-text">
               <div class="nm-item-title">App Info</div>
-        <div style="font-size:12px; color:var(--nm-subtext); margin: 12px 12px 0 12px; line-height:1.45;">
-          Active downloads will automatically pause when using a disabled network type and resume automatically once an allowed connection becomes available.
-        </div>
-      </div>
-    `;
-    document.body.appendChild(dlSettingsSub);
+              <div class="nm-item-subtitle">Version v${NM_VERSION} (${NM_CHANNEL}), architecture &amp; details</div>
+            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
+          </div>
 
-    // Subpage 4: Appearance
-    const appSub = document.createElement('div');
-    appSub.id = 'nm-sub-appearance';
-    appSub.className = 'nm-subpage';
-    appSub.innerHTML = `
-      <div class="nm-sub-header">
+          <div class="nm-item" id="nm-btn-app-updates">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #22c55e, #15803d);">${ICONS.updates}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">App Updates</div>
+              <div class="nm-item-subtitle">Check for new releases &amp; auto-update</div>
+            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
         <div class="nm-sub-left">
           <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
           <div class="nm-sub-title">Appearance</div>
