@@ -14707,3 +14707,5 @@
       '#exampleModalScrollable .btn-close2 {',
       '  backdrop-filter: none !important;',
       '  -webkit-backdrop-filter: none !important;',
+      '}',
+      '#exampleModalScrollable.show .modal-body-d > *,',
