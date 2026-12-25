@@ -15123,3 +15123,6 @@
     ].join('\n');
     (document.head || document.documentElement).appendChild(st);
   }
+
+  window.__NM_APPLY_APP_UI__ = function (styleName) {
+    var s = styleName === 'nothing' ? 'nothing' : 'default';
