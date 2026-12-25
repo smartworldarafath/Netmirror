@@ -14696,19 +14696,19 @@
     safeRun(function () { NMDownloads.renderOfflineAppShell(); });
     safeRun(createSettingsDOM);
     safeRun(createFloatingDock);
-      '#exampleModalScrollable .modal-dialog,',
-      '#exampleModalScrollable .model-btn-play,',
-      '#exampleModalScrollable .model-btn-download,',
-      '#exampleModalScrollable .model-rating-box .btn-main,',
-      '#exampleModalScrollable .model-morethis .model-row,',
-      '#exampleModalScrollable .season-box,',
-      '#exampleModalScrollable .btn-play-trailer,',
-      '#exampleModalScrollable .nm-modal-back,',
-      '#exampleModalScrollable .btn-close2 {',
-      '  backdrop-filter: none !important;',
-      '  -webkit-backdrop-filter: none !important;',
-      '}',
-      '#exampleModalScrollable.show .modal-body-d > *,',
+    safeRun(setupProfileClickHook);
+    safeRun(setupBottomNav);
+    safeRun(setupPlayerNavSync);
+    safeRun(setupSiteIntegrations);
+    safeRun(setupSystemThemeWatcher);
+    safeRun(setupDockObserver);
+    if (!window.__NM_OFFLINE_LISTENER_ATTACHED__) {
+      window.__NM_OFFLINE_LISTENER_ATTACHED__ = true;
+      window.addEventListener('offline', function () {
+        const isOfflinePage = !!(document.body && document.body.hasAttribute('data-nm-offline'));
+        if (!isOfflinePage) {
+          if (window.NetMirrorNative && typeof window.NetMirrorNative.enterOfflineMode === 'function') {
+            try { window.NetMirrorNative.enterOfflineMode(); return; } catch (e) {}
       '#exampleModalScrollable.show .model-title,',
       '#exampleModalScrollable.show .model-info,',
       '#exampleModalScrollable.show .model-btn,',
