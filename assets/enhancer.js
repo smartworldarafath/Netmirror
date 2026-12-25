@@ -14790,3 +14790,5 @@
       '}',
       'html[data-nm-ui="default"] #exampleModalScrollable .btn-close2 {',
       '  width: 34px !important; height: 34px !important;',
+      '  background-color: rgba(32, 25, 27, 0.86) !important;',
+      '  border: 1px solid rgba(255, 255, 255, 0.18) !important;',
