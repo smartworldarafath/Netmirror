@@ -13540,19 +13540,19 @@
       }
     });
     if (window.ReactNativeWebView && typeof window.ReactNativeWebView.postMessage === 'function' && !window.ReactNativeWebView.postMessage._nmWrapped) {
-          syncSpotlightSaveBtn();
-          showToast(res.saved ? 'Saved' : 'Removed from Saved');
-        }
-      }
-    }, true);
-  }
-
-  function recordWatchHistory(videoId) {
-    try {
-      const modal = document.getElementById('exampleModalScrollable');
-      const postId = (modal && modal.getAttribute('data-post')) || String(videoId || '');
-      if (!postId) return;
-      const isSeries = modal && modal.getAttribute('data-type') === 't';
+      const origPost = window.ReactNativeWebView.postMessage.bind(window.ReactNativeWebView);
+      const wrappedPost = function (msg) {
+        if (msg === 'rotate_landscape' || msg === 'rotate_portrait') return;
+        return origPost(msg);
+      };
+      wrappedPost._nmWrapped = true;
+      window.ReactNativeWebView.postMessage = wrappedPost;
+    }
+    const p = document.getElementById('player');
+    if (p) {
+      p.classList.remove('rotate');
+      p.querySelectorAll('.rotate').forEach(function (el) { el.classList.remove('rotate'); });
+    }
       const title = (modal && modal.querySelector('.model-title')?.textContent?.trim()) || 'Title #' + postId;
       let extra = '';
       if (isSeries && videoId) {
