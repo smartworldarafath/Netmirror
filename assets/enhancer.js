@@ -7476,19 +7476,19 @@
       const playUrl = ep.playBase + '?id=' + encodeURIComponent(targetId) +
         '&t=' + encodeURIComponent(ctx.title || '') +
         '&tm=' + Math.floor(Date.now() / 1000) +
-        }));
+        (ep.ott === 'pv' ? '&lang=' + encodeURIComponent(ctx.dLang || 'hin') + '&hd=1' : '&hd=1');
 
-        const probeBatch = [];
-        qualities.forEach(function (q, qi) {
-          if (q.parsed && q.parsed.segs.length) {
-            probeBatch.push({ key: 'v_' + qi, segs: q.parsed.segs, durs: q.parsed.durs, totalDur: q.parsed.totalDur, isMp4: false });
-          }
-        });
-        audios.forEach(function (a, ai) {
-          if (a.parsed && a.parsed.segs.length) {
-            probeBatch.push({ key: 'a_' + ai, segs: a.parsed.segs, durs: a.parsed.durs, totalDur: a.parsed.totalDur, isMp4: false });
-          }
-        });
+      const r = await fetch(playUrl, { credentials: 'same-origin' });
+      const data = await r.json();
+      const entry = Array.isArray(data) ? data[0] : data;
+      const sources = (entry && Array.isArray(entry.sources)) ? entry.sources : [];
+      const tracks = (entry && Array.isArray(entry.tracks)) ? entry.tracks : [];
+      if (!sources.length) throw new Error('No downloadable sources available for this title.');
+
+      const firstSrc = resolveUrl(sources[0].file, window.location.origin);
+      const isHls = firstSrc.indexOf('.m3u8') !== -1 || sources.some(function (s) { return String(s.file || '').indexOf('.m3u8') !== -1; });
+
+      let qualities = [];
 
         const nativeSizes = probeBatch.length ? probeSizesWithNativeBatch(probeBatch) : null;
         for (let qi = 0; qi < qualities.length; qi++) {
