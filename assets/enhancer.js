@@ -11787,19 +11787,19 @@
       if (!area) return;
       let startX = 0;
       let startY = 0;
-        syncIntensityUI();
-        showToast('Floating bar blur reset to default (' + DEFAULT_DOCK_BLUR_PX + 'px)');
-      });
-    }
-    if (dockTransSlider) {
-      dockTransSlider.addEventListener('input', function () {
-        const pct = parseInt(dockTransSlider.value, 10);
-        const applied = applyDockTransparencyIntensity(pct);
-        localStorage.setItem('nm_dock_transparency_pct', String(applied));
-        if (dockTransBadge) dockTransBadge.textContent = applied + '%';
-      });
-    }
-    if (dockTransResetBtn) {
+      let tracking = false;
+      area.addEventListener('touchstart', function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+      area.addEventListener('touchend', function (e) {
+        if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.45) {
       dockTransResetBtn.addEventListener('click', function () {
         localStorage.setItem('nm_dock_transparency_pct', String(DEFAULT_DOCK_TRANSPARENCY_PCT));
         syncIntensityUI();
