@@ -13917,19 +13917,19 @@
             const br = Number(levels[i].bitrate) || 0;
             candidates.push({ idx: i, score: h * 100000 + br });
           }
-            window.__NM_SETTINGS_OPEN__ = true;
+          if (!candidates.length) return;
+
+          candidates.sort(function (a, b) { return a.score - b.score; });
+          const pref = getPreferredQuality();
+          let pick = candidates[candidates.length - 1]; // high
+          if (pref === 'low') {
+            pick = candidates[0];
+          } else if (pref === 'medium') {
+            pick = candidates[Math.floor((candidates.length - 1) / 2)];
           }
-          updateDockIndicator(3);
-          return;
-        }
-        window.__NM_LAST_ROUTE_IDX__ = sec;
-        if (window.__NM_SETTINGS_OPEN__ && typeof window.__NM_CLOSE_SETTINGS__ === 'function') {
-          window.__NM_CLOSE_SETTINGS__();
-        }
-        updateDockIndicator(sec);
-        navigateSectionSpa(getLegacyNavUrl(sec), sec);
-      });
-    });
+
+          applied = true;
+          pl.setCurrentQuality(pick.idx);
 
     requestAnimationFrame(function () {
       updateDockIndicator(window.__NM_SETTINGS_OPEN__ ? 3 : getRouteSectionIndex());
