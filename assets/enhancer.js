@@ -13060,19 +13060,19 @@
       dlBtn.dataset.nmJobStatus = '';
       dlBtn.classList.remove('nm-dl-state-pause', 'nm-dl-state-resume');
       if (lblEl.textContent !== 'Download') {
-    const modal = document.getElementById('exampleModalScrollable');
-    if (!modal) return;
-    modal.classList.add('fade');
+        lblEl.textContent = 'Download';
+      }
+    }
 
-    if (!modal._nmClassObs && typeof MutationObserver === 'function') {
-      modal._nmClassObs = new MutationObserver(function () {
-        const isShown = modal.classList.contains('show');
-        if (document.body) {
-          document.body.classList.toggle('nm-modal-open', isShown);
-        }
-        if (isShown && !modal._nmWasShown) {
-          if (window.__NM_MODAL_SWEEP_TIMER__) {
-            clearTimeout(window.__NM_MODAL_SWEEP_TIMER__);
+    if (!dlBtn._nmHoldHooked) {
+      dlBtn._nmHoldHooked = true;
+      let holdTimer = 0;
+      let sx = 0, sy = 0;
+      const clearHold = function () {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
+      };
+      dlBtn.addEventListener('pointerdown', function (ev) {
+        dlBtn.dataset.nmLongPressFired = '0';
             window.__NM_MODAL_SWEEP_TIMER__ = 0;
           }
           cleanupStaleModalState(false);
