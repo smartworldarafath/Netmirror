@@ -6191,19 +6191,19 @@
     .nm-op-menu-hdr {
       padding: 8px 14px 6px;
       font-size: 13px;
-    .cat-row {
-      border-radius: 20px !important;
-      background: rgba(255, 255, 255, 0.11) !important;
-      backdrop-filter: blur(18px) saturate(165%) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.20) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px rgba(0, 0, 0, 0.26) !important;
-      padding: 5px 15px !important;
-      line-height: 1.25 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1), background-color 200ms ease !important;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .nm-op-menu-list {
+      padding: 6px 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .nm-op-menu-opt {
+      min-height: 40px;
+      padding: 0 14px;
     }
     html.nm-theme-light .cat-row {
       background: rgba(255, 255, 255, 0.76) !important;
