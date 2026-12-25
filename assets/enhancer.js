@@ -7204,19 +7204,19 @@
     let cachedList = [];
     let pollTimer = null;
     let expandedIds = new Set();
+    let selectedIds = new Set();
+    let selectionMode = false;
+    let activeTab = 'movie';
+    let lastOpenedKey = '';
+
+    function getBridge() {
+      return window.NetMirrorNative || null;
     }
 
-    function parseM3u8Segments(text, baseUrl) {
-      const lines = text.split(/\r?\n/);
-      const segs = [];
-      const durs = [];
-      let totalDur = 0;
-      let nextDur = 6.0;
-      let initUri = '';
-      let keyUrl = '';
-      let keyMethod = '';
-      let keyIv = '';
-      for (let i = 0; i < lines.length; i++) {
+    function fetchListNative() {
+      const br = getBridge();
+      if (br && typeof br.getMediaDownloads === 'function') {
+        try {
         const ln = lines[i].trim();
         if (!ln) continue;
         if (ln.startsWith('#EXT-X-KEY:')) {
