@@ -14977,3 +14977,5 @@
       '  font-family: var(--nt-dot-font) !important;',
       '  text-transform: uppercase !important;',
       '  letter-spacing: 0.16em !important;',
+      '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-title {',
