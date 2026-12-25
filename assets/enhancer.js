@@ -7918,19 +7918,19 @@
               }
             });
           }
-                  audioSegUrls: firstA ? firstA.segUrls : [],
-                  audioTracks: audioTracksPayload,
-                  videoDurations: qObj.parsed ? qObj.parsed.durs : [],
-                  audioDurations: firstA ? firstA.durs : [],
-                  videoKeyUrl: qObj.parsed ? (qObj.parsed.keyUrl || '') : '',
-                  videoKeyMethod: qObj.parsed ? (qObj.parsed.keyMethod || '') : '',
-                  videoKeyIv: qObj.parsed ? (qObj.parsed.keyIv || '') : '',
-                  audioKeyUrl: firstA ? firstA.keyUrl : '',
-                  audioKeyMethod: firstA ? firstA.keyMethod : '',
-                  audioKeyIv: firstA ? firstA.keyIv : '',
-                  audioLang: primaryAudio.lang || 'hin',
-                  estBytes: totalEstBytes,
-                  vttText: subTracksPayload[0] ? subTracksPayload[0].vttText : '',
+          if (allBtn) {
+            allBtn.addEventListener('click', function () {
+              const allOn = episodes.length > 0 && selectedEpIds.size >= episodes.length;
+              if (allOn) {
+                const keepId = selectedEp ? String(selectedEp.id) : String(episodes[0].id);
+                selectedEpIds = new Set([keepId]);
+              } else {
+                selectedEpIds = new Set(episodes.map(function (e) { return String(e.id); }));
+              }
+              bodyEl.querySelectorAll('.nm-dl-ep-item').forEach(function (row) {
+                row.classList.toggle('selected', selectedEpIds.has(String(row.getAttribute('data-epid'))));
+              });
+              allBtn.classList.remove('nm-chip-pop'); void allBtn.offsetWidth; allBtn.classList.add('nm-chip-pop');
                   subTracks: subTracksPayload,
                   uaHeader: navigator.userAgent,
                   cookies: document.cookie || '',
