@@ -8528,19 +8528,19 @@
       document.body.appendChild(el);
       return el;
     }
-        setTimeout(syncOfflinePlayerBounds, 280);
-        bumpOverlay();
-      };
-      el.querySelector('#nm-op-rw').onclick = function () { vid.currentTime = Math.max(0, vid.currentTime - 10); flashSeekPop('l'); bumpOverlay(); };
-      el.querySelector('#nm-op-ff').onclick = function () { vid.currentTime = Math.min(vid.duration || vid.currentTime + 10, vid.currentTime + 10); flashSeekPop('r'); bumpOverlay(); };
-      playBtn.onclick = function () {
-        if (vid.paused) vid.play().catch(function () {});
-        else vid.pause();
-        bumpOverlay();
-      };
-      muteBtn.onclick = function () {
-        vid.muted = !vid.muted;
-        muteBtn.style.opacity = vid.muted ? '0.45' : '1';
+
+    function syncOfflinePlayerBounds() {
+      const el = document.getElementById('nm-offline-player');
+      if (!el || !el.classList.contains('active')) {
+        if (document.body) document.body.classList.remove('nm-op-portrait', 'nm-op-landscape', 'nm-op-inline');
+        return;
+      }
+      const isLand = window.innerWidth > window.innerHeight;
+      const odm = document.getElementById('nm-offline-detail-modal');
+      const hero = odm && odm.classList.contains('active') ? odm.querySelector('.nm-odm-hero') : null;
+      const isInline = !isLand && !!hero;
+      if (isInline && document.documentElement) {
+        const r = hero.getBoundingClientRect();
         bumpOverlay();
       };
       ccBtn.onclick = function () {
