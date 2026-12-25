@@ -64,7 +64,7 @@
         }
     .end annotation
 
-    .line 1404
+    .line 1406
     move-object v0, p0
 
     move-object v1, p1
@@ -149,7 +149,7 @@
 .method public run()V
     .locals 20
 
-    .line 1408
+    .line 1410
     move-object/from16 v1, p0
 
     :try_start_0
@@ -207,7 +207,7 @@
 
     move-result v0
 
-    .line 1413
+    .line 1415
     if-nez v0, :cond_0
 
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$8;->val$ctrl:Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;
@@ -230,7 +230,7 @@
 
     if-nez v0, :cond_0
 
-    .line 1414
+    .line 1416
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$8;->val$failed:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v2, 0x1
@@ -239,19 +239,19 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1417
+    .line 1419
     :cond_0
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$8;->val$latch:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 
-    .line 1418
+    .line 1420
     nop
 
-    .line 1419
+    .line 1421
     return-void
 
-    .line 1417
+    .line 1419
     :catchall_0
     move-exception v0
 
@@ -259,6 +259,6 @@
 
     invoke-virtual {v2}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 
-    .line 1418
+    .line 1420
     throw v0
 .end method
