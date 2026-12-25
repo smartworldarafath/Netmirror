@@ -15072,3 +15072,6 @@
       'html[data-nm-ui="nothing"] #exampleModalScrollable .nm-modal-tab-pill { background: #d71921 !important; }',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-morethis .model-col {',
       '  font-family: var(--nt-dot-font) !important; text-transform: uppercase !important; font-size: 12px !important;',
+      '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-ep-box .season-box {',
+      '  border-radius: 9999px !important; background: #161619 !important;',
