@@ -14701,3 +14701,5 @@
       '#exampleModalScrollable .model-btn-download,',
       '#exampleModalScrollable .model-rating-box .btn-main,',
       '#exampleModalScrollable .model-morethis .model-row,',
+      '#exampleModalScrollable .season-box,',
+      '#exampleModalScrollable .btn-play-trailer,',
