@@ -5087,19 +5087,19 @@
     }
     .nm-dl-card.selected .nm-dl-chk {
       background: #e50914;
+      border-color: #e50914;
+      animation: nm-dl-chk-pop 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .nm-dl-icon-btn:active {
-      transform: scale(0.90);
-      background: rgba(255, 255, 255, 0.18);
+    .nm-dl-card-thumb {
+      width: 62px;
+      height: 86px;
+      border-radius: 11px;
+      object-fit: cover;
+      background: var(--nm-surface-2);
+      flex-shrink: 0;
     }
-    .nm-dl-icon-btn svg {
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .nm-dl-card.expanded .nm-dl-expand-btn svg {
-      transform: rotate(180deg);
-    }
-    .nm-dl-drawer {
-      display: grid;
+    .nm-dl-card-body {
+      flex: 1;
       grid-template-rows: 0fr;
       opacity: 0;
       margin-top: 0;
