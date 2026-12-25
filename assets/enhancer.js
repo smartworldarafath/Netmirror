@@ -6113,19 +6113,19 @@
       white-space: nowrap;
     }
     #nm-offline-player .nm-op-range {
-      color: rgba(255, 255, 255, 0.86);
-      font-size: 13px;
-      font-weight: 500;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      width: 100%;
+      height: 3px;
+      accent-color: #e50914;
       cursor: pointer;
+      margin: 0;
     }
-    .nm-op-menu-opt.active {
-      border-left-color: #e50914;
-      background: rgba(255, 255, 255, 0.08);
-      color: #22c55e;
+    .nm-op-meta-green { color: #00b600; font-weight: 700; }
+    .nm-op-tap-left, .nm-op-tap-right {
+      position: absolute;
+      top: 40px;
+      bottom: 52px;
+      width: 32%;
+      z-index: 2;
       font-weight: 700;
     }
 
