@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 89
+    .line 90
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$1;->val$act:Landroid/app/Activity;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$1;->val$initialSubpage:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 3
 
-    .line 92
+    .line 93
     invoke-static {}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$000()Lcom/reactnativecommunity/webview/NMSettingsController;
 
     move-result-object v0
@@ -70,7 +70,7 @@
 
     if-eq v0, v1, :cond_2
 
-    .line 93
+    .line 94
     :cond_0
     invoke-static {}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$000()Lcom/reactnativecommunity/webview/NMSettingsController;
 
@@ -84,7 +84,7 @@
 
     invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$200(Lcom/reactnativecommunity/webview/NMSettingsController;)V
 
-    .line 94
+    .line 95
     :cond_1
     new-instance v0, Lcom/reactnativecommunity/webview/NMSettingsController;
 
@@ -96,7 +96,7 @@
 
     invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$002(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    .line 96
+    .line 97
     :cond_2
     invoke-static {}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$000()Lcom/reactnativecommunity/webview/NMSettingsController;
 
@@ -106,6 +106,6 @@
 
     invoke-static {v0, v1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$400(Lcom/reactnativecommunity/webview/NMSettingsController;Ljava/lang/String;)V
 
-    .line 97
+    .line 98
     return-void
 .end method
