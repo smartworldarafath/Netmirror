@@ -4932,19 +4932,19 @@
       font-size: clamp(19px, 5vw, 24px);
     }
     .nm-dl-hdr-actions {
-      55% { transform: scale(1.18); }
-      100% { transform: scale(1); }
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
-    .nm-dl-card {
-      position: relative;
-      background: var(--nm-card);
-      border: 1px solid var(--nm-border);
-      border-radius: 18px;
-      padding: 12px;
-      transition: border-color 220ms ease, background-color 220ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, box-shadow 220ms ease;
-      user-select: none;
-      -webkit-user-select: none;
-      cursor: pointer;
+    #nm-dl-menu-btn {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      min-height: 38px;
+    }
+    .nm-dl-hdr-btn {
+      height: 34px;
     }
     .nm-dl-card.anim-in {
       animation: nm-dl-card-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
