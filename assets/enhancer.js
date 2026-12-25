@@ -11060,19 +11060,19 @@
 
         <div class="nm-section-title">Application Specifications</div>
         <div class="nm-card-group">
-          </div>
-
-          <input type="range" class="nm-range-input" id="nm-blur-slider" min="0" max="40" step="1" value="${getBlurIntensityPx()}">
-
-          <div style="height:1px;background:var(--nm-divider);margin:2px 0 14px 0;"></div>
-
-          <div class="nm-intensity-head">
-            <div>
-              <div class="nm-item-title" style="margin-bottom:2px;">Transparency Intensity</div>
-              <div class="nm-item-subtitle">Adjust glass transparency across player &amp; season menus</div>
+          <div class="nm-item" id="nm-copy-pkg-row">
+            <div class="nm-spec-icon">${ICONS.pkg}</div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Package Name</div>
+              <div class="nm-item-subtitle">app.netmirror.nmv2</div>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-              <span class="nm-blur-badge" id="nm-trans-val-badge">54%</span>
+            <div class="nm-item-vsep" style="margin-right:10px;margin-left:10px;"></div>
+            <div class="nm-copy-btn" aria-label="Copy package name">${ICONS.copy}</div>
+          </div>
+          <div class="nm-item"><div class="nm-spec-icon">${ICONS.android}</div><div class="nm-item-text"><div class="nm-item-title">Target SDK</div><div class="nm-item-subtitle">Android 15 (API 35)</div></div></div>
+          <div class="nm-item"><div class="nm-spec-icon">${ICONS.cpu}</div><div class="nm-item-text"><div class="nm-item-title">Architecture</div><div class="nm-item-subtitle">Universal (arm64-v8a, armeabi-v7a, x86, x86_64)</div></div></div>
+          <div class="nm-item"><div class="nm-spec-icon">${ICONS.speed}</div><div class="nm-item-text"><div class="nm-item-title">Motion Engine</div><div class="nm-item-subtitle">60/120 FPS Hardware-Accelerated Compositor</div></div></div>
+          <div class="nm-item"><div class="nm-spec-icon">${ICONS.shield}</div><div class="nm-item-text"><div class="nm-item-title">Ad Policy</div><div class="nm-item-subtitle">Automated Background Handshake (Zero Intrusive Popups)</div></div></div>
               <button type="button" class="nm-reset-btn" id="nm-trans-reset-btn">Reset</button>
             </div>
           </div>
