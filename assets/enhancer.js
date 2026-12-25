@@ -6957,19 +6957,19 @@
 
     root = document.createElement('div');
     root.id = 'nm-offline-anim-overlay';
-    function completeReconnect() {
-      unmountOfflineCanvasOverlay();
-      if (document.body && document.body.hasAttribute('data-nm-offline')) {
-        if (typeof window.__NM_TRY_GO_ONLINE__ === 'function') window.__NM_TRY_GO_ONLINE__();
-      } else {
-        window.location.reload();
-      }
-    }
-
-    function goOk() {
-      if (!alive || mode !== 'off') return;
-      mode = 'ok';
-      okT = performance.now();
+    const cv = document.createElement('canvas');
+    cv.id = 'nm-off-anim-canvas';
+    const msg = document.createElement('div');
+    msg.id = 'nm-off-anim-msg';
+    const h1 = document.createElement('h1');
+    h1.textContent = 'No Internet Connection';
+    const p = document.createElement('p');
+    p.textContent = 'Check your Wi-Fi or mobile data and try again.';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'nm-off-anim-btn';
+    btn.textContent = 'Try Again';
+    const dlBtn = document.createElement('button');
       msg.classList.remove('show');
       if (!rafId) rafId = requestAnimationFrame(loop);
     }
