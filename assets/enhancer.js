@@ -10813,19 +10813,19 @@
           <div class="nm-capsule-opt" data-cat="movie">Movies</div>
         </div>
         <div class="nm-tab-stage"><div id="nm-likes-grid"></div></div>
-          <div class="nm-sub-title">App Updates</div>
-        </div>
-        <div class="nm-sub-menu-wrap">
-          <button type="button" class="nm-top-icon-btn" id="nm-upd-menu-btn">${ICONS.dots}</button>
-          <div class="nm-sub-dropdown" id="nm-upd-dropdown">
-            <div class="nm-sub-dropdown-item" id="nm-upd-github-btn">View on GitHub</div>
-          </div>
-        </div>
       </div>
-      <div class="nm-content">
-        <div class="nm-section-title">Installed Version</div>
-        <div class="nm-card-group">
-          <div class="nm-item" style="cursor:default;">
+    `;
+    document.body.appendChild(likesSub);
+
+    // Subpage 3: Saved
+    const savedSub = document.createElement('div');
+    savedSub.id = 'nm-sub-saved';
+    savedSub.className = 'nm-subpage';
+    savedSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Saved</div>
             <div class="nm-upd-circle ok">${ICONS.check}</div>
             <div class="nm-item-text">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
