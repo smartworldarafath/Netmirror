@@ -4724,19 +4724,19 @@
     }
     .nm-dl-chip {
       min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(0, 0, 0, 0.18);
+      color: var(--nm-text);
+      font-size: 13.5px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       cursor: pointer;
       position: relative;
-      overflow: hidden;
-      transition: border-color 180ms ease, background-color 180ms ease, transform 200ms cubic-bezier(0.32, 0.72, 0, 1);
-    }
-    html.nm-theme-light .nm-dl-chip {
-      background: rgba(255, 255, 255, 0.68);
-      border-color: rgba(15, 23, 42, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(15, 23, 42, 0.08);
     }
     .nm-dl-chip:active { transform: scale(0.94); }
     .nm-dl-chip.selected {
