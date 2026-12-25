@@ -7607,18 +7607,18 @@
           }
         }
 
-        const isSeries = post.type === 't' || (Array.isArray(post.episodes) && post.episodes.length > 0 && post.episodes[0] !== null);
-        const seasons = Array.isArray(post.season) ? post.season : [];
-        let episodes = (Array.isArray(post.episodes) ? post.episodes : []).filter(Boolean);
-        let curSeasonIdx = Math.max(0, seasons.findIndex(function (s) {
-          return episodes[0] && String(s.s) === String(episodes[0].s || '').replace(/\D/g, '');
-        }));
-        if (curSeasonIdx === -1) curSeasonIdx = 0;
-
-        let selectedEp = null;
-        if (isSeries && episodes.length) {
-          selectedEp = (opts.epId && episodes.find(function (e) { return String(e.id) === String(opts.epId); })) || episodes[0];
+        if (audios.length === 0) {
+          const fallbackLabel = formatAudioLabel((ctx.langList && ctx.langList[0]) || '', ctx.dLang || '', '', 0);
+          audios.push({ label: fallbackLabel, lang: ctx.dLang || 'hin', uri: '', bytes: 0, muxed: true });
         }
+
+        variantDefs.sort(function (a, b) { return (b.height - a.height) || (b.bandwidth - a.bandwidth); });
+
+        if (!variantDefs.length) {
+          const parsed = parseM3u8Segments(firstMasterText, firstMasterUrl);
+          qualities.push({ label: sources[0].label || '1080p', height: 1080, uri: firstMasterUrl, parsed: parsed, videoBytes: 0, bandwidth: 1600000, isMp4: false });
+        } else {
+          qualities = await Promise.all(variantDefs.map(async function (v) {
 
         const langList = Array.isArray(post.lang) ? post.lang.map(function (l) { return l.l || l; }).filter(Boolean) : [];
         const ctx = {
