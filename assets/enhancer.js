@@ -6503,19 +6503,19 @@
     .nm-dl-start-btn {
       background-color: rgba(229, 9, 20, 0.78) !important;
       -webkit-backdrop-filter: blur(3px) saturate(1.7) !important;
-    .ott-item, .ott-card, .top-pill, .cat-pill, .nm-dock-btn, .nm-dock-n,
-    #exampleModalScrollable .nav-tabs .nav-link, .nm-dl-ep-row, .nm-off-poster {
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease !important;
-      will-change: transform;
+      backdrop-filter: blur(3px) saturate(1.7) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 10px 26px rgba(229, 9, 20, 0.36) !important;
     }
-    .card:active, .poster:active, .movie-card:active, .ep-card:active,
-    .slick-slide img:active, .model-ep-box .ep-row:active, .nm-dl-ep-row:active, .nm-off-poster:active {
-      transform: scale(0.955) !important;
-    }
-    .ott-item:active, .ott-card:active, .top-pill:active, .cat-pill:active {
-      transform: scale(0.91) !important;
-    }
-    .nm-dock-btn:not(.nm-glisse-press):active, .nm-dock-n:not(.nm-glisse-press):active {
+    /* Cancel legacy :active shrink so Glisse springs GROW + FLEX on tap/drag */
+    .nm-top-icon-btn:active,
+    .nm-sub-back:active,
+    .nm-dl-chip:active,
+    .nm-dl-hdr-btn:active,
+    .nm-dl-icon-btn:active,
+    .nm-upd-action-btn:active,
+    .nm-dl-start-btn:active:not(:disabled),
       transform: scale(0.88) !important;
       transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1) !important;
     }
