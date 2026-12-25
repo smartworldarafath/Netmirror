@@ -6529,19 +6529,19 @@
     .nm-odm-act-btn:active,
     #search .btn-search-close:active,
     #player .btn-payer-back:active,
-    const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
-    if (_ottTs > 0 && (Date.now() - _ottTs) < 10000 && document.documentElement) {
-      document.documentElement.classList.add('nm-ott-boot-ready');
+    #nm-offline-player #nm-op-back:active {
+      transform: none !important;
     }
-  } catch (e) {}
-  function mountStyleEl() {
-    const target = document.head || document.documentElement;
-    if (target && !target.contains(styleEl)) {
-      target.appendChild(styleEl);
+    .nm-glisse-press:not(#nm-lg-lens)[data-pressed] {
+      filter: brightness(1.06);
+      transition-duration: 0s !important;
     }
-    try {
-      if (target && !window.__NM_STYLE_GUARD__ && typeof MutationObserver === 'function') {
-        window.__NM_STYLE_GUARD__ = new MutationObserver(function () {
+    html.nm-theme-light .nm-glisse-press:not(#nm-lg-lens)[data-pressed] {
+      filter: brightness(0.98);
+      transition-duration: 0s !important;
+    }
+    .nm-glisse-press:not(#nm-lg-lens)::after {
+      content: "";
           const curTarget = document.head || document.documentElement;
           if (curTarget && !curTarget.contains(styleEl)) {
             curTarget.appendChild(styleEl);
