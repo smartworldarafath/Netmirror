@@ -6126,19 +6126,19 @@
       bottom: 52px;
       width: 32%;
       z-index: 2;
-      font-weight: 700;
     }
-
-    /* ==========================================
-       14. GLISSE GLASS BUTTONS, SEARCH FIELD & 800ms 60FPS TRANSITIONS
-       ========================================== */
-    /* Top Home Search Icon (.search-container .searchIcon) - Uncropped icon & aligned with N logo */
-    .search-container .searchIcon {
-      width: 38px !important;
-      height: 38px !important;
-      min-width: 38px !important;
-      min-height: 38px !important;
-      padding: 0 !important;
+    .nm-op-tap-left { left: 0; }
+    .nm-op-tap-right { right: 0; }
+    .nm-op-seek-pop {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%) scale(0.9);
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
       margin-top: -2px !important;
       vertical-align: middle !important;
       border-radius: 50% !important;
