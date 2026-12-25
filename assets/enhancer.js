@@ -11476,19 +11476,19 @@
     document.body.appendChild(siDockSub);
 
     // Subpage 8B-3: Liquid Glass (Glisse Material + Scope + Manual Controls + Live Preview)
-      syncDlNetworkSettingsUI();
-      NMDownloads.refresh();
-    }
-
-    // Force Movies tab cleanly when entering Settings -> Downloads
-    document.getElementById('nm-btn-downloads').addEventListener('click', function () {
-      NMDownloads.setTab('movie', 0);
-      openSubpage('nm-sub-downloads');
-      requestAnimationFrame(function () { syncCapsulePill('#nm-dl-tabs', '.nm-capsule-opt', true); });
-      NMDownloads.refresh();
-    });
-    document.querySelectorAll('#nm-dl-tabs .nm-capsule-opt').forEach(function (el) {
-      el.addEventListener('click', function () {
+    const siLiquidSub = document.createElement('div');
+    siLiquidSub.id = 'nm-sub-si-liquid';
+    siLiquidSub.className = 'nm-subpage';
+    siLiquidSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Liquid Glass</div>
+        </div>
+      </div>
+      <div class="nm-content">
+        <div class="nm-section-title">Material</div>
+        <div class="nm-card-group">
         const target = el.getAttribute('data-cat');
         NMDownloads.setTab(target, target === 'series' ? 1 : -1);
       });
