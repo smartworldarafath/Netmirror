@@ -59,7 +59,7 @@
         }
     .end annotation
 
-    .line 1321
+    .line 1315
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$42;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$42;->val$vals:[I
@@ -82,33 +82,33 @@
 .method public onClick(Landroid/view/View;)V
     .locals 5
 
-    .line 1324
+    .line 1318
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$42;->val$vals:[I
 
     iget v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$42;->val$idx:I
 
     aget p1, p1, v0
 
-    .line 1325
+    .line 1319
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$42;->val$act:Landroid/app/Activity;
 
     if-eqz v0, :cond_4
 
-    .line 1326
+    .line 1320
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$42;->val$act:Landroid/app/Activity;
 
     invoke-static {v0, p1}, Lcom/reactnativecommunity/webview/NMDisplayController;->setUserRefreshRate(Landroid/app/Activity;I)Z
 
     move-result v0
 
-    .line 1327
+    .line 1321
     const-string v1, "Hz"
 
     const/4 v2, 0x0
 
     if-nez v0, :cond_0
 
-    .line 1328
+    .line 1322
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$42;->val$ctx:Landroid/content/Context;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -139,10 +139,10 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 1329
+    .line 1323
     return-void
 
-    .line 1331
+    .line 1325
     :cond_0
     const/4 v0, 0x0
 
@@ -173,7 +173,7 @@
 
     goto :goto_0
 
-    .line 1332
+    .line 1326
     :cond_2
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$42;->val$ctx:Landroid/content/Context;
 
@@ -213,7 +213,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 1334
+    .line 1328
     :cond_4
     return-void
 .end method
