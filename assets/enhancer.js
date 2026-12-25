@@ -8061,19 +8061,19 @@
             startBtn.addEventListener('click', async function () {
               const qObj = streamState.qualities[selQIdx];
               if (!qObj) return;
-        const res = NMLibrary.toggleLike(libItem);
-        syncOdmLib('like');
-        showToast(res.liked ? 'Added to Likes' : 'Removed from Likes');
-      };
-      shareBtn.onclick = function () {
-        const msg = 'Watch "' + libItem.title + '" on NetMirror';
-        if (window.NetMirrorNative && window.NetMirrorNative.shareText) window.NetMirrorNative.shareText(msg);
-        else copyToClipboard(msg, 'Title copied');
-      };
 
-      const eps = (item.type === 'series' && item.postId)
-        ? fetchListNative().filter(function (x) {
-            return x.status === 'completed' && String(x.postId || '') === String(item.postId);
+              const pickedAudios = Array.from(selAIdxs).sort().map(function (i) { return streamState.audios[i]; }).filter(Boolean);
+              if (!pickedAudios.length && streamState.audios[0]) pickedAudios.push(streamState.audios[0]);
+              const pickedSubs = Array.from(selSIdxs).filter(function (i) { return i > 0; }).sort()
+                .map(function (i) { return streamState.subtitles[i]; }).filter(function (s) { return s && s.file; });
+
+              startBtn.disabled = true;
+              startBtn.classList.add('nm-starting');
+              startBtn.innerHTML = '<div class="nm-dl-spin" style="width:18px;height:18px;margin:0;border-width:2px;"></div><span>Preparing download...</span>';
+
+              try {
+                const br = getBridge();
+                if (!br || typeof br.startMediaDownload !== 'function') {
           })
         : [];
       const firstEp = eps[0] || item;
