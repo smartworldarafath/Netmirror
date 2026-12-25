@@ -12904,19 +12904,19 @@
     }
     const nodes = btn.childNodes;
     for (let i = nodes.length - 1; i >= 0; i--) {
-
-  function closeSeasonPopup() {
-    const pop = document.getElementById('nm-season-popup');
-    if (pop) {
-      pop.classList.remove('open');
-      setTimeout(function () {
-        if (!pop.classList.contains('open')) {
-          pop.classList.remove('visible');
-        }
-      }, 260);
+      if (nodes[i].nodeType === 3 && nodes[i].nodeValue.trim().length > 0) {
+        nodes[i].nodeValue = text;
+        return;
+      }
     }
-    _activeSeasonSelect = null;
-  }
+    const firstIcon = btn.querySelector('span.btn:first-child');
+    const candidates = btn.querySelectorAll('span, p, div');
+    for (let i = candidates.length - 1; i >= 0; i--) {
+      if (candidates[i] !== firstIcon && candidates[i].children.length === 0) {
+        candidates[i].textContent = text;
+        return;
+      }
+    }
 
   function openSeasonPopup(selectEl, titleText) {
     if (!selectEl) return;
