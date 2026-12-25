@@ -5217,19 +5217,19 @@
       opacity: 1;
       margin-top: 10px;
     }
-    .nm-odm-hero-grad {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(18,18,22,0.12) 0%, rgba(18,18,22,0.72) 72%, var(--nm-bg) 100%);
+    .nm-dl-card.expanded .nm-dl-drawer-grid {
+      transform: translate3d(0, 0, 0);
     }
-    .nm-odm-close {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      min-width: 34px;
-      min-height: 34px;
-      width: 34px;
-      height: 34px;
+    .nm-dl-kv {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nm-dl-kv-k {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--nm-muted);
+      text-transform: uppercase;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.24);
       background: rgba(255, 255, 255, 0.13);
