@@ -67,7 +67,7 @@
         }
     .end annotation
 
-    .line 2063
+    .line 2059
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$73;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$73;->val$titleInput:Landroid/widget/EditText;
@@ -94,7 +94,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 7
 
-    .line 2066
+    .line 2062
     const-string p1, "UTF-8"
 
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$73;->val$titleInput:Landroid/widget/EditText;
@@ -126,7 +126,7 @@
     :cond_0
     move-object v0, v1
 
-    .line 2067
+    .line 2063
     :goto_0
     iget-object v2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$73;->val$descInput:Landroid/widget/EditText;
 
@@ -150,7 +150,7 @@
 
     move-result-object v1
 
-    .line 2068
+    .line 2064
     :cond_1
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
@@ -160,7 +160,7 @@
 
     if-eqz v2, :cond_2
 
-    .line 2069
+    .line 2065
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$73;->val$ctx:Landroid/content/Context;
 
     const-string v0, "Please enter a brief title first."
@@ -171,10 +171,10 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 2070
+    .line 2066
     return-void
 
-    .line 2072
+    .line 2068
     :cond_2
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
@@ -182,7 +182,7 @@
 
     if-eqz v2, :cond_3
 
-    .line 2073
+    .line 2069
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$73;->val$ctx:Landroid/content/Context;
 
     const-string v0, "Please enter a description."
@@ -193,27 +193,27 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 2074
+    .line 2070
     return-void
 
-    .line 2077
+    .line 2073
     :cond_3
     :try_start_0
     iget-object v2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$73;->val$selectedCat:[I
 
     aget v2, v2, v3
 
-    .line 2078
+    .line 2074
     iget-object v4, p0, Lcom/reactnativecommunity/webview/NMSettingsController$73;->val$categories:[Ljava/lang/String;
 
     aget-object v4, v4, v2
 
-    .line 2079
+    .line 2075
     iget-object v5, p0, Lcom/reactnativecommunity/webview/NMSettingsController$73;->val$labels:[Ljava/lang/String;
 
     aget-object v2, v5, v2
 
-    .line 2080
+    .line 2076
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -242,7 +242,7 @@
 
     move-result-object v0
 
-    .line 2081
+    .line 2077
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -263,7 +263,7 @@
 
     move-result-object v4
 
-    const-string v5, "3.8.5"
+    const-string v5, "3.8.6"
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -275,7 +275,7 @@
 
     move-result-object v4
 
-    const/16 v5, 0x181
+    const/16 v5, 0x182
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -307,7 +307,7 @@
 
     move-result-object v1
 
-    .line 2086
+    .line 2082
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -318,7 +318,7 @@
 
     move-result-object v4
 
-    .line 2087
+    .line 2083
     invoke-static {v0, p1}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -333,7 +333,7 @@
 
     move-result-object v0
 
-    .line 2088
+    .line 2084
     invoke-static {v1, p1}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -348,7 +348,7 @@
 
     move-result-object v0
 
-    .line 2089
+    .line 2085
     invoke-static {v2, p1}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
@@ -361,7 +361,7 @@
 
     move-result-object p1
 
-    .line 2090
+    .line 2086
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.intent.action.VIEW"
@@ -372,26 +372,26 @@
 
     invoke-direct {v0, v1, p1}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 2091
+    .line 2087
     const/high16 p1, 0x10000000
 
     invoke-virtual {v0, p1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 2092
+    .line 2088
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$73;->val$ctx:Landroid/content/Context;
 
     invoke-virtual {p1, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2095
+    .line 2091
     goto :goto_1
 
-    .line 2093
+    .line 2089
     :catchall_0
     move-exception p1
 
-    .line 2094
+    .line 2090
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$73;->val$ctx:Landroid/content/Context;
 
     const-string v0, "Unable to open GitHub link on this device."
@@ -402,7 +402,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 2096
+    .line 2092
     :goto_1
     return-void
 .end method
