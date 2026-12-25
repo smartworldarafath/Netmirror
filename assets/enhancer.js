@@ -5516,19 +5516,19 @@
       left: 0;
       right: 0;
       z-index: 40;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.09);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      color: var(--nm-text);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.32, 0.72, 0, 1);
+      padding: 12px 16px 10px;
+      background: linear-gradient(180deg, rgba(12, 12, 16, 0.94) 0%, rgba(12, 12, 16, 0.72) 70%, transparent 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
-    .nm-off-cat:active { transform: scale(0.95); }
-    .nm-off-cat.active {
+    html.nm-theme-light .nm-off-header {
+      background: linear-gradient(180deg, rgba(244, 245, 247, 0.95) 0%, rgba(244, 245, 247, 0.78) 70%, transparent 100%);
+    }
+    .nm-off-toprow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       background: #ffffff;
       color: #111827;
       border-color: #ffffff;
