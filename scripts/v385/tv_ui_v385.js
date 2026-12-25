@@ -125,3 +125,6 @@
     'body.nm-tv-10ft #header {',
     '  display: none !important;',
     '  visibility: hidden !important;',
+    '  pointer-events: none !important;',
+    '}',
+
