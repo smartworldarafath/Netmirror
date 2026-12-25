@@ -4919,19 +4919,19 @@
       height: 30px;
       margin: 0 auto 12px;
       border: 3px solid var(--nm-border);
-    .nm-dl-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-bottom: 36px;
-      touch-action: pan-y;
+      border-top-color: #e50914;
+      border-radius: 50%;
+      animation: nm-dl-rotate 0.8s linear infinite;
     }
-    @keyframes nm-dl-card-in {
-      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.975); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    @keyframes nm-dl-rotate { to { transform: rotate(360deg); } }
+
+    /* ==========================================
+       12. SETTINGS -> DOWNLOADS SUBPAGE (#nm-sub-downloads)
+       ========================================== */
+    #nm-sub-downloads .nm-sub-title {
+      font-size: clamp(19px, 5vw, 24px);
     }
-    @keyframes nm-dl-chk-pop {
-      0% { transform: scale(0.72); }
+    .nm-dl-hdr-actions {
       55% { transform: scale(1.18); }
       100% { transform: scale(1); }
     }
