@@ -8346,19 +8346,19 @@
         else copyToClipboard(msg, 'Title copied');
       };
 
-      let nextEpItem = null;
-      if (item.type === 'series' && item.postId) {
-        const eps = fetchListNative().filter(function (x) {
-          return x.status === 'completed' && String(x.postId || '') === String(item.postId);
-        });
-        const curIdx = eps.findIndex(function (x) { return x.id === item.id; });
-        if (curIdx !== -1 && curIdx + 1 < eps.length) {
-          nextEpItem = eps[curIdx + 1];
-        }
-      }
-      if (nextEpItem) {
-        nextBtn.style.display = 'inline-flex';
-        nextBtn.onclick = function () { openOfflinePlayer(nextEpItem); };
+      const eps = (item.type === 'series' && item.postId)
+        ? fetchListNative().filter(function (x) {
+            return x.status === 'completed' && String(x.postId || '') === String(item.postId);
+          })
+        : [];
+      const firstEp = eps[0] || item;
+
+      const watchBtn = modal.querySelector('#nm-odm-watch');
+      window.__NM_SYNC_OFFLINE_WATCH_BTN__ = function (state) {
+        if (!watchBtn) return;
+        if (state === 'playing') {
+          watchBtn.innerHTML = ICONS.pause + '<span>Pause</span>';
+        } else if (state === 'paused') {
       } else {
         nextBtn.style.display = 'none';
       }
