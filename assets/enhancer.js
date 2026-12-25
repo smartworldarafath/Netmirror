@@ -8983,19 +8983,19 @@
         lastRenderSig = '';
         selectionMode = false;
         selectedIds.clear();
-    }
+        if (selBar) selBar.classList.remove('active');
+        listEl.innerHTML = `
+          <div class="nm-empty-state">
+            <div class="nm-empty-icon">${ICONS.download}</div>
+            <div style="font-size:16px;font-weight:700;color:var(--nm-text);margin-bottom:6px;">No ${activeTab === 'series' ? 'Series' : 'Movies'} Downloaded</div>
+            <div style="font-size:13px;">Open any ${activeTab === 'series' ? 'series' : 'movie'} and tap Download to save it for offline viewing.</div>
+          </div>
+        `;
+        if (animateDir) animateTabStage('nm-downloads-list', animateDir);
+        return;
+      }
 
-    let offlineSection = 'all';
-    let offlineSearchQuery = '';
-
-    function groupSeriesUnique(completedItems) {
-      const seenSeries = new Set();
-      const movies = [];
-      const series = [];
-      completedItems.forEach(function (it) {
-        if (it.type === 'series') {
-          const key = String(it.postId || it.seriesTitle || it.id);
-          if (!seenSeries.has(key)) {
+      const sig = computeRenderSig(items);
             seenSeries.add(key);
             const epCount = completedItems.filter(function (x) {
               return x.type === 'series' && String(x.postId || x.seriesTitle || x.id) === key;
