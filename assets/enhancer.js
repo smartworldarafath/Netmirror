@@ -12813,19 +12813,19 @@
         'nm-blur-slider', 'nm-trans-slider',
         'nm-dock-blur-slider', 'nm-dock-trans-slider',
         'nm-lg-size', 'nm-lg-depth', 'nm-lg-bend',
-      saveBtn.classList.toggle('nm-saved-on', saved);
-      setRatingActionIcon(saveBtn, ICONS.bookmark);
-      setActionButtonLabel(saveBtn, saved ? 'Saved' : 'Save');
-      if (animateTarget === 'save') triggerPopAnim(saveBtn);
-    }
+        'nm-lg-dispersion', 'nm-lg-zoom', 'nm-lg-frost'
+      ];
+      ids.forEach(function (id) {
+        const inp = document.getElementById(id);
+        if (!inp || !inp.parentElement || inp.parentElement.classList.contains('nm-gs-wrap')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'nm-gs-wrap';
+        wrap.innerHTML = '<div class="nm-gs-track"><div class="nm-gs-fill"></div></div><div class="nm-gs-thumb"></div>';
+        inp.parentElement.insertBefore(wrap, inp);
+        wrap.appendChild(inp);
+        syncOneGlisseSlider(inp);
 
-    // 1: Like / Liked (heart)
-    const likeBtn = btns[1];
-    if (likeBtn) {
-      likeBtn.classList.add('nm-btn-like');
-      const liked = id ? NMLibrary.isLiked(id) : false;
-      likeBtn.classList.toggle('nm-liked-on', liked);
-      setRatingActionIcon(likeBtn, ICONS.heart);
+        const stepStr = String(inp.step || '1');
       setActionButtonLabel(likeBtn, liked ? 'Liked' : 'Like');
       if (animateTarget === 'like') triggerPopAnim(likeBtn);
     }
