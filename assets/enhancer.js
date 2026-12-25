@@ -8801,19 +8801,19 @@
       el.querySelector('#nm-op-fs').onclick = function () {
         if (window.NetMirrorNative && typeof window.NetMirrorNative.toggleVideoOrientation === 'function') {
           try { window.NetMirrorNative.toggleVideoOrientation(); } catch (e) {}
-            else br.pauseMediaDownload(it.id);
-            setTimeout(refreshDownloadsUI, 80);
-          });
         }
-        const expBtn = card.querySelector('.nm-dl-expand-btn');
-        if (expBtn) {
-          expBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            if (expandedIds.has(it.id)) expandedIds.delete(it.id);
-            else expandedIds.add(it.id);
-            card.classList.toggle('expanded', expandedIds.has(it.id));
-          });
-        }
+        setTimeout(syncOfflinePlayerBounds, 90);
+        setTimeout(syncOfflinePlayerBounds, 280);
+        bumpOverlay();
+      };
+      el.querySelector('#nm-op-rw').onclick = function () { vid.currentTime = Math.max(0, vid.currentTime - 10); flashSeekPop('l'); bumpOverlay(); };
+      el.querySelector('#nm-op-ff').onclick = function () { vid.currentTime = Math.min(vid.duration || vid.currentTime + 10, vid.currentTime + 10); flashSeekPop('r'); bumpOverlay(); };
+      playBtn.onclick = function () {
+        if (vid.paused) vid.play().catch(function () {});
+        else vid.pause();
+        bumpOverlay();
+      };
+      muteBtn.onclick = function () {
 
         // Hold (long press) for multi-select deletion
         let holdTimer = null;
