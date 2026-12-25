@@ -13787,19 +13787,19 @@
     // Bubble-phase delegated click handler so .post-data cards replaced via SPA navigation keep opening the Details Modal
     document.addEventListener('click', function (e) {
       if (e.target.closest('.recent-delete')) return;
-      if (!playerActive && !window.__NM_OTT_SWITCHING__) {
-        setDockHidden(false);
+      let postEl = e.target.closest('.post-data');
+      if (!postEl) {
+        const infoBtn = e.target.closest('.recent-info');
+        if (infoBtn) {
+          const row = infoBtn.closest('.recentwatch');
+          postEl = row ? row.querySelector('.post-data') : null;
+        }
       }
-      return;
-    }
-
-    const p = (window.location.pathname || '').toLowerCase();
-    const hasAppShell = !!document.querySelector('.bottom-navigation-container, .tray-container, .spotlight, #main, .app') ||
-      p.indexOf('/mobile/') !== -1 || p === '/';
-    if (!hasAppShell) return;
-
-    const dock = document.createElement('nav');
-    dock.id = 'nm-floating-dock';
+      if (!postEl) return;
+      const postId = postEl.getAttribute('data-post');
+      if (!postId || typeof window.set_model_post !== 'function') return;
+      const last = window.__NM_LAST_MODAL_POST__;
+      if (last && last.id === String(postId) && (Date.now() - last.ts) < 900) return;
     dock.setAttribute('aria-label', 'Primary Navigation');
     dock.innerHTML = `
       <div id="nm-dock-ambient" class="nm-dock-follower"></div>
