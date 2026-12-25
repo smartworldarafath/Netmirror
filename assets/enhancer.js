@@ -14724,3 +14724,5 @@
       '#exampleModalScrollable.show .modal-dialog { transform: translate3d(0, 0, 0) scale(1) !important; }',
 
       /* ---- CLEAN TOP HEADER SCRIM (prevents scrolled row text collision behind N logo) ---- */
+      'html[data-nm-ui="default"] #header, html:not([data-nm-ui]) #header {',
+      '  background: linear-gradient(180deg, rgba(8, 6, 7, 0.92) 0%, rgba(8, 6, 7, 0.60) 70%, transparent 100%) !important;',
