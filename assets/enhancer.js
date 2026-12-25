@@ -8567,19 +8567,19 @@
 
     function ensureHlsLoaded(baseUrl, cb) {
       if (typeof window.Hls === 'function') { cb(window.Hls); return; }
-      vid.ontimeupdate = function () {
-        if (!seekEl._dragging && vid.duration) { seekEl.max = vid.duration; seekEl.value = vid.currentTime; }
-        curEl.textContent = fmtTime(vid.currentTime);
-        durEl.textContent = fmtTime(vid.duration || 0);
-        if (ccEnabled && parsedSubCues.length) {
-          const t = vid.currentTime;
-          const cue = parsedSubCues.find(function (c) { return t >= c.start && t <= c.end; });
-          if (cue) { subBox.textContent = cue.text; subBox.style.display = 'block'; }
-          else subBox.style.display = 'none';
-        } else {
-          subBox.style.display = 'none';
-        }
-      };
+      const s = document.createElement('script');
+      s.src = baseUrl + '/assets/hls.min.js';
+      s.onload = function () { cb(window.Hls || null); };
+      s.onerror = function () { cb(null); };
+      document.head.appendChild(s);
+    }
+
+    function closeOfflinePlayer() {
+      const el = document.getElementById('nm-offline-player');
+      const vid = document.getElementById('nm-op-video');
+      const menu = document.getElementById('nm-op-menu');
+      if (menu) menu.classList.remove('open');
+      if (vid) {
       seekEl.oninput = function () {
         seekEl._dragging = true;
         if (isFinite(Number(seekEl.value))) vid.currentTime = Number(seekEl.value);
