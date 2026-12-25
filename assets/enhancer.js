@@ -10593,19 +10593,19 @@
       : '';
     const sizeText = apkSize ? ' • ' + apkSize : '';
 
-              <div style="display:flex;gap:8px;">
-                <button type="button" class="nm-dl-hdr-btn" id="nm-dl-sel-all">All</button>
-                <button type="button" class="nm-dl-hdr-btn danger" id="nm-dl-del-sel">${ICONS.trash}<span>Delete</span></button>
-                <button type="button" class="nm-dl-hdr-btn" id="nm-dl-sel-cancel">Cancel</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="nm-tab-stage" id="nm-dl-stage"><div id="nm-downloads-list" class="nm-dl-list"></div></div>
+    // Main Settings Screen (Matches photo_1_2026-11-28_22-13-26.jpg + requested section order)
+    const settingsDiv = document.createElement('div');
+    settingsDiv.id = 'nm-settings-screen';
+    settingsDiv.innerHTML = `
+      <div class="nm-settings-topbar">
+        <div class="nm-settings-title-lg">Settings</div>
+        <button type="button" class="nm-top-icon-btn" id="nm-settings-search-btn" aria-label="Search Settings">${ICONS.search}</button>
       </div>
-    `;
-    document.body.appendChild(downloadsSub);
-
+      <div class="nm-search-bar-wrap" id="nm-settings-search-wrap">
+        <input type="search" class="nm-search-input" id="nm-settings-search-input" placeholder="Search settings...">
+      </div>
+      <div class="nm-content" id="nm-settings-content">
+        <div class="nm-section-title" data-sec="library">Library &amp; Personalization</div>
     // Subpage 3C: Download Settings (Wi-Fi & Mobile Data Policy)
     const dlSettingsSub = document.createElement('div');
     dlSettingsSub.id = 'nm-sub-dl-settings';
