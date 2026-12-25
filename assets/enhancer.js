@@ -15019,3 +15019,5 @@
       '  margin-right: 6px !important;',
       '  text-decoration: none !important;',
       '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable #audio_lang .audio_lang_list a.active {',
+      '  background: #d71921 !important;',
