@@ -323,7 +323,7 @@
     .line 1023
     const/4 v0, 0x0
 
-    move v1, v0
+    const/4 v1, 0x0
 
     :goto_0
     array-length v2, p0
@@ -676,7 +676,7 @@
     invoke-direct {v10, v9}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
 
     .line 824
-    move v9, v7
+    const/4 v9, 0x0
 
     :goto_0
     invoke-virtual {v10}, Lorg/json/JSONArray;->length()I
@@ -2061,7 +2061,7 @@
     goto :goto_0
 
     :cond_1
-    move p1, v2
+    const/4 p1, 0x0
 
     goto :goto_1
 
@@ -2761,12 +2761,12 @@
 
     if-eqz p1, :cond_1
 
-    move p1, v1
+    const/4 p1, 0x1
 
     goto :goto_1
 
     :cond_1
-    move p1, v0
+    const/4 p1, 0x0
 
     .line 85
     :goto_1
@@ -2994,7 +2994,7 @@
     goto :goto_0
 
     :cond_2
-    move v8, v1
+    const/4 v8, 0x0
 
     :goto_0
     aput v8, v0, v3
@@ -3213,44 +3213,53 @@
     nop
 
     .line 366
-    nop
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x17
+
+    if-lt v1, v3, :cond_3
 
     .line 367
-    nop
+    const/high16 v1, 0xc000000
+
+    goto :goto_0
+
+    .line 366
+    :cond_3
+    const/high16 v1, 0x8000000
 
     .line 369
-    const v1, 0x16df0
+    :goto_0
+    const v3, 0x16df0
 
-    const/high16 v3, 0xc000000
-
-    invoke-static {p0, v1, v0, v3}, Landroid/app/PendingIntent;->getActivity(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
+    invoke-static {p0, v3, v0, v1}, Landroid/app/PendingIntent;->getActivity(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
 
     move-result-object v0
 
     .line 371
-    new-instance v3, Ljava/lang/StringBuilder;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v4, "NetMirror Update Available ("
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v3
+    move-result-object v1
 
-    invoke-virtual {v3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v3
+    move-result-object v1
 
     const-string v4, ")"
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v3
+    move-result-object v1
 
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v1
 
     .line 372
     new-instance v4, Ljava/lang/StringBuilder;
@@ -3291,7 +3300,7 @@
     nop
 
     .line 374
-    if-eqz p4, :cond_4
+    if-eqz p4, :cond_5
 
     invoke-virtual {p4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -3301,7 +3310,7 @@
 
     move-result p2
 
-    if-nez p2, :cond_4
+    if-nez p2, :cond_5
 
     .line 375
     invoke-virtual {p4}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -3315,7 +3324,7 @@
 
     const/16 v4, 0xdc
 
-    if-le p4, v4, :cond_3
+    if-le p4, v4, :cond_4
 
     new-instance p4, Ljava/lang/StringBuilder;
 
@@ -3342,7 +3351,7 @@
     move-result-object p2
 
     .line 377
-    :cond_3
+    :cond_4
     new-instance p4, Ljava/lang/StringBuilder;
 
     invoke-direct {p4}, Ljava/lang/StringBuilder;-><init>()V
@@ -3365,18 +3374,18 @@
 
     move-result-object p2
 
-    goto :goto_0
+    goto :goto_1
 
     .line 381
-    :cond_4
+    :cond_5
     move-object p2, p1
 
-    :goto_0
+    :goto_1
     sget p4, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v4, 0x1a
 
-    if-lt p4, v4, :cond_5
+    if-lt p4, v4, :cond_6
 
     .line 382
     new-instance p4, Landroid/app/Notification$Builder;
@@ -3385,10 +3394,10 @@
 
     invoke-direct {p4, p0, v4}, Landroid/app/Notification$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    goto :goto_1
+    goto :goto_2
 
     .line 384
-    :cond_5
+    :cond_6
     new-instance p4, Landroid/app/Notification$Builder;
 
     invoke-direct {p4, p0}, Landroid/app/Notification$Builder;-><init>(Landroid/content/Context;)V
@@ -3397,7 +3406,7 @@
     invoke-virtual {p4, v2}, Landroid/app/Notification$Builder;->setPriority(I)Landroid/app/Notification$Builder;
 
     .line 387
-    :goto_1
+    :goto_2
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
 
     move-result-object p0
@@ -3405,18 +3414,18 @@
     iget p0, p0, Landroid/content/pm/ApplicationInfo;->icon:I
 
     .line 388
-    if-nez p0, :cond_6
+    if-nez p0, :cond_7
 
     const p0, 0x1080082
 
     .line 390
-    :cond_6
+    :cond_7
     invoke-virtual {p4, p0}, Landroid/app/Notification$Builder;->setSmallIcon(I)Landroid/app/Notification$Builder;
 
     move-result-object p0
 
     .line 391
-    invoke-virtual {p0, v3}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
+    invoke-virtual {p0, v1}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
     move-result-object p0
 
@@ -3451,17 +3460,17 @@
 
     move-result-object p0
 
-    invoke-virtual {p3, v1, p0}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
+    invoke-virtual {p3, v3, p0}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_2
+    goto :goto_3
 
     .line 398
     :catchall_0
     move-exception p0
 
-    :goto_2
+    :goto_3
     nop
 
     .line 399
@@ -3767,13 +3776,13 @@
 
     move-result-object v1
 
-    filled-new-array {v1}, [Ljava/lang/Object;
+    new-array v2, v3, [Ljava/lang/Object;
 
-    move-result-object v1
+    aput-object v1, v2, v7
 
-    const-string v2, " \u2022 %.1f MB"
+    const-string v1, " \u2022 %.1f MB"
 
-    invoke-static {v11, v2, v1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v11, v1, v2}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
 
