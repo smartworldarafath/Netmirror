@@ -9048,19 +9048,19 @@
             '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Quality</span><span class="nm-dl-kv-v">' + escapeHtml(it.qualityLabel || 'HD') + '</span></div>' +
             '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Language</span><span class="nm-dl-kv-v">' + escapeHtml(it.audioLabel || 'Original') + '</span></div>' +
             '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Platform</span><span class="nm-dl-kv-v"><span class="nm-ott-ico">' + getOttIconSvg(it.ott) + '</span></span></div>' +
-        const mainEl = document.createElement('main');
-        mainEl.id = 'nm-off-main';
-        mainEl.className = 'nm-off-main';
-        root.appendChild(mainEl);
+          '</div></div></div>'
+        ) : '';
 
-        hdr.querySelector('#nm-off-search-btn').onclick = function () {
-          const sw = hdr.querySelector('#nm-off-search-wrap');
-          sw.classList.toggle('open');
-          if (sw.classList.contains('open')) hdr.querySelector('#nm-off-search-inp').focus();
-          else { offlineSearchQuery = ''; hdr.querySelector('#nm-off-search-inp').value = ''; renderOfflineAppShell(); }
-        };
-        hdr.querySelector('#nm-off-search-inp').oninput = function (e) {
-          offlineSearchQuery = (e.target.value || '').trim().toLowerCase();
+        const statCls = it.status === 'downloading' ? 'nm-dl-speed-badge' : (isWaitNet ? 'nm-dl-wait-badge' : '');
+        card.innerHTML =
+          '<div class="nm-dl-card-main">' +
+            '<div class="nm-dl-chk">' + (isSel ? '✓' : '') + '</div>' +
+            '<img class="nm-dl-card-thumb" src="' + escapeHtml(thumbSrc) + '" alt="" onerror="this.src=\'' + escapeHtml(it.poster || '') + '\'">' +
+            '<div class="nm-dl-card-body">' +
+              '<div class="nm-dl-card-title">' + escapeHtml(it.title || 'Untitled') + '</div>' +
+              '<div class="nm-dl-card-sub">' + escapeHtml(subLine) + '</div>' +
+              (isActive ? '<div class="nm-dl-progress-track"><div class="nm-dl-progress-bar" style="width:' + pct + '%;"></div></div>' : '') +
+              '<div class="nm-dl-card-stats">' +
           renderOfflineAppShell();
         };
         const offUpdBtn = hdr.querySelector('#nm-off-update-btn');
