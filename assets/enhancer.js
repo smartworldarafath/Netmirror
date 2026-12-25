@@ -10424,19 +10424,19 @@
       pill.style.opacity = '0';
       return;
     }
-        <div class="nm-section-title">Your Activity</div>
-        <div class="nm-card-group">
-          <div class="nm-item" id="nm-btn-history">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #f97316, #ef4444);">${ICONS.history}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">History</div>
-              <div class="nm-item-subtitle">Watched movies &amp; series (15-day history)</div>
-            </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
-
-          <div class="nm-item" id="nm-btn-likes">
+    const left = active.offsetLeft;
+    const width = active.offsetWidth;
+    if (instant) {
+      pill.style.transition = 'none';
+      pill.style.width = width + 'px';
+      pill.style.transform = 'translate3d(' + left + 'px, 0, 0)';
+      pill.style.opacity = '1';
+      void pill.offsetWidth;
+      pill.style.transition = '';
+    } else {
+      pill.style.width = width + 'px';
+      pill.style.transform = 'translate3d(' + left + 'px, 0, 0)';
+      pill.style.opacity = '1';
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #ec4899, #e11d48);">${ICONS.likes}</div>
             <div class="nm-item-vsep"></div>
             <div class="nm-item-text">
