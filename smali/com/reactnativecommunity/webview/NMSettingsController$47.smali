@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 1412
+    .line 1406
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$47;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,6 +46,6 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 1413
+    .line 1407
     return-void
 .end method
