@@ -15045,3 +15045,5 @@
       '  font-size: 15px !important;',
       '  text-transform: uppercase !important;',
       '  letter-spacing: 0.06em !important;',
+      '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-description {',
