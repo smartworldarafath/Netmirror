@@ -14902,3 +14902,6 @@
       'html[data-nm-ui="nothing"] .spotlight .box-shadow-img {',
       '  border-radius: 16px !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.14) !important;',
+      '}',
+      'html[data-nm-ui="nothing"] .tray-link, html[data-nm-ui="nothing"] .card {',
+      '  border-radius: 12px !important;',
