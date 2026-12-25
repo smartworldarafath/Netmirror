@@ -9216,19 +9216,19 @@
       if (!ids || !ids.length) return;
       const listEl = document.getElementById('nm-downloads-list');
       if (listEl) {
-      startPolling: startPolling
-    };
-  })();
-
-  window.__NM_CLOSE_DL_MODAL__ = NMDownloads.closeDlModal;
-  window.__NM_OPEN_OFFLINE_ITEM__ = function (id) {
-    const it = NMDownloads.getItemById(id);
-    if (it) NMDownloads.openOfflineDetails(it);
-  };
-  window.__NM_OPEN_DOWNLOADS__ = function () {
-    if (window.NetMirrorNative && typeof window.NetMirrorNative.openNativeSettingsSubpage === 'function') {
-      try {
-        window.NetMirrorNative.openNativeSettingsSubpage('downloads');
+        ids.forEach(function (id) {
+          const card = listEl.querySelector('.nm-dl-card[data-dl-id="' + CSS.escape(id) + '"]');
+          if (card) card.classList.add('removing');
+        });
+      }
+      setTimeout(function () {
+        const br = getBridge();
+        if (br && typeof br.deleteMediaDownloads === 'function') {
+          br.deleteMediaDownloads(JSON.stringify(ids));
+        }
+        ids.forEach(function (id) { selectedIds.delete(id); expandedIds.delete(id); });
+        selectionMode = false;
+        refreshDownloadsUI();
         return;
       } catch (e) {}
     }
