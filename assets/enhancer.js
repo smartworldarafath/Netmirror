@@ -9255,19 +9255,19 @@
     }
 
     function cancelSelection() {
-          void curtain.offsetWidth;
-        }
-        try { document.querySelectorAll('.ott-close, .modal-backdrop').forEach(function (b) { if (b.classList.contains('ott-close')) b.click(); }); } catch (e) {}
-        setDockHidden(true);
+      selectionMode = false;
+      selectedIds.clear();
+      renderDownloadsList(0);
+    }
 
-        const surfaceNodes = Array.from(document.body ? document.body.children : []).filter(function (el) {
-          if (!el || el.nodeType !== 1) return false;
-          const id = el.id || '';
-          if (id === 'nm-floating-dock' || id.startsWith('nm-')) return false;
-          if (/^(script|style|link)$/i.test(el.tagName)) return false;
-          return true;
-        });
-        surfaceNodes.forEach(function (el) {
+    let offlineSection = 'all';
+    let offlineSearchQuery = '';
+
+    function groupSeriesUnique(completedItems) {
+      const seenSeries = new Set();
+      const movies = [];
+      const series = [];
+      completedItems.forEach(function (it) {
           el.classList.add('nm-ott-surface', 'nm-ott-exit-down');
         });
         if (curtain) curtain.classList.add('show');
