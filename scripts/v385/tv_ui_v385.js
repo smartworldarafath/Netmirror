@@ -283,3 +283,7 @@
     '  max-height: 420px !important;',
     '  padding: 0 !important;',
     '  position: relative !important;',
+    '}',
+    'body.nm-tv-10ft #exampleModalScrollable .modal-header::after {',
+    '  content: "";',
+    '  position: absolute;',
