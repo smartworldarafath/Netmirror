@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 2030
+    .line 2026
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$logSub:Landroid/widget/TextView;
@@ -64,25 +64,25 @@
 .method public onToggle(Z)V
     .locals 2
 
-    .line 2033
+    .line 2029
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$logSub:Landroid/widget/TextView;
 
     if-eqz p1, :cond_0
 
-    .line 2034
+    .line 2030
     const-string p1, "Beta mode \u2014 Log attachment is currently inactive"
 
     goto :goto_0
 
-    .line 2035
+    .line 2031
     :cond_0
     const-string p1, "Off \u2022 Currently in Beta mode \u2014 log collection is inactive"
 
-    .line 2033
+    .line 2029
     :goto_0
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2036
+    .line 2032
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$ctx:Landroid/content/Context;
 
     const-string v0, "Diagnostic Log is in Beta mode and is not active yet."
@@ -95,6 +95,6 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 2037
+    .line 2033
     return-void
 .end method
