@@ -7321,19 +7321,19 @@
             keyIv = attrs.IV || '';
           }
         } else if (ln.startsWith('#EXT-X-MAP:')) {
-      ger: 'German', deu: 'German', de: 'German',
-      ita: 'Italian', it: 'Italian',
-      por: 'Portuguese', pt: 'Portuguese',
-      rus: 'Russian', ru: 'Russian',
-      chi: 'Chinese', zho: 'Chinese', zh: 'Chinese',
-      ara: 'Arabic', ar: 'Arabic',
-      tur: 'Turkish', tr: 'Turkish',
-      ind: 'Indonesian', id: 'Indonesian',
-      tha: 'Thai', th: 'Thai',
-      vie: 'Vietnamese', vi: 'Vietnamese'
-    };
-
-    function formatAudioLabel(rawName, rawLang, fallbackHint, idx) {
+          const attrs = parseAttrList(ln.slice(11));
+          if (attrs.URI) initUri = resolveUrl(attrs.URI, baseUrl);
+        } else if (ln.startsWith('#EXTINF:')) {
+          const num = parseFloat(ln.slice(8).split(',')[0]);
+          if (isFinite(num) && num > 0) {
+            nextDur = num;
+            totalDur += num;
+          }
+        } else if (!ln.startsWith('#')) {
+          segs.push(resolveUrl(ln, baseUrl));
+          durs.push(nextDur);
+          nextDur = 6.0;
+        }
       const cleanName = String(rawName || '').trim();
       const cleanLang = String(rawLang || '').trim().toLowerCase();
       const isJunk = function (s) {
