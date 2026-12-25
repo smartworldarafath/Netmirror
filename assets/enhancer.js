@@ -4841,19 +4841,19 @@
       color: rgba(255, 255, 255, 0.84);
       font-size: 12.5px;
       font-weight: 600;
-      flex-shrink: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
     }
-    #nm-dl-menu-btn {
-      width: 38px;
-      height: 38px;
-      min-width: 38px;
-      min-height: 38px;
+    .nm-dl-ep-item.selected {
+      background: rgba(229, 9, 20, 0.18);
+      border-color: rgba(229, 9, 20, 0.62);
+      color: #ffffff;
     }
-    .nm-dl-hdr-btn {
-      height: 34px;
-      min-height: 34px;
-      padding: 0 12px;
-      border-radius: 999px;
+    .nm-dl-ep-item:active { transform: scale(0.985); }
+    .nm-dl-ep-chk {
+      width: 18px;
+      height: 18px;
       border: 1px solid rgba(255, 255, 255, 0.18);
       background: rgba(255, 255, 255, 0.10);
       backdrop-filter: blur(16px) saturate(160%);
