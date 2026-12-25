@@ -10826,19 +10826,19 @@
         <div class="nm-sub-left">
           <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
           <div class="nm-sub-title">Saved</div>
-            <div class="nm-upd-circle ok">${ICONS.check}</div>
-            <div class="nm-item-text">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="nm-item-title" style="margin-bottom:0;">NetMirror v${NM_VERSION}</span>
-                <span class="nm-pill-badge green">✓ Installed</span>
-              </div>
-              <div class="nm-item-subtitle" id="nm-installed-sub" style="margin-top:4px;">Currently active build on this device${sizeText}</div>
-            </div>
-          </div>
         </div>
+      </div>
+      <div class="nm-content">
+        <div class="nm-capsule-bar" id="nm-saved-tabs">
+          <div class="nm-capsule-opt active" data-cat="series">Series</div>
+          <div class="nm-capsule-opt" data-cat="movie">Movies</div>
+        </div>
+        <div class="nm-tab-stage"><div id="nm-saved-grid"></div></div>
+      </div>
+    `;
+    document.body.appendChild(savedSub);
 
-        <div class="nm-section-title">Latest Release Status</div>
-        <div class="nm-card-group" id="nm-update-result">
+    // Subpage 3B: Downloads
           <div class="nm-item" style="justify-content:center; padding: 24px;">
             <div style="color: var(--nm-subtext); font-size:14px;" id="nm-update-status-text">Checking for updates from GitHub...</div>
           </div>
