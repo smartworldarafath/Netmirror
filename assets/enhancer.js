@@ -7256,19 +7256,19 @@
       return list.some(function (it) {
         if (String(it.postId || '') !== String(postId)) return false;
         if (epId && String(it.epId || '') !== String(epId)) return false;
-        const cr = res.headers.get('content-range') || '';
-        const m = cr.match(/\/(\d+)/);
-        if (m) return Number(m[1]);
-        const cl = Number(res.headers.get('content-length') || 0);
-        if (cl > 0) return cl;
-      } catch (e) {}
-      return 0;
+        return it.status === 'completed';
+      });
     }
 
-    async function estimatePlaylistBytes(segs, fallbackBw, totalDur, durs) {
-      if (!segs || !segs.length) return 0;
-      const n = segs.length;
-      const sampleIdx = n <= 4 ? [0, Math.min(n - 1, 1)] : [1, Math.floor(n / 4), Math.floor(n / 2), Math.floor((3 * n) / 4), n - 2];
+    function findModalJob(postId) {
+      if (!postId) return null;
+      const list = fetchListNative();
+      const target = String(postId);
+      let best = null;
+      let bestRank = -1;
+      for (let i = 0; i < list.length; i++) {
+        const it = list[i];
+        if (String(it.postId || '') !== target) continue;
       const lengths = await Promise.all(sampleIdx.map(function (idx) { return probeSegLength(segs[idx]); }));
       let sumBytes = 0;
       let sumDur = 0;
