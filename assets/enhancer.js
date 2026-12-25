@@ -7191,19 +7191,19 @@
       rafId = requestAnimationFrame(loop);
     };
     img.onerror = function () {
-      if (rel.startsWith('//')) return 'https:' + rel;
-      if (/^https?:\/\//i.test(rel)) return rel;
-      try { return new URL(rel, base).href; } catch (e) { return rel; }
-    }
+      if (!alive) return;
+      msg.classList.add('show');
+    };
+    img.src = NM_N_LOGO_SRC;
+  }
 
-    function parseAttrList(str) {
-      const out = {};
-      const re = /([A-Z0-9-]+)=("([^"]*)"|[^,]*)/g;
-      let m;
-      while ((m = re.exec(str)) !== null) {
-        out[m[1]] = m[3] !== undefined ? m[3] : m[2];
-      }
-      return out;
+  // ==========================================
+  // 4B. IN-APP DOWNLOAD ENGINE, STORAGE, TELEMETRY & OFFLINE PLAYER
+  // ==========================================
+  const NMDownloads = (function () {
+    let cachedList = [];
+    let pollTimer = null;
+    let expandedIds = new Set();
     }
 
     function parseM3u8Segments(text, baseUrl) {
