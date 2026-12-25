@@ -490,3 +490,7 @@
       }
     }
 
+    if (!typing && (k === 'ArrowUp' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowRight')) {
+      e.preventDefault();
+      var next = findNext(k);
+      if (next) setTvFocus(next);
