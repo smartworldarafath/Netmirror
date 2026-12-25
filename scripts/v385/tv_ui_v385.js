@@ -430,3 +430,7 @@
     if (el) {
       el.classList.add('nm-tv-focus');
       if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+      try { el.focus({ preventScroll: true }); } catch (e) {}
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' }); } catch (e) {}
+    }
+  }
