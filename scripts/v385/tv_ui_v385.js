@@ -61,3 +61,7 @@
     '  height: 72px;',
     '  padding: 0 var(--tv-overscan);',
     '  display: flex;',
+    '  align-items: center;',
+    '  justify-content: space-between;',
+    '  z-index: 9500;',
+    '  background: linear-gradient(180deg, rgba(10, 10, 13, 0.94) 0%, rgba(10, 10, 13, 0.62) 70%, transparent 100%);',
