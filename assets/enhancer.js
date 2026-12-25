@@ -5022,19 +5022,19 @@
     }
     @keyframes nm-dl-card-in {
       from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.975); }
-    .nm-dl-progress-track {
-      margin-top: 8px;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--nm-surface-2);
-      overflow: hidden;
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
-    .nm-dl-progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, #e50914, #ff4b55);
-      border-radius: 999px;
-      transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    @keyframes nm-dl-chk-pop {
+      0% { transform: scale(0.72); }
+      55% { transform: scale(1.18); }
+      100% { transform: scale(1); }
     }
+    .nm-dl-card {
+      position: relative;
+      background: var(--nm-card);
+      border: 1px solid var(--nm-border);
+      border-radius: 18px;
+      padding: 12px;
     .nm-dl-card-stats {
       margin-top: 6px;
       display: flex;
