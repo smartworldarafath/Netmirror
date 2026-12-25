@@ -15066,3 +15066,5 @@
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-morethis .model-row {',
       '  background: #141417 !important;',
+      '  border: 1px solid rgba(255, 255, 255, 0.14) !important;',
+      '  border-radius: 9999px !important;',
