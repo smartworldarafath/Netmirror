@@ -9515,19 +9515,19 @@
     }
     const dlBtn = document.getElementById('nm-btn-downloads');
     if (dlBtn) dlBtn.click();
-        }
-      } else if (mode === 'fin') {
-        const f = (now - finT) / 1000;
-        const u = f - 0.3;
-        const zu = eng.seg(u, 0, 1.6);
-        const pr = pr0 + (1 - pr0) * eng.out(eng.seg(f, 0, 0.45));
-        const b = bs * Math.exp(Math.log(9) * Math.pow(zu, 2.2));
-        const fo = 1 - eng.seg(u, 1.0, 1.7);
-        eng.drawN(img, glow, b, cy, fo, 0.8 * fo, [1, 1, 1], 0);
-        bar(pr, f, 1 - eng.seg(u, 0, 0.3));
-        eng.drawStreaks(eng.seg(u, 0.2, 0.9) * (1 - eng.seg(u, 1.3, 2.0)), zu, u);
-        const o = eng.seg(u, 1.4, 2.0);
-        if (o > 0) {
+  };
+
+  function setupOttSmoothSwitcher() {
+    if (window.__NM_OTT_HOOKED__) return;
+    window.__NM_OTT_HOOKED__ = true;
+
+    async function switchOttSmooth(ott, triggerEl) {
+      if (window.__NM_OTT_SWITCHING__) return;
+      window.__NM_OTT_SWITCHING__ = true;
+      let curtain = document.getElementById('nm-ott-curtain');
+      try {
+        if (!curtain && document.body) {
+          curtain = document.createElement('div');
           ctx.fillStyle = 'rgba(0,0,0,' + o + ')';
           ctx.fillRect(0, 0, W, H);
         }
