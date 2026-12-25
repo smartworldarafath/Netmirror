@@ -4750,19 +4750,19 @@
       background: rgba(229, 9, 20, 0.22);
       border-color: rgba(229, 9, 20, 0.75);
       color: var(--nm-text);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 6px 16px rgba(229, 9, 20, 0.22);
+    }
+    .nm-dl-chip-size {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 8px;
       background: var(--nm-pill-bg);
       color: var(--nm-subtext);
       font-variant-numeric: tabular-nums;
     }
     .nm-dl-chip.selected .nm-dl-chip-size {
       background: #e50914;
-      color: #ffffff;
-    }
-    .nm-dl-ep-select {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 28px 10px 14px;
-      text-overflow: ellipsis;
       overflow: hidden;
       white-space: nowrap;
       border-radius: 999px;
