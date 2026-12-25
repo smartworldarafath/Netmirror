@@ -7866,19 +7866,19 @@
             const oneBytes = computeTotalBytes(selQIdx);
             const m = isSeries ? Math.max(1, selectedEpIds.size) : 1;
             const estTotal = oneBytes * m;
-                        segUrls: aObj.parsed.segs,
-                        durs: aObj.parsed.durs,
-                        keyUrl: aObj.parsed.keyUrl || '',
-                        keyMethod: aObj.parsed.keyMethod || '',
-                        keyIv: aObj.parsed.keyIv || ''
-                      });
-                    }
-                  }
-                }
+            const szTxt = estTotal > 0 ? ('~' + formatBytesHuman(estTotal)) : '';
+            if (isSeries && episodes.length > 1 && m >= episodes.length) {
+              startSpan.textContent = 'Download Full Season (' + m + ' EP' + (szTxt ? (' \u2022 ' + szTxt) : '') + ')';
+            } else if (isSeries && m > 1) {
+              startSpan.textContent = 'Download ' + m + ' Episodes' + (szTxt ? (' (' + szTxt + ')') : '');
+            } else {
+              startSpan.textContent = 'Start Download' + (oneBytes > 0 ? (' (' + formatBytesHuman(oneBytes) + ')') : '');
+            }
+          }
+        }
 
-                const subTracksPayload = [];
-                await Promise.all(pickedSubs.map(async function (sObj) {
-                  try {
+        function bindEpSelects() {
+          const sSel = bodyEl.querySelector('#nm-dl-season-sel');
                     const sr = await fetch(sObj.file, { mode: 'cors', credentials: 'omit' });
                     const txt = convertSrtToVtt(await sr.text());
                     if (txt) subTracksPayload.push({ label: sObj.label, lang: '', vttText: txt });
