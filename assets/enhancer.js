@@ -6074,19 +6074,19 @@
       color: #0b0b0e;
       font-size: 12px;
       font-weight: 700;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      gap: 6px;
-    }
-    .nm-op-menu-tab {
-      min-width: 38px;
-      min-height: 36px;
-      border-radius: 10px;
-      border: 1.5px solid transparent;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.72);
-      display: inline-flex;
+      display: none;
       align-items: center;
-      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 6;
+    }
+    #nm-offline-player .nm-op-jw-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 2px;
+    }
       cursor: pointer;
     }
     .nm-op-menu-tab.active {
