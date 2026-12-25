@@ -7931,19 +7931,19 @@
                 row.classList.toggle('selected', selectedEpIds.has(String(row.getAttribute('data-epid'))));
               });
               allBtn.classList.remove('nm-chip-pop'); void allBtn.offsetWidth; allBtn.classList.add('nm-chip-pop');
-                  subTracks: subTracksPayload,
-                  uaHeader: navigator.userAgent,
-                  cookies: document.cookie || '',
-                  referer: window.location.origin + '/'
-                };
-
-                const br = getBridge();
-                if (!br || typeof br.startMediaDownload !== 'function') {
-                  throw new Error('Native downloader bridge unavailable.');
+              updateEpCountAndCta();
+            });
+          }
+          bodyEl.querySelectorAll('.nm-dl-ep-item').forEach(function (row) {
+            row.addEventListener('click', function () {
+              const eid = String(row.getAttribute('data-epid') || '');
+              if (!eid) return;
+              if (selectedEpIds.has(eid)) {
+                if (selectedEpIds.size <= 1) {
+                  showToast('Select at least 1 episode');
+                  return;
                 }
-                const res = br.startMediaDownload(JSON.stringify(spec));
-                const resStr = String(res || '');
-                if (resStr.startsWith('ERR:')) {
+                selectedEpIds.delete(eid);
                   throw new Error(resStr);
                 }
                 setTimeout(function () {
