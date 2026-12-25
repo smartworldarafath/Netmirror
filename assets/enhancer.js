@@ -7450,19 +7450,19 @@
     function convertSrtToVtt(raw) {
       if (!raw) return '';
       let clean = raw.replace(/^\uFEFF/, '').trim();
-        }
-        variantDefs.sort(function (a, b) { return (b.height - a.height) || (b.bandwidth - a.bandwidth); });
+      if (/^WEBVTT/i.test(clean)) return clean;
+      clean = clean.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
+      return 'WEBVTT\n\n' + clean;
+    }
 
-        if (!variantDefs.length) {
-          const parsed = parseM3u8Segments(mText, masterUrl);
-          qualities.push({ label: sources[0].label || '1080p', height: 1080, uri: masterUrl, parsed: parsed, videoBytes: 0, bandwidth: 1600000, isMp4: false });
-        } else {
-          qualities = await Promise.all(variantDefs.map(async function (v) {
-            try {
-              const vr = await fetch(v.uri, { mode: 'cors', credentials: 'omit' });
-              const vt = await vr.text();
-              const parsed = parseM3u8Segments(vt, v.uri);
-              return { label: v.label, height: v.height, bandwidth: v.bandwidth, uri: v.uri, parsed: parsed, videoBytes: 0, isMp4: false };
+    function getOttEndpoints() {
+      const ott = (getCookieVal('ott') || 'nf').toLowerCase();
+      if (ott === 'pv') {
+        const ex = typeof window.extraurl === 'string' ? window.extraurl : '';
+        const pl = typeof window.PListLink === 'string' ? window.PListLink : '';
+        return { ott: ott, postBase: ex + '/mobile/pv/post.php', playBase: pl + '/mobile/pv/playlist.php', epBase: ex + '/mobile/pv/episodes.php' };
+      }
+      if (ott === 'dp' || ott === 'hs') {
             } catch (e) {
               return { label: v.label, height: v.height, bandwidth: v.bandwidth, uri: v.uri, parsed: null, videoBytes: 0, isMp4: false };
             }
