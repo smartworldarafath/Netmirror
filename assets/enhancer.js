@@ -10294,19 +10294,19 @@
     return (isToday ? 'Today, ' : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ', ') + timeStr;
   }
 
-    });
+  function formatDayHeading(ts) {
+    const d = new Date(ts);
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const dayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const diffDays = Math.round((todayStart - dayStart) / DAY_MS);
+    if (diffDays === 0) return 'Today';
+    if (diffDays === 1) return 'Yesterday';
+    return d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
   }
 
-  function syncVideoQualityUI(instant) {
-    const q = getPreferredQuality();
-    document.querySelectorAll('#nm-vq-tabs .nm-capsule-opt').forEach(function (el) {
-      el.classList.toggle('active', el.getAttribute('data-q') === q);
-    });
-    syncCapsulePill('#nm-vq-tabs', '.nm-capsule-opt', instant !== false);
-    const sub = document.getElementById('nm-vq-main-sub');
-    if (sub) {
-      sub.textContent = 'Default playback: ' + q.charAt(0).toUpperCase() + q.slice(1);
-    }
+  function openItemFromLibrary(item) {
+    if (!item || !item.id) return;
   }
 
   function createSettingsDOM() {
