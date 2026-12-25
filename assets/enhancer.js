@@ -14397,19 +14397,19 @@
 
       if (e.target.closest('.btn-payer-back')) {
         document.body.classList.remove('nm-player-portrait', 'nm-player-landscape', 'nm-player-inline');
-      window.addEventListener('offline', function () {
-        const isOfflinePage = !!(document.body && document.body.hasAttribute('data-nm-offline'));
-        if (!isOfflinePage) {
-          if (window.NetMirrorNative && typeof window.NetMirrorNative.enterOfflineMode === 'function') {
-            try { window.NetMirrorNative.enterOfflineMode(); return; } catch (e) {}
-          }
-          mountOfflineCanvasOverlay({ showDownloadsBtn: true });
+        syncModalPlayButtonState('closed');
+        if (window.NetMirrorNative && typeof window.NetMirrorNative.exitVideoPlayer === 'function') {
+          try { window.NetMirrorNative.exitVideoPlayer(); } catch (err) {}
         }
-      });
-    }
-    if (document.documentElement && document.documentElement.classList.contains('nm-ott-boot-ready') && !window.__NM_OTT_BOOT_CONSUMED__) {
-      window.__NM_OTT_BOOT_CONSUMED__ = true;
-      setDockHidden(true);
+        const bottomNav = document.querySelector('.bottom-navigation-container');
+        if (bottomNav) {
+          bottomNav.style.removeProperty('display');
+        }
+        setDockHidden(false);
+        requestAnimationFrame(function () {
+          updateDockIndicator(window.__NM_SETTINGS_OPEN__ ? 3 : getRouteSectionIndex());
+        });
+      }
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           if (!document.documentElement) return;
