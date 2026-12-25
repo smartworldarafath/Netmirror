@@ -7489,19 +7489,19 @@
       const isHls = firstSrc.indexOf('.m3u8') !== -1 || sources.some(function (s) { return String(s.file || '').indexOf('.m3u8') !== -1; });
 
       let qualities = [];
+      let audios = [];
 
-        const nativeSizes = probeBatch.length ? probeSizesWithNativeBatch(probeBatch) : null;
-        for (let qi = 0; qi < qualities.length; qi++) {
-          const q = qualities[qi];
-          if (!q.parsed || !q.parsed.segs.length) continue;
-          const nVal = nativeSizes ? Number(nativeSizes['v_' + qi] || 0) : 0;
-          q.videoBytes = nVal > 0 ? nVal : await estimatePlaylistBytes(q.parsed.segs, q.bandwidth, q.parsed.totalDur, q.parsed.durs);
-        }
-        for (let ai = 0; ai < audios.length; ai++) {
-          const a = audios[ai];
-          if (!a.parsed || !a.parsed.segs.length) continue;
-          const nVal = nativeSizes ? Number(nativeSizes['a_' + ai] || 0) : 0;
-          a.bytes = nVal > 0 ? nVal : await estimatePlaylistBytes(a.parsed.segs, 128000, a.parsed.totalDur, a.parsed.durs);
+      if (isHls) {
+        const variantDefs = [];
+        const addOrUpgradeVariant = function (v) {
+          if (!v || !v.uri) return;
+          const existingIdx = variantDefs.findIndex(function (x) {
+            return (v.height > 0 && x.height === v.height) || x.label === v.label;
+          });
+          if (existingIdx === -1) {
+            variantDefs.push(v);
+          } else if ((v.bandwidth || 0) > (variantDefs[existingIdx].bandwidth || 0)) {
+            variantDefs[existingIdx] = v;
         }
       } else {
         const fallbackLabel = formatAudioLabel((ctx.langList && ctx.langList[0]) || '', ctx.dLang || '', '', 0);
