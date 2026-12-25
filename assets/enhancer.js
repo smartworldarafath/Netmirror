@@ -8684,19 +8684,19 @@
         ccBtn.style.display = 'none';
         ccBtn.style.color = '#ffffff';
       }
-    }
+      subBox.style.display = 'none';
 
-    function renderDownloadsList(animateDir) {
-      const listEl = document.getElementById('nm-downloads-list');
-      const selBar = document.getElementById('nm-dl-select-bar');
-      const selCount = document.getElementById('nm-dl-select-count');
-      const hdrSelectBtn = document.getElementById('nm-dl-hdr-select');
-      const hdrDelAllBtn = document.getElementById('nm-dl-hdr-delall');
-      if (!listEl) return;
-
-      const items = fetchListNative().filter(function (it) {
-        return (it.type === 'series' ? 'series' : 'movie') === activeTab;
-      });
+      let curMenuTab = 'subs';
+      function renderOpMenu() {
+        menuEl.querySelectorAll('.nm-op-menu-tab').forEach(function (t) {
+          t.classList.toggle('active', t.getAttribute('data-omtab') === curMenuTab);
+        });
+        if (curMenuTab === 'speed') {
+          menuHdr.textContent = 'Playback Speed';
+          const speeds = [0.5, 0.75, 1, 1.25, 1.5, 2];
+          menuList.innerHTML = speeds.map(function (sp) {
+            const on = Math.abs(vid.playbackRate - sp) < 0.05;
+            return '<button type="button" class="nm-op-menu-opt' + (on ? ' active' : '') + '" data-sp="' + sp + '">' +
 
       if (hdrSelectBtn) hdrSelectBtn.style.display = items.length ? 'inline-flex' : 'none';
       if (hdrDelAllBtn) hdrDelAllBtn.style.display = items.length ? 'inline-flex' : 'none';
