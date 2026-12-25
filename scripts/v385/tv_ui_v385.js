@@ -228,3 +228,7 @@
     '}',
     'body.nm-tv-10ft .tray-title, body.nm-tv-10ft h2.tray-title {',
     '  font-size: 19px !important; font-weight: 700 !important; color: #f3f4f6 !important;',
+    '  margin: 0 0 12px 0 !important; background: transparent !important; border: none !important;',
+    '}',
+    'html[data-nm-ui="nothing"] body.nm-tv-10ft .tray-title,',
+    'html[data-nm-ui="nothing"] body.nm-tv-10ft h2.tray-title,',
