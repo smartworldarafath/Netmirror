@@ -14410,19 +14410,19 @@
           updateDockIndicator(window.__NM_SETTINGS_OPEN__ ? 3 : getRouteSectionIndex());
         });
       }
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          if (!document.documentElement) return;
-          document.documentElement.classList.remove('nm-ott-boot-ready');
-          document.documentElement.classList.add('nm-ott-boot-enter');
-          setDockHidden(false);
-          try { sessionStorage.removeItem('nm_ott_entering'); } catch (e) {}
-          setTimeout(function () {
-            if (document.documentElement) document.documentElement.classList.remove('nm-ott-boot-enter');
-          }, 860);
-        });
-      });
-    }
+    }, true);
+
+    window.addEventListener('resize', function () {
+      syncPlayerOrientationClasses();
+      if (typeof window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ === 'function') window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__();
+      syncModalTabPill(true);
+      syncJwSettingsTabIndicator(true);
+    });
+    window.addEventListener('orientationchange', function () {
+      setTimeout(function () {
+        syncPlayerOrientationClasses();
+        if (typeof window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ === 'function') window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__();
+      }, 80);
     if (!window.__NM_GLISSE_PRESS_HOOKED__) {
       window.__NM_GLISSE_PRESS_HOOKED__ = true;
       const GLISSE_SEL =
