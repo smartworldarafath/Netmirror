@@ -11450,19 +11450,19 @@
               <div class="nm-dp-n-wrap">
                 <svg viewBox="0 0 100 110" width="32" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <defs>
-
-    function syncDlNetworkSettingsUI() {
-      const prefs = readDlNetworkPrefs();
-      const wifiCb = document.getElementById('nm-dl-wifi-checkbox');
-      const dataCb = document.getElementById('nm-dl-data-checkbox');
-      const wifiSt = document.getElementById('nm-dl-wifi-status');
-      const dataSt = document.getElementById('nm-dl-data-status');
-      if (wifiCb) wifiCb.checked = prefs.allowWifi;
-      if (dataCb) dataCb.checked = prefs.allowCellular;
-      if (wifiSt) wifiSt.textContent = prefs.allowWifi ? 'Enabled - Allow downloads over Wi-Fi' : 'Disabled - Downloads pause on Wi-Fi';
-      if (dataSt) dataSt.textContent = prefs.allowCellular ? 'Enabled - Allow downloads over cellular data' : 'Disabled - Downloads wait for Wi-Fi';
-    }
-
+                    <linearGradient id="nmPrevLeftGrad" x1="18" y1="12" x2="38" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF3B1F"/><stop offset="50%" stop-color="#E61414"/><stop offset="100%" stop-color="#9A050A"/></linearGradient>
+                    <linearGradient id="nmPrevRightGrad" x1="72" y1="10" x2="76" y2="96" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#9319E8"/><stop offset="28%" stop-color="#D91686"/><stop offset="65%" stop-color="#FF1E38"/><stop offset="100%" stop-color="#FF2E1F"/></linearGradient>
+                    <linearGradient id="nmPrevDiagGrad" x1="25" y1="12" x2="78" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF381C"/><stop offset="45%" stop-color="#FF1E1E"/><stop offset="85%" stop-color="#E60B19"/><stop offset="100%" stop-color="#FF3B1F"/></linearGradient>
+                  </defs>
+                  <circle cx="50" cy="55" r="39" fill="url(#nmPrevLeftGrad)" opacity="0.16" />
+                  <path d="M18 32 C18 16, 26 12, 39 12 L39 98 C27 98, 18 93, 18 82 Z" fill="url(#nmPrevLeftGrad)" />
+                  <path d="M61 12 L82 12 C82 12, 82 68, 82 82 C82 93, 75 98, 61 98 Z" fill="url(#nmPrevRightGrad)" />
+                  <path d="M21 19 C25 12, 33 12, 39 12 L79 89 C82 95, 75 98, 61 98 L21 19 Z" fill="url(#nmPrevDiagGrad)" />
+                </svg>
+              </div>
+              <div class="nm-dp-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="10.5" width="17" height="10" rx="2" /><path d="M3.8 8.2L19.5 4.5a1.2 1.2 0 0 1 1.4.9l.5 2.1-17.2 3.8-.4-2a1.1 1.1 0 0 1 0-1.1z" /><polygon points="10.3,13.5 10.3,17.5 14.3,15.5" fill="currentColor" stroke="none" /></svg>
+                <span>Movies</span>
     function saveDlNetworkPrefs(allowWifi, allowCellular) {
       try {
         localStorage.setItem('nm_dl_wifi', allowWifi ? '1' : '0');
