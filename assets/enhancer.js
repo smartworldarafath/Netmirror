@@ -13384,19 +13384,19 @@
           }
           cleanupStaleModalState(false);
         } else if (!isShown && modal._nmWasShown) {
-      }
-
-      if (typeof window.clear_model_post === 'function' && !window.clear_model_post._nmWrapped) {
-        const origClear = window.clear_model_post;
-        const wrappedClear = function () {
-          const p = document.getElementById('player');
-          if (p && !p.classList.contains('hide')) {
-            document.body.classList.remove('nm-player-portrait', 'nm-player-landscape', 'nm-player-inline');
-            if (window.NetMirrorNative && typeof window.NetMirrorNative.exitVideoPlayer === 'function') {
-              try { window.NetMirrorNative.exitVideoPlayer(); } catch (err) {}
-            }
-            p.classList.add('hide');
-            if (document.body) document.body.classList.remove('overflow3');
+          if (window.__NM_MODAL_SWEEP_TIMER__) clearTimeout(window.__NM_MODAL_SWEEP_TIMER__);
+          window.__NM_MODAL_SWEEP_TIMER__ = setTimeout(function () {
+            window.__NM_MODAL_SWEEP_TIMER__ = 0;
+            cleanupStaleModalState(false);
+          }, 420);
+        }
+        modal._nmWasShown = isShown;
+      });
+      modal._nmClassObs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+    }
+    if (!modal._nmHiddenHooked) {
+      modal._nmHiddenHooked = true;
+      modal.addEventListener('hidden.bs.modal', function () {
             if (typeof window.jwplayer === 'function') {
               try { window.jwplayer().stop().remove(); } catch (err) {}
             }
