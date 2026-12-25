@@ -8827,19 +8827,19 @@
       };
 
       const svgPause = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
-          }, 420);
-        });
-        function clearHold() { clearTimeout(holdTimer); }
-        card.addEventListener('pointerup', clearHold);
-        card.addEventListener('pointercancel', clearHold);
-        card.addEventListener('pointermove', clearHold);
-        card.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      const svgPlay = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
 
-        card.addEventListener('click', function (e) {
-          if (e.target.closest('button')) return;
-          if (longPressed) { longPressed = false; return; }
-          if (selectionMode) {
-            if (selectedIds.has(it.id)) selectedIds.delete(it.id);
+      vid.onplay = function () {
+        playBtn.innerHTML = svgPause;
+        if (typeof window.__NM_SYNC_OFFLINE_WATCH_BTN__ === 'function') window.__NM_SYNC_OFFLINE_WATCH_BTN__('playing');
+        bumpOverlay();
+      };
+      vid.onpause = function () {
+        playBtn.innerHTML = svgPlay;
+        if (typeof window.__NM_SYNC_OFFLINE_WATCH_BTN__ === 'function') window.__NM_SYNC_OFFLINE_WATCH_BTN__('paused');
+        overlay.classList.remove('idle');
+      };
+      vid.onloadedmetadata = function () {
             else selectedIds.add(it.id);
             if (selectedIds.size === 0) selectionMode = false;
             renderDownloadsList(0);
