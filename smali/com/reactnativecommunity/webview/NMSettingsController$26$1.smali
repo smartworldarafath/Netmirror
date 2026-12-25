@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 917
+    .line 985
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$26$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsController$26;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public run()V
     .locals 3
 
-    .line 919
+    .line 987
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$26$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsController$26;
 
     iget-object v0, v0, Lcom/reactnativecommunity/webview/NMSettingsController$26;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
@@ -59,7 +59,7 @@
 
     iput-object v1, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->theme:Ljava/lang/String;
 
-    .line 920
+    .line 988
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$26$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsController$26;
 
     iget-object v0, v0, Lcom/reactnativecommunity/webview/NMSettingsController$26;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
@@ -72,7 +72,7 @@
 
     iput-boolean v1, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->followSystem:Z
 
-    .line 921
+    .line 989
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$26$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsController$26;
 
     iget-object v0, v0, Lcom/reactnativecommunity/webview/NMSettingsController$26;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
@@ -83,7 +83,7 @@
 
     iput-boolean v1, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->amoled:Z
 
-    .line 922
+    .line 990
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$26$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsController$26;
 
     iget-object v0, v0, Lcom/reactnativecommunity/webview/NMSettingsController$26;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
@@ -96,7 +96,7 @@
 
     iput-object v1, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->quality:Ljava/lang/String;
 
-    .line 923
+    .line 991
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$26$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsController$26;
 
     iget-object v0, v0, Lcom/reactnativecommunity/webview/NMSettingsController$26;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
@@ -109,7 +109,7 @@
 
     iput-boolean v1, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->hd1080:Z
 
-    .line 924
+    .line 992
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$26$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsController$26;
 
     iget-object v0, v0, Lcom/reactnativecommunity/webview/NMSettingsController$26;->val$ctx:Landroid/content/Context;
@@ -124,13 +124,13 @@
 
     invoke-static {v0, v2, v1}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
 
-    .line 925
+    .line 993
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$26$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsController$26;
 
     iget-object v0, v0, Lcom/reactnativecommunity/webview/NMSettingsController$26;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     invoke-virtual {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->refreshAllTheme()V
 
-    .line 926
+    .line 994
     return-void
 .end method
