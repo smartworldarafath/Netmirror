@@ -14926,3 +14926,5 @@
       '}',
       'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active {',
       '  background: #ffffff !important;',
+      '  color: #000000 !important;',
+      '  border-radius: 9999px !important;',
