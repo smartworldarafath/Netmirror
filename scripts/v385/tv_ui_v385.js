@@ -220,3 +220,7 @@
     '  margin-bottom: 28px !important;',
     '}',
     'body.nm-tv-10ft .tray-wrapper,',
+    'body.nm-tv-10ft .tray-carousel {',
+    '  display: flex !important;',
+    '  gap: 14px !important;',
+    '  overflow-x: auto !important;',
