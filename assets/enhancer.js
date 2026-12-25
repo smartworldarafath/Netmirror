@@ -11541,19 +11541,19 @@
             <div class="nm-lg-ctrl">
               <div class="nm-lg-ctrl-top"><span>Dispersion</span><span class="nm-lg-ctrl-val" id="nm-lg-val-dispersion">0.00</span></div>
               <input type="range" class="nm-lg-slider" id="nm-lg-dispersion" min="0" max="3.00" step="0.01" value="0.00">
-      if (e.target.closest('label.nm-switch')) return;
-      const cur = readDlNetworkPrefs();
-      saveDlNetworkPrefs(!cur.allowWifi, cur.allowCellular);
-    });
-    document.getElementById('nm-dl-wifi-checkbox').addEventListener('change', function (e) {
-      const cur = readDlNetworkPrefs();
-      saveDlNetworkPrefs(!!e.target.checked, cur.allowCellular);
-    });
-    document.getElementById('nm-dl-data-row').addEventListener('click', function (e) {
-      if (e.target.closest('label.nm-switch')) return;
-      const cur = readDlNetworkPrefs();
-      saveDlNetworkPrefs(cur.allowWifi, !cur.allowCellular);
-    });
+            </div>
+            <div class="nm-lg-ctrl">
+              <div class="nm-lg-ctrl-top"><span>Zoom</span><span class="nm-lg-ctrl-val" id="nm-lg-val-zoom">1.41</span></div>
+              <input type="range" class="nm-lg-slider" id="nm-lg-zoom" min="0.80" max="1.80" step="0.01" value="1.41">
+            </div>
+            <div class="nm-lg-ctrl">
+              <div class="nm-lg-ctrl-top"><span>Frost</span><span class="nm-lg-ctrl-val" id="nm-lg-val-frost">2.4</span></div>
+              <input type="range" class="nm-lg-slider" id="nm-lg-frost" min="0" max="12.0" step="0.1" value="2.4">
+            </div>
+          </div>
+        </div>
+
+        <div class="nm-section-title">Live Preview</div>
     document.getElementById('nm-dl-data-checkbox').addEventListener('change', function (e) {
       const cur = readDlNetworkPrefs();
       saveDlNetworkPrefs(cur.allowWifi, !!e.target.checked);
