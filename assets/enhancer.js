@@ -10333,19 +10333,19 @@
       return;
     }
 
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #f97316, #ef4444);">${ICONS.libraryHub}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">History &amp; Library</div>
-              <div class="nm-item-subtitle">History, Likes &amp; Saved</div>
-            </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
-
-          <div class="nm-item" id="nm-btn-downloads" data-keywords="downloads offline movies series paused saved storage">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #10b981, #059669);">${ICONS.download}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
+    container.innerHTML = '';
+    let lastDay = '';
+    items.forEach(function (it) {
+      const dayLabel = formatDayHeading(it.ts);
+      if (dayLabel !== lastDay) {
+        lastDay = dayLabel;
+        const h = document.createElement('div');
+        h.className = 'nm-hist-day';
+        h.textContent = dayLabel;
+        container.appendChild(h);
+      }
+      const row = document.createElement('div');
+      row.className = 'nm-hist-row';
               <div class="nm-item-title">Downloads</div>
               <div class="nm-item-subtitle" id="nm-dl-settings-sub">Offline movies &amp; series</div>
             </div>
