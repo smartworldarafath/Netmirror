@@ -458,3 +458,7 @@
       else if (dir === 'ArrowDown' && dy > 10) { valid = true; primary = dy; secondary = Math.abs(dx); }
       else if (dir === 'ArrowUp' && dy < -10) { valid = true; primary = -dy; secondary = Math.abs(dx); }
       if (!valid) continue;
+      var score = primary + secondary * 2.1;
+      if (score < bestScore) { bestScore = score; best = el; }
+    }
+    return best || curFocus;
