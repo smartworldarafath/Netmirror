@@ -7619,19 +7619,19 @@
           qualities.push({ label: sources[0].label || '1080p', height: 1080, uri: firstMasterUrl, parsed: parsed, videoBytes: 0, bandwidth: 1600000, isMp4: false });
         } else {
           qualities = await Promise.all(variantDefs.map(async function (v) {
+            try {
+              const vr = await fetch(v.uri, { mode: 'cors', credentials: 'omit' });
+              const vt = await vr.text();
+              const parsed = parseM3u8Segments(vt, v.uri);
+              return { label: v.label, height: v.height, bandwidth: v.bandwidth, uri: v.uri, parsed: parsed, videoBytes: 0, isMp4: false };
+            } catch (e) {
+              return { label: v.label, height: v.height, bandwidth: v.bandwidth, uri: v.uri, parsed: null, videoBytes: 0, isMp4: false };
+            }
+          }));
+        }
 
-        const langList = Array.isArray(post.lang) ? post.lang.map(function (l) { return l.l || l; }).filter(Boolean) : [];
-        const ctx = {
-          postId: postId,
-          epId: selectedEp ? String(selectedEp.id) : postId,
-          title: post.title || fallbackTitle,
-          dLang: post.d_lang || 'hin',
-          langList: langList,
-          year: post.year || '',
-          runtime: post.runtime || '',
-          match: post.match || '',
-          ua: post.ua || '',
-          desc: post.desc || '',
+        // Probe ALL audio tracks + ALL video variants using native CORS-free parallel HEAD/Range prober
+        await Promise.all(audios.map(async function (a) {
           cast: post.cast || ''
         };
 
