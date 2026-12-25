@@ -14696,3 +14696,5 @@
       /* ---- FIX BREAKING BAD / SKIA TILE CORRUPTION: ZERO backdrop-filter INSIDE DETAILS MODAL ---- */
       '#exampleModalScrollable,',
       '#exampleModalScrollable .modal-content,',
+      '#exampleModalScrollable .modal-dialog,',
+      '#exampleModalScrollable .model-btn-play,',
