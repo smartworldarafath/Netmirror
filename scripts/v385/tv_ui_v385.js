@@ -414,3 +414,7 @@
   function getFocusable() {
     var player = document.getElementById('player');
     if (player && !player.classList.contains('hide')) {
+      return Array.from(player.querySelectorAll('button, .jw-icon, [role="button"], .btn-payer-back')).filter(isVisible);
+    }
+    var modal = document.getElementById('exampleModalScrollable');
+    if (modal && modal.classList.contains('show')) {
