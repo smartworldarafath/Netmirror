@@ -14072,19 +14072,19 @@
           mainContainer.style.transform = 'translate3d(0, 0, 0)';
           setTimeout(function () {
             mainContainer.style.transform = '';
-      if (e.target.closest('.model-btn-play2, .btn-play2, .playerstart, .model-btn-play, .ep-img')) {
-        const pEl = document.getElementById('player');
-        const alreadyActive = pEl && !pEl.classList.contains('hide');
-        if (alreadyActive && e.target.closest('.model-btn-play')) return;
-        neutralizeLegacyRotation();
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.enterVideoPlayer === 'function') {
-          try { window.NetMirrorNative.enterVideoPlayer(); } catch (err) {}
-        }
-        const bottomNav = document.querySelector('.bottom-navigation-container');
-        if (bottomNav) {
-          bottomNav.style.setProperty('display', 'none', 'important');
-        }
-        setDockHidden(true);
+          }, 320);
+        });
+      } else {
+        window.location.href = targetUrl;
+      }
+    })
+    .catch(function () {
+      window.location.href = targetUrl;
+    });
+  }
+
+  function createFloatingDock() {
+    if (!document.body) return;
         setTimeout(syncPlayerOrientationClasses, 60);
       }
 
