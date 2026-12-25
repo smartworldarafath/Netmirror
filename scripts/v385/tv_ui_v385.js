@@ -244,3 +244,7 @@
     '  min-width: 210px !important;',
     '  aspect-ratio: 16 / 9 !important;',
     '  height: auto !important;',
+    '  border-radius: 12px !important;',
+    '  overflow: hidden !important;',
+    '  border: 1px solid rgba(255, 255, 255, 0.10) !important;',
+    '  transition: transform 170ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 170ms ease, outline 120ms ease !important;',
