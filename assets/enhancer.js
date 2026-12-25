@@ -10216,19 +10216,19 @@
       if (finished) return;
       finished = true;
       pop.classList.remove('visible');
-    const st = applyThemeClasses(animate === true);
-    const darkRow = document.getElementById('nm-dark-row');
-    const darkCb = document.getElementById('nm-dark-checkbox');
-    const followCb = document.getElementById('nm-follow-sys-checkbox');
-    const amoledCb = document.getElementById('nm-amoled-checkbox');
-    const darkSub = document.getElementById('nm-dark-status');
-    const followSub = document.getElementById('nm-follow-sys-status');
-    const amoledSub = document.getElementById('nm-amoled-status');
-
-    if (darkCb) {
-      darkCb.checked = st.dark;
-      darkCb.disabled = st.followSystem;
+      pop.classList.remove('open');
+      card.style.transition = 'none';
+      card.style.transform = 'translate(0px, 0px) scale(1)';
+      card.style.opacity = '0';
+      profileAnimLock = false;
     }
+    card.addEventListener('transitionend', cleanup, { once: true });
+    setTimeout(cleanup, 380);
+  }
+
+  function setupProfileClickHook() {
+    if (window.__NM_PROFILE_HOOKED__) return;
+    window.__NM_PROFILE_HOOKED__ = true;
     if (darkRow) {
       darkRow.classList.toggle('nm-disabled', st.followSystem);
     }
