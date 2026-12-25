@@ -9333,19 +9333,19 @@
           sw.classList.toggle('open');
           if (sw.classList.contains('open')) hdr.querySelector('#nm-off-search-inp').focus();
           else { offlineSearchQuery = ''; hdr.querySelector('#nm-off-search-inp').value = ''; renderOfflineAppShell(); }
-      window.location.href = getSavedOnlineHomeUrl();
-    }
-  };
-
-  function resolveVerificationConfig() {
-    const rawHost = ((window.location && window.location.hostname) || '').replace(/^(www|m)\./i, '');
-    const baseDomain = (rawHost && !/^(127\.0\.0\.1|localhost)$/i.test(rawHost))
-      ? rawHost
-      : getActiveOnlineOrigin().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
-    let vsite = 'userver';
-    let qury = 'ffr455';
-    let msite = 'https://' + vsite + '.' + baseDomain + '/';
-    let verifyUrl = '/mobile/verify2.php';
+        };
+        hdr.querySelector('#nm-off-search-inp').oninput = function (e) {
+          offlineSearchQuery = (e.target.value || '').trim().toLowerCase();
+          renderOfflineAppShell();
+        };
+        const offUpdBtn = hdr.querySelector('#nm-off-update-btn');
+        if (offUpdBtn) {
+          offUpdBtn.onclick = function () {
+            if (window.NetMirrorNative && typeof window.NetMirrorNative.openAppUpdates === 'function') {
+              window.NetMirrorNative.openAppUpdates();
+            } else {
+              createSettingsDOM();
+              openSubpage('nm-sub-updates');
 
     try {
       const scripts = document.scripts ? Array.prototype.slice.call(document.scripts) : [];
