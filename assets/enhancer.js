@@ -13228,19 +13228,19 @@
   function openSeasonPopup(selectEl, titleText) {
     if (!selectEl) return;
     const options = Array.from(selectEl.options || []);
-      if (typeof window[fn] !== 'function' || !window[fn]._nmNoop) {
-        window[fn] = noop;
-      }
-    });
-    if (window.ReactNativeWebView && typeof window.ReactNativeWebView.postMessage === 'function' && !window.ReactNativeWebView.postMessage._nmWrapped) {
-      const origPost = window.ReactNativeWebView.postMessage.bind(window.ReactNativeWebView);
-      const wrappedPost = function (msg) {
-        if (msg === 'rotate_landscape' || msg === 'rotate_portrait') return;
-        return origPost(msg);
-      };
-      wrappedPost._nmWrapped = true;
-      window.ReactNativeWebView.postMessage = wrappedPost;
-    }
+    if (!options.length) return;
+    const pop = ensureSeasonPopupDOM();
+    const titleEl = pop.querySelector('.nm-season-top-title');
+    if (titleEl) titleEl.textContent = titleText || 'Select Season';
+    const list = pop.querySelector('#nm-season-list');
+    _activeSeasonSelect = selectEl;
+    const frag = document.createDocumentFragment();
+
+    options.forEach(function (opt) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isSelected = opt.value === selectEl.value || opt.selected;
+      btn.className = 'nm-season-opt' + (isSelected ? ' active' : '');
     const p = document.getElementById('player');
     if (p) {
       p.classList.remove('rotate');
