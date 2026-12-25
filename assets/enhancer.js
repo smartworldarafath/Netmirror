@@ -14739,3 +14739,5 @@
       '  border: 1px solid rgba(255, 255, 255, 0.16) !important;',
       '  padding: 6px 16px !important;',
       '  font-weight: 600 !important;',
+      '  backdrop-filter: none !important;',
+      '  -webkit-backdrop-filter: none !important;',
