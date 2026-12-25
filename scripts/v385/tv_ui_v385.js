@@ -240,3 +240,7 @@
     '}',
     'body.nm-tv-10ft .tray-link, body.nm-tv-10ft .card, body.nm-tv-10ft .tray-item {',
     '  flex: 0 0 auto !important;',
+    '  width: clamp(210px, 21vw, 300px) !important;',
+    '  min-width: 210px !important;',
+    '  aspect-ratio: 16 / 9 !important;',
+    '  height: auto !important;',
