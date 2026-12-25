@@ -14775,3 +14775,5 @@
       'html[data-nm-ui="default"] #nm-floating-dock, html:not([data-nm-ui]) #nm-floating-dock {',
       '  height: 64px !important;',
       '  border-radius: 9999px !important;',
+      '  border: 1px solid rgba(255, 255, 255, 0.22) !important;',
+      '  background: rgba(32, 25, 27, 0.72) !important;',
