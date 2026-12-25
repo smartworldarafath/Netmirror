@@ -5256,19 +5256,19 @@
     #nm-offline-detail-modal {
       position: fixed;
       inset: 0;
+      z-index: 1000015;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      font-size: 13px;
-      color: var(--nm-subtext);
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 520ms;
+      will-change: opacity;
     }
-    .nm-odm-badge {
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--nm-pill-bg);
-      border: 1px solid var(--nm-border);
-      font-size: 12px;
       font-weight: 600;
       color: var(--nm-text);
     }
