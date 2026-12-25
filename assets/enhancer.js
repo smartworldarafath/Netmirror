@@ -6762,19 +6762,19 @@
     return h + 'h ' + (m % 60) + 'm left';
   }
 
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.globalAlpha = a * 0.4;
-        ctx.drawImage(img, gh, 0);
-        ctx.drawImage(img, -gh, 0);
-      }
-      ctx.restore();
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = 1;
-    }
-    function drawStreaks(k, zu, t) {
-      if (k <= 0) return;
-      ctx.globalCompositeOperation = 'lighter';
+  function cleanupTelegramBanner() {
+    try {
+      document.querySelectorAll('.telemsg, .telegram-btn2222222, .telegram-msg').forEach(function (el) {
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      });
+    } catch (e) {}
+  }
+
+  function setDockHidden(hidden) {
+    const dock = document.getElementById('nm-floating-dock');
+    if (dock) {
+      dock.style.removeProperty('display');
+      dock.classList.toggle('nm-dock-hidden', !!hidden);
       const rg = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7);
       rg.addColorStop(0, 'rgba(255,30,60,' + (0.55 * k) + ')');
       rg.addColorStop(0.5, 'rgba(150,20,200,' + (0.25 * k) + ')');
