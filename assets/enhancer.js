@@ -10190,19 +10190,19 @@
     void card.offsetHeight;
 
     requestAnimationFrame(function () {
-      animateTabStage('nm-likes-grid', animateDir);
-    }
+      pop.classList.add('open');
+      card.style.transition = 'transform 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease';
+      card.style.transform = 'translate(0px, 0px) scale(1)';
+      card.style.opacity = '1';
+      setTimeout(function () { profileAnimLock = false; }, 430);
+    });
   }
 
-  function renderSavedGrid(cat, animateDir) {
-    const prevTab = window.__NM_SAVED_TAB__ || 'series';
-    window.__NM_SAVED_TAB__ = cat || 'series';
-    const tab = window.__NM_SAVED_TAB__;
-    document.querySelectorAll('#nm-saved-tabs .nm-capsule-opt').forEach(function (el) {
-      el.classList.toggle('active', el.getAttribute('data-cat') === tab);
-    });
-    syncCapsulePill('#nm-saved-tabs', '.nm-capsule-opt', !animateDir);
-    const list = NMLibrary.getSaved(tab);
+  function closeProfilePopup() {
+    const pop = document.getElementById('nm-profile-pop');
+    const card = document.getElementById('nm-profile-card');
+    if (!pop || !pop.classList.contains('visible')) return;
+    if (profileAnimLock && !pop.classList.contains('open')) return;
     renderCategoryGrid(
       'nm-saved-grid',
       list,
