@@ -371,3 +371,7 @@
       '<div class="nm-tv-right">',
       '  <button type="button" class="nm-tv-icon-btn" data-tv-nav="search" aria-label="Search">' + SVG_SEARCH + '</button>',
       '  <button type="button" class="nm-tv-icon-btn nm-tv-avatar" data-tv-nav="settings" aria-label="Profile">' + SVG_PROFILE + '</button>',
+      '</div>'
+    ].join('');
+    document.body.appendChild(bar);
+
