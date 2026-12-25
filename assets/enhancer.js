@@ -13112,19 +13112,19 @@
   function syncModalMyListState(animateTarget) {
     const modal = document.getElementById('exampleModalScrollable');
     if (!modal) return;
-            syncModalPlayButtonState('paused');
-          } else {
-            pl.play(true);
-            syncModalPlayButtonState('playing');
-          }
-        } catch (err) {}
-      }, true);
-    }
+    const id = modal.getAttribute('data-post') || '';
+    const btns = getModalRatingButtons(modal);
 
-    const header = modal.querySelector('.modal-header');
-    if (header && !header.querySelector('.nm-modal-back')) {
-      const backBtn = document.createElement('button');
-      backBtn.type = 'button';
+    // 0: Save / Saved
+    const saveBtn = btns[0] || modal.querySelector('.btn-mylist2');
+    if (saveBtn) {
+      saveBtn.classList.add('btn-mylist2');
+      const saved = id ? NMLibrary.isSaved(id) : false;
+      saveBtn.classList.toggle('nm-saved-on', saved);
+      setRatingActionIcon(saveBtn, ICONS.bookmark);
+      setActionButtonLabel(saveBtn, saved ? 'Saved' : 'Save');
+      if (animateTarget === 'save') triggerPopAnim(saveBtn);
+    }
       backBtn.className = 'nm-modal-back';
       backBtn.setAttribute('aria-label', 'Back');
       backBtn.innerHTML = ICONS.chevLeft;
