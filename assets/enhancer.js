@@ -8359,19 +8359,19 @@
         if (state === 'playing') {
           watchBtn.innerHTML = ICONS.pause + '<span>Pause</span>';
         } else if (state === 'paused') {
-      } else {
-        nextBtn.style.display = 'none';
-      }
+          watchBtn.innerHTML = ICONS.play + '<span>Resume</span>';
+        } else {
+          watchBtn.innerHTML = ICONS.play + '<span>Watch</span>';
+        }
+      };
+      window.__NM_SYNC_OFFLINE_WATCH_BTN__('closed');
 
-      const subTrackList = (Array.isArray(item.subTracks) && item.subTracks.length)
-        ? item.subTracks
-        : (item.hasSubtitle ? [{ label: item.subLabel || 'Subtitles', file: 'sub.vtt' }] : []);
-      let activeSubIdx = subTrackList.length ? 0 : -1;
-      let ccEnabled = subTrackList.length > 0;
-      parsedSubCues = [];
-
-      function loadOfflineSubTrack(idx) {
-        if (idx < 0 || idx >= subTrackList.length) {
+      watchBtn.onclick = function () {
+        const pl = document.getElementById('nm-offline-player');
+        const vid = document.getElementById('nm-op-video');
+        if (pl && pl.classList.contains('active') && vid) {
+          if (vid.paused) vid.play().catch(function () {});
+          else vid.pause();
           ccEnabled = false;
           parsedSubCues = [];
           ccBtn.style.color = '#ffffff';
