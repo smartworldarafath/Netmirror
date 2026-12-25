@@ -6736,19 +6736,19 @@
     }
     return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-label="Netflix"><rect width="24" height="24" rx="6" fill="#141414"/><path d="M7.2 4.5h2.7l4.2 10.6V4.5h2.7v15h-2.7l-4.2-10.6v10.6H7.2v-15z" fill="#E50914"/></svg>';
   }
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(x, y, w, h);
-      ctx.clip();
-      ctx.drawImage(img, 0, 0);
-      ctx.restore();
-    }
-    function drawN(img, glow, bs, cy, a, gl, p, gh) {
-      const iw = img.naturalWidth, ih = img.naturalHeight;
-      if (!iw || !ih) return;
-      const L = iw * 0.342, R = iw * 0.646;
-      ctx.save();
-      ctx.translate(W / 2, cy);
+
+  function getCookieVal(name) {
+    try {
+      const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
+      return m ? decodeURIComponent(m[1]) : '';
+    } catch (e) { return ''; }
+  }
+
+  function formatBytesHuman(bytes) {
+    const b = Number(bytes || 0);
+    if (!b || b <= 0) return '0 MB';
+    if (b >= 1024 * 1024 * 1024) return (b / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+    return (b / (1024 * 1024)).toFixed(1) + ' MB';
       ctx.scale(bs, bs);
       ctx.translate(-iw / 2, -ih / 2);
       if (glow) {
