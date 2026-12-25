@@ -6230,19 +6230,19 @@
     .search-container .searchIcon {
       width: 38px !important;
       height: 38px !important;
-    }
-    html.nm-theme-light #search .search-box {
-      background: rgba(255, 255, 255, 0.80) !important;
-      border-color: rgba(15, 23, 42, 0.13) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 8px 22px rgba(15, 23, 42, 0.10) !important;
-    }
-    #search .search-box input {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      border-radius: 9999px !important;
-      min-height: 44px !important;
-    }
+      min-width: 38px !important;
+      min-height: 38px !important;
+      padding: 0 !important;
+      margin-top: -2px !important;
+      vertical-align: middle !important;
+      border-radius: 50% !important;
+      background: rgba(255, 255, 255, 0.12) !important;
+      backdrop-filter: blur(18px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.20) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+      display: inline-flex !important;
+      align-items: center !important;
     html.nm-theme-light #search .search-box input {
       background: transparent !important;
       border: none !important;
