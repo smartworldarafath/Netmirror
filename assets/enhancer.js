@@ -10723,19 +10723,19 @@
 
           <div class="nm-item" id="nm-btn-saved">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">${ICONS.saved}</div>
-          <div class="nm-item-subtitle" style="margin-bottom:14px;">Automatically selects preferred stream quality when available</div>
-          <div class="nm-capsule-bar" id="nm-vq-tabs" style="margin-bottom:0;">
-            <div class="nm-capsule-opt" data-q="low">Low</div>
-            <div class="nm-capsule-opt" data-q="medium">Medium</div>
-            <div class="nm-capsule-opt" data-q="high">High</div>
-          </div>
-          <div class="nm-vq-compare-card">
-            <img class="nm-vq-compare-img" src="${NM_QUALITY_COMPARE_URI}" alt="480p vs 720p vs 1080p Visual Quality Comparison" />
-            <div class="nm-vq-compare-cap">Resolution Comparison: 480p (Low) • 720p (Medium) • 1080p (High)</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Saved</div>
+              <div class="nm-item-subtitle">Movies &amp; series saved to My List</div>
+            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
         </div>
+      </div>
+    `;
+    document.body.appendChild(libHubSub);
 
-        <div class="nm-section-title">Streaming Quality</div>
+    // Hub Subpage B: Appearance & Playback
         <div class="nm-card-group">
           <div class="nm-item" id="nm-1080p-row">
             <div class="nm-item-icon sq" style="background: linear-gradient(135deg, #e50914, #ff3b4e); font-weight:800; font-size:14px; letter-spacing:0.3px;">HD</div>
