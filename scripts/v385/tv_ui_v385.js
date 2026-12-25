@@ -406,3 +406,7 @@
 
   // Spatial D-Pad / Remote Navigation Engine
   function isVisible(el) {
+    if (!el || el.offsetParent === null) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 12 && r.height > 12;
+  }
