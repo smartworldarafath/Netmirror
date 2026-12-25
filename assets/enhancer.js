@@ -15092,3 +15092,5 @@
       '  border-bottom: 1px dotted rgba(255, 255, 255, 0.16) !important;',
       '}',
       /* Nothing Search Input */
+      'html[data-nm-ui="nothing"] #search input[type="search"],',
+      'html[data-nm-ui="nothing"] #search input[type="text"] {',
