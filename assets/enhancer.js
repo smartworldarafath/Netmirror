@@ -5334,19 +5334,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-    .nm-op-overlay.idle {
-      opacity: 0;
-      pointer-events: none;
+      cursor: pointer;
+      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
     }
-    .nm-op-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .nm-odm-close:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.22); }
+    .nm-odm-body {
+      padding: 4px 18px 26px;
     }
-    .nm-op-btn {
-      min-width: 44px;
-      min-height: 44px;
-      border-radius: 50%;
+    .nm-odm-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--nm-text);
+      margin-top: 6px;
+      line-height: 1.25;
       border: 1px solid rgba(255,255,255,0.2);
       background: rgba(18,18,22,0.68);
       color: #ffffff;
