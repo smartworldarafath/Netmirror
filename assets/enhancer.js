@@ -4996,19 +4996,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-    .nm-dl-card-thumb {
-      width: 62px;
-      height: 86px;
-      border-radius: 11px;
-      object-fit: cover;
+      padding: 10px 14px;
+      border-radius: 16px;
       background: var(--nm-surface-2);
-      flex-shrink: 0;
+      border: 1px solid var(--nm-border);
     }
-    .nm-dl-card-body {
-      flex: 1;
-      min-width: 0;
+    .nm-dl-select-bar.active {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-bottom: 12px;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
     }
-    .nm-dl-card-title {
+    .nm-dl-select-count {
       font-size: 15px;
       font-weight: 700;
       color: var(--nm-text);
