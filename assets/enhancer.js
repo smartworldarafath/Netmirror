@@ -12164,19 +12164,19 @@
       if (blurRow) blurRow.classList.toggle('nm-si-row-off', lgOn);
       if (dockRow) dockRow.classList.toggle('nm-si-row-off', lgOn);
       if (blurCard) blurCard.classList.toggle('nm-si-controls-off', lgOn);
-        localStorage.setItem('nm_theme_amoled', opts.amoled ? '1' : '0');
-        if (opts.amoled && localStorage.getItem('nm_theme_follow_system') !== '1') {
-          localStorage.setItem('nm_theme_dark', '1');
-        }
-      }
-      syncAppearanceUI(true);
-      savePrefsToNative();
-    }
+      if (dockCard) dockCard.classList.toggle('nm-si-controls-off', lgOn);
+      if (blurLockMsg) blurLockMsg.classList.toggle('show', lgOn);
+      if (dockLockMsg) dockLockMsg.classList.toggle('show', lgOn);
+      const blurSub = document.getElementById('nm-si-blur-sub');
+      if (blurSub) blurSub.textContent = lgOn ? 'Off • Disabled while Liquid Glass is On' : ('Blur ' + getBlurIntensityPx() + 'px • Transparency ' + getTransparencyPct() + '%');
+      const dockSub = document.getElementById('nm-si-dock-sub');
+      if (dockSub) dockSub.textContent = lgOn ? 'Off • Disabled while Liquid Glass is On' : ('Blur ' + getDockBlurIntensityPx() + 'px • Transparency ' + getDockTransparencyPct() + '%');
 
-    document.getElementById('nm-dark-row').addEventListener('click', function (e) {
-      if (e.target.closest('.nm-switch') || darkCb.disabled) return;
-      const nextDark = !darkCb.checked;
-      setThemePreferences({ dark: nextDark, amoled: nextDark ? amoledCb.checked : false });
+      lgSliderDefs.forEach(function (d) {
+        const inp = document.getElementById(d.id);
+        const valEl = document.getElementById(d.valId);
+        const v = Number(cfg[d.key]);
+        if (inp) {
     });
     darkCb.addEventListener('change', function (e) {
       e.stopPropagation();
