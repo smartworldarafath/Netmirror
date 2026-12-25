@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 1082
+    .line 1155
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$34;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$34;->val$ctx:Landroid/content/Context;
@@ -58,7 +58,7 @@
 .method public onSelect(I)V
     .locals 2
 
-    .line 1085
+    .line 1158
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$34;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
@@ -86,7 +86,7 @@
     :goto_0
     iput-object p1, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->quality:Ljava/lang/String;
 
-    .line 1086
+    .line 1159
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$34;->val$ctx:Landroid/content/Context;
 
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$34;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
@@ -97,6 +97,6 @@
 
     invoke-static {p1, v0, v1}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
 
-    .line 1087
+    .line 1160
     return-void
 .end method
