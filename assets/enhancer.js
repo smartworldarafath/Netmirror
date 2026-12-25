@@ -5542,19 +5542,19 @@
       padding: 5px 11px;
       border-radius: 999px;
       background: var(--nm-card-glass);
-      overflow: hidden;
-      margin-top: 0;
-      transform: translate3d(0, -6px, 0) scale(0.98);
-      pointer-events: none;
-      transition: max-height 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1), margin-top 260ms ease;
+      border: 1px solid var(--nm-border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--nm-text);
     }
-    .nm-off-search-wrap.open {
-      max-height: 64px;
-      opacity: 1;
-      margin-top: 10px;
-      transform: translate3d(0, 0, 0) scale(1);
-      pointer-events: auto;
+    .nm-off-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
     }
+    .nm-off-actions {
     .nm-off-main {
       padding-top: 104px;
       padding-bottom: 112px;
