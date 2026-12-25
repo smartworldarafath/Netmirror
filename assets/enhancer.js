@@ -12631,19 +12631,19 @@
             <div class="nm-item" style="cursor:default;">
               <div class="nm-upd-circle ok">${ICONS.check}</div>
               <div class="nm-item-text">
-  }
+                <div class="nm-item-title" style="font-size:15.5px;">You're on the latest version</div>
+                <div class="nm-item-subtitle" style="margin-top:4px;">Latest GitHub release: ${escapeHtml(latestTag)} • Checked ${escapeHtml(formatLastChecked(nowTs))}</div>
+              </div>
+              <div class="nm-retry-btn" id="nm-upd-recheck-inline">CHECK</div>
+            </div>
+          `;
+          const recheckBtn = document.getElementById('nm-upd-recheck-inline');
+          if (recheckBtn) recheckBtn.addEventListener('click', function () { fetchLatestGitHubRelease(true); });
+          return;
+        }
 
-  function setRatingActionIcon(btn, svgMarkup) {
-    if (!btn) return;
-    const iconHolder = btn.querySelector('span.btn:first-child, .btn:first-child');
-    if (iconHolder) {
-      iconHolder.innerHTML = svgMarkup;
-      return;
-    }
-    const rawIcon = btn.querySelector('svg, img, i');
-    if (rawIcon && rawIcon.parentNode) {
-      const wrap = document.createElement('span');
-      wrap.className = 'btn nm-dyn-rating-icon';
+        const releaseName = release.name || latestTag;
+        let apkAsset = null;
       wrap.innerHTML = svgMarkup;
       rawIcon.parentNode.replaceChild(wrap, rawIcon);
     }
