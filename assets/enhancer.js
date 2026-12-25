@@ -14943,3 +14943,5 @@
       '  filter: none !important;',
       '  box-shadow: none !important;',
       '}',
+      'html[data-nm-ui="nothing"] #nm-dock-ambient,',
+      'html[data-nm-ui="nothing"] #nm-dock-bar,',
