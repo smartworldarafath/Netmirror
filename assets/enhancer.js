@@ -5659,19 +5659,19 @@
     .nm-off-main.fade {
       opacity: 0;
       transform: translate3d(0, 8px, 0);
-      justify-content: center;
-      gap: 7px;
-      cursor: pointer;
     }
-    html.nm-theme-light .nm-off-info-pill {
-      background: rgba(255, 255, 255, 0.88);
-      color: #111827;
-      border-color: rgba(15, 23, 42, 0.14);
+    .nm-off-spot {
+      position: relative;
+      margin: 6px 14px 20px;
+      height: 410px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--nm-border);
+      background: var(--nm-surface);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
     }
-    .nm-off-sec-title {
-      padding: 4px 16px 10px;
-      font-size: 18px;
-      font-weight: 800;
+    @media (min-width: 720px) and (orientation: landscape) {
+      .nm-off-spot {
       color: var(--nm-text);
       display: flex;
       align-items: center;
