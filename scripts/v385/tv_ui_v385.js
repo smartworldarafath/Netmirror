@@ -327,3 +327,7 @@
     '  outline-offset: 2px !important;',
     '  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.68) !important;',
     '  transform: scale(1.04) !important;',
+    '  z-index: 50 !important;',
+    '}',
+    'body.nm-tv-10ft button:focus, body.nm-tv-10ft button.nm-tv-focus,',
+    'body.nm-tv-10ft a.ott-act:focus, body.nm-tv-10ft a.ott-act.nm-tv-focus {',
