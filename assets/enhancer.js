@@ -13177,19 +13177,19 @@
       pill.style.width = width + 'px';
       pill.style.transform = 'translateX(' + left + 'px)';
       pill.style.opacity = '1';
-            copyToClipboard(shareMsg, 'Share link copied');
-          }
-        } else if (clicked === 3) {
-          e.preventDefault();
-          e.stopPropagation();
-          e.stopImmediatePropagation();
-        }
-      }, true);
+      void pill.offsetWidth;
+      pill.style.transition = '';
+    } else {
+      pill.style.width = width + 'px';
+      pill.style.transform = 'translateX(' + left + 'px)';
+      pill.style.opacity = '1';
     }
+  }
 
-    // Sliding selection pill on Episodes / More Like This / More Details
-    const tabsRow = modal.querySelector('.model-morethis .model-row');
-    if (tabsRow && !tabsRow._nmTabHooked) {
+  let _activeSeasonSelect = null;
+  function ensureSeasonPopupDOM() {
+    let pop = document.getElementById('nm-season-popup');
+    if (pop) return pop;
       tabsRow._nmTabHooked = true;
       tabsRow.addEventListener('click', function (e) {
         const tab = e.target.closest('.model-ep, .model-mlt, .model-md');
