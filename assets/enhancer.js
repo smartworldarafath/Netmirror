@@ -9437,19 +9437,19 @@
         const heading = offlineSection === 'series' ? 'Downloaded Series' : 'Downloaded Movies';
         sectionsHtml += '<div class="nm-off-sec-title"><span>' + heading + '</span><span style="font-size:12.5px;color:var(--nm-subtext);">' + visiblePool.length + '</span></div>' +
           '<div class="nm-off-grid">' + visiblePool.map(cardHtml).join('') + '</div>';
-    function rr(x, y, w, h) {
-      const r = h / 2;
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.lineTo(x + w - r, y);
-      ctx.arc(x + w - r, y + r, r, -1.5708, 1.5708);
-      ctx.lineTo(x + r, y + h);
-      ctx.arc(x + r, y + r, r, 1.5708, 4.7124);
-      ctx.closePath();
-    }
+      }
 
-    function bar(pr, t, al) {
-      if (al <= 0) return;
+      main.innerHTML =
+        '<div class="nm-off-spot" id="nm-off-hero">' +
+          '<img src="' + escapeHtml(heroPoster) + '" alt="' + escapeHtml(heroTitle) + '">' +
+          '<div class="nm-off-spot-grad"></div>' +
+          '<div class="nm-off-spot-info">' +
+            '<div style="display:inline-flex;align-items:center;gap:6px;"><span style="color:#e50914;font-weight:900;font-size:15px;">N</span><span style="font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--nm-subtext);">' + heroType + '</span></div>' +
+            '<div class="nm-off-spot-title">' + escapeHtml(heroTitle) + '</div>' +
+            '<div class="nm-off-spot-tags">' + escapeHtml(heroMeta) + '</div>' +
+            '<div class="nm-off-spot-btns">' +
+              '<button type="button" class="nm-off-play-pill" id="nm-off-hero-play">' + ICONS.play + '<span>Play</span></button>' +
+              '<button type="button" class="nm-off-info-pill" id="nm-off-hero-info"><span>Details</span>' + ICONS.chevRight + '</button>' +
       const m = eng.getMetrics();
       const W = m.W, H = m.H;
       const bw = Math.min(W * 0.52, 280), bx = (W - bw) / 2, by = H * 0.65, h = 4;
