@@ -13527,19 +13527,19 @@
       modal.addEventListener('keydown', interceptSeasonSelect, true);
     }
 
-      const spotMyList = e.target.closest('.spotlight .btn-mylist');
-      if (spotMyList) {
-        const pid = getSpotlightPostId();
-        if (pid) {
-          const titleImg = document.querySelector('.spotlight .img-title');
-          const altTitle = (titleImg && titleImg.getAttribute('alt')) || document.querySelector('.spotlight .rating')?.textContent || 'Featured Title';
-          const res = NMLibrary.toggleSaved({
-            id: pid,
-            title: altTitle,
-            poster: 'https://imgcdn.kim/poster/h/' + pid + '.jpg',
-            vPoster: 'https://imgcdn.kim/nf/v/200/' + pid + '.jpg',
-            type: 'movie'
-          });
+    syncModalMyListState();
+    setTimeout(function () { syncModalTabPill(true); }, 60);
+  }
+
+  function neutralizeLegacyRotation() {
+    const noop = function () {};
+    noop._nmNoop = true;
+    ['myrotate', 'autoRotate', 'rotateToLandscape', 'rotateToPortrait'].forEach(function (fn) {
+      if (typeof window[fn] !== 'function' || !window[fn]._nmNoop) {
+        window[fn] = noop;
+      }
+    });
+    if (window.ReactNativeWebView && typeof window.ReactNativeWebView.postMessage === 'function' && !window.ReactNativeWebView.postMessage._nmWrapped) {
           syncSpotlightSaveBtn();
           showToast(res.saved ? 'Saved' : 'Removed from Saved');
         }
