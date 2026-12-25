@@ -13293,19 +13293,19 @@
       if (curTxt && curTxt !== 'Pause') {
         playBtn.dataset.origLabel = curTxt;
       } else if (!playBtn.dataset.origLabel) {
-        if (dlBtn.dataset && dlBtn.dataset.nmLongPressFired === '1') {
-          dlBtn.dataset.nmLongPressFired = '0';
-          return;
-        }
+        playBtn.dataset.origLabel = 'Play';
+      }
+    }
 
-        const activeJobId = dlBtn.dataset ? dlBtn.dataset.nmJobId : '';
-        if (activeJobId && !dlBtn.classList.contains('downloadStart')) {
-          const st = dlBtn.dataset.nmJobStatus || '';
-          const br = window.NetMirrorNative;
-          if (br) {
-            try {
-              if (st === 'paused' || st === 'error' || st === 'waiting_network') {
-                if (typeof br.resumeMediaDownload === 'function') br.resumeMediaDownload(activeJobId);
+    let dynIcon = playBtn.querySelector('.nm-playbtn-dyn-icon');
+    if (!dynIcon && labelSpan) {
+      dynIcon = document.createElement('span');
+      dynIcon.className = 'nm-playbtn-dyn-icon';
+      dynIcon.style.cssText = 'display:inline-flex;align-items:center;margin-right:10px;';
+      playBtn.insertBefore(dynIcon, labelSpan);
+    }
+    if (origImg) origImg.style.display = 'none';
+    if (dynIcon) dynIcon.style.display = 'inline-flex';
               } else {
                 if (typeof br.pauseMediaDownload === 'function') br.pauseMediaDownload(activeJobId);
               }
