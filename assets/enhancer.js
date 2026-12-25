@@ -14670,19 +14670,19 @@
     safeRun(function () { NMDownloads.renderOfflineAppShell(); });
     safeRun(createSettingsDOM);
     safeRun(createFloatingDock);
-      '  contain: strict !important;',
-      '}',
-      'html[data-nm-ui="default"], html:not([data-nm-ui]) { background: #080607 !important; }',
-      'html[data-nm-ui="nothing"] { background: #000000 !important; }',
-      'html[data-nm-ui="default"] body, html:not([data-nm-ui]) body, html[data-nm-ui="nothing"] body {',
-      '  background: transparent !important;',
-      '  background-image: none !important;',
-      '  background-attachment: scroll !important;',
-      '}',
-      'html[data-nm-ui="default"] #nm-ui-backdrop, html:not([data-nm-ui]) #nm-ui-backdrop {',
-      '  background-color: #080607 !important;',
-      '  background-image:',
-      '    radial-gradient(circle at 86% 6%, rgba(138, 12, 22, 0.35) 0%, transparent 48%),',
+    safeRun(setupSiteIntegrations);
+    safeRun(setupDockObserver);
+  };
+
+  // ==========================================
+  // 12. INITIALIZATION
+  // ==========================================
+  function init() {
+    safeRun(mountStyleEl);
+    safeRun(syncOttPlatformClasses);
+    safeRun(function () { window.__NM_LAST_ROUTE_IDX__ = getRouteSectionIndex(); });
+    safeRun(function () { applyThemeClasses(false); });
+    safeRun(function () { applyBlurIntensity(getBlurIntensityPx()); });
       '    radial-gradient(circle at 50% 94%, rgba(138, 12, 22, 0.24) 0%, transparent 52%) !important;',
       '}',
       'html[data-nm-ui="nothing"] #nm-ui-backdrop {',
