@@ -15319,3 +15319,16 @@
       'html[data-nm-ui="nothing"] #nm-dock-ambient,',
       'html[data-nm-ui="nothing"] #nm-dock-bar,',
       'html[data-nm-ui="nothing"] #nm-dock-top-ref { display: none !important; opacity: 0 !important; }',
+
+      /* Nothing Details Modal (matched to media_1798226544739_8c682c61.jpg) */
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .modal-content {',
+      '  background-color: #000000 !important;',
+      '  background-image:',
+      '    radial-gradient(circle at 82% 8%, rgba(215, 25, 33, 0.15) 0%, transparent 45%),',
+      '    url("' + GRID_SVG + '") !important;',
+      '  background-size: 100% 100%, 56px 56px !important;',
+      '  border-top: 1px dotted rgba(255, 255, 255, 0.22) !important;',
+      '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .modal-header,',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .modal-img {',
+      '  border-radius: 16px !important;',
