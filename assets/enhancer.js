@@ -14996,3 +14996,5 @@
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-match { color: #4ade80 !important; }',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-ua,',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-hdsd {',
+      '  border: 1px solid rgba(255, 255, 255, 0.24) !important;',
