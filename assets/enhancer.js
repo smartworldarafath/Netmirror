@@ -6451,19 +6451,19 @@
     #nm-dl-modal:not(.open), #nm-dl-modal:not(.open) *,
     #nm-offline-detail-modal:not(.open), #nm-offline-detail-modal:not(.open) *,
     #nm-season-backdrop:not(.open), #nm-season-backdrop:not(.open) *,
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(
-        circle 160px at var(--lg-x, 50%) var(--lg-y, 50%),
-        rgba(255, 255, 255, 0.065),
-        rgba(255, 255, 255, 0.018) 52%,
-        transparent
-      );
-      transition: opacity 220ms ease-in-out;
+    #nm-profile-modal:not(.open), #nm-profile-modal:not(.open) * {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
     }
-    .nm-glisse-press:not(#nm-lg-lens)[data-pressed]::after,
-    .nm-glisse-press:not(#nm-lg-lens):active::after {
-      opacity: 1;
+    html.nm-liquid-glass .nm-top-icon-btn,
+    html.nm-liquid-glass .nm-sub-back,
+    html.nm-liquid-glass .nm-dl-hdr-btn,
+    html.nm-liquid-glass .nm-dl-icon-btn,
+    html.nm-liquid-glass .nm-upd-action-btn,
+    html.nm-liquid-glass .nm-off-iconbtn,
+    html.nm-liquid-glass .nm-odm-back,
+    html.nm-liquid-glass .nm-odm-close,
+    html.nm-liquid-glass .search-container .searchIcon,
       transition-duration: 0s;
     }
     /* Crisp lightweight Menus (.nm-sub-dropdown & #nm-season-sheet without laggy backdrop-filter blur) */
