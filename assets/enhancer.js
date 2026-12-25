@@ -6035,19 +6035,19 @@
     }
     body.nm-op-portrait.nm-op-inline #nm-offline-player .nm-op-btn {
       min-width: 44px;
-    .nm-op-seek-pop {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%) scale(0.9);
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.72);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 200ms ease, transform 200ms ease;
+      min-height: 44px;
+      width: 44px;
+      height: 44px;
+      background: rgba(12, 12, 16, 0.56);
+    }
+    #nm-offline-player .nm-op-jw-center {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+      margin: auto 0;
+    }
       z-index: 5;
     }
     .nm-op-seek-pop.left { left: 16%; }
