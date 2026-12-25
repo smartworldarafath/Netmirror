@@ -15026,3 +15026,5 @@
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-btn-play {',
       '  height: 52px !important;',
+      '  background: #ffffff !important;',
+      '  color: #000000 !important;',
