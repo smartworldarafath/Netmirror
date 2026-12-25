@@ -11657,19 +11657,19 @@
           if (show) visibleCount++;
         });
         const sec = group.getAttribute('data-sec');
-    });
-    document.getElementById('nm-btn-assistive').addEventListener('click', function () {
-      syncAssistiveUI();
-      openSubpage('nm-sub-assistive');
-    });
-    const sButtonToggle = document.getElementById('nm-sbutton-toggle');
-    const sButtonRow = document.getElementById('nm-sbutton-row');
-    if (sButtonRow && sButtonToggle) {
-      sButtonRow.addEventListener('click', function (e) {
-        if (e.target && e.target.closest && e.target.closest('.nm-switch')) return;
-        sButtonToggle.checked = !sButtonToggle.checked;
-        sButtonToggle.dispatchEvent(new Event('change', { bubbles: true }));
+        group.style.display = visibleCount ? '' : 'none';
+        const titleEl = content.querySelector('.nm-section-title[data-sec="' + sec + '"]');
+        if (titleEl) titleEl.style.display = visibleCount ? '' : 'none';
       });
+    }
+
+    // Multi-level subpage stack helpers
+    const subpageStack = [];
+    window.__NM_SUBPAGE_STACK__ = subpageStack;
+
+    function closeDropdowns() {
+      document.querySelectorAll('.nm-sub-dropdown.open').forEach(function (d) {
+        d.classList.remove('open');
     }
     if (sButtonToggle) {
       sButtonToggle.addEventListener('change', function () {
