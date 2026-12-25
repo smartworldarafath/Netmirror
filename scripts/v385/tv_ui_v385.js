@@ -89,3 +89,7 @@
     '  font-family: var(--tv-dot-font); text-transform: uppercase; letter-spacing: 0.06em;',
     '}',
     'html[data-nm-ui="nothing"] #nm-tv-topbar .nm-tv-brand::after {',
+    '  content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e11d24; display: inline-block; margin-left: 3px;',
+    '}',
+    '#nm-tv-topbar .nm-tv-nav-btn {',
+    '  height: 40px; padding: 0 18px; border-radius: 999px;',
