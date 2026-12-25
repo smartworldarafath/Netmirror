@@ -128,3 +128,7 @@
     '  pointer-events: none !important;',
     '}',
 
+    /* ---- TRUE 10-FOOT WIDESCREEN HERO SPOTLIGHT ---- */
+    'body.nm-tv-10ft .spotlight {',
+    '  position: relative !important;',
+    '  width: calc(100% - var(--tv-overscan) * 2) !important;',
