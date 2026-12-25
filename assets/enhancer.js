@@ -10359,19 +10359,19 @@
       `;
       row.addEventListener('click', function () {
         openItemFromLibrary(it);
-            <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
-        </div>
+      });
+      container.appendChild(row);
+    });
+  }
 
-        <div class="nm-section-title" data-sec="general">General &amp; Preferences</div>
-        <div class="nm-card-group" data-sec="general">
-          <div class="nm-item" id="nm-btn-app-info">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">${ICONS.info}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">App Info</div>
-              <div class="nm-item-subtitle">Version v${NM_VERSION} (${NM_CHANNEL}), architecture &amp; details</div>
-            </div>
+  function renderCategoryGrid(containerId, list, emptyTitle, emptyDesc, isSaved) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    if (!list.length) {
+      container.innerHTML = `
+        <div class="nm-empty-state">
+          <div class="nm-empty-icon">${isSaved ? ICONS.saved : ICONS.likes}</div>
+          <div style="font-size:16px;font-weight:700;color:var(--nm-text);margin-bottom:6px;">${emptyTitle}</div>
             <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
 
