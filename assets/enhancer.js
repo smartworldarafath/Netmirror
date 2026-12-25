@@ -10164,19 +10164,19 @@
     if (!icon || !card) return { dx: 120, dy: -260 };
     const ir = icon.getBoundingClientRect();
     const cr = card.getBoundingClientRect();
-
-  function animateTabStage(gridId, dir) {
-    const el = document.getElementById(gridId);
-    if (!el || !dir) return;
-    el.classList.remove('nm-tab-anim-right', 'nm-tab-anim-left');
-    void el.offsetWidth;
-    el.classList.add(dir > 0 ? 'nm-tab-anim-right' : 'nm-tab-anim-left');
+    const ix = ir.left + ir.width / 2;
+    const iy = ir.top + ir.height / 2;
+    const cx = cr.left + cr.width / 2;
+    const cy = cr.top + cr.height / 2;
+    return { dx: Math.round(ix - cx), dy: Math.round(iy - cy) };
   }
 
-  function renderLikesGrid(cat, animateDir) {
-    const prevTab = window.__NM_LIKES_TAB__ || 'series';
-    window.__NM_LIKES_TAB__ = cat || 'series';
-    const tab = window.__NM_LIKES_TAB__;
+  function openProfilePopup() {
+    if (profileAnimLock) return;
+    createProfilePopupDOM();
+    const pop = document.getElementById('nm-profile-pop');
+    const card = document.getElementById('nm-profile-card');
+    if (!pop || !card) return;
     document.querySelectorAll('#nm-likes-tabs .nm-capsule-opt').forEach(function (el) {
       el.classList.toggle('active', el.getAttribute('data-cat') === tab);
     });
