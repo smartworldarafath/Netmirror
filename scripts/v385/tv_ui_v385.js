@@ -216,3 +216,7 @@
     /* ---- 10-FOOT HORIZONTAL RAILS & TRUE 16:9 LANDSCAPE CARDS (~4.3 visible) ---- */
     'body.nm-tv-10ft .tray-container {',
     '  padding-left: var(--tv-overscan) !important;',
+    '  padding-right: var(--tv-overscan) !important;',
+    '  margin-bottom: 28px !important;',
+    '}',
+    'body.nm-tv-10ft .tray-wrapper,',
