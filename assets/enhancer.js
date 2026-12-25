@@ -13190,19 +13190,19 @@
   function ensureSeasonPopupDOM() {
     let pop = document.getElementById('nm-season-popup');
     if (pop) return pop;
-      tabsRow._nmTabHooked = true;
-      tabsRow.addEventListener('click', function (e) {
-        const tab = e.target.closest('.model-ep, .model-mlt, .model-md');
-        if (!tab) return;
-        requestAnimationFrame(function () {
-          setTimeout(function () { syncModalTabPill(false); }, 16);
-        });
-      }, true);
-    }
-
-    // Intercept native <select class="season-box"> popup with Transparent Blur popup
-    if (!modal._nmSeasonHooked) {
-      modal._nmSeasonHooked = true;
+    pop = document.createElement('div');
+    pop.id = 'nm-season-popup';
+    pop.innerHTML =
+      '<div id="nm-season-backdrop"></div>' +
+      '<div id="nm-season-sheet" role="dialog" aria-modal="true" aria-label="Select Season">' +
+        '<div class="nm-season-topbar">' +
+          '<span class="nm-season-top-title">Select Season</span>' +
+          '<button type="button" class="nm-season-close" aria-label="Close">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="nm-season-list" id="nm-season-list"></div>' +
+      '</div>';
       function interceptSeasonSelect(e) {
         const sel = e.target.closest('.season-box');
         if (!sel) return;
