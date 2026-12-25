@@ -11579,19 +11579,19 @@
     betaSub.id = 'nm-sub-beta';
     betaSub.className = 'nm-subpage';
     betaSub.innerHTML = `
-    document.getElementById('nm-btn-saved').addEventListener('click', function () {
-      renderSavedGrid(window.__NM_SAVED_TAB__ || 'series', 0);
-      openSubpage('nm-sub-saved');
-      requestAnimationFrame(function () { syncCapsulePill('#nm-saved-tabs', '.nm-capsule-opt', true); });
-    });
-    document.getElementById('nm-btn-appearance').addEventListener('click', function () {
-      syncAppearanceUI(false);
-      openSubpage('nm-sub-appearance');
-    });
-    document.getElementById('nm-btn-video-quality').addEventListener('click', function () {
-      syncVideoQualityUI(true);
-      openSubpage('nm-sub-quality');
-      requestAnimationFrame(function () { syncVideoQualityUI(true); });
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Beta Testing</div>
+        </div>
+      </div>
+      <div class="nm-content">
+        <div class="nm-section-title">Beta Program</div>
+        <div class="nm-card-group">
+          <div class="nm-item" id="nm-beta-toggle-row">
+            <div class="nm-item-text">
+              <div class="nm-item-title">Enable Beta Testing</div>
+              <div class="nm-item-subtitle" id="nm-beta-status">Off - Enable to access upcoming beta features</div>
     });
     document.getElementById('nm-btn-app-info').addEventListener('click', function () {
       openSubpage('nm-sub-info');
