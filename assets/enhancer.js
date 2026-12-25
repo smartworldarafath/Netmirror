@@ -14800,19 +14800,19 @@
             base * (horiz ? 1 / stretch : stretch),
             nx * 8 * rubber,
             ny * 8 * rubber
-      '  border-radius: 9999px !important; border: 1px solid transparent !important;',
-      '  border-bottom: none !important; color: #a6a1a3 !important;',
-      '  text-decoration: none !important; margin-right: 4px !important;',
-      '}',
-      'html[data-nm-ui="default"] #exampleModalScrollable #audio_lang .audio_lang_list a.active {',
-      '  background: rgba(229, 9, 20, 0.20) !important;',
-      '  border-color: #8a1c22 !important;',
-      '  color: #ffffff !important;',
-      '}',
-      'html[data-nm-ui="default"] #exampleModalScrollable .model-btn-play {',
-      '  height: 46px !important;',
-      '  background: #eaeaeb !important;',
-      '  color: #000000 !important;',
+          ],
+          feel.press
+        );
+      }
+
+      function releasePress(e) {
+        if (!activePress) return;
+        if (e && e.pointerId !== activePress.id) return;
+        const { el, feel, springs } = activePress;
+        activePress = null;
+        delete el.dataset.pressed;
+        setPressTarget(springs, [1, 1, 0, 0], feel.release);
+      }
       '  border-radius: 9999px !important;',
       '  border: none !important;',
       '}',
