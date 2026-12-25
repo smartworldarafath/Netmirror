@@ -470,3 +470,7 @@
     var k = e.key;
     var p = document.getElementById('player');
     var playerOpen = p && !p.classList.contains('hide');
+
+    if (playerOpen && !typing) {
+      var v = document.querySelector('#player video, video');
+      if (k === 'MediaPlayPause' || (k === ' ' && !curFocus)) {
