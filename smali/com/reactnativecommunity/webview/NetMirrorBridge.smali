@@ -1045,6 +1045,56 @@
     return-object v0
 .end method
 
+
+.method public getSafeAreaInsets()Ljava/lang/String;
+    .locals 5
+
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+        .end annotation
+
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+
+    const-string v2, \"{\\"top\\":"
+    const-string v3, "\",\\"bottom\\":0,\\"left\\":0,\\"right\\":0}\"
+
+    if-eqz v0, :nm_insets_fallback
+
+    invoke-virtual {v0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v0
+
+    if-eqz v0, :nm_insets_fallback
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v0
+
+    if-eqz v0, :nm_insets_fallback
+
+    invoke-virtual {v0}, Landroid/view/View;->getRootWindowInsets()Landroid/view/WindowInsets;
+    move-result-object v0
+
+    if-eqz v0, :nm_insets_fallback
+
+    invoke-virtual {v0}, Landroid/view/WindowInsets;->getSystemWindowInsetTop()I
+    move-result v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v0
+
+    return-object v0
+:nm_insets_fallback
+    const-string v0, \"{\"top\\":0,\\"bottom\\":0,\\"left\\":0,\\"right\\":0}\"
+    return-object v0
+.end method
 .method public enterOfflineMode()V
     .locals 1
     .annotation runtime Landroid/webkit/JavascriptInterface;
@@ -1059,3 +1109,4 @@
     :cond_0
     return-void
 .end method
+
