@@ -14894,3 +14894,5 @@
       'html[data-nm-ui="nothing"] .spotlight .btn-play.btn-mylist {',
       '  height: 46px !important;',
       '  border-radius: 9999px !important;',
+      '  background: #1c1c1f !important;',
+      '  color: #ffffff !important;',
