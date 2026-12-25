@@ -5996,19 +5996,19 @@
       opacity: 0 !important;
       transform: translateX(-50%) translateY(155%) !important;
       transition: none !important;
-      align-items: center;
-      gap: 4px;
     }
-    #nm-offline-player .nm-op-jw-btn {
-      min-width: 34px;
-      min-height: 34px;
-      border: none;
-      background: transparent;
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+    html.nm-ott-boot-enter body > :not(#nm-floating-dock):not([id^="nm-"]):not(script):not(style):not(link) {
+      opacity: 1 !important;
+      transform: translate3d(0, 0, 0) !important;
+      transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1), opacity 520ms ease !important;
+      will-change: transform, opacity !important;
+    }
+
+    /* Online JW Player Matching Overlay, Portrait-Inline & Frosted Glass Drawer (#nm-offline-player) */
+    body.nm-op-portrait.nm-op-inline #nm-offline-player.active {
+      position: fixed !important;
+      top: var(--nm-op-top, 40px) !important;
+      left: var(--nm-op-left, 10px) !important;
       padding: 0 4px;
     }
     #nm-offline-player .nm-op-jw-time {
