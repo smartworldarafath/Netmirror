@@ -12410,19 +12410,19 @@
         const sr = stage.getBoundingClientRect();
         const maxDx = Math.max(20, (sr.width - lens.offsetWidth) * 0.5 - 6);
         const maxDy = Math.max(20, (sr.height - lens.offsetHeight) * 0.5 - 6);
-              renderUpdateError('No published releases found on GitHub.');
-              return;
-            }
-            valid.sort(function (a, b) {
-              const cmp = compareSemver(b.tag_name || b.name, a.tag_name || a.name);
-              if (cmp !== 0) return cmp;
-              return new Date(b.published_at || b.created_at || 0).getTime() - new Date(a.published_at || a.created_at || 0).getTime();
-            });
-            try { localStorage.setItem('nm_cached_gh_release', JSON.stringify({ ts: Date.now(), data: valid[0] })); } catch (e) {}
-            processRelease(valid[0]);
-          })
-          .catch(function (err) {
-            renderUpdateError((err && err.message === 'http_403')
+        curX = Math.max(-maxDx, Math.min(maxDx, e.clientX - startX));
+        curY = Math.max(-maxDy, Math.min(maxDy, e.clientY - startY));
+        lens.style.transform = 'translate(calc(-50% + ' + Math.round(curX) + 'px), calc(-50% + ' + Math.round(curY) + 'px))';
+      });
+      function endDrag() { dragging = false; }
+      lens.addEventListener('pointerup', endDrag);
+      lens.addEventListener('pointercancel', endDrag);
+    })();
+
+    syncIntensityUI();
+    syncLiquidGlassUI();
+
+    // History clear dropdown
               ? 'GitHub API limit reached. Tap Retry or View on GitHub.'
               : 'Unable to check updates (Offline or unreachable).');
           });
