@@ -10684,19 +10684,19 @@
           </div>
         </div>
       </div>
-            </label>
-          </div>
-        </div>
+    `;
+    document.body.appendChild(settingsDiv);
 
-        <div class="nm-section-title">OLED Display</div>
-        <div class="nm-card-group">
-          <div class="nm-item" id="nm-amoled-row">
-            <div class="nm-item-text">
-              <div class="nm-item-title">Amoled Dark</div>
-              <div class="nm-item-subtitle" id="nm-amoled-status">Switch on for pure black OLED theme</div>
-            </div>
-            <label class="nm-switch">
-              <input type="checkbox" id="nm-amoled-checkbox">
+    // Hub Subpage A: History & Library
+    const libHubSub = document.createElement('div');
+    libHubSub.id = 'nm-sub-library';
+    libHubSub.className = 'nm-subpage';
+    libHubSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">History &amp; Library</div>
+        </div>
               <span class="nm-slider"></span>
             </label>
           </div>
