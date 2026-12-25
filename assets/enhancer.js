@@ -12566,19 +12566,19 @@
       if (willOpen) { dd.classList.add('open'); animateGlisseMenuEl(dd, true, false); }
     });
     document.getElementById('nm-info-copy-all').addEventListener('click', function () {
-  }
+      closeDropdowns();
+      copyToClipboard(
+        'NetMirror v' + NM_VERSION + ' (Build ' + NM_BUILD + ' - ' + NM_CHANNEL + ')\nPackage: app.netmirror.nmv2\nTarget SDK: Android 15 (API 35)\nDeveloper: smartworldarafath',
+        'App details copied'
+      );
+    });
 
-  // ==========================================
-  // 9. DETAILS MODAL REDESIGN, LIKES/SAVE, SLIDING TABS & SEASONS POPUP
-  // ==========================================
-  function getModalCurrentItem() {
-    const modal = document.getElementById('exampleModalScrollable');
-    if (!modal) return null;
-    const id = modal.getAttribute('data-post') || '';
-    if (!id) return null;
-    const title = (modal.querySelector('.model-title')?.textContent || '').trim() || 'Untitled';
-    const dataType = modal.getAttribute('data-type') || '';
-    const type = dataType === 't' ? 'series' : 'movie';
+    // App Updates Menu & GitHub Checker
+    document.getElementById('nm-upd-menu-btn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      const dd = document.getElementById('nm-upd-dropdown');
+      const willOpen = !dd.classList.contains('open');
+      closeDropdowns();
     return {
       id: id,
       title: title,
