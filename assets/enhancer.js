@@ -8671,18 +8671,18 @@
                 parsedSubCues = parseVttCues(txt);
                 ccBtn.style.display = 'inline-flex';
               } else if (idx === 0 && window.NetMirrorNative && typeof window.NetMirrorNative.getDownloadedSubtitleVtt === 'function') {
-      if (barEl) barEl.style.width = st.pct + '%';
-      const statsEl = card.querySelector('.nm-dl-card-stats');
-      if (statsEl) {
-        const cls = it.status === 'downloading' ? 'nm-dl-speed-badge' : (st.isWaitNet ? 'nm-dl-wait-badge' : '');
-        statsEl.innerHTML = '<span class="' + cls + '">' + escapeHtml(st.speedText) + '</span>' +
-          (it.status === 'downloading' ? '<span>' + escapeHtml(formatEtaHuman(it.etaSec)) + '</span>' : '');
+                parsedSubCues = parseVttCues(window.NetMirrorNative.getDownloadedSubtitleVtt(item.id));
+              }
+            })
+            .catch(function () {});
+        }
       }
-      const kvs = card.querySelectorAll('.nm-dl-drawer .nm-dl-kv-v');
-      if (kvs && kvs.length >= 3) {
-        kvs[0].textContent = formatBytesHuman(st.downBytes);
-        kvs[1].textContent = st.totalBytes > 0 ? formatBytesHuman(st.remBytes) : 'Estimating...';
-        kvs[2].textContent = st.isWaitNet ? (it.errorMsg || 'Waiting for network') : (st.isPaused ? 'Paused' : (st.isErr ? 'Error' : (formatBytesHuman(it.speedBps || 0) + '/s • ' + formatEtaHuman(it.etaSec))));
+
+      if (subTrackList.length) {
+        loadOfflineSubTrack(0);
+      } else {
+        ccBtn.style.display = 'none';
+        ccBtn.style.color = '#ffffff';
       }
     }
 
