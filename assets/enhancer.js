@@ -6944,19 +6944,19 @@
       finishProbe(false);
     });
   }
-        ctx.stroke();
-        ctx.strokeStyle = '#ff2a3c';
-        ctx.shadowColor = '#ff2a3c';
-        ctx.shadowBlur = 14;
-        ctx.lineWidth = r * 0.15;
-        ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
-        ctx.stroke();
-      }
-      ctx.restore();
+
+  function mountOfflineCanvasOverlay(opts) {
+    if (!document.body) return;
+    const options = opts || {};
+    let root = document.getElementById('nm-offline-anim-overlay');
+    if (root) {
+      const existingDl = document.getElementById('nm-off-anim-dl');
+      if (existingDl) existingDl.style.display = options.showDownloadsBtn ? 'inline-block' : 'none';
+      return;
     }
 
+    root = document.createElement('div');
+    root.id = 'nm-offline-anim-overlay';
     function completeReconnect() {
       unmountOfflineCanvasOverlay();
       if (document.body && document.body.hasAttribute('data-nm-offline')) {
