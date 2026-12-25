@@ -464,7 +464,7 @@
 
     const v5, 0x3f266666    # 0.65f
 
-    mul-float/2addr v4, v5
+    mul-float v4, v4, v5
 
     cmpl-float v2, v2, v4
 
@@ -480,7 +480,7 @@
 
     const v4, 0x3f0ccccd    # 0.55f
 
-    mul-float/2addr v2, v4
+    mul-float v2, v2, v4
 
     cmpl-float v1, v1, v2
 
@@ -535,7 +535,7 @@
     move-result v13
 
     .line 617
-    move v14, v3
+    const/4 v14, 0x0
 
     :goto_1
     if-ge v14, v13, :cond_7
@@ -606,7 +606,7 @@
     goto :goto_1
 
     :cond_2
-    move v1, v0
+    const/4 v1, 0x0
 
     :goto_1
     invoke-virtual {p0, v1}, Landroid/view/View;->setAlpha(F)V
@@ -1002,6 +1002,12 @@
 
     if-eqz p0, :cond_c
 
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v2, 0x17
+
+    if-lt v1, v2, :cond_c
+
     if-gtz p1, :cond_0
 
     goto/16 :goto_7
@@ -1060,7 +1066,7 @@
     goto :goto_0
 
     :cond_4
-    move v2, v0
+    const/4 v2, 0x0
 
     .line 165
     :goto_0
@@ -1073,7 +1079,7 @@
     goto :goto_1
 
     :cond_5
-    move v1, v0
+    const/4 v1, 0x0
 
     .line 166
     :goto_1
@@ -1087,7 +1093,7 @@
     .line 168
     array-length v3, p0
 
-    move v4, v0
+    const/4 v4, 0x0
 
     :goto_2
     if-ge v4, v3, :cond_7
@@ -1123,7 +1129,7 @@
 
     .line 176
     :cond_7
-    move v3, v0
+    const/4 v3, 0x0
 
     :goto_3
     nop
@@ -1136,9 +1142,9 @@
 
     const v5, 0x7fffffff
 
-    move v6, v0
+    const/4 v6, 0x0
 
-    move v7, v6
+    const/4 v7, 0x0
 
     :goto_4
     if-ge v6, v4, :cond_a
@@ -2244,7 +2250,13 @@
     nop
 
     .line 67
-    nop
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v2, 0x17
+
+    const/4 v4, 0x0
+
+    if-lt v1, v2, :cond_16
 
     .line 68
     invoke-virtual {v0}, Landroid/view/Display;->getMode()Landroid/view/Display$Mode;
@@ -2257,25 +2269,23 @@
     move-result-object v0
 
     .line 70
-    const/4 v3, 0x0
-
     if-eqz v0, :cond_16
 
-    array-length v4, v0
+    array-length v2, v0
 
-    if-lez v4, :cond_16
+    if-lez v2, :cond_16
 
     .line 71
     if-eqz v1, :cond_3
 
     invoke-virtual {v1}, Landroid/view/Display$Mode;->getPhysicalWidth()I
 
-    move-result v4
+    move-result v2
 
     goto :goto_0
 
     :cond_3
-    move v4, v3
+    const/4 v2, 0x0
 
     .line 72
     :goto_0
@@ -2288,7 +2298,7 @@
     goto :goto_1
 
     :cond_4
-    move v1, v3
+    const/4 v1, 0x0
 
     .line 74
     :goto_1
@@ -2297,7 +2307,7 @@
     .line 75
     array-length v5, v0
 
-    move v6, v3
+    const/4 v6, 0x0
 
     :goto_2
     if-ge v6, v5, :cond_7
@@ -2305,7 +2315,7 @@
     aget-object v8, v0, v6
 
     .line 76
-    if-lez v4, :cond_6
+    if-lez v2, :cond_6
 
     if-lez v1, :cond_6
 
@@ -2314,7 +2324,7 @@
 
     move-result v9
 
-    if-ne v9, v4, :cond_5
+    if-ne v9, v2, :cond_5
 
     invoke-virtual {v8}, Landroid/view/Display$Mode;->getPhysicalHeight()I
 
@@ -2342,7 +2352,7 @@
 
     .line 75
     :cond_7
-    move v5, v3
+    const/4 v5, 0x0
 
     .line 84
     :goto_3
@@ -2360,15 +2370,15 @@
     .line 89
     array-length v6, v0
 
-    move v9, v3
-
-    move v11, v9
-
-    move v12, v11
-
-    move v13, v12
+    const/4 v9, 0x0
 
     const v10, 0x7fffffff
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
 
     :goto_4
     if-ge v9, v6, :cond_c
@@ -2378,7 +2388,7 @@
     .line 90
     if-eqz v5, :cond_8
 
-    if-lez v4, :cond_8
+    if-lez v2, :cond_8
 
     if-lez v1, :cond_8
 
@@ -2387,7 +2397,7 @@
 
     move-result v15
 
-    if-ne v15, v4, :cond_b
+    if-ne v15, v2, :cond_b
 
     invoke-virtual {v14}, Landroid/view/Display$Mode;->getPhysicalHeight()I
 
@@ -2460,7 +2470,7 @@
 
     const-string v9, "getAlternativeRefreshRates"
 
-    new-array v14, v3, [Ljava/lang/Class;
+    new-array v14, v4, [Ljava/lang/Class;
 
     invoke-virtual {v6, v9, v14}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
@@ -2471,31 +2481,31 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    move v14, v3
-
     move v15, v10
+
+    const/4 v14, 0x0
 
     :goto_6
     if-ge v14, v9, :cond_12
 
     :try_start_2
-    aget-object v2, v0, v14
+    aget-object v3, v0, v14
 
     .line 111
     if-eqz v5, :cond_e
 
-    if-lez v4, :cond_e
+    if-lez v2, :cond_e
 
     if-lez v1, :cond_e
 
     .line 112
-    invoke-virtual {v2}, Landroid/view/Display$Mode;->getPhysicalWidth()I
+    invoke-virtual {v3}, Landroid/view/Display$Mode;->getPhysicalWidth()I
 
     move-result v8
 
-    if-ne v8, v4, :cond_d
+    if-ne v8, v2, :cond_d
 
-    invoke-virtual {v2}, Landroid/view/Display$Mode;->getPhysicalHeight()I
+    invoke-virtual {v3}, Landroid/view/Display$Mode;->getPhysicalHeight()I
 
     move-result v8
 
@@ -2514,27 +2524,27 @@
 
     .line 115
     :cond_e
-    new-array v8, v3, [Ljava/lang/Object;
+    new-array v8, v4, [Ljava/lang/Object;
 
-    invoke-virtual {v6, v2, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v6, v3, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v2
+    move-result-object v3
 
     .line 116
-    instance-of v8, v2, [F
+    instance-of v8, v3, [F
 
     if-eqz v8, :cond_11
 
     .line 117
-    check-cast v2, [F
+    check-cast v3, [F
 
     .line 118
-    array-length v8, v2
+    array-length v8, v3
 
     :goto_7
-    if-ge v3, v8, :cond_10
+    if-ge v4, v8, :cond_10
 
-    aget v17, v2, v3
+    aget v17, v3, v4
 
     .line 119
     invoke-static/range {v17 .. v17}, Ljava/lang/Math;->round(F)I
@@ -2557,7 +2567,7 @@
 
     .line 118
     :cond_f
-    add-int/lit8 v3, v3, 0x1
+    add-int/lit8 v4, v4, 0x1
 
     move/from16 v1, v17
 
@@ -2578,7 +2588,7 @@
 
     move/from16 v1, v17
 
-    const/4 v3, 0x0
+    const/4 v4, 0x0
 
     goto :goto_6
 
@@ -2629,9 +2639,9 @@
     nop
 
     .line 136
-    move v2, v11
+    move v3, v11
 
-    move v3, v12
+    move v4, v12
 
     const/16 v16, 0x0
 
@@ -2644,9 +2654,9 @@
     .line 139
     move v15, v10
 
-    move v2, v11
+    move v3, v11
 
-    move v3, v12
+    move v4, v12
 
     move/from16 v16, v13
 
@@ -2654,16 +2664,16 @@
 
     .line 145
     :cond_15
-    move v2, v11
+    move v3, v11
 
-    move v3, v12
+    move v4, v12
 
     goto :goto_b
 
     :cond_16
-    const/16 v2, 0x3c
+    const/16 v3, 0x3c
 
-    const/4 v3, 0x0
+    const/4 v4, 0x0
 
     :goto_b
     const/16 v15, 0x3c
@@ -2672,10 +2682,10 @@
 
     :goto_c
     :try_start_3
-    sput v2, Lcom/reactnativecommunity/webview/NMDisplayController;->sMaxHz:I
+    sput v3, Lcom/reactnativecommunity/webview/NMDisplayController;->sMaxHz:I
 
     .line 146
-    sput v3, Lcom/reactnativecommunity/webview/NMDisplayController;->sMaxModeId:I
+    sput v4, Lcom/reactnativecommunity/webview/NMDisplayController;->sMaxModeId:I
 
     .line 147
     sput v15, Lcom/reactnativecommunity/webview/NMDisplayController;->sMinHz:I
