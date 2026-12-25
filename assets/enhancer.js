@@ -5620,19 +5620,19 @@
       cursor: pointer;
       white-space: nowrap;
       transition: background-color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.32, 0.72, 0, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      max-width: 340px;
-      margin-top: 4px;
     }
-    .nm-off-play-pill {
-      flex: 1;
-      min-height: 44px;
-      border: none;
-      border-radius: 10px;
+    .nm-off-cat:active { transform: scale(0.95); }
+    .nm-off-cat.active {
+      background: #ffffff;
+      color: #111827;
+      border-color: #ffffff;
+    }
+    html.nm-theme-light .nm-off-cat.active {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
+    .nm-off-search-wrap {
       background: #ffffff;
       color: #000000;
       font-size: 15px;
