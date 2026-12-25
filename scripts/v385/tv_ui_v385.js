@@ -402,3 +402,7 @@
   }
   if (document.body) buildTvTopBar();
   else document.addEventListener('DOMContentLoaded', buildTvTopBar);
+  setTimeout(buildTvTopBar, 1200);
+
+  // Spatial D-Pad / Remote Navigation Engine
+  function isVisible(el) {
