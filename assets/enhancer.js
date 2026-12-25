@@ -9762,19 +9762,19 @@
         return;
       }
       rafId = requestAnimationFrame(loop);
-          setTimeout(function () { window.location.reload(); }, 400);
-          return;
-        }
-        updateLoaderProgress('Verification timed out. Tap Retry Connection.');
-        const rb = document.getElementById('nm-loader-retry');
-        if (rb) rb.style.display = 'inline-block';
-      }
-    }
-
-    function pollVerify() {
-      if (stopped || inFlight) return;
-      inFlight = true;
-      let timerId = null;
+      eng.clearFrame();
+      if (!ready || mode === 'done') return;
+      const m = eng.getMetrics();
+      const W = m.W, H = m.H;
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      if (!iw || !ih) return;
+      const bs = Math.min(W * 0.52 / iw, H * 0.34 / ih);
+      const cy = H * 0.40;
+      const t = (now - t0) / 1000;
+      if (mode === 'load') {
+        const build = eng.seg(t, 0.5, 1.9);
+        const br = Math.sin(t * 1.6) * eng.seg(t, 1.9, 2.4);
+        const p = [eng.out(eng.seg(t, 0.5, 1.1)), eng.out(eng.seg(t, 0.95, 1.6)), eng.out(eng.seg(t, 1.35, 1.9))];
       let ctrl = null;
       try {
         if (typeof AbortController === 'function') {
