@@ -11047,19 +11047,19 @@
         </div>
       </div>
       <div class="nm-content">
-      <div class="nm-content">
-        <div class="nm-si-lock-banner" id="nm-si-blur-lock-msg">Transparent Blur is Off while Liquid Glass is active. Turn off Liquid Glass to customize.</div>
-        <div class="nm-section-title">Media Window Blur &amp; Transparency</div>
-        <div class="nm-card-group" id="nm-si-blur-card" style="padding:18px 16px;">
-          <div class="nm-intensity-head">
-            <div>
-              <div class="nm-item-title" style="margin-bottom:2px;">Blur Intensity</div>
-              <div class="nm-item-subtitle">Adjust backdrop blur across player &amp; season menus</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-              <span class="nm-blur-badge" id="nm-blur-val-badge">22px</span>
-              <button type="button" class="nm-reset-btn" id="nm-blur-reset-btn">Reset</button>
-            </div>
+        <div class="nm-info-hero">
+          <div class="nm-app-icon-box">
+            <img src="${NM_APP_ICON_URI}" alt="NetMirror Icon" />
+          </div>
+          <div class="nm-info-name">NetMirror</div>
+          <div class="nm-info-ver-row">
+            <span class="nm-info-ver-text">Version ${NM_VERSION} (Build ${NM_BUILD})</span>
+            <span class="nm-pill-badge">✓ ${NM_CHANNEL}</span>
+          </div>
+        </div>
+
+        <div class="nm-section-title">Application Specifications</div>
+        <div class="nm-card-group">
           </div>
 
           <input type="range" class="nm-range-input" id="nm-blur-slider" min="0" max="40" step="1" value="${getBlurIntensityPx()}">
