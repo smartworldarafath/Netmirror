@@ -8580,19 +8580,19 @@
       const menu = document.getElementById('nm-op-menu');
       if (menu) menu.classList.remove('open');
       if (vid) {
-      seekEl.oninput = function () {
-        seekEl._dragging = true;
-        if (isFinite(Number(seekEl.value))) vid.currentTime = Number(seekEl.value);
-      };
-      seekEl.onchange = function () { seekEl._dragging = false; };
-
+        try { vid.pause(); } catch (e) {}
+        vid.removeAttribute('src');
+        vid.load();
+      }
       if (activeHls) { try { activeHls.destroy(); } catch (e) {} activeHls = null; }
-      el.classList.add('active');
-      if (document.body) document.body.classList.add('nm-player-active');
-      setDockHidden(true);
-      syncOfflinePlayerBounds();
-      setTimeout(syncOfflinePlayerBounds, 60);
-      if (window.NetMirrorNative && typeof window.NetMirrorNative.enterVideoPlayer === 'function') {
+      if (el) el.classList.remove('active');
+      if (document.body) document.body.classList.remove('nm-player-active', 'nm-op-portrait', 'nm-op-landscape', 'nm-op-inline');
+      if (typeof window.__NM_SYNC_OFFLINE_WATCH_BTN__ === 'function') window.__NM_SYNC_OFFLINE_WATCH_BTN__('closed');
+      if (window.NetMirrorNative && typeof window.NetMirrorNative.exitVideoPlayer === 'function') {
+        try { window.NetMirrorNative.exitVideoPlayer(); } catch (e) {}
+      }
+      const odm = document.getElementById('nm-offline-detail-modal');
+      if (!odm || !odm.classList.contains('active')) setDockHidden(false);
         try { window.NetMirrorNative.enterVideoPlayer(); } catch (e) {}
       }
 
