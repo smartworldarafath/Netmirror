@@ -398,3 +398,7 @@
       } else {
         location.href = '/mobile/home?app=1';
       }
+    });
+  }
+  if (document.body) buildTvTopBar();
+  else document.addEventListener('DOMContentLoaded', buildTvTopBar);
