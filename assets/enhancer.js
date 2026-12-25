@@ -9190,19 +9190,19 @@
       }
       if (!window.__NM_DL_VIS__) {
         window.__NM_DL_VIS__ = true;
-          if (found) openOfflineDetails(found);
-        };
-      });
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            if (pollTimer) { clearTimeout(pollTimer); pollTimer = 0; }
+          } else {
+            refreshDownloadsUI();
+          }
+        });
+      }
+      refreshDownloadsUI();
     }
 
-    return {
-      openDownloadModal: openDownloadModal,
-      closeDlModal: closeDlModal,
-      openOfflineDetails: openOfflineDetails,
-      closeOfflineDetails: closeOfflineDetails,
-      openOfflinePlayer: openOfflinePlayer,
-      closeOfflinePlayer: closeOfflinePlayer,
-      renderOfflineAppShell: renderOfflineAppShell,
+    function setTab(cat, dir) {
+      if (cat !== 'movie' && cat !== 'series') cat = 'movie';
       getOfflineSection: function () { return offlineSection; },
       refresh: refreshDownloadsUI,
       setTab: setTab,
