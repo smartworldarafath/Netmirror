@@ -14633,3 +14633,5 @@
 
 // ==========================================
 // 12. v3.8.5 APP UI ENGINE (NEW DEFAULT + NOTHING UI - PIXEL PARITY & ZERO LAG)
+// ==========================================
+(function initAppUiEngine() {
