@@ -4620,19 +4620,19 @@
       55% { transform: scale(1.06); }
       100% { transform: scale(1.0); }
     }
+    .nm-dl-chip.nm-chip-pop {
+      animation: nmChipPop 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes nmStartWave {
+      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.55); }
+      50% { transform: scale(1.02); box-shadow: 0 0 0 14px rgba(229, 9, 20, 0); }
+      100% { transform: scale(1.0); box-shadow: 0 10px 26px rgba(229, 9, 20, 0.36); }
     }
     .nm-dl-start-btn.nm-starting {
       animation: nmStartWave 520ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     #nm-ott-curtain {
       position: fixed;
-      inset: 0;
-      z-index: 2147483000;
-      background: var(--nm-bg-site, #121214);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
     #nm-ott-curtain.show {
       opacity: 1;
       pointer-events: auto;
