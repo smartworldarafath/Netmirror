@@ -7269,19 +7269,19 @@
       for (let i = 0; i < list.length; i++) {
         const it = list[i];
         if (String(it.postId || '') !== target) continue;
-      const lengths = await Promise.all(sampleIdx.map(function (idx) { return probeSegLength(segs[idx]); }));
-      let sumBytes = 0;
-      let sumDur = 0;
-      let hits = 0;
-      sampleIdx.forEach(function (idx, k) {
-        if (lengths[k] > 0) {
-          sumBytes += lengths[k];
-          const sd = (durs && durs[idx] > 0.1) ? durs[idx] : 6.0;
-          sumDur += sd;
-          hits++;
+        const st = it.status || '';
+        if (st === 'completed') continue;
+        let rank = 1;
+        if (st === 'downloading') rank = 4;
+        else if (st === 'paused') rank = 3;
+        else if (st === 'queued' || st === 'pending' || st === 'waiting_network') rank = 2;
+        if (rank > bestRank) {
+          best = it;
+          bestRank = rank;
         }
-      });
-      if (hits > 0 && sumDur > 0 && totalDur > 0) {
+      }
+      return best;
+    }
         return Math.round((sumBytes / sumDur) * totalDur);
       }
       if (hits > 0) {
