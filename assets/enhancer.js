@@ -6165,19 +6165,19 @@
     }
     .nm-op-menu.open { transform: translate3d(0, 0, 0); }
     .nm-op-menu-tabs {
-    .search-container .searchIcon:active {
-      transform: none !important;
+      display: flex;
+      align-items: center;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 6px;
     }
-
-    /* Top-left App Icon Brand Logo (.nav-logo img.brand-logo & Offline Header) */
-    .nav-logo img.brand-logo[data-nm-app-icon="1"] {
-      width: 40px !important;
-      height: 40px !important;
-      min-width: 40px !important;
-      min-height: 40px !important;
-      object-fit: cover !important;
-      border-radius: 11px !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    .nm-op-menu-tab {
+      min-width: 38px;
+      min-height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
       background: transparent !important;
       display: block !important;
     }
