@@ -8905,19 +8905,19 @@
       const isWaitNet = isPaused && !!it.waitingNetwork;
       const isErr = it.status === 'error';
       const isDone = it.status === 'completed';
+      const totalBytes = Math.max(Number(it.estTotalBytes || 0), Number(it.downloadedBytes || 0));
+      const downBytes = Number(it.downloadedBytes || 0);
+      const remBytes = Math.max(0, totalBytes - downBytes);
+      let pct = 0;
+      if (isDone) pct = 100;
+      else if (it.totalSegs > 0 && Number(it.completedSegs || 0) > 0 && Number(it.completedSegs || 0) < Number(it.totalSegs || 0)) {
+        const segPct = Math.round((Number(it.completedSegs || 0) * 100) / Number(it.totalSegs || 1));
+        const bytePct = totalBytes > 0 ? Math.round((downBytes * 100) / totalBytes) : segPct;
+        pct = Math.min(99, downBytes >= Number(it.estTotalBytes || 0) ? segPct : bytePct);
       }
-    }
-
-    function startPolling() {
-      const b = getServerBase();
-      if (b && typeof window.Hls !== 'function') {
-        ensureHlsLoaded(b, function () {});
-      }
-      if (!window.__NM_DL_VIS__) {
-        window.__NM_DL_VIS__ = true;
-        document.addEventListener('visibilitychange', function () {
-          if (document.hidden) {
-            if (pollTimer) { clearTimeout(pollTimer); pollTimer = 0; }
+      else if (totalBytes > 0) pct = Math.min(99, Math.round((downBytes * 100) / totalBytes));
+      else if (it.totalSegs > 0) pct = Math.min(99, Math.round((Number(it.completedSegs || 0) * 100) / Number(it.totalSegs || 1)));
+      const speedText = isDone
           } else {
             refreshDownloadsUI();
           }
