@@ -14930,3 +14930,5 @@
       '  border-radius: 9999px !important;',
       '  height: 50px !important;',
       '  margin: 7px 2px !important;',
+      '  box-shadow: none !important;',
+      '}',
