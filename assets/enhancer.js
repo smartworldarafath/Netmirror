@@ -11229,19 +11229,19 @@
         </div>
       </div>
     `;
-            <div class="nm-radio-circle"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">Entire System</div>
-              <div class="nm-item-subtitle">Full-app glass shell across all surfaces</div>
-            </div>
-            <span class="nm-lg-badge-dev">Under Dev</span>
-          </div>
-          <div class="nm-radio-item selected" id="nm-lg-scope-selected">
-            <div class="nm-radio-circle"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">Selected Elements</div>
-              <div class="nm-item-subtitle">Transparent Blur, Home Floating Bar &amp; Glass controls</div>
-            </div>
+    document.body.appendChild(hzSub);
+
+    // Subpage 8C: Assistive (S-Button Control)
+    const assistiveSub = document.createElement('div');
+    assistiveSub.id = 'nm-sub-assistive';
+    assistiveSub.className = 'nm-subpage';
+    assistiveSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Assistive</div>
+        </div>
+      </div>
           </div>
         </div>
 
