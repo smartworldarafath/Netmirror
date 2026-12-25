@@ -6438,19 +6438,19 @@
         0 0 0 0.5px rgba(0, 0, 0, 0.22),
         0 3px 10px rgba(0, 0, 0, 0.22) !important;
       transition: background-color 200ms ease, border-color 180ms ease, box-shadow 200ms ease !important;
-    .nm-glisse-press:not(#nm-lg-lens)[data-pressed] {
-      filter: brightness(1.06);
-      transition-duration: 0s !important;
+      overflow: hidden;
     }
-    html.nm-theme-light .nm-glisse-press:not(#nm-lg-lens)[data-pressed] {
-      filter: brightness(0.98);
-      transition-duration: 0s !important;
+    .nm-glisse-press[data-pressed] {
+      will-change: scale, translate;
     }
-    .nm-glisse-press:not(#nm-lg-lens)::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
+    /* Deep Thermal Optimization: zero GPU backdrop-filter composition inside hidden overlays */
+    #nm-settings-screen:not(.active), #nm-settings-screen:not(.active) *,
+    .nm-subpage:not(.active), .nm-subpage:not(.active) *,
+    .nm-sub-dropdown:not(.open), .nm-sub-dropdown:not(.open) *,
+    #exampleModalScrollable:not(.show), #exampleModalScrollable:not(.show) *,
+    #nm-dl-modal:not(.open), #nm-dl-modal:not(.open) *,
+    #nm-offline-detail-modal:not(.open), #nm-offline-detail-modal:not(.open) *,
+    #nm-season-backdrop:not(.open), #nm-season-backdrop:not(.open) *,
       pointer-events: none;
       opacity: 0;
       background: radial-gradient(
