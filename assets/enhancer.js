@@ -7360,19 +7360,19 @@
     }
 
     async function estimatePlaylistBytes(segs, fallbackBw, totalDur, durs) {
-
-    function getOttEndpoints() {
-      const ott = (getCookieVal('ott') || 'nf').toLowerCase();
-      if (ott === 'pv') {
-        const ex = typeof window.extraurl === 'string' ? window.extraurl : '';
-        const pl = typeof window.PListLink === 'string' ? window.PListLink : '';
-        return { ott: ott, postBase: ex + '/mobile/pv/post.php', playBase: pl + '/mobile/pv/playlist.php', epBase: ex + '/mobile/pv/episodes.php' };
-      }
-      if (ott === 'dp' || ott === 'hs') {
-        return { ott: ott, postBase: '/mobile/hs/post.php', playBase: '/mobile/hs/playlist.php', epBase: '/mobile/hs/episodes.php' };
-      }
-      return { ott: ott, postBase: '/mobile/post.php', playBase: '/mobile/playlist.php', epBase: '/mobile/episodes.php' };
-    }
+      if (!segs || !segs.length) return 0;
+      const n = segs.length;
+      const sampleIdx = n <= 4 ? [0, Math.min(n - 1, 1)] : [1, Math.floor(n / 4), Math.floor(n / 2), Math.floor((3 * n) / 4), n - 2];
+      const lengths = await Promise.all(sampleIdx.map(function (idx) { return probeSegLength(segs[idx]); }));
+      let sumBytes = 0;
+      let sumDur = 0;
+      let hits = 0;
+      sampleIdx.forEach(function (idx, k) {
+        if (lengths[k] > 0) {
+          sumBytes += lengths[k];
+          const sd = (durs && durs[idx] > 0.1) ? durs[idx] : 6.0;
+          sumDur += sd;
+          hits++;
 
     async function loadEpisodeOptionsAndStreams(ctx, epId) {
       const ep = getOttEndpoints();
