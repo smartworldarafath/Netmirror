@@ -148,7 +148,7 @@
     move-result-object v4
 
     .line 1529
-    const-string v5, "3.8.0"
+    const-string v5, "3.8.5"
 
     invoke-static {v4, v5}, Lcom/reactnativecommunity/webview/NMSettingsMediaPages;->access$800(Ljava/lang/String;Ljava/lang/String;)I
 
