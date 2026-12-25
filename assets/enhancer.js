@@ -10917,19 +10917,19 @@
             <label class="nm-switch">
               <input type="checkbox" id="nm-dl-data-checkbox">
               <span class="nm-slider"></span>
-      <div class="nm-content">
-        <div class="nm-section-title">Display Refresh Rate</div>
-        <div class="nm-card-group" id="nm-refresh-options">
-          <div class="nm-radio-item" data-rate="60">
-            <div class="nm-radio-circle"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">60Hz (Standard)</div>
-              <div class="nm-item-subtitle">Standard smooth 60 FPS, maximum battery efficiency</div>
-            </div>
+            </label>
           </div>
-          <div class="nm-radio-item" data-rate="90">
-            <div class="nm-radio-circle"></div>
-            <div class="nm-item-text">
+        </div>
+        <div style="font-size:12px; color:var(--nm-subtext); margin: 12px 12px 0 12px; line-height:1.45;">
+          Active downloads will automatically pause when using a disabled network type and resume automatically once an allowed connection becomes available.
+        </div>
+      </div>
+    `;
+    document.body.appendChild(dlSettingsSub);
+
+    // Subpage 4: Appearance
+    const appSub = document.createElement('div');
+    appSub.id = 'nm-sub-appearance';
               <div class="nm-item-title">90Hz (Balanced)</div>
               <div class="nm-item-subtitle">Enhanced fluid scrolling with balanced battery consumption</div>
             </div>
