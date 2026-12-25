@@ -8307,19 +8307,19 @@
       parts.push('<span class="nm-odm-badge">' + escapeHtml(item.audioLabel || 'Audio') + '</span>');
       modal.querySelector('#nm-odm-specs').innerHTML = parts.join('');
       modal.querySelector('#nm-odm-desc').textContent = item.desc || 'Saved locally for offline playback.';
-        vid.load();
-      }
-      if (activeHls) { try { activeHls.destroy(); } catch (e) {} activeHls = null; }
-      if (el) el.classList.remove('active');
-      if (document.body) document.body.classList.remove('nm-player-active', 'nm-op-portrait', 'nm-op-landscape', 'nm-op-inline');
-      if (typeof window.__NM_SYNC_OFFLINE_WATCH_BTN__ === 'function') window.__NM_SYNC_OFFLINE_WATCH_BTN__('closed');
-      if (window.NetMirrorNative && typeof window.NetMirrorNative.exitVideoPlayer === 'function') {
-        try { window.NetMirrorNative.exitVideoPlayer(); } catch (e) {}
-      }
-      const odm = document.getElementById('nm-offline-detail-modal');
-      if (!odm || !odm.classList.contains('active')) setDockHidden(false);
-    }
+      modal.querySelector('#nm-odm-cast').textContent = item.cast ? ('Cast: ' + item.cast) : '';
 
+      const libItem = {
+        id: String(item.postId || item.id),
+        title: item.seriesTitle || item.title || 'Video',
+        poster: posterImg.src,
+        vPoster: posterImg.src,
+        type: item.type === 'series' ? 'series' : 'movie'
+      };
+      const saveBtn = modal.querySelector('#nm-odm-save-btn');
+      const likeBtn = modal.querySelector('#nm-odm-like-btn');
+      const shareBtn = modal.querySelector('#nm-odm-share-btn');
+      function syncOdmLib(popWho) {
     function openOfflinePlayer(item) {
       const base = getServerBase();
       if (!base || !item) { showToast('Offline storage server unavailable'); return; }
