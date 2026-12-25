@@ -17,6 +17,8 @@
 # instance fields
 .field public amoled:Z
 
+.field public appUiStyle:Ljava/lang/String;
+
 .field public betaEnabled:Z
 
 .field public blurPx:I
@@ -101,38 +103,43 @@
     .line 76
     iput-boolean v0, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->betaEnabled:Z
 
-    .line 78
-    iput-boolean v1, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgEnabled:Z
+    .line 77
+    const-string v0, "default"
+
+    iput-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->appUiStyle:Ljava/lang/String;
 
     .line 79
+    iput-boolean v1, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgEnabled:Z
+
+    .line 80
     const-string v0, "selected"
 
     iput-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgScope:Ljava/lang/String;
 
-    .line 80
+    .line 81
     const/16 v0, 0xa0
 
     iput v0, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgSize:I
 
-    .line 81
+    .line 82
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgDepth:F
 
-    .line 82
+    .line 83
     const/high16 v1, 0x40400000    # 3.0f
 
     iput v1, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgBend:F
 
-    .line 83
+    .line 84
     iput v0, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgDisp:F
 
-    .line 84
+    .line 85
     const v0, 0x3f6147ae    # 0.88f
 
     iput v0, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgZoom:F
 
-    .line 85
+    .line 86
     const v0, 0x40333333    # 2.8f
 
     iput v0, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgFrost:F
