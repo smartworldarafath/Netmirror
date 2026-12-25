@@ -81,3 +81,7 @@
     '#nm-tv-topbar .nm-tv-brand {',
     '  display: inline-flex; align-items: center; gap: 8px;',
     '  font-weight: 800; font-size: 20px; color: #ffffff; letter-spacing: 0.03em; margin-right: 18px;',
+    '}',
+    '#nm-tv-topbar .nm-tv-brand-n {',
+    '  color: #e50914; font-size: 28px; font-weight: 900; line-height: 1;',
+    '}',
