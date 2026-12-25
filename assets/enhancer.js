@@ -8697,19 +8697,19 @@
           menuList.innerHTML = speeds.map(function (sp) {
             const on = Math.abs(vid.playbackRate - sp) < 0.05;
             return '<button type="button" class="nm-op-menu-opt' + (on ? ' active' : '') + '" data-sp="' + sp + '">' +
-
-      if (hdrSelectBtn) hdrSelectBtn.style.display = items.length ? 'inline-flex' : 'none';
-      if (hdrDelAllBtn) hdrDelAllBtn.style.display = items.length ? 'inline-flex' : 'none';
-      if (selBar) selBar.classList.toggle('active', selectionMode);
-      if (selCount) selCount.textContent = selectedIds.size + ' selected';
-      listEl.classList.toggle('nm-dl-select-mode', selectionMode);
-
-      if (!items.length) {
-        lastRenderSig = '';
-        selectionMode = false;
-        selectedIds.clear();
-        if (selBar) selBar.classList.remove('active');
-        listEl.innerHTML = `
+              '<span>' + (on ? '▶ ' : '') + (sp === 1 ? 'Normal (1x)' : sp + 'x') + '</span></button>';
+          }).join('');
+          menuList.querySelectorAll('[data-sp]').forEach(function (b) {
+            b.onclick = function () { vid.playbackRate = Number(b.getAttribute('data-sp')); renderOpMenu(); };
+          });
+        } else if (curMenuTab === 'subs') {
+          menuHdr.textContent = 'Subtitle Settings';
+          let html = '<button type="button" class="nm-op-menu-opt' + (!ccEnabled ? ' active' : '') + '" data-subidx="-1"><span>' + (!ccEnabled ? '▶ ' : '') + 'Off</span></button>';
+          subTrackList.forEach(function (st, idx) {
+            const on = ccEnabled && activeSubIdx === idx;
+            const lbl = (st && (st.label || st.lang)) || ('Subtitle ' + (idx + 1));
+            html += '<button type="button" class="nm-op-menu-opt' + (on ? ' active' : '') + '" data-subidx="' + idx + '"><span>' + (on ? '▶ ' : '') + escapeHtml(lbl) + '</span></button>';
+          });
           <div class="nm-empty-state">
             <div class="nm-empty-icon">${ICONS.download}</div>
             <div style="font-size:16px;font-weight:700;color:var(--nm-text);margin-bottom:6px;">No ${activeTab === 'series' ? 'Series' : 'Movies'} Downloaded</div>
