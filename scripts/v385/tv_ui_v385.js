@@ -188,3 +188,7 @@
     '  color: #ffffff !important;',
     '  border: 1px solid rgba(255, 255, 255, 0.24) !important;',
     '}',
+    'html[data-nm-ui="nothing"] body.nm-tv-10ft .spotlight .btn-play {',
+    '  font-family: var(--tv-dot-font) !important;',
+    '  text-transform: uppercase !important;',
+    '  letter-spacing: 0.06em !important;',
