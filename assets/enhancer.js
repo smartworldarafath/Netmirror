@@ -13657,19 +13657,19 @@
     function wrapSiteFns() {
       neutralizeLegacyRotation();
       if (typeof window.set_model_post === 'function' && !window.set_model_post._nmWrapped) {
-    buttons.forEach(function (btn) {
-      btn.classList.toggle('active', Number(btn.getAttribute('data-section')) === sectionIdx);
-    });
-    const targetBtn = buttons.find(function (b) { return Number(b.getAttribute('data-section')) === sectionIdx; });
-    if (!targetBtn) return;
-
-    const navRect = navBar.getBoundingClientRect();
-    const btnRect = targetBtn.getBoundingClientRect();
-    if (!navRect.width || !btnRect.width) return;
-
-    const centerX = (btnRect.left - navRect.left) + (btnRect.width / 2);
-    const barFollower = document.getElementById('nm-dock-bar');
-    const ambientFollower = document.getElementById('nm-dock-ambient');
+        const origSet = window.set_model_post;
+        const wrappedSet = function (postId) {
+          const sid = String(postId || '');
+          const now = Date.now();
+          if (sid && window.__NM_LAST_MODAL_POST__ && window.__NM_LAST_MODAL_POST__.id === sid && (now - window.__NM_LAST_MODAL_POST__.ts) < 850) {
+            return;
+          }
+          if (window.__NM_MODAL_SWEEP_TIMER__) {
+            clearTimeout(window.__NM_MODAL_SWEEP_TIMER__);
+            window.__NM_MODAL_SWEEP_TIMER__ = 0;
+          }
+          if (sid) window.__NM_LAST_MODAL_POST__ = { id: sid, ts: now };
+          enhanceModalUI();
     const topReflectionFollower = document.getElementById('nm-dock-top-ref');
 
     if (barFollower) {
