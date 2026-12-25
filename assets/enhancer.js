@@ -13462,19 +13462,19 @@
             const res = NMLibrary.toggleSaved(item);
             syncModalMyListState('save');
             showToast(res.saved ? 'Saved' : 'Removed from Saved');
-          setTimeout(syncPlayerOrientationClasses, 60);
-          setTimeout(syncPlayerOrientationClasses, 350);
-          setTimeout(syncPlayerOrientationClasses, 800);
-          attachPlayerQualityHook();
-          return res;
-        };
-        wrappedPlay._nmWrapped = true;
-        window.playerstart = wrappedPlay;
-      }
-    }
-
-    wrapSiteFns();
-    setTimeout(wrapSiteFns, 800);
+          }
+        } else if (clicked === 1) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          const item = getModalCurrentItem();
+          if (item) {
+            const res = NMLibrary.toggleLike(item);
+            syncModalMyListState('like');
+            showToast(res.liked ? 'Added to Likes' : 'Removed from Likes');
+          }
+        } else if (clicked === 2) {
+          e.preventDefault();
     setTimeout(wrapSiteFns, 2500);
 
     // Bubble-phase delegated click handler so .post-data cards replaced via SPA navigation keep opening the Details Modal
