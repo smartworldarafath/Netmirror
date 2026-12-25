@@ -6645,19 +6645,19 @@
       }
     } catch (e) {}
   }
-      const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
-      return m ? decodeURIComponent(m[1]) : '';
-    } catch (e) { return ''; }
+  mountStyleEl();
+  if (!document.head && !document.documentElement) {
+    document.addEventListener('DOMContentLoaded', mountStyleEl, { once: true });
   }
 
-  function formatBytesHuman(bytes) {
-    const b = Number(bytes || 0);
-    if (!b || b <= 0) return '0 MB';
-    if (b >= 1024 * 1024 * 1024) return (b / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
-    return (b / (1024 * 1024)).toFixed(1) + ' MB';
-  }
-
-  function formatEtaHuman(sec) {
+  // ==========================================
+  // 3. TOAST NOTIFICATION HELPER
+  // ==========================================
+  function ensureToast() {
+    let el = document.getElementById('nm-toast');
+    if (!el && document.body) {
+      el = document.createElement('div');
+      el.id = 'nm-toast';
     const s = Math.max(0, Math.round(Number(sec || 0)));
     if (s <= 0) return 'Calculating...';
     if (s < 60) return s + 's left';
