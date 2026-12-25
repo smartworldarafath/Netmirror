@@ -7892,19 +7892,19 @@
               if (ev.type === 'click' || ev.type === 'keydown') {
                 openSeasonPopup(sel, menuTitle);
               }
-                const firstA = audioTracksPayload[0] || null;
-                const spec = {
-                  id: jobId,
-                  postId: postId,
-                  epId: epIdStr,
-                  type: isSeries ? 'series' : 'movie',
-                  title: isSeries && selectedEp ? (ctx.title + ' - ' + (selectedEp.ep || '') + (selectedEp.t ? ' ' + selectedEp.t : '')) : ctx.title,
-                  seriesTitle: isSeries ? ctx.title : '',
-                  season: selectedEp ? String(selectedEp.s || '') : '',
-                  epNum: selectedEp ? String(selectedEp.ep || '') : '',
-                  epTitle: selectedEp ? String(selectedEp.t || '') : '',
-                  year: ctx.year,
-                  runtime: (selectedEp && selectedEp.time) ? selectedEp.time : ctx.runtime,
+            }
+            sel.addEventListener('mousedown', interceptDlMenu, true);
+            sel.addEventListener('click', interceptDlMenu, true);
+            sel.addEventListener('keydown', interceptDlMenu, true);
+          }
+          if (sSel) {
+            hookGlisseMenuSelect(sSel, 'Select Season');
+            sSel.addEventListener('change', async function () {
+              curSeasonIdx = Number(sSel.value);
+              const sObj = seasons[curSeasonIdx];
+              if (!sObj || !sObj.id) return;
+              try {
+                const er = await fetch(ep.epBase + '?s=' + encodeURIComponent(sObj.id) + '&series=' + encodeURIComponent(postId) + '&t=' + Math.floor(Date.now() / 1000), { credentials: 'same-origin' });
                   match: ctx.match,
                   ua: ctx.ua,
                   desc: (selectedEp && selectedEp.ep_desc) ? selectedEp.ep_desc : ctx.desc,
