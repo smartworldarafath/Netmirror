@@ -14994,3 +14994,5 @@
       '  font-family: var(--nt-dot-font) !important;',
       '  text-transform: uppercase !important;',
       '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-match { color: #4ade80 !important; }',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-ua,',
