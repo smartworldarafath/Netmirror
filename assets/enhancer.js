@@ -14960,3 +14960,5 @@
       'html[data-nm-ui="nothing"] #exampleModalScrollable .modal-img {',
       '  border-radius: 16px !important;',
       '  overflow: hidden !important;',
+      '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .btn-play-trailer {',
