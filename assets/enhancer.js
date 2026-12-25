@@ -14384,19 +14384,19 @@
         const alreadyActive = pEl && !pEl.classList.contains('hide');
         if (alreadyActive && e.target.closest('.model-btn-play')) return;
         neutralizeLegacyRotation();
-    safeRun(cleanupTelegramBanner);
-    safeRun(syncTopLeftBrandLogo);
-    safeRun(function () { NMDownloads.renderOfflineAppShell(); });
-    safeRun(createSettingsDOM);
-    safeRun(createFloatingDock);
-    safeRun(setupProfileClickHook);
-    safeRun(setupBottomNav);
-    safeRun(setupPlayerNavSync);
-    safeRun(setupSiteIntegrations);
-    safeRun(setupSystemThemeWatcher);
-    safeRun(setupDockObserver);
-    if (!window.__NM_OFFLINE_LISTENER_ATTACHED__) {
-      window.__NM_OFFLINE_LISTENER_ATTACHED__ = true;
+        if (window.NetMirrorNative && typeof window.NetMirrorNative.enterVideoPlayer === 'function') {
+          try { window.NetMirrorNative.enterVideoPlayer(); } catch (err) {}
+        }
+        const bottomNav = document.querySelector('.bottom-navigation-container');
+        if (bottomNav) {
+          bottomNav.style.setProperty('display', 'none', 'important');
+        }
+        setDockHidden(true);
+        setTimeout(syncPlayerOrientationClasses, 60);
+      }
+
+      if (e.target.closest('.btn-payer-back')) {
+        document.body.classList.remove('nm-player-portrait', 'nm-player-landscape', 'nm-player-inline');
       window.addEventListener('offline', function () {
         const isOfflinePage = !!(document.body && document.body.hasAttribute('data-nm-offline'));
         if (!isOfflinePage) {
