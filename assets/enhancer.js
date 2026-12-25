@@ -13618,19 +13618,19 @@
               }
             } catch (err) {}
           }
-            pick = candidates[Math.floor((candidates.length - 1) / 2)];
-          }
-
-          applied = true;
-          pl.setCurrentQuality(pick.idx);
+          setTimeout(function () {
+            NMDownloads.refresh();
+            if (typeof window.__NM_SYNC_DOWNLOAD_BTN__ === 'function') window.__NM_SYNC_DOWNLOAD_BTN__();
+          }, 90);
+          return;
         }
 
-        pl.on('levels', applyPreferredQuality);
-        pl.on('firstFrame', applyPreferredQuality);
-        pl.on('play', function () { syncModalPlayButtonState('playing'); });
-        pl.on('buffer', function () { syncModalPlayButtonState('buffering'); });
-        pl.on('pause', function () { syncModalPlayButtonState('paused'); });
-        pl.on('complete', function () { syncModalPlayButtonState('paused'); });
+        const modal = document.getElementById('exampleModalScrollable');
+        const postId = (modal && modal.getAttribute('data-post')) ||
+          dlBtn.getAttribute('data-post') ||
+          dlBtn.getAttribute('data-id') ||
+          '';
+        let epId = '';
         pl.on('remove', function () { syncModalPlayButtonState('closed'); });
         applyPreferredQuality();
       } catch (e) {}
