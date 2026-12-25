@@ -10761,19 +10761,19 @@
 
           <div class="nm-item" id="nm-btn-video-quality">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #14b8a6, #0d9488);">${ICONS.quality}</div>
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">App Info</div>
-        </div>
-        <div class="nm-sub-menu-wrap">
-          <button type="button" class="nm-top-icon-btn" id="nm-info-menu-btn">${ICONS.dots}</button>
-          <div class="nm-sub-dropdown" id="nm-info-dropdown">
-            <div class="nm-sub-dropdown-item" id="nm-info-copy-all">Copy details</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Video Quality</div>
+              <div class="nm-item-subtitle" id="nm-vq-main-sub">Default playback: High</div>
+            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
         </div>
       </div>
-      <div class="nm-content">
-        <div class="nm-info-hero">
-          <div class="nm-app-icon-box">
+    `;
+    document.body.appendChild(appHubSub);
+
+    // Subpage 1: History
             <img src="${NM_APP_ICON_URI}" alt="NetMirror Icon" />
           </div>
           <div class="nm-info-name">NetMirror</div>
