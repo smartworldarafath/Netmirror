@@ -11099,19 +11099,19 @@
       </div>
       <div class="nm-content">
         <div class="nm-section-title">Installed Version</div>
-              <div class="nm-preview-row active">▶ Off</div>
-              <div class="nm-preview-row">English</div>
-              <div class="nm-preview-row">Hindi</div>
+        <div class="nm-card-group">
+          <div class="nm-item" style="cursor:default;">
+            <div class="nm-upd-circle ok">${ICONS.check}</div>
+            <div class="nm-item-text">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="nm-item-title" style="margin-bottom:0;">NetMirror v${NM_VERSION}</span>
+                <span class="nm-pill-badge green">✓ Installed</span>
+              </div>
+              <div class="nm-item-subtitle" id="nm-installed-sub" style="margin-top:4px;">Currently active build on this device${sizeText}</div>
             </div>
           </div>
         </div>
-      </div>
-    `;
-    document.body.appendChild(siBlurSub);
 
-    // Subpage 8B-2: Home Floating Bar (Full Screen)
-    const siDockSub = document.createElement('div');
-    siDockSub.id = 'nm-sub-si-dock';
     siDockSub.className = 'nm-subpage';
     siDockSub.innerHTML = `
       <div class="nm-sub-header">
