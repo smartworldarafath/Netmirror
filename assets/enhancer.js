@@ -14865,18 +14865,18 @@
         swDrag.sw.style.setProperty('--nm-sw-pos', pos.toFixed(3));
         swDrag.sw.classList.toggle('nm-sw-on-preview', pos >= 0.5);
         swDrag.sw.classList.toggle('nm-sw-off-preview', pos < 0.5);
-      '  padding: 0 !important;',
-      '  -webkit-text-stroke: 0 !important;',
-      '}',
-      'html[data-nm-ui="nothing"] h2.tray-title::after {',
-      '  content: " \u2022";',
-      '  color: #d71921 !important;',
-      '  font-weight: 700 !important;',
-      '}',
-      'html[data-nm-ui="nothing"] #header .cat-head .cat-row {',
-      '  border-radius: 9999px !important;',
-      '  height: 34px !important;',
-      '  padding: 0 15px !important;',
+      }, { passive: true });
+      function endSwitchDrag(e) {
+        if (!swDrag) return;
+        if (e && e.pointerId !== swDrag.id) return;
+        const st = swDrag;
+        swDrag = null;
+        try { st.sw.releasePointerCapture(st.id); } catch (err) {}
+        st.sw.classList.remove('nm-sw-dragging', 'nm-sw-on-preview', 'nm-sw-off-preview');
+        st.sw.style.removeProperty('--nm-sw-pos');
+        if (st.moved) {
+          st.sw._nmSwSuppressClickUntil = Date.now() + 360;
+          const nextChecked = st.pos >= 0.5;
       '  background: rgba(20, 20, 22, 0.92) !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.16) !important;',
       '  color: #ffffff !important;',
