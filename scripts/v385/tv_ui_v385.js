@@ -73,3 +73,7 @@
     '}',
     'body.nm-player-active #nm-tv-topbar,',
     'body.nm-modal-open #nm-tv-topbar,',
+    'body.overflow3 #nm-tv-topbar {',
+    '  opacity: 0; pointer-events: none; transform: translate3d(0, -100%, 0);',
+    '  transition: opacity 180ms ease, transform 200ms ease;',
+    '}',
