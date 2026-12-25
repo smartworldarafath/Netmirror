@@ -466,3 +466,7 @@
 
   document.addEventListener('keydown', function (e) {
     var tag = document.activeElement && document.activeElement.tagName;
+    var typing = tag === 'INPUT' || tag === 'TEXTAREA';
+    var k = e.key;
+    var p = document.getElementById('player');
+    var playerOpen = p && !p.classList.contains('hide');
