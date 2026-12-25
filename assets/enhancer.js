@@ -8411,19 +8411,19 @@
               '</div>' +
             '</div>';
           }).join('');
-      let curMenuTab = 'subs';
-      function renderOpMenu() {
-        menuEl.querySelectorAll('.nm-op-menu-tab').forEach(function (t) {
-          t.classList.toggle('active', t.getAttribute('data-omtab') === curMenuTab);
-        });
-        if (curMenuTab === 'speed') {
-          menuHdr.textContent = 'Playback Speed';
-          const speeds = [0.5, 0.75, 1, 1.25, 1.5, 2];
-          menuList.innerHTML = speeds.map(function (sp) {
-            const on = Math.abs(vid.playbackRate - sp) < 0.05;
-            return '<button type="button" class="nm-op-menu-opt' + (on ? ' active' : '') + '" data-sp="' + sp + '">' +
-              '<span>' + (on ? '▶ ' : '') + (sp === 1 ? 'Normal (1x)' : sp + 'x') + '</span></button>';
-          }).join('');
+          panelEl.querySelectorAll('[data-odm-ep]').forEach(function (card) {
+            card.addEventListener('click', function () {
+              const target = eps.find(function (x) { return x.id === card.getAttribute('data-odm-ep'); });
+              if (target) openOfflinePlayer(target);
+            });
+          });
+        } else {
+          panelEl.innerHTML = '<div class="nm-card-group" style="margin-top:4px;">' +
+            '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Quality</div><div class="nm-item-subtitle">' + escapeHtml(item.qualityLabel || 'HD') + ' (' + escapeHtml(formatBytesHuman(item.downloadedBytes)) + ')</div></div></div>' +
+            '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Audio Language</div><div class="nm-item-subtitle">' + escapeHtml(item.audioLabel || 'Original') + '</div></div></div>' +
+            '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Subtitles</div><div class="nm-item-subtitle">' + escapeHtml(item.subLabel || 'None') + '</div></div></div>' +
+            '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Source Platform</div><div class="nm-item-subtitle" style="display:flex;align-items:center;gap:6px;margin-top:2px;">' + getOttIconSvg(item.ott) + '</div></div></div>' +
+            '</div>';
           menuList.querySelectorAll('[data-sp]').forEach(function (b) {
             b.onclick = function () { vid.playbackRate = Number(b.getAttribute('data-sp')); renderOpMenu(); };
           });
