@@ -14488,19 +14488,19 @@
     // 2. Settings sub-screen open? (History, Likes, Saved, Appearance, Quality, Info, Updates, Advanced)
     if (window.__NM_SETTINGS_SUBPAGE_OPEN__ || document.querySelector('.nm-subpage.active')) {
       if (typeof window.__NM_CLOSE_SUBPAGE__ === 'function') {
-          [
-            base * (horiz ? stretch : 1 / stretch),
-            base * (horiz ? 1 / stretch : stretch),
-            nx * 8 * rubber,
-            ny * 8 * rubber
-          ],
-          feel.press
-        );
+        window.__NM_CLOSE_SUBPAGE__();
       }
+      return true;
+    }
 
-      function releasePress(e) {
-        if (!activePress) return;
-        if (e && e.pointerId !== activePress.id) return;
+    // 3. Settings main screen open?
+    const settingsScreen = document.getElementById('nm-settings-screen');
+    if (window.__NM_SETTINGS_OPEN__ || (settingsScreen && settingsScreen.classList.contains('active'))) {
+      if (typeof window.__NM_CLOSE_SETTINGS__ === 'function') {
+        window.__NM_CLOSE_SETTINGS__();
+      }
+      return true;
+    }
         const { el, feel, springs } = activePress;
         activePress = null;
         delete el.dataset.pressed;
