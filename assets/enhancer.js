@@ -14822,3 +14822,5 @@
       '  border: 1px solid rgba(255, 255, 255, 0.14) !important;',
       '  border-radius: 9999px !important;',
       '}',
+      'html[data-nm-ui="default"] #exampleModalScrollable .model-rating-box .btn-main {',
+      '  border-radius: 14px !important;',
