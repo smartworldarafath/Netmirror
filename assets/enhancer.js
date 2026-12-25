@@ -13631,19 +13631,19 @@
           dlBtn.getAttribute('data-id') ||
           '';
         let epId = '';
-        pl.on('remove', function () { syncModalPlayButtonState('closed'); });
-        applyPreferredQuality();
-      } catch (e) {}
-    }, 350);
-  }
+        if (dlBtn.classList.contains('downloadStart')) {
+          const epWrap = dlBtn.closest('[data-id],[data-ep]');
+          epId = dlBtn.getAttribute('data-ep') || dlBtn.getAttribute('data-id') ||
+            (epWrap && (epWrap.getAttribute('data-id') || epWrap.getAttribute('data-ep'))) || '';
+        }
+        if (postId || epId) {
+          NMDownloads.openDownloadModal({ postId: postId || epId, epId: epId });
+        } else {
+          showToast('Open a movie or series first');
+        }
+      }, true);
+    }
 
-  // ==========================================
-  // 10. FLOATING DOCK NAVIGATION & PLAYER VIEWPORT SYNC
-  // ==========================================
-  function getRouteSectionIndex() {
-    if (document.body && document.body.hasAttribute('data-nm-offline')) {
-      const s = NMDownloads.getOfflineSection ? NMDownloads.getOfflineSection() : 'all';
-      if (s === 'series') return 1;
       if (s === 'movies') return 2;
       return 0;
     }
