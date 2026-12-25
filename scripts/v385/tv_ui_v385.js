@@ -136,3 +136,7 @@
     '  height: clamp(320px, 46vh, 480px) !important;',
     '  margin: 4px var(--tv-overscan) 24px var(--tv-overscan) !important;',
     '  border-radius: 20px !important;',
+    '  overflow: hidden !important;',
+    '  border: 1px solid rgba(255, 255, 255, 0.10) !important;',
+    '}',
+    'body.nm-tv-10ft .spotlight img,',
