@@ -14730,3 +14730,5 @@
       'html[data-nm-ui="nothing"] #header {',
       '  background: linear-gradient(180deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.62) 72%, transparent 100%) !important;',
       '}',
+
+      /* ---- NEW DEFAULT MOBILE UI (Hybrid One UI + Liquid Glass Crimson) ---- */
