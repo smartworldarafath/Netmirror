@@ -14852,19 +14852,19 @@
         const startVal = cb.checked ? 1 : 0;
         swDrag = { sw: sw, cb: cb, id: e.pointerId, startX: e.clientX, startVal: startVal, pos: startVal, moved: false };
         sw.style.setProperty('--nm-sw-pos', String(startVal));
-      'html[data-nm-ui="nothing"] .nm-dock-label, html[data-nm-ui="nothing"] .model-title,',
-      'html[data-nm-ui="nothing"] .model-btn-play, html[data-nm-ui="nothing"] .model-btn-download,',
-      'html[data-nm-ui="nothing"] .spotlight .btn-play, html[data-nm-ui="nothing"] #header .cat-head .cat-row,',
-      'html[data-nm-ui="nothing"] .jw-time-time, html[data-nm-ui="nothing"] .ott-list > h2,',
-      'html[data-nm-ui="nothing"] .ott-list > div:first-child {',
-      '  font-family: var(--nt-dot-font) !important;',
-      '  text-transform: uppercase !important;',
-      '  letter-spacing: 0.06em !important;',
-      '}',
-      'html[data-nm-ui="nothing"] h2.tray-title {',
-      '  background: transparent !important;',
-      '  border: none !important;',
-      '  box-shadow: none !important;',
+        sw.classList.add('nm-sw-dragging');
+        sw.classList.toggle('nm-sw-on-preview', startVal >= 0.5);
+        sw.classList.toggle('nm-sw-off-preview', startVal < 0.5);
+      }, true);
+      window.addEventListener('pointermove', function (e) {
+        if (!swDrag || e.pointerId !== swDrag.id) return;
+        const dx = e.clientX - swDrag.startX;
+        if (Math.abs(dx) > 4) swDrag.moved = true;
+        const pos = Math.max(0, Math.min(1, swDrag.startVal + dx / 24));
+        swDrag.pos = pos;
+        swDrag.sw.style.setProperty('--nm-sw-pos', pos.toFixed(3));
+        swDrag.sw.classList.toggle('nm-sw-on-preview', pos >= 0.5);
+        swDrag.sw.classList.toggle('nm-sw-off-preview', pos < 0.5);
       '  padding: 0 !important;',
       '  -webkit-text-stroke: 0 !important;',
       '}',
