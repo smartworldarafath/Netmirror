@@ -6284,17 +6284,17 @@
       display: block;
     }
 
-    /* Unified 60/90/120 FPS Movie/Series Modal Open & Close Across ALL OTT Platforms */
-    #exampleModalScrollable,
-    #exampleModalScrollable.fade {
-      transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1) !important;
-      will-change: opacity !important;
-      animation: none !important;
-    }
-    #exampleModalScrollable .modal-dialog,
-    #exampleModalScrollable.fade .modal-dialog {
-      transform: translate3d(0, 48px, 0) scale(0.96) !important;
-      transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+    /* Top 3 Home Buttons (TV Shows, Movies, Categories2) - Original compact size */
+    .cat-row {
+      border-radius: 20px !important;
+      background: rgba(255, 255, 255, 0.11) !important;
+      backdrop-filter: blur(18px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.20) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px rgba(0, 0, 0, 0.26) !important;
+      padding: 5px 15px !important;
+      line-height: 1.25 !important;
+      display: inline-flex !important;
       will-change: transform !important;
       backface-visibility: hidden !important;
       -webkit-backface-visibility: hidden !important;
