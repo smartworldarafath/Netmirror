@@ -7736,19 +7736,19 @@
       const bodyEl = modal.querySelector('#nm-dl-m-body');
       const titleEl = modal.querySelector('#nm-dl-m-title');
       const subEl = modal.querySelector('#nm-dl-m-sub');
-          let aSum = 0;
-          selAIdxs.forEach(function (ai) {
-            const ao = streamState.audios[ai];
-            if (ao && ao.bytes > 0) aSum += ao.bytes;
-          });
-          return (q.videoBytes || 0) + aSum;
-        }
+      const posterEl = modal.querySelector('#nm-dl-m-poster');
 
-        function updateSelectionChipsVisuals(animBtn) {
-          if (animBtn) {
-            animBtn.classList.remove('nm-chip-pop');
-            void animBtn.offsetWidth;
-            animBtn.classList.add('nm-chip-pop');
+      const siteModal = document.getElementById('exampleModalScrollable');
+      const fallbackTitle = opts.title || (siteModal && siteModal.querySelector('.model-title') ? siteModal.querySelector('.model-title').textContent.trim() : 'Download');
+      const ott = (getCookieVal('ott') || 'nf').toLowerCase();
+      titleEl.textContent = fallbackTitle;
+      subEl.innerHTML = '<span class="nm-ott-ico">' + getOttIconSvg(ott) + '</span><span>Fetching available formats...</span>';
+      const modalImg = siteModal && siteModal.querySelector('img[src*="imgcdn"], .modal-header img, .video-wrapper img, img');
+      const livePoster = (modalImg && modalImg.src && modalImg.src.startsWith('http')) ? modalImg.src : '';
+      const ottPoster = (ott === 'pv')
+        ? ('https://imgcdn.kim/pv/341/' + postId + '.jpg')
+        : ((ott === 'dp' || ott === 'hs')
+          ? ('https://imgcdn.kim/hs/v/166/' + postId + '.jpg')
           }
           bodyEl.querySelectorAll('[data-q]').forEach(function (btn) {
             const qi = Number(btn.getAttribute('data-q'));
