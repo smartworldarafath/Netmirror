@@ -11359,19 +11359,19 @@
               <div class="nm-demo-posters">
                 <div class="nm-demo-card c2"><span class="nm-demo-tag">4K HDR</span><span class="nm-demo-name">Cyber Pulse</span></div>
                 <div class="nm-demo-card c3"><span class="nm-demo-tag">TOP 10</span><span class="nm-demo-name">Golden Era</span></div>
-      if (!content) return;
-      content.querySelectorAll('.nm-card-group').forEach(function (group) {
-        let visibleCount = 0;
-        group.querySelectorAll('.nm-item').forEach(function (row) {
-          const text = (row.textContent + ' ' + (row.getAttribute('data-keywords') || '')).toLowerCase();
-          const show = !term || text.indexOf(term) !== -1;
-          row.style.display = show ? '' : 'none';
-          if (show) visibleCount++;
-        });
-        const sec = group.getAttribute('data-sec');
-        group.style.display = visibleCount ? '' : 'none';
-        const titleEl = content.querySelector('.nm-section-title[data-sec="' + sec + '"]');
-        if (titleEl) titleEl.style.display = visibleCount ? '' : 'none';
+              </div>
+            </div>
+            <div class="nm-preview-scene">
+              <div style="font-size:10.5px;font-weight:700;letter-spacing:1.1px;color:rgba(255,255,255,0.82);">LIVE PREVIEW</div>
+              <div class="nm-preview-n">N</div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:6px;">Media Window</div>
+                <div class="nm-preview-bar"><div class="nm-preview-bar-fill"></div></div>
+              </div>
+            </div>
+            <div class="nm-blur-preview-panel">
+              <div class="nm-preview-top">
+                <span>Menu</span>
       });
     }
 
