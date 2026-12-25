@@ -12462,19 +12462,19 @@
 
     function setThemePreferences(opts) {
       if (typeof opts.followSystem === 'boolean') {
-            highlightRefreshRate(target);
-            showToast('Refresh rate set to ' + (intRate === 0 ? 'VRR (Dynamic)' : target + 'Hz'));
-          }
-        });
-      });
-    }
-
-    function highlightRefreshRate(rate) {
-      document.querySelectorAll('#nm-refresh-options .nm-radio-item').forEach(function (el) {
-        el.classList.toggle('selected', el.getAttribute('data-rate') === String(rate));
-      });
-    }
-
+        localStorage.setItem('nm_theme_follow_system', opts.followSystem ? '1' : '0');
+      }
+      if (typeof opts.dark === 'boolean') {
+        localStorage.setItem('nm_theme_dark', opts.dark ? '1' : '0');
+        if (!opts.dark && typeof opts.amoled !== 'boolean') {
+          localStorage.setItem('nm_theme_amoled', '0');
+        }
+      }
+      if (typeof opts.amoled === 'boolean') {
+        localStorage.setItem('nm_theme_amoled', opts.amoled ? '1' : '0');
+        if (opts.amoled && localStorage.getItem('nm_theme_follow_system') !== '1') {
+          localStorage.setItem('nm_theme_dark', '1');
+        }
     // Close open dropdowns when tapping outside
     document.addEventListener('click', function (e) {
       if (!e.target.closest('.nm-sub-menu-wrap')) {
