@@ -14111,19 +14111,19 @@
     dock.innerHTML = `
       <div id="nm-dock-ambient" class="nm-dock-follower"></div>
       <div id="nm-dock-top-ref" class="nm-dock-follower"></div>
-    window.addEventListener('orientationchange', function () {
-      setTimeout(function () {
-        syncPlayerOrientationClasses();
-        if (typeof window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ === 'function') window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__();
-      }, 80);
-      setTimeout(function () {
-        syncPlayerOrientationClasses();
-        if (typeof window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ === 'function') window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__();
-      }, 280);
-      setTimeout(function () { syncJwSettingsTabIndicator(true); }, 300);
-      setTimeout(syncModalTabPill, 120);
-    });
-  }
+      <div id="nm-dock-bar" class="nm-dock-follower"></div>
+
+      <button type="button" data-section="0" class="nm-dock-item" aria-label="Home">
+        <div class="nm-dock-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 10.2L12 3.5l7.5 6.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4.5 19v-8.8z" />
+            <path d="M9.8 20.5v-5.3a1.2 1.2 0 0 1 1.2-1.2h2a1.2 1.2 0 0 1 1.2 1.2v5.3" />
+          </svg>
+        </div>
+        <span class="nm-dock-label">Home</span>
+      </button>
+
+      <button type="button" data-section="1" class="nm-dock-item" aria-label="Series">
 
   // ==========================================
   // 11. AUTHORITATIVE ANDROID NATIVE BACK GESTURE (BUG 1)
