@@ -15102,3 +15102,5 @@
       'html[data-nm-ui="nothing"] #player .jw-settings-menu {',
       '  background-color: rgba(12, 12, 14, 0.96) !important;',
       '  background-image: url("' + GRID_SVG + '") !important;',
+      '  background-size: 56px 56px !important;',
+      '  border-left: 1px dotted rgba(255, 255, 255, 0.24) !important;',
