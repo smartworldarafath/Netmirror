@@ -8918,19 +8918,19 @@
       else if (totalBytes > 0) pct = Math.min(99, Math.round((downBytes * 100) / totalBytes));
       else if (it.totalSegs > 0) pct = Math.min(99, Math.round((Number(it.completedSegs || 0) * 100) / Number(it.totalSegs || 1)));
       const speedText = isDone
-          } else {
-            refreshDownloadsUI();
-          }
-        });
-      }
-      refreshDownloadsUI();
+        ? 'Offline Ready'
+        : (isWaitNet ? (it.errorMsg || 'Waiting for network') : (isPaused ? 'Paused' : (isErr ? (it.errorMsg || 'Failed') : (formatBytesHuman(it.speedBps || 0) + '/s'))));
+      const subLine = isDone
+        ? ((it.qualityLabel || 'HD') + ' • ' + (it.audioLabel || 'Audio') + ' • ' + formatBytesHuman(downBytes))
+        : (formatBytesHuman(downBytes) + (totalBytes > 0 ? ' / ' + formatBytesHuman(totalBytes) : '') + ' (' + pct + '%)');
+      return { isActive, isPaused, isWaitNet, isErr, isDone, totalBytes, downBytes, remBytes, pct, speedText, subLine };
     }
 
-    function setTab(cat, dir) {
-      if (cat !== 'movie' && cat !== 'series') cat = 'movie';
-      const prev = activeTab;
-      activeTab = cat;
-      document.querySelectorAll('#nm-dl-tabs .nm-capsule-opt').forEach(function (el) {
+    function syncCardControlsInPlace(card, it) {
+      const id = it.id;
+      const isExp = expandedIds.has(id);
+      const isSel = selectedIds.has(id);
+      card.classList.toggle('expanded', isExp);
         el.classList.toggle('active', el.getAttribute('data-cat') === cat);
       });
       syncCapsulePill('#nm-dl-tabs', '.nm-capsule-opt', !dir);
