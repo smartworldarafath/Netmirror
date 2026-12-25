@@ -10073,19 +10073,19 @@
       fetch(cfg.verifyUrl, fetchOpts)
       .then(function (r) {
         if (timerId) clearTimeout(timerId);
-      const timeStr = new Date(it.ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-      row.innerHTML = `
-        <img class="nm-hist-thumb" src="${escapeHtml(it.poster)}" loading="lazy" alt="" onerror="this.src='${escapeHtml(it.vPoster)}'">
-        <div class="nm-hist-meta">
-          <div class="nm-hist-title">${escapeHtml(it.title)}</div>
-          <div class="nm-hist-sub">${typeLabel}${extraPart} • ${timeStr}</div>
-        </div>
-        <div class="nm-chevron">${ICONS.chevRight}</div>
-      `;
-      row.addEventListener('click', function () {
-        openItemFromLibrary(it);
-      });
-      container.appendChild(row);
+        if (r.status === 429) {
+          throw new Error('rate_limit');
+        }
+        return r.text();
+      })
+      .then(function (txt) {
+        inFlight = false;
+        if (stopped) return;
+        let res = null;
+        try { res = JSON.parse(txt); } catch (e) {}
+        if (res && res.statusup === 'All Done') {
+          stopBypassTimers();
+          try { sessionStorage.removeItem('nm_bypass_autoretry_count'); } catch (e) {}
     });
   }
 
