@@ -9736,19 +9736,19 @@
       ctx.fill();
       const g = ctx.createLinearGradient(bx, 0, bx + bw, 0);
       g.addColorStop(0, '#ff1a2e');
-
-    function tickCounter() {
-      if (stopped) return;
-      const elapsedSec = Math.max(0, Math.floor((Date.now() - bypassStartTs) / 1000));
-      const pct = Math.min(96, Math.max(4, Math.round((elapsedSec / 36) * 100)));
-      if (elapsedSec >= 1) {
-        updateLoaderProgress('Activating session (' + elapsedSec + 's)...', pct);
-      }
-      if (elapsedSec >= 12 && !rehitAt12Done && rehitCount < 6) {
-        rehitAt12Done = true;
-        rehitCount++;
-        triggerVerificationHit();
-      }
+      g.addColorStop(0.6, '#ff2a6a');
+      g.addColorStop(1, '#8a2be2');
+      ctx.shadowColor = 'rgba(255,30,60,.9)';
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = g;
+      rr(bx, by, fw, h);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      rr(bx, by, fw, h);
+      ctx.clip();
+      const hx = bx + ((t * 0.8) % 1.5 - 0.3) * fw;
+      const hg = ctx.createLinearGradient(hx, 0, hx + fw * 0.3, 0);
+      hg.addColorStop(0, 'rgba(255,255,255,0)');
       if (elapsedSec >= 24 && !rehitAt24Done && rehitCount < 6) {
         rehitAt24Done = true;
         rehitCount++;
