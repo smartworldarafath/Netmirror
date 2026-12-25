@@ -4633,19 +4633,19 @@
     }
     #nm-ott-curtain {
       position: fixed;
+      inset: 0;
+      z-index: 2147483000;
+      background: var(--nm-bg-site, #121214);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
     #nm-ott-curtain.show {
       opacity: 1;
       pointer-events: auto;
     }
     .nm-dl-head {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .nm-dl-poster {
-      width: 52px;
-      height: 74px;
       border-radius: 10px;
       object-fit: cover;
       background: var(--nm-surface-2);
