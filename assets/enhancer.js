@@ -14903,19 +14903,19 @@
     init();
   }
 
-      'html[data-nm-ui="nothing"] .tray-link, html[data-nm-ui="nothing"] .card {',
-      '  border-radius: 12px !important;',
-      '  border: 1px solid rgba(255, 255, 255, 0.12) !important;',
-      '  overflow: hidden !important;',
-      '}',
-      'html[data-nm-ui="nothing"] .ott-list .ott-act {',
-      '  border-radius: 18px !important;',
-      '  border: 1px solid rgba(255, 255, 255, 0.16) !important;',
-      '  background: #121214 !important;',
-      '  box-shadow: none !important;',
-      '}',
-      /* Nothing Floating Dock (zero blur for locked 120fps) */
-      'html[data-nm-ui="nothing"] #nm-floating-dock {',
+  window.addEventListener('load', function () {
+    init();
+    setTimeout(function () {
+      createSettingsDOM();
+      createFloatingDock();
+      installBackHandler();
+    }, 350);
+    setTimeout(function () {
+      createSettingsDOM();
+      createFloatingDock();
+      installBackHandler();
+    }, 1400);
+  });
       '  height: 64px !important;',
       '  background: rgba(18, 18, 20, 0.94) !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.16) !important;',
