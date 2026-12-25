@@ -9086,19 +9086,19 @@
             e.stopPropagation();
             if (expandedIds.has(it.id)) expandedIds.delete(it.id);
             else expandedIds.add(it.id);
-        hdr.querySelectorAll('.nm-off-cat').forEach(function (btn) {
-          btn.onclick = function () {
-            const target = btn.getAttribute('data-osec');
-            renderOfflineAppShell(target);
-            const dockIdx = target === 'series' ? 1 : (target === 'movies' ? 2 : 0);
-            updateDockIndicator(dockIdx);
-          };
-        });
-      }
+            card.classList.toggle('expanded', expandedIds.has(it.id));
+          });
+        }
 
-      hdr.querySelectorAll('.nm-off-cat').forEach(function (btn) {
-        btn.classList.toggle('active', btn.getAttribute('data-osec') === offlineSection);
-      });
+        // Hold (long press) for multi-select deletion
+        let holdTimer = null;
+        let longPressed = false;
+        card.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('button')) return;
+          longPressed = false;
+          holdTimer = setTimeout(function () {
+            longPressed = true;
+            selectionMode = true;
 
       const main = document.getElementById('nm-off-main');
       if (!main) return;
