@@ -13488,19 +13488,19 @@
           }
         } else if (clicked === 3) {
           e.preventDefault();
-      if (!postEl) return;
-      const postId = postEl.getAttribute('data-post');
-      if (!postId || typeof window.set_model_post !== 'function') return;
-      const last = window.__NM_LAST_MODAL_POST__;
-      if (last && last.id === String(postId) && (Date.now() - last.ts) < 900) return;
-      const modal = document.getElementById('exampleModalScrollable');
-      if (!modal || !modal.classList.contains('show') || modal.getAttribute('data-post') !== postId) {
-        window.set_model_post(postId);
-      }
-    });
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+        }
+      }, true);
+    }
 
-    // Capture & normalize spotlight Save (My List) button
-    function getSpotlightPostId() {
+    // Sliding selection pill on Episodes / More Like This / More Details
+    const tabsRow = modal.querySelector('.model-morethis .model-row');
+    if (tabsRow && !tabsRow._nmTabHooked) {
+      tabsRow._nmTabHooked = true;
+      tabsRow.addEventListener('click', function (e) {
+        const tab = e.target.closest('.model-ep, .model-mlt, .model-md');
+        if (!tab) return;
       const btn = document.querySelector('.spotlight .btn-mylist');
       if (btn && btn.getAttribute('data-post')) return btn.getAttribute('data-post');
       const playEl = document.querySelector('.spotlight .btn-play[data-post], .spotlight [data-post]');
