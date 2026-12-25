@@ -8139,19 +8139,19 @@
                   const audioLabelCombined = useAudios.map(function (a) { return a.label; }).join(', ') || 'Original Audio';
                   const subLabelCombined = subTracksPayload.map(function (s) { return s.label; }).join(', ');
                   const totalEstBytes = useQ.isMp4 ? (useQ.videoBytes || 0) : ((useQ.videoBytes || 0) + useAudios.reduce(function (sum, a) { return sum + (a && a.bytes > 0 ? a.bytes : 0); }, 0));
-              if (target) openOfflinePlayer(target);
-            });
-          });
-        } else {
-          panelEl.innerHTML = '<div class="nm-card-group" style="margin-top:4px;">' +
-            '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Quality</div><div class="nm-item-subtitle">' + escapeHtml(item.qualityLabel || 'HD') + ' (' + escapeHtml(formatBytesHuman(item.downloadedBytes)) + ')</div></div></div>' +
-            '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Audio Language</div><div class="nm-item-subtitle">' + escapeHtml(item.audioLabel || 'Original') + '</div></div></div>' +
-            '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Subtitles</div><div class="nm-item-subtitle">' + escapeHtml(item.subLabel || 'None') + '</div></div></div>' +
-            '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Source Platform</div><div class="nm-item-subtitle" style="display:flex;align-items:center;gap:6px;margin-top:2px;">' + getOttIconSvg(item.ott) + '</div></div></div>' +
-            '</div>';
-        }
-        if (dir) animateTabStage('nm-odm-panel', dir);
-      }
+
+                  const epIdStr = epObj ? String(epObj.id) : '';
+                  const jobId = postId + (epIdStr ? '_' + epIdStr : '') + '_' + String(useQ.label).replace(/[^A-Za-z0-9]/g, '');
+                  const firstA = audioTracksPayload[0] || null;
+                  const spec = {
+                    id: jobId,
+                    postId: postId,
+                    epId: epIdStr,
+                    type: isSeries ? 'series' : 'movie',
+                    title: isSeries && epObj ? (ctx.title + ' - ' + (epObj.ep || '') + (epObj.t ? ' ' + epObj.t : '')) : ctx.title,
+                    seriesTitle: isSeries ? ctx.title : '',
+                    season: epObj ? String(epObj.s || '') : '',
+                    epNum: epObj ? String(epObj.ep || '') : '',
       renderOdmTabs(0);
       modal.classList.add('active');
       requestAnimationFrame(function () {
