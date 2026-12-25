@@ -7853,19 +7853,19 @@
         }
 
         function updateEpCountAndCta() {
-              try {
-                const audioTracksPayload = [];
-                for (let ai = 0; ai < pickedAudios.length; ai++) {
-                  const aObj = pickedAudios[ai];
-                  if (aObj && aObj.uri) {
-                    if (!aObj.parsed) {
-                      const ar = await fetch(aObj.uri, { mode: 'cors', credentials: 'omit' });
-                      aObj.parsed = parseM3u8Segments(await ar.text(), aObj.uri);
-                    }
-                    if (aObj.parsed && aObj.parsed.segs.length) {
-                      audioTracksPayload.push({
-                        label: aObj.label,
-                        lang: aObj.lang || 'hin',
+          const cntEl = bodyEl.querySelector('#nm-dl-ep-cnt');
+          if (cntEl) cntEl.textContent = String(selectedEpIds.size);
+          const allBtn = bodyEl.querySelector('#nm-dl-select-all-season');
+          if (allBtn) {
+            const allOn = episodes.length > 0 && selectedEpIds.size >= episodes.length;
+            allBtn.classList.toggle('all-on', allOn);
+            allBtn.textContent = allOn ? 'Reset to 1 EP' : ('Select All Season (' + episodes.length + ' EP)');
+          }
+          const startSpan = bodyEl.querySelector('#nm-dl-start-btn span');
+          if (startSpan && streamState) {
+            const oneBytes = computeTotalBytes(selQIdx);
+            const m = isSeries ? Math.max(1, selectedEpIds.size) : 1;
+            const estTotal = oneBytes * m;
                         segUrls: aObj.parsed.segs,
                         durs: aObj.parsed.durs,
                         keyUrl: aObj.parsed.keyUrl || '',
