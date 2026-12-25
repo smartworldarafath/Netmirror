@@ -14647,3 +14647,6 @@
     if (!document.getElementById('nm-ui-backdrop')) {
       var bg = document.createElement('div');
       bg.id = 'nm-ui-backdrop';
+      bg.setAttribute('aria-hidden', 'true');
+      document.body.insertBefore(bg, document.body.firstChild);
+    }
