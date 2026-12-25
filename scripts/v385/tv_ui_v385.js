@@ -29,3 +29,7 @@
     ':root {',
     '  --tv-overscan: clamp(28px, 3vw, 48px);',
     '  --tv-accent: #e50914;',
+    '  --tv-nt-red: #e11d24;',
+    '  --tv-focus-blue: #2e9bff;',
+    '  --tv-dot-font: "NdotNM", "Ndot 55", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;',
+    '}',
