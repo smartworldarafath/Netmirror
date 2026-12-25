@@ -14873,3 +14873,5 @@
       '  color: #d71921 !important;',
       '  font-weight: 700 !important;',
       '}',
+      'html[data-nm-ui="nothing"] #header .cat-head .cat-row {',
+      '  border-radius: 9999px !important;',
