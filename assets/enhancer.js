@@ -12333,19 +12333,19 @@
             ctx.fillStyle = i % 2 ? 'rgba(255, 237, 213, 0.14)' : 'rgba(69, 10, 10, 0.30)';
             ctx.fill();
           }
-        }
-
-        const releaseName = release.name || latestTag;
-        let apkAsset = null;
-        if (release.assets && release.assets.length > 0) {
-          apkAsset = release.assets.find(function (a) { return a.name && a.name.toLowerCase().endsWith('.apk'); }) || release.assets[0];
-        }
-        const downloadUrl = apkAsset ? apkAsset.browser_download_url : release.html_url;
-        const assetSizeText = (apkAsset && apkAsset.size) ? ' (' + (apkAsset.size / (1024 * 1024)).toFixed(1) + ' MB)' : '';
-
-        resultGroup.innerHTML = `
-          <div class="nm-item" style="flex-direction:column; align-items:flex-start; cursor:default;">
-            <div style="display:flex; justify-content:space-between; width:100%; align-items:center; gap:8px;">
+        } else if (kind === 'aurora') {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, '#052e16');
+          g.addColorStop(0.5, '#0f766e');
+          g.addColorStop(1, '#1d4ed8');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+          for (let i = 0; i < 7; i++) {
+            const rad = ctx.createRadialGradient(w * (0.2 + i * 0.12), h * 0.45, 20, w * (0.2 + i * 0.12), h * 0.45, 260);
+            rad.addColorStop(0, i % 2 ? 'rgba(74, 222, 128, 0.50)' : 'rgba(56, 189, 248, 0.45)');
+            rad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = rad;
+            ctx.fillRect(0, 0, w, h);
               <div class="nm-item-title" style="color:#e50914;">${escapeHtml(releaseName)}</div>
               <span class="nm-pill-badge">${escapeHtml(latestTag)}</span>
             </div>
