@@ -10774,19 +10774,19 @@
     document.body.appendChild(appHubSub);
 
     // Subpage 1: History
-            <img src="${NM_APP_ICON_URI}" alt="NetMirror Icon" />
-          </div>
-          <div class="nm-info-name">NetMirror</div>
-          <div class="nm-info-ver-row">
-            <span class="nm-info-ver-text">Version ${NM_VERSION} (Build ${NM_BUILD})</span>
-            <span class="nm-pill-badge">✓ ${NM_CHANNEL}</span>
-          </div>
+    const histSub = document.createElement('div');
+    histSub.id = 'nm-sub-history';
+    histSub.className = 'nm-subpage';
+    histSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">History</div>
         </div>
-
-        <div class="nm-section-title">Application Specifications</div>
-        <div class="nm-card-group">
-          <div class="nm-item" id="nm-copy-pkg-row">
-            <div class="nm-spec-icon">${ICONS.pkg}</div>
+        <div class="nm-sub-menu-wrap">
+          <button type="button" class="nm-top-icon-btn" id="nm-hist-menu-btn">${ICONS.dots}</button>
+          <div class="nm-sub-dropdown" id="nm-hist-dropdown">
+            <div class="nm-sub-dropdown-item" id="nm-hist-clear-btn">Clear watch history</div>
             <div class="nm-item-text">
               <div class="nm-item-title">Package Name</div>
               <div class="nm-item-subtitle">app.netmirror.nmv2</div>
