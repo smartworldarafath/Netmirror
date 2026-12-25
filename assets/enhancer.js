@@ -12346,19 +12346,19 @@
             rad.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = rad;
             ctx.fillRect(0, 0, w, h);
-              <div class="nm-item-title" style="color:#e50914;">${escapeHtml(releaseName)}</div>
-              <span class="nm-pill-badge">${escapeHtml(latestTag)}</span>
-            </div>
-            <div id="nm-upd-notes" class="nm-item-subtitle" style="margin-top:8px; max-height:130px; overflow-y:auto; white-space:pre-line; width:100%;"></div>
-            <div style="margin-top:14px; width:100%;">
-              <button type="button" id="nm-download-update-btn" style="width:100%; padding:12px; background:#10b981; color:#fff; border:none; border-radius:999px; font-weight:700; cursor:pointer;">
-                Download &amp; Install Update${escapeHtml(assetSizeText)}
-              </button>
-            </div>
-          </div>
-        `;
-        document.getElementById('nm-upd-notes').textContent = release.body || 'New release available on GitHub.';
-        document.getElementById('nm-download-update-btn').addEventListener('click', function () {
+          }
+        } else if (kind === 'ocean') {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, '#082f49');
+          g.addColorStop(0.55, '#0284c7');
+          g.addColorStop(1, '#090d16');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+          for (let i = 0; i < 12; i++) {
+            ctx.beginPath();
+            ctx.moveTo(0, h * 0.2 + i * 28);
+            ctx.bezierCurveTo(w * 0.3, h * 0.1 + i * 26, w * 0.65, h * 0.42 + i * 26, w, h * 0.18 + i * 24);
+            ctx.strokeStyle = i % 2 ? 'rgba(186, 230, 253, 0.42)' : 'rgba(14, 165, 233, 0.32)';
           if (window.NetMirrorNative && window.NetMirrorNative.downloadUpdate) {
             window.NetMirrorNative.downloadUpdate(downloadUrl);
           } else {
