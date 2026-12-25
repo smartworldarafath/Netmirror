@@ -8554,19 +8554,19 @@
     }
     window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ = syncOfflinePlayerBounds;
 
-      vid.onplay = function () {
-        playBtn.innerHTML = svgPause;
-        if (typeof window.__NM_SYNC_OFFLINE_WATCH_BTN__ === 'function') window.__NM_SYNC_OFFLINE_WATCH_BTN__('playing');
-        bumpOverlay();
-      };
-      vid.onpause = function () {
-        playBtn.innerHTML = svgPlay;
-        if (typeof window.__NM_SYNC_OFFLINE_WATCH_BTN__ === 'function') window.__NM_SYNC_OFFLINE_WATCH_BTN__('paused');
-        overlay.classList.remove('idle');
-      };
-      vid.onloadedmetadata = function () {
-        if (vid.duration) { seekEl.max = vid.duration; durEl.textContent = fmtTime(vid.duration); }
-      };
+    function fmtTime(s) {
+      s = Math.max(0, Math.floor(Number(s || 0)));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      const mm = (m < 10 ? '0' : '') + m;
+      const ss = (sec < 10 ? '0' : '') + sec;
+      if (h > 0) return (h < 10 ? '0' : '') + h + ':' + mm + ':' + ss;
+      return mm + ':' + ss;
+    }
+
+    function ensureHlsLoaded(baseUrl, cb) {
+      if (typeof window.Hls === 'function') { cb(window.Hls); return; }
       vid.ontimeupdate = function () {
         if (!seekEl._dragging && vid.duration) { seekEl.max = vid.duration; seekEl.value = vid.currentTime; }
         curEl.textContent = fmtTime(vid.currentTime);
