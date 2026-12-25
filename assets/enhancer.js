@@ -11086,19 +11086,19 @@
     updatesSub.className = 'nm-subpage';
     updatesSub.innerHTML = `
       <div class="nm-sub-header">
-            <div class="nm-preview-scene">
-              <div style="font-size:10.5px;font-weight:700;letter-spacing:1.1px;color:rgba(255,255,255,0.82);">LIVE PREVIEW</div>
-              <div class="nm-preview-n">N</div>
-              <div>
-                <div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:6px;">Media Window</div>
-                <div class="nm-preview-bar"><div class="nm-preview-bar-fill"></div></div>
-              </div>
-            </div>
-            <div class="nm-blur-preview-panel">
-              <div class="nm-preview-top">
-                <span>Menu</span>
-                <span class="nm-preview-cc-badge">CC</span>
-              </div>
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">App Updates</div>
+        </div>
+        <div class="nm-sub-menu-wrap">
+          <button type="button" class="nm-top-icon-btn" id="nm-upd-menu-btn">${ICONS.dots}</button>
+          <div class="nm-sub-dropdown" id="nm-upd-dropdown">
+            <div class="nm-sub-dropdown-item" id="nm-upd-github-btn">View on GitHub</div>
+          </div>
+        </div>
+      </div>
+      <div class="nm-content">
+        <div class="nm-section-title">Installed Version</div>
               <div class="nm-preview-row active">▶ Off</div>
               <div class="nm-preview-row">English</div>
               <div class="nm-preview-row">Hindi</div>
