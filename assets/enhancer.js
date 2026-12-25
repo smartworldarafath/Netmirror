@@ -14423,19 +14423,19 @@
         syncPlayerOrientationClasses();
         if (typeof window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ === 'function') window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__();
       }, 80);
-    if (!window.__NM_GLISSE_PRESS_HOOKED__) {
-      window.__NM_GLISSE_PRESS_HOOKED__ = true;
-      const GLISSE_SEL =
-        '.nm-top-icon-btn, .nm-sub-back, .nm-dl-chip, .nm-dl-hdr-btn, .nm-dl-icon-btn, .nm-upd-action-btn, ' +
-        '.nm-dl-start-btn, .cat-row, .search-container .searchIcon, #exampleModalScrollable .model-rating-box .btn-main, ' +
-        '#exampleModalScrollable .model-btn-play, #exampleModalScrollable .model-btn-download, #nm-offline-detail-modal #nm-odm-watch, ' +
-        '.nm-odm-act-btn, .nm-off-iconbtn, .nm-off-onlinebtn, .nm-modal-back, #exampleModalScrollable .btn-close2, ' +
-        '.nm-odm-back, .nm-odm-close, .nm-dl-ep-select, #exampleModalScrollable .model-ep-box .season-box, ' +
-        '#search .btn-search-close, #player .btn-payer-back, #nm-offline-player #nm-op-back, .nm-reset-btn, #nm-lg-lens';
-      const TOUCH_FEEL = { grow: 8, press: [515, 27.3], release: [250, 11.8] };
-      const POINTER_FEEL = { grow: 6, press: [417.6, 29.2], release: [230, 23.7] };
-      let activePress = null;
+      setTimeout(function () {
+        syncPlayerOrientationClasses();
+        if (typeof window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ === 'function') window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__();
+      }, 280);
+      setTimeout(function () { syncJwSettingsTabIndicator(true); }, 300);
+      setTimeout(syncModalTabPill, 120);
+    });
+  }
 
+  // ==========================================
+  // 11. AUTHORITATIVE ANDROID NATIVE BACK GESTURE (BUG 1)
+  // ==========================================
+  function nmPress() {
       function ensurePressSprings(el) {
         if (el._nmGlisseSprings) return el._nmGlisseSprings;
         const vals = [1, 1, 0, 0];
