@@ -11385,19 +11385,19 @@
     document.body.appendChild(siBlurSub);
 
     // Subpage 8B-2: Home Floating Bar (Full Screen)
-
-    function openSubpage(subId) {
-      closeDropdowns();
-      const sub = document.getElementById(subId);
-      if (!sub) return;
-      const existingIdx = subpageStack.indexOf(subId);
-      if (existingIdx !== -1) {
-        subpageStack.splice(existingIdx, 1);
-      }
-      subpageStack.push(subId);
-      sub.style.zIndex = String(1000002 + subpageStack.length);
-      sub.classList.add('active');
-      window.__NM_SETTINGS_SUBPAGE_OPEN__ = subpageStack.length > 0;
+    const siDockSub = document.createElement('div');
+    siDockSub.id = 'nm-sub-si-dock';
+    siDockSub.className = 'nm-subpage';
+    siDockSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Home Floating Bar</div>
+        </div>
+      </div>
+      <div class="nm-content">
+        <div class="nm-si-lock-banner" id="nm-si-dock-lock-msg">Home Floating Bar blur &amp; transparency is Off while Liquid Glass is active. Turn off Liquid Glass to customize.</div>
+        <div class="nm-section-title">Dock Glass &amp; Transparency</div>
     }
 
     window.__NM_CLOSE_SUBPAGE__ = function () {
