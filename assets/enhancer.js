@@ -15098,3 +15098,5 @@
       '  background: #161619 !important; border: 1px solid rgba(255, 255, 255, 0.18) !important;',
       '  color: #ffffff !important; font-family: var(--nt-dot-font) !important; text-transform: uppercase !important;',
       '}',
+      /* Nothing Player Menu */
+      'html[data-nm-ui="nothing"] #player .jw-settings-menu {',
