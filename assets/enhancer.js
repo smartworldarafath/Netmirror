@@ -5698,19 +5698,19 @@
       bottom: 16px;
       display: flex;
       flex-direction: column;
-      display: block;
-      background: var(--nm-surface-2);
-      border: 1px solid var(--nm-border);
+      align-items: center;
+      text-align: center;
+      gap: 8px;
     }
-    .nm-off-poster-badge {
-      position: absolute;
-      top: 7px;
-      right: 7px;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(0, 0, 0, 0.74);
-      color: #ffffff;
-      font-size: 10.5px;
+    .nm-off-spot-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--nm-text);
+      line-height: 1.15;
+    }
+    .nm-off-spot-tags {
+      font-size: 12.5px;
+      font-weight: 600;
       font-weight: 700;
     }
     .nm-off-poster-ott {
