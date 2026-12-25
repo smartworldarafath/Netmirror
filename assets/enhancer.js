@@ -14709,19 +14709,19 @@
         if (!isOfflinePage) {
           if (window.NetMirrorNative && typeof window.NetMirrorNative.enterOfflineMode === 'function') {
             try { window.NetMirrorNative.enterOfflineMode(); return; } catch (e) {}
-      '#exampleModalScrollable.show .model-title,',
-      '#exampleModalScrollable.show .model-info,',
-      '#exampleModalScrollable.show .model-btn,',
-      '#exampleModalScrollable.show .model-btn-play,',
-      '#exampleModalScrollable.show .model-btn-download,',
-      '#exampleModalScrollable.show .model-description,',
-      '#exampleModalScrollable.show .casting,',
-      '#exampleModalScrollable.show #audio_lang {',
-      '  visibility: visible !important;',
-      '  opacity: 1 !important;',
-      '}',
-      '#exampleModalScrollable .modal-dialog { will-change: transform !important; transform: translate3d(0, 48px, 0) scale(0.97) !important; }',
-      '#exampleModalScrollable.show .modal-dialog { transform: translate3d(0, 0, 0) scale(1) !important; }',
+          }
+          mountOfflineCanvasOverlay({ showDownloadsBtn: true });
+        }
+      });
+    }
+    if (document.documentElement && document.documentElement.classList.contains('nm-ott-boot-ready') && !window.__NM_OTT_BOOT_CONSUMED__) {
+      window.__NM_OTT_BOOT_CONSUMED__ = true;
+      setDockHidden(true);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if (!document.documentElement) return;
+          document.documentElement.classList.remove('nm-ott-boot-ready');
+          document.documentElement.classList.add('nm-ott-boot-enter');
 
       /* ---- CLEAN TOP HEADER SCRIM (prevents scrolled row text collision behind N logo) ---- */
       'html[data-nm-ui="default"] #header, html:not([data-nm-ui]) #header {',
