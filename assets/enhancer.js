@@ -14890,3 +14890,5 @@
       '  background: #ffffff !important;',
       '  color: #000000 !important;',
       '  border: none !important;',
+      '}',
+      'html[data-nm-ui="nothing"] .spotlight .btn-play.btn-mylist {',
