@@ -10567,19 +10567,19 @@
     } catch (e) {}
 
     window.addEventListener('focus', checkSysChange);
-    downloadsSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">Downloads</div>
-        </div>
-        <div class="nm-dl-hdr-actions">
-          <button type="button" class="nm-dl-hdr-btn" id="nm-dl-hdr-select">Select</button>
-          <button type="button" class="nm-dl-hdr-btn danger" id="nm-dl-hdr-delall">Delete All</button>
-          <div class="nm-sub-menu-wrap">
-            <button type="button" class="nm-top-icon-btn" id="nm-dl-menu-btn" aria-label="Downloads options">${ICONS.dots}</button>
-            <div class="nm-sub-dropdown" id="nm-dl-dropdown">
-              <div class="nm-sub-dropdown-item" id="nm-dl-open-settings">${ICONS.gear}<span>Settings</span></div>
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) checkSysChange();
+    });
+  }
+
+  function syncVideoQualityUI(instant) {
+    const q = getPreferredQuality();
+    document.querySelectorAll('#nm-vq-tabs .nm-capsule-opt').forEach(function (el) {
+      el.classList.toggle('active', el.getAttribute('data-q') === q);
+    });
+    syncCapsulePill('#nm-vq-tabs', '.nm-capsule-opt', instant !== false);
+    const sub = document.getElementById('nm-vq-main-sub');
+    if (sub) {
             </div>
           </div>
         </div>
