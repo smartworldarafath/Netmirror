@@ -5113,19 +5113,19 @@
     .nm-dl-card-sub {
       font-size: 12.5px;
       color: var(--nm-subtext);
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px 12px;
-      transform: translate3d(0, -6px, 0);
-      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
     }
-    .nm-dl-card.expanded .nm-dl-drawer {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      margin-top: 10px;
+    .nm-dl-progress-track {
+      margin-top: 8px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--nm-surface-2);
+      overflow: hidden;
     }
-    .nm-dl-card.expanded .nm-dl-drawer-grid {
-      transform: translate3d(0, 0, 0);
-    }
+    .nm-dl-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #e50914, #ff4b55);
     .nm-dl-kv {
       display: flex;
       flex-direction: column;
