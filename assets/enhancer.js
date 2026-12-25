@@ -9385,19 +9385,19 @@
 
       const fSeries = grouped.series.filter(filterFn);
       const fMovies = grouped.movies.filter(filterFn);
-    if (!eng || typeof Image !== 'function') {
-      if (t1) t1.classList.add('show');
-      return {
-        setProgress: function () {},
-        finish: function () {},
-        stop: function () {}
-      };
-    }
+      const visiblePool = offlineSection === 'series' ? fSeries : (offlineSection === 'movies' ? fMovies : fMovies.concat(fSeries));
 
-    const ctx = eng.ctx;
-    const MSG = ['Loading', 'Loading server', 'Loading content', 'Loading NetMirror'];
-    const img = new Image();
-    let ready = false, glow = null, sw = null, sx = null;
+      if (!visiblePool.length) {
+        if (!offlineSearchQuery && !completed.length) {
+          mountOfflineCanvasOverlay({ showDownloadsBtn: false });
+          return;
+        }
+        unmountOfflineCanvasOverlay();
+        main.innerHTML = `
+          <div class="nm-empty-state" style="padding:72px 24px;">
+            <div class="nm-empty-icon">${ICONS.download}</div>
+            <div style="font-size:18px;font-weight:800;color:var(--nm-text);margin-bottom:8px;">${offlineSearchQuery ? 'No Matching Downloads' : 'No Offline Downloads Yet'}</div>
+            <div style="font-size:13.5px;color:var(--nm-subtext);max-width:300px;margin:0 auto 20px;">${offlineSearchQuery ? 'Try searching another title.' : 'Download any movie or series while online and it will appear right here cleanly.'}</div>
     let t0 = performance.now(), mode = 'load', finT = 0, pr0 = 0, ci = -1;
     let curPr = 0, targetPr = 0.04, alive = true, rafId = 0, dotCount = 0;
 
