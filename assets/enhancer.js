@@ -11670,19 +11670,19 @@
     function closeDropdowns() {
       document.querySelectorAll('.nm-sub-dropdown.open').forEach(function (d) {
         d.classList.remove('open');
-    }
-    if (sButtonToggle) {
-      sButtonToggle.addEventListener('change', function () {
-        const nextVal = !!sButtonToggle.checked;
-        try { localStorage.setItem('nm_assistive_sbutton', nextVal ? '1' : '0'); } catch (e) {}
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.setAssistiveButtonEnabled === 'function') {
-          try { window.NetMirrorNative.setAssistiveButtonEnabled(nextVal); } catch (e) {}
-        }
-        syncAssistiveUI();
-        showToast(nextVal ? 'S-Button turned on' : 'S-Button turned off');
+        animateGlisseMenuEl(d, false, false);
       });
     }
-    syncAssistiveUI();
+
+    function openSubpage(subId) {
+      closeDropdowns();
+      const sub = document.getElementById(subId);
+      if (!sub) return;
+      const existingIdx = subpageStack.indexOf(subId);
+      if (existingIdx !== -1) {
+        subpageStack.splice(existingIdx, 1);
+      }
+      subpageStack.push(subId);
     document.getElementById('nm-btn-beta-testing').addEventListener('click', function () {
       syncBetaUI();
       openSubpage('nm-sub-beta');
