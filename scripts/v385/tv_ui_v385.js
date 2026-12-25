@@ -156,3 +156,7 @@
     '  pointer-events: none;',
     '  background:',
     '    linear-gradient(90deg, rgba(10, 10, 13, 0.90) 0%, rgba(10, 10, 13, 0.48) 42%, transparent 72%),',
+    '    linear-gradient(180deg, rgba(10, 10, 13, 0.25) 0%, transparent 40%, rgba(10, 10, 13, 0.94) 100%);',
+    '  z-index: 1;',
+    '}',
+    'html[data-nm-ui="nothing"] body.nm-tv-10ft .spotlight::after {',
