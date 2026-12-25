@@ -494,3 +494,7 @@
       e.preventDefault();
       var next = findNext(k);
       if (next) setTvFocus(next);
+      return;
+    }
+    if (!typing && (k === 'Enter' || k === 'Select') && curFocus) {
+      e.preventDefault();
