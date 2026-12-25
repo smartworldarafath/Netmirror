@@ -11644,19 +11644,19 @@
       filterSettingsRows(searchInput.value);
     });
 
-      const sub = document.getElementById('nm-adv-hz-sub');
-      if (sub) sub.textContent = savedRate === '0' ? 'Active: Dynamic / Variable (VRR)' : 'Active: ' + savedRate + 'Hz display mode';
-      syncAssistiveUI();
-      openSubpage('nm-sub-advanced');
-    });
-    document.getElementById('nm-btn-screen-hz').addEventListener('click', function () {
-      openSubpage('nm-sub-refresh-rate');
-      initRefreshRateUI();
-    });
-    document.getElementById('nm-btn-sys-intensity').addEventListener('click', function () {
-      syncIntensityUI();
-      if (typeof syncLiquidGlassUI === 'function') syncLiquidGlassUI();
-      openSubpage('nm-sub-system-intensity');
+    function filterSettingsRows(q) {
+      const term = String(q || '').trim().toLowerCase();
+      const content = document.getElementById('nm-settings-content');
+      if (!content) return;
+      content.querySelectorAll('.nm-card-group').forEach(function (group) {
+        let visibleCount = 0;
+        group.querySelectorAll('.nm-item').forEach(function (row) {
+          const text = (row.textContent + ' ' + (row.getAttribute('data-keywords') || '')).toLowerCase();
+          const show = !term || text.indexOf(term) !== -1;
+          row.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+        const sec = group.getAttribute('data-sec');
     });
     document.getElementById('nm-btn-assistive').addEventListener('click', function () {
       syncAssistiveUI();
