@@ -4970,19 +4970,19 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(15, 23, 42, 0.08);
     }
     .nm-dl-hdr-btn:active {
-      margin-right: -12px;
+      transform: scale(0.93);
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .nm-dl-hdr-btn.danger {
+      background: rgba(229, 9, 20, 0.18);
+      border-color: rgba(229, 9, 20, 0.45);
+      color: #ff4d57;
+    }
+    .nm-dl-select-bar {
+      display: grid;
+      grid-template-rows: 0fr;
       opacity: 0;
-      transform: scale(0.5);
-      border-radius: 50%;
-      border: 2px solid var(--nm-subtext);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
+      margin-bottom: 0;
       transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), margin-right 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease;
     }
     .nm-dl-select-mode .nm-dl-chk {
