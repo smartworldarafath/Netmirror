@@ -4880,19 +4880,19 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      background: rgba(229, 9, 20, 0.18);
-      border-color: rgba(229, 9, 20, 0.45);
-      color: #ff4d57;
     }
-    .nm-dl-select-bar {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      margin-bottom: 0;
-      transform: translate3d(0, -8px, 0);
-      pointer-events: none;
-      transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1), margin-bottom 260ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .nm-dl-start-btn {
+      margin-top: 18px;
+      width: 100%;
+      min-height: 50px;
+      border: 1px solid rgba(255, 130, 140, 0.42);
+      border-radius: 999px;
+      background: rgba(229, 9, 20, 0.72);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
     .nm-dl-select-bar-inner {
       overflow: hidden;
       min-height: 0;
