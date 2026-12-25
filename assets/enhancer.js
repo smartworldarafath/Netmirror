@@ -11683,19 +11683,19 @@
         subpageStack.splice(existingIdx, 1);
       }
       subpageStack.push(subId);
-    document.getElementById('nm-btn-beta-testing').addEventListener('click', function () {
-      syncBetaUI();
-      openSubpage('nm-sub-beta');
-    });
+      sub.style.zIndex = String(1000002 + subpageStack.length);
+      sub.classList.add('active');
+      window.__NM_SETTINGS_SUBPAGE_OPEN__ = subpageStack.length > 0;
+    }
 
-    // Beta Testing Toggle
-    const betaCb = document.getElementById('nm-beta-checkbox');
-    const betaStatus = document.getElementById('nm-beta-status');
-    const betaWrap = document.getElementById('nm-beta-features-wrap');
-    function syncBetaUI() {
-      const on = localStorage.getItem('nm_beta_enabled') === '1';
-      if (betaCb) betaCb.checked = on;
-      if (betaWrap) betaWrap.style.display = on ? '' : 'none';
+    window.__NM_CLOSE_SUBPAGE__ = function () {
+      closeDropdowns();
+      if (subpageStack.length > 0) {
+        const topId = subpageStack.pop();
+        const topEl = document.getElementById(topId);
+        if (topEl) topEl.classList.remove('active');
+      } else {
+        document.querySelectorAll('.nm-subpage.active').forEach(function (el) { el.classList.remove('active'); });
       if (betaStatus) {
         betaStatus.textContent = on
           ? 'On — Beta features section unlocked below'
