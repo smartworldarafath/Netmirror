@@ -180,3 +180,7 @@
     '  border-radius: 999px !important;',
     '  background: #ffffff !important;',
     '  color: #06080b !important;',
+    '  font-weight: 700 !important;',
+    '  border: none !important;',
+    '}',
+    'body.nm-tv-10ft .spotlight .btn-play.btn-mylist {',
