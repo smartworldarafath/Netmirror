@@ -6490,19 +6490,19 @@
         0 0 0 0.5px rgba(0, 0, 0, 0.08),
         0 3px 10px rgba(15, 23, 42, 0.09) !important;
     }
-      border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.32),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.12),
-        0 8px 24px rgba(0, 0, 0, 0.28) !important;
+    /* Keep red highlight crisp on selected/danger states while preserving Glisse glass sheen */
+    .nm-dl-chip.selected {
+      background-color: rgba(229, 9, 20, 0.28) !important;
+      border-color: rgba(255, 75, 85, 0.72) !important;
     }
-    html.nm-theme-light #search .search-box,
-    html.nm-theme-light .nm-search-input {
-      background-color: rgba(252, 252, 252, 0.62) !important;
-      border-color: rgba(15, 23, 42, 0.12) !important;
+    .nm-dl-hdr-btn.danger {
+      background-color: rgba(229, 9, 20, 0.24) !important;
+      border-color: rgba(255, 75, 85, 0.55) !important;
+      color: #ff5b64 !important;
     }
-    /* v3.7.5 Universal Tactile Micro-Animations (GPU transform + opacity only) */
-    .card, .poster, .movie-card, .ep-card, .slick-slide img, .model-ep-box .ep-row,
+    .nm-dl-start-btn {
+      background-color: rgba(229, 9, 20, 0.78) !important;
+      -webkit-backdrop-filter: blur(3px) saturate(1.7) !important;
     .ott-item, .ott-card, .top-pill, .cat-pill, .nm-dock-btn, .nm-dock-n,
     #exampleModalScrollable .nav-tabs .nav-link, .nm-dl-ep-row, .nm-off-poster {
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease !important;
