@@ -11307,19 +11307,19 @@
             <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
         </div>
-          <div class="nm-sub-title">Beta Testing</div>
-        </div>
       </div>
-      <div class="nm-content">
-        <div class="nm-section-title">Beta Program</div>
-        <div class="nm-card-group">
-          <div class="nm-item" id="nm-beta-toggle-row">
-            <div class="nm-item-text">
-              <div class="nm-item-title">Enable Beta Testing</div>
-              <div class="nm-item-subtitle" id="nm-beta-status">Off - Enable to access upcoming beta features</div>
-            </div>
-            <label class="nm-switch">
-              <input type="checkbox" id="nm-beta-checkbox">
+    `;
+    document.body.appendChild(intensitySub);
+
+    // Subpage 8B-1: Transparent Blur (Full Screen)
+    const siBlurSub = document.createElement('div');
+    siBlurSub.id = 'nm-sub-si-blur';
+    siBlurSub.className = 'nm-subpage';
+    siBlurSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Transparent Blur</div>
               <span class="nm-slider"></span>
             </label>
           </div>
