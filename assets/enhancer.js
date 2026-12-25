@@ -5243,19 +5243,19 @@
     }
     .nm-ott-ico {
       width: 24px;
-    .nm-odm-close:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.22); }
-    .nm-odm-body {
-      padding: 4px 18px 26px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
     }
-    .nm-odm-title {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--nm-text);
-      margin-top: 6px;
-      line-height: 1.25;
-    }
-    .nm-odm-specs {
-      margin-top: 8px;
+
+    /* ==========================================
+       13. OFFLINE DETAILS MODAL & PLAYER
+       ========================================== */
+    #nm-offline-detail-modal {
+      position: fixed;
+      inset: 0;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
