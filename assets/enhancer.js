@@ -14911,3 +14911,5 @@
       'html[data-nm-ui="nothing"] .ott-list .ott-act {',
       '  border-radius: 18px !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.16) !important;',
+      '  background: #121214 !important;',
+      '  box-shadow: none !important;',
