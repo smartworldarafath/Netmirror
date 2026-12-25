@@ -6477,19 +6477,19 @@
     html.nm-theme-light .nm-dl-ep-select,
     html.nm-theme-light .nm-off-iconbtn,
     html.nm-theme-light .search-container .searchIcon,
-    html.nm-theme-light #nm-season-sheet {
-      background: rgba(252, 252, 254, 0.78) !important;
+    html.nm-theme-light .cat-row,
+    html.nm-theme-light #exampleModalScrollable .model-rating-box .btn-main,
+    html.nm-theme-light #exampleModalScrollable .model-ep-box .season-box,
+    html.nm-theme-light .nm-odm-act-btn,
+    html.nm-theme-light .nm-reset-btn {
+      background-color: rgba(252, 252, 252, 0.56) !important;
       border-color: rgba(15, 23, 42, 0.12) !important;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.96),
-        0 18px 46px rgba(15, 23, 42, 0.20) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.48),
+        0 0 0 0.5px rgba(0, 0, 0, 0.08),
+        0 3px 10px rgba(15, 23, 42, 0.09) !important;
     }
-    /* Crisp Glisse SearchField crystal glass */
-    #search .search-box,
-    .nm-search-input {
-      background-color: rgba(110, 110, 110, 0.32) !important;
-      -webkit-backdrop-filter: blur(4px) saturate(1.7) brightness(1.10) !important;
-      backdrop-filter: blur(4px) saturate(1.7) brightness(1.10) !important;
       border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.32),
