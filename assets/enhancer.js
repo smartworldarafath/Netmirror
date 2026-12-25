@@ -11502,19 +11502,19 @@
         </div>
 
         <div class="nm-section-title">Apply To</div>
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-        tracking = true;
-      }, { passive: true });
-      area.addEventListener('touchend', function (e) {
-        if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
-        tracking = false;
-        const dx = e.changedTouches[0].clientX - startX;
-        const dy = e.changedTouches[0].clientY - startY;
-        if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.45) {
-          const activeOpt = document.querySelector('#nm-dl-tabs .nm-capsule-opt.active');
-          const curCat = activeOpt ? activeOpt.getAttribute('data-cat') : 'movie';
-          if (dx < 0 && curCat === 'movie') {
+        <div class="nm-card-group">
+          <div class="nm-radio-item" id="nm-lg-scope-entire">
+            <div class="nm-radio-circle"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Entire System</div>
+              <div class="nm-item-subtitle">Full-app glass shell across all surfaces</div>
+            </div>
+            <span class="nm-lg-badge-dev">Under Dev</span>
+          </div>
+          <div class="nm-radio-item selected" id="nm-lg-scope-selected">
+            <div class="nm-radio-circle"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Selected Elements</div>
             NMDownloads.setTab('series', 1);
           } else if (dx > 0 && curCat === 'series') {
             NMDownloads.setTab('movie', -1);
