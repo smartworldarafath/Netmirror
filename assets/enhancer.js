@@ -8048,19 +8048,19 @@
                 selSIdxs.add(0);
               } else {
                 selSIdxs.delete(0);
-        saveBtn.querySelector('span').textContent = saved ? 'Saved' : 'Save';
-        likeBtn.classList.toggle('on', liked);
-        likeBtn.querySelector('span').textContent = liked ? 'Liked' : 'Like';
-        if (popWho === 'save') triggerPopAnim(saveBtn);
-        if (popWho === 'like') triggerPopAnim(likeBtn);
-      }
-      syncOdmLib();
-      saveBtn.onclick = function () {
-        const res = NMLibrary.toggleSaved(libItem);
-        syncOdmLib('save');
-        showToast(res.saved ? 'Saved' : 'Removed from Saved');
-      };
-      likeBtn.onclick = function () {
+                if (selSIdxs.has(si)) selSIdxs.delete(si);
+                else selSIdxs.add(si);
+                if (selSIdxs.size === 0) selSIdxs.add(0);
+              }
+              updateSelectionChipsVisuals(btn);
+            });
+          });
+
+          const startBtn = bodyEl.querySelector('#nm-dl-start-btn');
+          if (startBtn) {
+            startBtn.addEventListener('click', async function () {
+              const qObj = streamState.qualities[selQIdx];
+              if (!qObj) return;
         const res = NMLibrary.toggleLike(libItem);
         syncOdmLib('like');
         showToast(res.liked ? 'Added to Likes' : 'Removed from Likes');
