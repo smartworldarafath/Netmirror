@@ -15085,3 +15085,5 @@
       '  font-family: var(--nt-dot-font) !important; text-transform: uppercase !important; font-size: 12px !important;',
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-ep-box .ep-img .ep-poster {',
+      '  border: 1px solid rgba(255, 255, 255, 0.12) !important; border-radius: 10px !important;',
+      '}',
