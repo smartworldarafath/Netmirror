@@ -9632,19 +9632,19 @@
         }).join('\n');
         const mV = cleanLines.match(/var\s+Vsite2\s*=\s*["']([^"']+)["']/);
         if (mV && mV[1]) vsite = mV[1].trim();
-      const retryBtn = document.createElement('button');
-      retryBtn.type = 'button';
-      retryBtn.id = 'nm-loader-retry';
-      retryBtn.style.cssText = 'display:none;margin-top:14px;padding:9px 18px;border:none;border-radius:999px;background:#e50914;color:#fff;font-size:13px;font-weight:700;cursor:pointer;';
-      retryBtn.textContent = 'Retry Connection';
-      retryBtn.onclick = function () {
-        window.location.reload();
-      };
-
-      const updLoaderBtn = document.createElement('button');
-      updLoaderBtn.type = 'button';
-      updLoaderBtn.id = 'nm-loader-updates';
-      updLoaderBtn.style.cssText = 'margin-top:12px;padding:7px 14px;border:1px solid rgba(255,255,255,0.18);border-radius:999px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.88);font-size:12px;font-weight:600;cursor:pointer;';
+        const mQ = cleanLines.match(/var\s+Qury\s*=\s*["']([^"']+)["']/);
+        if (mQ && mQ[1]) qury = mQ[1].trim();
+        msite = 'https://' + vsite + '.' + baseDomain + '/';
+        const mM = cleanLines.match(/var\s+Msite\s*=\s*["'](https?:\/\/[^"']+)["']/);
+        if (mM && mM[1]) {
+          msite = mM[1].trim();
+          if (!msite.endsWith('/')) msite += '/';
+        }
+        const mVerify = cleanLines.match(/url\s*:\s*["']([^"']*verify[^"']*\.php)["']/i);
+        if (mVerify && mVerify[1]) verifyUrl = mVerify[1].trim();
+        break;
+      }
+    } catch (e) {}
       updLoaderBtn.textContent = 'Check App Updates';
       updLoaderBtn.onclick = function () {
         if (window.NetMirrorNative && typeof window.NetMirrorNative.openAppUpdates === 'function') {
