@@ -8294,19 +8294,19 @@
       posterImg.src = base ? (base + '/dl/' + encodeURIComponent(item.id) + '/poster.jpg') : (item.poster || '');
       posterImg.onerror = function () { if (item.poster && posterImg.src !== item.poster) posterImg.src = item.poster; };
 
-      s.onload = function () { cb(window.Hls || null); };
-      s.onerror = function () { cb(null); };
-      document.head.appendChild(s);
-    }
+      const typeLbl = item.type === 'series' ? 'SERIES' : 'FILM';
+      modal.querySelector('#nm-odm-badge').innerHTML = '<div class="nm-type-badge" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;"><span style="color:#e50914;font-weight:900;font-size:15px;">N</span><span style="font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--nm-subtext);">' + typeLbl + '</span></div>';
+      modal.querySelector('#nm-odm-title').textContent = item.seriesTitle || item.title || 'Downloaded Video';
 
-    function closeOfflinePlayer() {
-      const el = document.getElementById('nm-offline-player');
-      const vid = document.getElementById('nm-op-video');
-      const menu = document.getElementById('nm-op-menu');
-      if (menu) menu.classList.remove('open');
-      if (vid) {
-        try { vid.pause(); } catch (e) {}
-        vid.removeAttribute('src');
+      const parts = [];
+      parts.push('<span class="nm-odm-match">' + escapeHtml(item.match || 'Offline Ready') + '</span>');
+      if (item.year) parts.push('<span>' + escapeHtml(item.year) + '</span>');
+      if (item.ua) parts.push('<span class="nm-odm-badge">' + escapeHtml(item.ua) + '</span>');
+      if (item.runtime) parts.push('<span>' + escapeHtml(item.runtime) + '</span>');
+      parts.push('<span class="nm-odm-badge">' + escapeHtml(item.qualityLabel || 'HD') + '</span>');
+      parts.push('<span class="nm-odm-badge">' + escapeHtml(item.audioLabel || 'Audio') + '</span>');
+      modal.querySelector('#nm-odm-specs').innerHTML = parts.join('');
+      modal.querySelector('#nm-odm-desc').textContent = item.desc || 'Saved locally for offline playback.';
         vid.load();
       }
       if (activeHls) { try { activeHls.destroy(); } catch (e) {} activeHls = null; }
