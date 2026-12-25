@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 691
+    .line 685
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$12;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$12;->val$actions:[Ljava/lang/Runnable;
@@ -64,12 +64,12 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 694
+    .line 688
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$12;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     invoke-static {p1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$600(Lcom/reactnativecommunity/webview/NMSettingsController;)V
 
-    .line 695
+    .line 689
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$12;->val$actions:[Ljava/lang/Runnable;
 
     if-eqz p1, :cond_0
@@ -98,7 +98,7 @@
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 696
+    .line 690
     :cond_0
     return-void
 .end method
