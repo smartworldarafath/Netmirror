@@ -14579,19 +14579,19 @@
               window.__NM_SITE_PRESS__ = fn;
             }
           }
-        const sw = e.target && e.target.closest && e.target.closest('label.nm-switch');
-        if (sw && sw._nmSwSuppressClickUntil && Date.now() < sw._nmSwSuppressClickUntil) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-      }, true);
+        });
+      } else {
+        window.pressfromAPP = nmPress;
+      }
+    } catch (e) {
+      try { window.pressfromAPP = nmPress; } catch (e2) {}
     }
   }
 
-  installBackHandler();
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+  function syncTopLeftBrandLogo() {
+    try {
+      const logos = document.querySelectorAll('.nav-logo img.brand-logo, .header .nav-logo img, header .nav-logo img');
+      for (let i = 0; i < logos.length; i++) {
   } else {
     init();
   }
