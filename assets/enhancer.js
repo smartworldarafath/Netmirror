@@ -7710,19 +7710,19 @@
               <div class="nm-dl-meta-line" id="nm-dl-m-sub">Preparing details...</div>
             </div>
             <button type="button" class="nm-dl-close" id="nm-dl-m-close" aria-label="Close download options">${ICONS.close}</button>
-                if (list.length) {
-                  episodes = list;
-                  selectedEp = episodes[0];
-                  await refreshStreamsAndRender();
-                }
-              } catch (err) {
-                showToast('Could not switch season');
-              }
-            });
-          }
-          if (eSel) {
-            hookGlisseMenuSelect(eSel, 'Select Episode');
-            eSel.addEventListener('change', function () {
+          </div>
+          <div id="nm-dl-m-body"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeDlModal();
+      });
+      modal.querySelector('#nm-dl-m-close').addEventListener('click', closeDlModal);
+      return modal;
+    }
+
+    function closeDlModal() {
               const chosen = episodes.find(function (e) { return String(e.id) === String(eSel.value); });
               if (chosen) {
                 selectedEp = chosen;
