@@ -11631,19 +11631,19 @@
     const searchBtn = document.getElementById('nm-settings-search-btn');
     const searchWrap = document.getElementById('nm-settings-search-wrap');
     const searchInput = document.getElementById('nm-settings-search-input');
-    function syncAssistiveUI() {
-      const enabled = readAssistiveEnabled();
-      try { localStorage.setItem('nm_assistive_sbutton', enabled ? '1' : '0'); } catch (e) {}
-      const advSubLbl = document.getElementById('nm-adv-assistive-sub');
-      if (advSubLbl) advSubLbl.textContent = enabled ? 'Floating S-Button: On' : 'Floating S-Button: Off';
-      const stLbl = document.getElementById('nm-sbutton-status');
-      if (stLbl) stLbl.textContent = enabled ? 'On — Floating settings icon visible on screen' : 'Off — Floating settings icon is hidden';
-      const toggle = document.getElementById('nm-sbutton-toggle');
-      if (toggle) toggle.checked = enabled;
-    }
+    searchBtn.addEventListener('click', function () {
+      const open = searchWrap.classList.toggle('open');
+      if (open) {
+        searchInput.focus();
+      } else {
+        searchInput.value = '';
+        filterSettingsRows('');
+      }
+    });
+    searchInput.addEventListener('input', function () {
+      filterSettingsRows(searchInput.value);
+    });
 
-    document.getElementById('nm-btn-advanced').addEventListener('click', function () {
-      const savedRate = readPreferredHz();
       const sub = document.getElementById('nm-adv-hz-sub');
       if (sub) sub.textContent = savedRate === '0' ? 'Active: Dynamic / Variable (VRR)' : 'Active: ' + savedRate + 'Hz display mode';
       syncAssistiveUI();
