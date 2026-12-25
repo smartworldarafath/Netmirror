@@ -4867,19 +4867,19 @@
     }
     .nm-dl-ep-item.selected .nm-dl-ep-chk {
       background: #e50914;
+      border-color: #e50914;
+      color: #ffffff;
+    }
+    .nm-dl-ep-meta {
+      margin-left: auto;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.56);
+      flex-shrink: 0;
+    }
+    .nm-dl-ep-name {
       overflow: hidden;
-      transition: transform 200ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease, border-color 180ms ease;
-    }
-    html.nm-theme-light .nm-dl-hdr-btn {
-      background: rgba(255, 255, 255, 0.68);
-      border-color: rgba(15, 23, 42, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(15, 23, 42, 0.08);
-    }
-    .nm-dl-hdr-btn:active {
-      transform: scale(0.93);
-      background: rgba(255, 255, 255, 0.18);
-    }
-    .nm-dl-hdr-btn.danger {
+      text-overflow: ellipsis;
+      white-space: nowrap;
       background: rgba(229, 9, 20, 0.18);
       border-color: rgba(229, 9, 20, 0.45);
       color: #ff4d57;
