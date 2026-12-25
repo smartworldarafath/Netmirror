@@ -7541,19 +7541,19 @@
               if (!qName) qName = 'Auto';
               if (!resH) resH = parseInt(qName, 10) || 0;
               addOrUpgradeVariant({ label: qName, height: resH, bandwidth: Number(attrs.BANDWIDTH || 0), uri: resolveUrl(uriLine, mUrl) });
-        <div class="nm-dl-sheet" role="dialog" aria-modal="true" aria-label="Download Options">
-          <div class="nm-dl-head">
-            <img class="nm-dl-poster" id="nm-dl-m-poster" src="" alt="">
-            <div class="nm-dl-head-info">
-              <div class="nm-dl-title" id="nm-dl-m-title">Download</div>
-              <div class="nm-dl-meta-line" id="nm-dl-m-sub">Preparing details...</div>
-            </div>
-            <button type="button" class="nm-dl-close" id="nm-dl-m-close" aria-label="Close download options">${ICONS.close}</button>
-          </div>
-          <div id="nm-dl-m-body"></div>
-        </div>
-      `;
-      document.body.appendChild(modal);
+            }
+          }
+          return { mText: mText, foundInf: foundInf };
+        };
+
+        // Parse ALL .m3u8 entries in sources (never drop secondary 1080p/Full HD streams)
+        const hlsSources = sources.filter(function (s) { return String(s.file || '').indexOf('.m3u8') !== -1; });
+        let firstMasterUrl = '';
+        let firstMasterText = '';
+        for (let si = 0; si < hlsSources.length; si++) {
+          const sObj = hlsSources[si];
+          const mUrl = resolveUrl(sObj.file, window.location.origin);
+          if (!firstMasterUrl) firstMasterUrl = mUrl;
       modal.addEventListener('click', function (e) {
         if (e.target === modal) closeDlModal();
       });
