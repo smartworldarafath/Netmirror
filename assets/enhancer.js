@@ -6399,19 +6399,19 @@
     }
 
     /* Authentic 0kzh/glisse Crystal-Clear Field Glass + Specular Radial Glow (--lg-x / --lg-y) */
-      border-color: rgba(255, 75, 85, 0.72) !important;
+    .nm-off-iconbtn,
+    #exampleModalScrollable .model-rating-box .btn-main,
+    .nm-odm-act-btn,
+    .cat-row {
+      position: relative;
     }
-    .nm-dl-hdr-btn.danger {
-      background-color: rgba(229, 9, 20, 0.24) !important;
-      border-color: rgba(255, 75, 85, 0.55) !important;
-      color: #ff5b64 !important;
-    }
-    .nm-dl-start-btn {
-      background-color: rgba(229, 9, 20, 0.78) !important;
-      -webkit-backdrop-filter: blur(3px) saturate(1.7) !important;
-      backdrop-filter: blur(3px) saturate(1.7) !important;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    /* All Glisse Glass Buttons share crisp translucent field glass, specular top/bottom rim, and spring grow/flex */
+    .nm-top-icon-btn,
+    .nm-sub-back,
+    .nm-dl-chip,
+    .nm-dl-hdr-btn,
+    .nm-dl-icon-btn,
+    .nm-upd-action-btn,
         0 10px 26px rgba(229, 9, 20, 0.36) !important;
     }
     /* Cancel legacy :active shrink so Glisse springs GROW + FLEX on tap/drag */
