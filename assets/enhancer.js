@@ -13969,19 +13969,19 @@
     });
     const targetBtn = buttons.find(function (b) { return Number(b.getAttribute('data-section')) === sectionIdx; });
     if (!targetBtn) return;
-        return;
-      }
 
-      const onclickAttr = link.getAttribute('onclick') || '';
-      let targetUrl = '';
-      const m = onclickAttr.match(/location\.href\s*=\s*['"]([^'"]+)['"]/);
-      if (m) targetUrl = m[1];
-      if (!targetUrl || onclickAttr.includes('reload')) return;
+    const navRect = navBar.getBoundingClientRect();
+    const btnRect = targetBtn.getBoundingClientRect();
+    if (!navRect.width || !btnRect.width) return;
 
-      e.preventDefault();
-      e.stopPropagation();
+    const centerX = (btnRect.left - navRect.left) + (btnRect.width / 2);
+    const barFollower = document.getElementById('nm-dock-bar');
+    const ambientFollower = document.getElementById('nm-dock-ambient');
+    const topReflectionFollower = document.getElementById('nm-dock-top-ref');
 
-      if (window.__NM_SETTINGS_OPEN__ && typeof window.__NM_CLOSE_SETTINGS__ === 'function') {
+    if (barFollower) {
+      const barWidth = Math.min(34, btnRect.width * 0.46);
+      barFollower.style.width = barWidth + 'px';
         window.__NM_CLOSE_SETTINGS__();
       }
       const sec = targetUrl.toLowerCase().includes('series') ? 1 : (targetUrl.toLowerCase().includes('movie') ? 2 : 0);
