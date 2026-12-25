@@ -8437,19 +8437,19 @@
     function closeOfflineDetails() {
       closeOfflinePlayer();
       const m = document.getElementById('nm-offline-detail-modal');
-            b.onclick = function () {
-              const idx = Number(b.getAttribute('data-subidx'));
-              if (idx < 0) {
-                ccEnabled = false;
-                ccBtn.style.color = '#ffffff';
-                subBox.style.display = 'none';
-              } else {
-                loadOfflineSubTrack(idx);
-              }
-              renderOpMenu();
-            };
-          });
-        } else {
+      if (m) m.classList.remove('active');
+    }
+
+    let activeHls = null;
+    let overlayTimer = null;
+    let parsedSubCues = [];
+
+    function parseVttCues(vtt) {
+      if (!vtt) return [];
+      const blocks = vtt.replace(/\r/g, '').split('\n\n');
+      const cues = [];
+      function toSec(t) {
+        const p = t.trim().split(':');
           menuHdr.textContent = 'Audio Track';
           const hlsTracks = (activeHls && Array.isArray(activeHls.audioTracks) && activeHls.audioTracks.length) ? activeHls.audioTracks : null;
           if (hlsTracks && hlsTracks.length > 1) {
