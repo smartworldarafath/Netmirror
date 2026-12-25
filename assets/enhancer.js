@@ -12514,19 +12514,19 @@
     document.querySelectorAll('#nm-vq-tabs .nm-capsule-opt').forEach(function (el) {
       el.addEventListener('click', function () {
         const q = el.getAttribute('data-q');
-        inp.parentElement.insertBefore(wrap, inp);
-        wrap.appendChild(inp);
-        syncOneGlisseSlider(inp);
+        localStorage.setItem('nm_video_quality', q);
+        syncVideoQualityUI(false);
+        showToast('Video Quality set to ' + q.charAt(0).toUpperCase() + q.slice(1));
+      });
+    });
+    syncVideoQualityUI(true);
 
-        const stepStr = String(inp.step || '1');
-        const step = parseFloat(stepStr) || 1;
-        const dotIdx = stepStr.indexOf('.');
-        const dec = dotIdx !== -1 ? Math.max(0, stepStr.length - dotIdx - 1) : 0;
-        const min = parseFloat(inp.min) || 0;
-        const max = parseFloat(inp.max) || 100;
-        let dragId = null;
-
-        function scrubTo(clientX) {
+    // 1080p Toggle (keeps live cookie & backend integration, no double-toggle)
+    const hdCheckbox = document.getElementById('nm-hd-checkbox');
+    const hdStatus = document.getElementById('nm-hd-status');
+    function toggleHdQuality() {
+      fetch('/mobile/setting.php', {
+        method: 'POST',
           const track = wrap.querySelector('.nm-gs-track');
           const rect = (track || wrap).getBoundingClientRect();
           if (rect.width <= 0) return;
