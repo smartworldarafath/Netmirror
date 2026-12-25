@@ -4789,19 +4789,19 @@
       border-color: rgba(15, 23, 42, 0.12);
     }
     .nm-dl-ep-select:active { transform: scale(0.96); }
-      width: 100%;
-      min-height: 50px;
-      border: 1px solid rgba(255, 130, 140, 0.42);
-      border-radius: 999px;
-      background: rgba(229, 9, 20, 0.72);
-      backdrop-filter: blur(18px) saturate(170%);
-      -webkit-backdrop-filter: blur(18px) saturate(170%);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
+    .nm-dl-ep-row {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 8px;
+    }
+    .nm-dl-ep-hdr {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .nm-dl-all-btn {
       justify-content: center;
       gap: 8px;
       position: relative;
