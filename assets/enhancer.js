@@ -11073,19 +11073,19 @@
           <div class="nm-item"><div class="nm-spec-icon">${ICONS.cpu}</div><div class="nm-item-text"><div class="nm-item-title">Architecture</div><div class="nm-item-subtitle">Universal (arm64-v8a, armeabi-v7a, x86, x86_64)</div></div></div>
           <div class="nm-item"><div class="nm-spec-icon">${ICONS.speed}</div><div class="nm-item-text"><div class="nm-item-title">Motion Engine</div><div class="nm-item-subtitle">60/120 FPS Hardware-Accelerated Compositor</div></div></div>
           <div class="nm-item"><div class="nm-spec-icon">${ICONS.shield}</div><div class="nm-item-text"><div class="nm-item-title">Ad Policy</div><div class="nm-item-subtitle">Automated Background Handshake (Zero Intrusive Popups)</div></div></div>
-              <button type="button" class="nm-reset-btn" id="nm-trans-reset-btn">Reset</button>
-            </div>
-          </div>
+          <div class="nm-item"><div class="nm-spec-icon">${ICONS.lock}</div><div class="nm-item-text"><div class="nm-item-title">Security &amp; Sandbox</div><div class="nm-item-subtitle">Audited (No screen capture, no mic, zero trackers)</div></div></div>
+          <div class="nm-item"><div class="nm-spec-icon">${ICONS.user}</div><div class="nm-item-text"><div class="nm-item-title">Developer &amp; Maintainer</div><div class="nm-item-subtitle">smartworldarafath</div></div></div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(infoSub);
 
-          <input type="range" class="nm-range-input" id="nm-trans-slider" min="0" max="100" step="1" value="${getTransparencyPct()}">
-
-          <div class="nm-blur-preview-box" id="nm-blur-preview-box">
-            <div class="nm-preview-demo-feed">
-              <div class="nm-demo-posters">
-                <div class="nm-demo-card c2"><span class="nm-demo-tag">4K HDR</span><span class="nm-demo-name">Cyber Pulse</span></div>
-                <div class="nm-demo-card c3"><span class="nm-demo-tag">TOP 10</span><span class="nm-demo-name">Golden Era</span></div>
-              </div>
-            </div>
+    // Subpage 7: App Updates (Matches 1795877180756.jpg)
+    const updatesSub = document.createElement('div');
+    updatesSub.id = 'nm-sub-updates';
+    updatesSub.className = 'nm-subpage';
+    updatesSub.innerHTML = `
+      <div class="nm-sub-header">
             <div class="nm-preview-scene">
               <div style="font-size:10.5px;font-weight:700;letter-spacing:1.1px;color:rgba(255,255,255,0.82);">LIVE PREVIEW</div>
               <div class="nm-preview-n">N</div>
