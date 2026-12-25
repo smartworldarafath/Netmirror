@@ -15043,3 +15043,5 @@
       '  border-radius: 9999px !important;',
       '  font-family: var(--nt-dot-font) !important;',
       '  font-size: 15px !important;',
+      '  text-transform: uppercase !important;',
+      '  letter-spacing: 0.06em !important;',
