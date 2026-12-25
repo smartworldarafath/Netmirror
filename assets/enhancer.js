@@ -9619,19 +9619,19 @@
       : getActiveOnlineOrigin().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
     let vsite = 'userver';
     let qury = 'ffr455';
-      dt.id = 'nm-loader-dt';
-      t1.appendChild(tw);
-      t1.appendChild(dt);
+    let msite = 'https://' + vsite + '.' + baseDomain + '/';
+    let verifyUrl = '/mobile/verify2.php';
 
-      const lbl = document.createElement('div');
-      lbl.className = 'nm-loader-text';
-      lbl.id = 'nm-loader-text';
-      lbl.textContent = 'Connecting NetMirror v' + NM_VERSION + '...';
-
-      const note = document.createElement('div');
-      note.className = 'nm-loader-note';
-      note.textContent = 'Daily session verification takes ~35 seconds once every 24 hours. All other launches will open instantly.';
-
+    try {
+      const scripts = document.scripts ? Array.prototype.slice.call(document.scripts) : [];
+      for (let i = 0; i < scripts.length; i++) {
+        const text = scripts[i] && scripts[i].textContent;
+        if (!text || text.indexOf('verify') === -1) continue;
+        const cleanLines = text.split(/\r?\n/).filter(function (ln) {
+          return !/^\s*\/\//.test(ln);
+        }).join('\n');
+        const mV = cleanLines.match(/var\s+Vsite2\s*=\s*["']([^"']+)["']/);
+        if (mV && mV[1]) vsite = mV[1].trim();
       const retryBtn = document.createElement('button');
       retryBtn.type = 'button';
       retryBtn.id = 'nm-loader-retry';
