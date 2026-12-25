@@ -15000,3 +15000,5 @@
       '  border: 1px solid rgba(255, 255, 255, 0.24) !important;',
       '  border-radius: 6px !important;',
       '  padding: 2px 8px !important;',
+      '  background: rgba(255, 255, 255, 0.04) !important;',
+      '}',
