@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/reactnativecommunity/webview/NMSettingsController;->buildBetaPage(Landroid/content/Context;)Landroid/view/View;
+    value = Lcom/reactnativecommunity/webview/NMSettingsController;->buildGroupEnjoyPage(Landroid/content/Context;)Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 2304
+    .line 2300
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$79;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,6 +46,6 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 2305
+    .line 2301
     return-void
 .end method
