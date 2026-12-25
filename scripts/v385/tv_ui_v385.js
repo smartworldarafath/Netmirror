@@ -160,3 +160,7 @@
     '  z-index: 1;',
     '}',
     'html[data-nm-ui="nothing"] body.nm-tv-10ft .spotlight::after {',
+    '  background:',
+    '    linear-gradient(90deg, rgba(6, 8, 11, 0.92) 0%, rgba(6, 8, 11, 0.50) 44%, transparent 74%),',
+    '    linear-gradient(180deg, rgba(6, 8, 11, 0.28) 0%, transparent 38%, rgba(6, 8, 11, 0.96) 100%);',
+    '}',
