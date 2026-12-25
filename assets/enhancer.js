@@ -15111,19 +15111,19 @@
       '  background: rgba(255, 255, 255, 0.08) !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.18) !important;',
       '}',
-      '  border: 1.5px solid #d71921 !important;',
-      '  border-radius: 10px !important;',
+      /* Default Details Modal (1797936078918.jpg & 1797950628934.jpg) */
+      'html[data-nm-ui="default"] #exampleModalScrollable .modal-content {',
+      '  background: radial-gradient(circle at 88% 22%, rgba(142, 12, 22, 0.38) 0%, transparent 50%), radial-gradient(circle at 20% 85%, rgba(120, 10, 20, 0.24) 0%, transparent 52%), #080607 !important;',
       '}',
-      'html[data-nm-ui="nothing"] .badge, html[data-nm-ui="nothing"] .recent-badge {',
-      '  background: #d71921 !important;',
+      'html[data-nm-ui="default"] #exampleModalScrollable .nm-modal-back {',
+      '  width: 34px !important; height: 34px !important;',
+      '  background: #ff4d1c !important;',
       '  color: #ffffff !important;',
-      '  font-family: var(--nt-dot-font) !important;',
-      '  text-transform: uppercase !important;',
-      '}'
-    ].join('\n');
-    (document.head || document.documentElement).appendChild(st);
-  }
-
+      '  border: none !important;',
+      '}',
+      'html[data-nm-ui="default"] #exampleModalScrollable .btn-close2 {',
+      '  width: 34px !important; height: 34px !important;',
+      '  background-color: rgba(32, 25, 27, 0.86) !important;',
   window.__NM_APPLY_APP_UI__ = function (styleName) {
     var s = styleName === 'nothing' ? 'nothing' : 'default';
     try { localStorage.setItem('nm_app_ui_style', s); } catch (e) {}
