@@ -263,3 +263,7 @@
     '  content: "\\2022 "; color: #e11d24 !important;',
     '}',
 
+    /* ---- TRUE 10-FOOT WIDESCREEN DETAILS MODAL ---- */
+    'body.nm-tv-10ft #exampleModalScrollable {',
+    '  background: rgba(4, 6, 9, 0.88) !important;',
+    '  backdrop-filter: none !important;',
