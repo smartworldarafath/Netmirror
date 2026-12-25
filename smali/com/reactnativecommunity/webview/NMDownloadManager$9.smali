@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 1615
+    .line 1617
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$9;->val$snapshot:Ljava/util/List;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public run()V
     .locals 2
 
-    .line 1618
+    .line 1620
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$9;->val$snapshot:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -63,7 +63,7 @@
 
     check-cast v1, Ljava/net/HttpURLConnection;
 
-    .line 1619
+    .line 1621
     :try_start_0
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
     :try_end_0
@@ -74,11 +74,11 @@
     :catchall_0
     move-exception v1
 
-    .line 1620
+    .line 1622
     :goto_1
     goto :goto_0
 
-    .line 1621
+    .line 1623
     :cond_0
     return-void
 .end method
