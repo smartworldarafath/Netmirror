@@ -6892,19 +6892,19 @@
     }
     resize();
     return {
-    const eng = createNCanvasEngine(cv);
-    if (!eng || typeof Image !== 'function') {
-      msg.classList.add('show');
-      btn.onclick = function () {
-        if (btn.classList.contains('spin')) return;
-        btn.classList.add('spin');
-        btn.textContent = 'Connecting\u2026';
-        setTimeout(function () {
-          probeLiveOnline(function (ok) {
-            btn.classList.remove('spin');
-            if (ok) {
-              unmountOfflineCanvasOverlay();
-              if (typeof window.__NM_TRY_GO_ONLINE__ === 'function') window.__NM_TRY_GO_ONLINE__();
+      ctx: ctx,
+      cl: cl,
+      seg: seg,
+      out: out,
+      resize: resize,
+      buildGlow: buildGlow,
+      drawN: drawN,
+      drawStreaks: drawStreaks,
+      clearFrame: clearFrame,
+      getMetrics: function () { return { W: W, H: H, dpr: dpr }; }
+    };
+  }
+
             } else {
               btn.textContent = 'Try Again';
               msg.classList.add('shake');
