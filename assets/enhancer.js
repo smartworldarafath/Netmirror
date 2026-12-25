@@ -11826,19 +11826,19 @@
       e.stopPropagation();
       closeDropdowns();
       syncDlNetworkSettingsUI();
-    ];
-
-    function syncLiquidGlassUI() {
-      const cfg = applyLiquidGlass();
-      const lgOn = !!cfg.enabled;
-      applyBlurIntensity();
-      applyTransparencyIntensity();
-      applyDockBlurIntensity();
-      applyDockTransparencyIntensity();
-      if (liquidCb) liquidCb.checked = lgOn;
-      const enableStatus = document.getElementById('nm-lg-enable-status');
-      if (enableStatus) {
-        enableStatus.textContent = lgOn
+      openSubpage('nm-sub-dl-settings');
+    });
+    document.getElementById('nm-dl-wifi-row').addEventListener('click', function (e) {
+      if (e.target.closest('label.nm-switch')) return;
+      const cur = readDlNetworkPrefs();
+      saveDlNetworkPrefs(!cur.allowWifi, cur.allowCellular);
+    });
+    document.getElementById('nm-dl-wifi-checkbox').addEventListener('change', function (e) {
+      const cur = readDlNetworkPrefs();
+      saveDlNetworkPrefs(!!e.target.checked, cur.allowCellular);
+    });
+    document.getElementById('nm-dl-data-row').addEventListener('click', function (e) {
+      if (e.target.closest('label.nm-switch')) return;
           ? 'Enabled - Selected elements refractive glass active'
           : 'Off - Standard blur & transparency';
       }
