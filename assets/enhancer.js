@@ -13839,19 +13839,19 @@
         const pid = getSpotlightPostId();
         if (pid) {
           const titleImg = document.querySelector('.spotlight .img-title');
-                <stop offset="0%" stop-color="#9319E8" />
-                <stop offset="28%" stop-color="#D91686" />
-                <stop offset="65%" stop-color="#FF1E38" />
-                <stop offset="100%" stop-color="#FF2E1F" />
-              </linearGradient>
-              <linearGradient id="nmDockDiagGrad" x1="25" y1="12" x2="78" y2="98" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FF381C" />
-                <stop offset="45%" stop-color="#FF1E1E" />
-                <stop offset="85%" stop-color="#E60B19" />
-                <stop offset="100%" stop-color="#FF3B1F" />
-              </linearGradient>
-              <filter id="nmDockDiagShadow" x="10%" y="0%" width="80%" height="100%">
-                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.65" />
+          const altTitle = (titleImg && titleImg.getAttribute('alt')) || document.querySelector('.spotlight .rating')?.textContent || 'Featured Title';
+          const res = NMLibrary.toggleSaved({
+            id: pid,
+            title: altTitle,
+            poster: 'https://imgcdn.kim/poster/h/' + pid + '.jpg',
+            vPoster: 'https://imgcdn.kim/nf/v/200/' + pid + '.jpg',
+            type: 'movie'
+          });
+          syncSpotlightSaveBtn();
+          showToast(res.saved ? 'Saved' : 'Removed from Saved');
+        }
+      }
+    }, true);
               </filter>
             </defs>
             <circle cx="50" cy="55" r="39" fill="url(#nmDockLeftGrad)" opacity="0.16" />
