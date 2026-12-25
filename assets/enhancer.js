@@ -5737,19 +5737,19 @@
       gap: 7px;
       cursor: pointer;
     }
+    html.nm-theme-light .nm-off-play-pill {
+      background: #111827;
+      color: #ffffff;
     }
-    .nm-off-grid .nm-off-poster img {
-      aspect-ratio: 2 / 3;
-      height: auto;
-    }
-
-    /* Online-Matching Modal Polish (#nm-offline-detail-modal) */
-    .nm-odm-hero { height: 260px; }
-    .nm-odm-back {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      min-width: 34px;
+    .nm-off-info-pill {
+      flex: 1;
+      min-height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      background: rgba(45, 45, 52, 0.78);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      font-size: 15px;
       min-height: 34px;
       width: 34px;
       height: 34px;
