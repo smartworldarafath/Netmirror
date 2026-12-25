@@ -9788,19 +9788,19 @@
           setTimeout(function () {
             if (!alive || mode !== 'load' || ci < 0) return;
             if (tw) tw.textContent = MSG[ci % MSG.length];
-          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-          'X-Requested-With': 'XMLHttpRequest'
-        },
-        body: 'verify=' + encodeURIComponent(addhash)
-      };
-      if (ctrl) fetchOpts.signal = ctrl.signal;
-
-      fetch(cfg.verifyUrl, fetchOpts)
-      .then(function (r) {
-        if (timerId) clearTimeout(timerId);
-        if (r.status === 429) {
-          throw new Error('rate_limit');
+            t1.classList.add('show');
+          }, first ? 0 : 350);
         }
+      } else if (mode === 'fin') {
+        const f = (now - finT) / 1000;
+        const u = f - 0.3;
+        const zu = eng.seg(u, 0, 1.6);
+        const pr = pr0 + (1 - pr0) * eng.out(eng.seg(f, 0, 0.45));
+        const b = bs * Math.exp(Math.log(9) * Math.pow(zu, 2.2));
+        const fo = 1 - eng.seg(u, 1.0, 1.7);
+        eng.drawN(img, glow, b, cy, fo, 0.8 * fo, [1, 1, 1], 0);
+        bar(pr, f, 1 - eng.seg(u, 0, 0.3));
+        eng.drawStreaks(eng.seg(u, 0.2, 0.9) * (1 - eng.seg(u, 1.3, 2.0)), zu, u);
         return r.text();
       })
       .then(function (txt) {
