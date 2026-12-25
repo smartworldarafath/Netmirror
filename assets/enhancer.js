@@ -14436,19 +14436,19 @@
   // 11. AUTHORITATIVE ANDROID NATIVE BACK GESTURE (BUG 1)
   // ==========================================
   function nmPress() {
-      function ensurePressSprings(el) {
-        if (el._nmGlisseSprings) return el._nmGlisseSprings;
-        const vals = [1, 1, 0, 0];
-        const noTrans = el.id === 'nm-lg-lens' || el.classList.contains('nm-modal-back') || el.classList.contains('btn-close2') || el.classList.contains('nm-odm-back') || el.classList.contains('nm-odm-close');
-        function paint() {
-          el.style.scale = vals[0].toFixed(4) + ' ' + vals[1].toFixed(4);
-          if (!noTrans) {
-            el.style.translate = vals[2].toFixed(2) + 'px ' + vals[3].toFixed(2) + 'px';
-          }
-        }
-        el._nmGlisseSprings = vals.map(function (initV, idx) {
-          return createGlisseSpring(initV, 230, 23.7, function (nv) {
-            vals[idx] = nv;
+    // -4. Hold Cancel/Continue mini modal active?
+    const holdModal = document.getElementById('nm-dl-hold-modal');
+    if (holdModal && holdModal.classList.contains('active')) {
+      closeDlHoldModal();
+      return true;
+    }
+
+    // -3.5 Native Settings screen/subpage active?
+    if (window.NetMirrorNative && typeof window.NetMirrorNative.closeNativeSettingsIfOpen === 'function') {
+      try {
+        if (window.NetMirrorNative.closeNativeSettingsIfOpen()) return true;
+      } catch (err) {}
+    }
             paint();
           });
         });
