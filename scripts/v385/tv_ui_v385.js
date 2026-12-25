@@ -422,3 +422,7 @@
     }
     return Array.from(document.querySelectorAll('#nm-tv-topbar button, a, button, [data-ott], [data-post], .tray-link, .card, [tabindex="0"]')).filter(isVisible);
   }
+
+  var curFocus = null;
+  function setTvFocus(el) {
+    if (curFocus && curFocus.classList) curFocus.classList.remove('nm-tv-focus');
