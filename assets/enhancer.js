@@ -11995,19 +11995,19 @@
       syncBetaUI();
     }
     document.getElementById('nm-beta-toggle-row').addEventListener('click', function (e) {
-              grad.addColorStop(0.52, '#072a3e');
-              grad.addColorStop(1.0, '#01070d');
-            }
-            ctx.fillStyle = grad;
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.62)';
-            ctx.shadowBlur = 20;
-            ctx.shadowOffsetX = -7;
-            ctx.shadowOffsetY = 4;
-            ctx.fill();
-
-            ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.45)' : 'rgba(186,230,253,0.28)';
-            ctx.lineWidth = 1.4;
-            ctx.stroke();
+      if (e.target.closest('.nm-switch')) return;
+      setBetaEnabled(!betaCb.checked);
+    });
+    betaCb.addEventListener('change', function (e) {
+      e.stopPropagation();
+      setBetaEnabled(betaCb.checked);
+    });
+    const trueLgSub = document.createElement('div');
+    trueLgSub.id = 'nm-sub-true-lg';
+    trueLgSub.className = 'nm-subpage';
+    trueLgSub.innerHTML = `<div class="nm-sub-header"><button type="button" class="nm-sub-back" id="nm-back-true-lg">${ICONS.chevLeft}</button><div class="nm-sub-title">True Liquid Glass</div></div><div class="nm-sub-body"><div class="nm-card-group" style="padding:20px 18px;"><div style="font-size:16px;font-weight:700;color:var(--nm-text);margin-bottom:8px;">True Liquid Glass <span style="font-size:10px;padding:2px 6px;border-radius:6px;background:#06b6d4;color:#fff;margin-left:6px;">BETA</span></div><div class="nm-item-subtitle">Dedicated experimental section ready for upcoming True Liquid Glass optical refraction controls. Current Liquid Glass defaults remain unchanged.</div></div></div>`;
+    document.body.appendChild(trueLgSub);
+    const groupEnjoySub = document.createElement('div');
             ctx.restore();
           }
         } else if (kind === 'crimson') {
