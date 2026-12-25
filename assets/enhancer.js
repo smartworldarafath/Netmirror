@@ -13216,18 +13216,18 @@
     const pop = document.getElementById('nm-season-popup');
     if (pop) {
       pop.classList.remove('open');
-      modal.addEventListener('click', interceptSeasonSelect, true);
-      modal.addEventListener('keydown', interceptSeasonSelect, true);
+      setTimeout(function () {
+        if (!pop.classList.contains('open')) {
+          pop.classList.remove('visible');
+        }
+      }, 260);
     }
-
-    syncModalMyListState();
-    setTimeout(function () { syncModalTabPill(true); }, 60);
+    _activeSeasonSelect = null;
   }
 
-  function neutralizeLegacyRotation() {
-    const noop = function () {};
-    noop._nmNoop = true;
-    ['myrotate', 'autoRotate', 'rotateToLandscape', 'rotateToPortrait'].forEach(function (fn) {
+  function openSeasonPopup(selectEl, titleText) {
+    if (!selectEl) return;
+    const options = Array.from(selectEl.options || []);
       if (typeof window[fn] !== 'function' || !window[fn]._nmNoop) {
         window[fn] = noop;
       }
