@@ -9995,19 +9995,19 @@
     let rehitAt24Done = false;
     let poller = null;
     let ticker = null;
-    const pb = parseSemver(b);
-    const keys = ['major', 'minor', 'patch'];
-    for (let i = 0; i < keys.length; i++) {
-      const k = keys[i];
-      if (pa[k] > pb[k]) return 1;
-      if (pa[k] < pb[k]) return -1;
+    let inFlight = false;
+    let stopped = false;
+
+    function updateLoaderProgress(statusMsg, pct) {
+      const lbl = document.getElementById('nm-loader-text');
+      if (lbl && statusMsg) lbl.textContent = statusMsg;
+      if (loaderAnimControl && typeof loaderAnimControl.setProgress === 'function' && typeof pct === 'number') {
+        loaderAnimControl.setProgress(pct);
+      }
     }
-    if (pa.isPre !== pb.isPre) {
-      return pa.isPre ? -1 : 1; // stable > prerelease
-    }
-    if (pa.preRank !== pb.preRank) return pa.preRank > pb.preRank ? 1 : -1;
-    if (pa.preNum !== pb.preNum) return pa.preNum > pb.preNum ? 1 : -1;
-    return 0;
+
+    function stopBypassTimers() {
+      stopped = true;
   }
 
   function formatLastChecked(ts) {
