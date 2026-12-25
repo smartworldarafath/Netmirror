@@ -1,6 +1,6 @@
-# NetMirror - Ad-Free, Privacy-Hardened App (Mobile, TV & Windows)
+# NetMirror - Ad-Free, Privacy-Hardened App (Mobile, Lite, TV, Windows, Linux & macOS)
 
-> **Latest Beta (`v3.8.5-beta.1`):** Adds **Settings -> Advanced -> App UI** (`Default`, `Material UI` Under Dev, and `Nothing UI` with authentic dot-matrix font and drafting grid), **Beta Testing -> True Liquid Glass**, true 10-foot **Android TV** (API 21+) and **Windows Desktop (`x64` & `ARM64`)** UIs with 3-column Settings bento, GPU-promoted `#nm-ui-backdrop`, zero-blur Details modal fix, and cached native Settings rendering.
+> **Latest Release (`v3.8.6`):** Full **Nothing UI** & **Default UI** parity across native Settings, Home, Details, Search, and Video Player HUD/Drawer, **Multi-Episode & Full-Season Downloads**, **1080p stream discovery fix**, **Beta Testing -> Group Enjoy**, **faster 24h activation polling**, **Android Lite (`v3.8.6 Lite`)** ARM-only ultra-lightweight build, **Windows `v3.8.6` (`x64` & `ARM64`)** startup crash fix, **Linux `v3.8.6` (`x64` & `ARM64`)**, and **macOS `v3.8.7`** GitHub Actions workflow.
 
 <p align="center">
   <a href="https://github.com/smartworldarafath/Netmirror/releases"><img src="https://img.shields.io/github/downloads/smartworldarafath/Netmirror/total?style=for-the-badge&logo=github&color=0ea5e9&label=Downloads" alt="Total Downloads" /></a>
