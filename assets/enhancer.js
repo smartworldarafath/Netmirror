@@ -13501,19 +13501,19 @@
       tabsRow.addEventListener('click', function (e) {
         const tab = e.target.closest('.model-ep, .model-mlt, .model-md');
         if (!tab) return;
-      const btn = document.querySelector('.spotlight .btn-mylist');
-      if (btn && btn.getAttribute('data-post')) return btn.getAttribute('data-post');
-      const playEl = document.querySelector('.spotlight .btn-play[data-post], .spotlight [data-post]');
-      if (playEl && playEl.getAttribute('data-post')) return playEl.getAttribute('data-post');
-      const poster = document.querySelector('.spotlight .header-poster');
-      if (poster) {
-        const bg = poster.style.backgroundImage || '';
-        const m = bg.match(/\/([0-9]{5,})(?:\.[a-z0-9]+)?/i);
-        if (m) return m[1];
-      }
-      return '';
+        requestAnimationFrame(function () {
+          setTimeout(function () { syncModalTabPill(false); }, 16);
+        });
+      }, true);
     }
 
+    // Intercept native <select class="season-box"> popup with Transparent Blur popup
+    if (!modal._nmSeasonHooked) {
+      modal._nmSeasonHooked = true;
+      function interceptSeasonSelect(e) {
+        const sel = e.target.closest('.season-box');
+        if (!sel) return;
+        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ' && e.key !== 'ArrowDown') return;
     function syncSpotlightSaveBtn() {
       const btn = document.querySelector('.spotlight .btn-mylist');
       if (!btn) return;
