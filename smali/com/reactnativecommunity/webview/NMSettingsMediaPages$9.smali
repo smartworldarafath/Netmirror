@@ -110,7 +110,7 @@
     invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
 
     .line 276
-    move v7, v3
+    const/4 v7, 0x0
 
     :goto_1
     invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
@@ -332,14 +332,14 @@
 
     const v7, 0x3fb851ec    # 1.44f
 
-    mul-float/2addr v5, v7
+    mul-float v5, v5, v7
 
     invoke-static {v5}, Ljava/lang/Math;->round(F)I
 
     move-result v5
 
     .line 303
-    move v7, v3
+    const/4 v7, 0x0
 
     :goto_7
     invoke-interface {v6}, Ljava/util/List;->size()I
@@ -549,7 +549,7 @@
     goto :goto_9
 
     :cond_c
-    move v10, v3
+    const/4 v10, 0x0
 
     :goto_9
     iput v10, v8, Landroid/widget/GridLayout$LayoutParams;->rightMargin:I
