@@ -8541,18 +8541,18 @@
       const isInline = !isLand && !!hero;
       if (isInline && document.documentElement) {
         const r = hero.getBoundingClientRect();
-        bumpOverlay();
-      };
-      ccBtn.onclick = function () {
-        ccEnabled = !ccEnabled;
-        ccBtn.style.color = ccEnabled ? '#e50914' : '#ffffff';
-        if (!ccEnabled) subBox.style.display = 'none';
-        showToast(ccEnabled ? 'Subtitles On' : 'Subtitles Off');
-        bumpOverlay();
-      };
-
-      const svgPause = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
-      const svgPlay = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+        if (r.width > 80 && r.height > 60) {
+          document.documentElement.style.setProperty('--nm-op-top', Math.round(r.top) + 'px');
+          document.documentElement.style.setProperty('--nm-op-left', Math.round(r.left) + 'px');
+          document.documentElement.style.setProperty('--nm-op-width', Math.round(r.width) + 'px');
+          document.documentElement.style.setProperty('--nm-op-height', Math.round(r.height) + 'px');
+        }
+      }
+      document.body.classList.toggle('nm-op-landscape', isLand);
+      document.body.classList.toggle('nm-op-portrait', !isLand);
+      document.body.classList.toggle('nm-op-inline', isInline);
+    }
+    window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ = syncOfflinePlayerBounds;
 
       vid.onplay = function () {
         playBtn.innerHTML = svgPause;
