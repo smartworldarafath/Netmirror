@@ -9814,19 +9814,19 @@
     window.addEventListener('resize', onResize);
 
     function stop() {
-            try { window.NetMirrorNative.flushCookies(); } catch (e) {}
-          }
-          let navDelay = 80;
-          if (loaderAnimControl && typeof loaderAnimControl.finish === 'function') {
-            loaderAnimControl.finish();
-            navDelay = 1100;
-          }
-          setTimeout(function () {
-            window.location.replace(window.location.pathname + window.location.search);
-          }, navDelay);
-          return;
-        }
-        if (txt && /too many requests|stop abuse|rate limit/i.test(txt)) {
+      if (!alive) return;
+      alive = false;
+      clearInterval(dotTimer);
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', onResize);
+    }
+
+    img.onload = function () {
+      if (!alive) return;
+      glow = eng.buildGlow(img);
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      sw = document.createElement('canvas');
+      sw.width = 420;
           stopBypassTimers();
           updateLoaderProgress('Server busy. Please wait 1-2 minutes and tap Retry.');
           const rb = document.getElementById('nm-loader-retry');
