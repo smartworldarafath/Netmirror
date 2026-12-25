@@ -14643,3 +14643,5 @@
   );
 
   function ensureBackdropEl() {
+    if (!document.body) return;
+    if (!document.getElementById('nm-ui-backdrop')) {
