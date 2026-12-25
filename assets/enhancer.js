@@ -14786,3 +14786,5 @@
       '  width: 34px !important; height: 34px !important;',
       '  background: #ff4d1c !important;',
       '  color: #ffffff !important;',
+      '  border: none !important;',
+      '}',
