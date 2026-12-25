@@ -15137,9 +15137,16 @@
       '  border-bottom: none !important; color: #a6a1a3 !important;',
       '  text-decoration: none !important; margin-right: 4px !important;',
       '}',
-  } catch (e) {}
-  window.__NM_APPLY_APP_UI__(initial);
-  if (!document.body) {
-    document.addEventListener('DOMContentLoaded', ensureBackdropEl, { once: true });
-  }
-})();
+      'html[data-nm-ui="default"] #exampleModalScrollable #audio_lang .audio_lang_list a.active {',
+      '  background: rgba(229, 9, 20, 0.20) !important;',
+      '  border-color: #8a1c22 !important;',
+      '  color: #ffffff !important;',
+      '}',
+      'html[data-nm-ui="default"] #exampleModalScrollable .model-btn-play {',
+      '  height: 46px !important;',
+      '  background: #eaeaeb !important;',
+      '  color: #000000 !important;',
+      '  border-radius: 9999px !important;',
+      '  border: none !important;',
+      '}',
+      'html[data-nm-ui="default"] #exampleModalScrollable .model-btn-download {',
