@@ -14150,19 +14150,19 @@
                 <stop offset="28%" stop-color="#D91686" />
                 <stop offset="65%" stop-color="#FF1E38" />
                 <stop offset="100%" stop-color="#FF2E1F" />
-    // -2. Download Options Modal open?
-    const dlModal = document.getElementById('nm-dl-modal');
-    if (dlModal && dlModal.classList.contains('active')) {
-      NMDownloads.closeDlModal();
-      return true;
-    }
-
-    // -1. Offline Details Modal open?
-    const odm = document.getElementById('nm-offline-detail-modal');
-    if (odm && odm.classList.contains('active')) {
-      NMDownloads.closeOfflineDetails();
-      return true;
-    }
+              </linearGradient>
+              <linearGradient id="nmDockDiagGrad" x1="25" y1="12" x2="78" y2="98" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF381C" />
+                <stop offset="45%" stop-color="#FF1E1E" />
+                <stop offset="85%" stop-color="#E60B19" />
+                <stop offset="100%" stop-color="#FF3B1F" />
+              </linearGradient>
+              <filter id="nmDockDiagShadow" x="10%" y="0%" width="80%" height="100%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.65" />
+              </filter>
+            </defs>
+            <circle cx="50" cy="55" r="39" fill="url(#nmDockLeftGrad)" opacity="0.16" />
+            <path d="M18 32 C18 16, 26 12, 39 12 L39 98 C27 98, 18 93, 18 82 Z" fill="url(#nmDockLeftGrad)" />
 
     // 0. Seasons popup open?
     const seasonPop = document.getElementById('nm-season-popup');
