@@ -10476,19 +10476,19 @@
     document.querySelectorAll('#nm-saved-tabs .nm-capsule-opt').forEach(function (el) {
       el.classList.toggle('active', el.getAttribute('data-cat') === tab);
     });
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">Appearance</div>
-              <div class="nm-item-subtitle">Dark Mode, Follow system &amp; AMOLED Dark</div>
-            </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
-
-          <div class="nm-item" id="nm-btn-video-quality">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #14b8a6, #0d9488);">${ICONS.quality}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">Video Quality</div>
+    syncCapsulePill('#nm-saved-tabs', '.nm-capsule-opt', !animateDir);
+    const list = NMLibrary.getSaved(tab);
+    renderCategoryGrid(
+      'nm-saved-grid',
+      list,
+      'No Saved ' + (tab === 'series' ? 'Series' : 'Movies') + ' Yet',
+      'Tap "Save" inside any movie or series to save it here.',
+      true
+    );
+    if (animateDir && prevTab !== tab) {
+      animateTabStage('nm-saved-grid', animateDir);
+    }
+  }
               <div class="nm-item-subtitle" id="nm-vq-main-sub">Default playback: High</div>
             </div>
             <div class="nm-chevron">${ICONS.chevRight}</div>
