@@ -7697,19 +7697,19 @@
     }
 
     function ensureDlModalDOM() {
-            sel.addEventListener('click', interceptDlMenu, true);
-            sel.addEventListener('keydown', interceptDlMenu, true);
-          }
-          if (sSel) {
-            hookGlisseMenuSelect(sSel, 'Select Season');
-            sSel.addEventListener('change', async function () {
-              curSeasonIdx = Number(sSel.value);
-              const sObj = seasons[curSeasonIdx];
-              if (!sObj || !sObj.id) return;
-              try {
-                const er = await fetch(ep.epBase + '?s=' + encodeURIComponent(sObj.id) + '&series=' + encodeURIComponent(postId) + '&t=' + Math.floor(Date.now() / 1000), { credentials: 'same-origin' });
-                const ed = await er.json();
-                const list = (Array.isArray(ed.episodes) ? ed.episodes : []).filter(Boolean);
+      let modal = document.getElementById('nm-dl-modal');
+      if (modal || !document.body) return modal;
+      modal = document.createElement('div');
+      modal.id = 'nm-dl-modal';
+      modal.innerHTML = `
+        <div class="nm-dl-sheet" role="dialog" aria-modal="true" aria-label="Download Options">
+          <div class="nm-dl-head">
+            <img class="nm-dl-poster" id="nm-dl-m-poster" src="" alt="">
+            <div class="nm-dl-head-info">
+              <div class="nm-dl-title" id="nm-dl-m-title">Download</div>
+              <div class="nm-dl-meta-line" id="nm-dl-m-sub">Preparing details...</div>
+            </div>
+            <button type="button" class="nm-dl-close" id="nm-dl-m-close" aria-label="Close download options">${ICONS.close}</button>
                 if (list.length) {
                   episodes = list;
                   selectedEp = episodes[0];
