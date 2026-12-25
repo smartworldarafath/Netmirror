@@ -14841,3 +14841,5 @@
       '  --nt-red: #d71921;',
       '  --nt-green: #4ade80;',
       '  --nt-surface: #121214;',
+      '  --nt-surface-2: #1c1c1f;',
+      '  --nt-border: rgba(255, 255, 255, 0.14);',
