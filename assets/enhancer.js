@@ -14527,19 +14527,19 @@
         bottomNav.style.removeProperty('display');
       }
       setDockHidden(false);
-        if (activePress && e.pointerId === activePress.id) trackPress(e);
-      }, { passive: true });
-      window.addEventListener('pointerup', releasePress, { passive: true });
-      window.addEventListener('pointercancel', releasePress, { passive: true });
+      requestAnimationFrame(function () {
+        updateDockIndicator(window.__NM_SETTINGS_OPEN__ ? 3 : getRouteSectionIndex());
+      });
+      return true;
     }
-    if (!window.__NM_GLISSE_SWITCH_DRAG__) {
-      window.__NM_GLISSE_SWITCH_DRAG__ = true;
-      let swDrag = null;
-      document.addEventListener('pointerdown', function (e) {
-        if (!e.isPrimary || e.button !== 0 || swDrag) return;
-        const sw = e.target && e.target.closest && e.target.closest('label.nm-switch');
-        if (!sw) return;
-        const cb = sw.querySelector('input[type="checkbox"]');
+
+    // 5. Details modal open?
+    if ((window.$ && $('#exampleModalScrollable').hasClass('show')) || document.querySelector('#exampleModalScrollable.show')) {
+      const closeBtn = document.querySelector('.btn-close2');
+      if (closeBtn) closeBtn.click();
+      return true;
+    }
+
         if (!cb || cb.disabled) return;
         try { sw.setPointerCapture(e.pointerId); } catch (err) {}
         const startVal = cb.checked ? 1 : 0;
