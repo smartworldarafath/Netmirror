@@ -14771,3 +14771,5 @@
       '  box-shadow: 0 0 14px rgba(229, 9, 20, 0.35) !important;',
       '  border: 1px solid rgba(229, 9, 20, 0.28) !important;',
       '  overflow: hidden !important;',
+      '}',
+      'html[data-nm-ui="default"] #nm-floating-dock, html:not([data-nm-ui]) #nm-floating-dock {',
