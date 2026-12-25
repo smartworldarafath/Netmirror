@@ -37,3 +37,7 @@
     '  overscroll-behavior: none !important;',
     '  overflow-x: hidden !important;',
     '}',
+    'html[data-nm-ui="default"] #nm-ui-backdrop, html:not([data-nm-ui]) #nm-ui-backdrop {',
+    '  background-color: #0a0a0d !important;',
+    '  background-image: radial-gradient(circle at 85% 0%, #2a060b 0%, transparent 52%), radial-gradient(circle at 12% 92%, rgba(138, 12, 22, 0.22) 0%, transparent 50%) !important;',
+    '}',
