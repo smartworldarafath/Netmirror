@@ -5503,19 +5503,19 @@
     }
 
     /* ==========================================
+       14. FULL OFFLINE MODE APP SHELL + ONLINE-MATCHING MODAL & PLAYER UI
+       ========================================== */
+    body[data-nm-offline="1"] {
+      background: var(--nm-bg-site) !important;
+      color: var(--nm-text) !important;
+      overflow-x: hidden;
     }
-    .nm-off-onlinebtn:active { transform: scale(0.94); }
-    .nm-off-cats {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      overflow-x: auto;
-    }
-    .nm-off-cat {
-      min-height: 40px;
-      padding: 6px 15px;
-      border-radius: 999px;
+    .nm-off-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.09);
       backdrop-filter: blur(14px) saturate(160%);
