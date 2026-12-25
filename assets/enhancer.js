@@ -13151,19 +13151,19 @@
   function syncModalTabPill(instant) {
     const modal = document.getElementById('exampleModalScrollable');
     if (!modal) return;
-          if (item) {
-            const res = NMLibrary.toggleSaved(item);
-            syncModalMyListState('save');
-            showToast(res.saved ? 'Saved' : 'Removed from Saved');
-          }
-        } else if (clicked === 1) {
-          e.preventDefault();
-          e.stopPropagation();
-          e.stopImmediatePropagation();
-          const item = getModalCurrentItem();
-          if (item) {
-            const res = NMLibrary.toggleLike(item);
-            syncModalMyListState('like');
+    const row = modal.querySelector('.model-morethis .model-row');
+    if (!row) return;
+    let pill = row.querySelector('.nm-modal-tab-pill');
+    if (!pill) {
+      pill = document.createElement('div');
+      pill.className = 'nm-modal-tab-pill';
+      row.insertBefore(pill, row.firstChild);
+    }
+    const tabs = Array.from(row.querySelectorAll('.model-ep, .model-mlt, .model-md')).filter(function (el) {
+      return el.offsetWidth > 0;
+    });
+    if (!tabs.length) {
+      pill.style.opacity = '0';
             showToast(res.liked ? 'Added to Likes' : 'Removed from Likes');
           }
         } else if (clicked === 2) {
