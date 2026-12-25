@@ -51,7 +51,7 @@
         }
     .end annotation
 
-    .line 1555
+    .line 1571
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$1;->this$2:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$1;->val$expandedLog:[Z
@@ -70,7 +70,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 1557
+    .line 1573
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$1;->val$expandedLog:[Z
 
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$1;->val$expandedLog:[Z
@@ -83,7 +83,7 @@
 
     aput-boolean v0, p1, v1
 
-    .line 1558
+    .line 1574
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$1;->val$b:Landroid/widget/TextView;
 
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$1;->val$expandedLog:[Z
@@ -102,7 +102,7 @@
     :goto_0
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 1559
+    .line 1575
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$1;->val$b:Landroid/widget/TextView;
 
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$1;->val$expandedLog:[Z
@@ -121,7 +121,7 @@
     :goto_1
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 1560
+    .line 1576
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$1;->val$moreBtn:Landroid/widget/TextView;
 
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$1;->val$expandedLog:[Z
@@ -140,6 +140,6 @@
     :goto_2
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1561
+    .line 1577
     return-void
 .end method
