@@ -6931,19 +6931,19 @@
       cb(!!ok);
     }
     const tid = setTimeout(function () { finishProbe(false); }, 2500);
-        ctx.arc(cx, oy, r * k, -Math.PI * 0.8, -Math.PI * 0.2);
-        ctx.stroke();
-      });
-      ctx.beginPath();
-      ctx.arc(cx, oy, r * 0.09, 0, 6.3);
-      ctx.fill();
-      if (sp > 0) {
-        const x1 = cx - r * 0.85, y1 = cy - r * 0.7, x2 = x1 + r * 1.7 * sp, y2 = y1 + r * 1.5 * sp;
-        ctx.strokeStyle = '#000';
-        ctx.lineWidth = r * 0.36;
-        ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
+    const probeOrigin = getActiveOnlineOrigin();
+    fetch(probeOrigin + '/mobile/home?app=1&ping=' + Date.now(), {
+      method: 'HEAD',
+      mode: 'no-cors',
+      cache: 'no-store'
+    }).then(function () {
+      clearTimeout(tid);
+      finishProbe(true);
+    }).catch(function () {
+      clearTimeout(tid);
+      finishProbe(false);
+    });
+  }
         ctx.stroke();
         ctx.strokeStyle = '#ff2a3c';
         ctx.shadowColor = '#ff2a3c';
