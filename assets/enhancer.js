@@ -5165,19 +5165,19 @@
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.18);
       background: rgba(255, 255, 255, 0.10);
-      -webkit-backdrop-filter: blur(12px);
-      display: flex;
-      align-items: flex-end;
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 12px rgba(0, 0, 0, 0.22);
+      color: var(--nm-text);
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 520ms;
-      will-change: opacity;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 200ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease, border-color 180ms ease;
     }
-    #nm-offline-detail-modal.active {
-      opacity: 1;
-      visibility: visible;
+    html.nm-theme-light .nm-dl-icon-btn {
       pointer-events: auto;
       transition: opacity 480ms ease, visibility 0s linear 0s;
     }
