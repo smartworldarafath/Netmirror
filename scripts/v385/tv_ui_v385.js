@@ -65,3 +65,7 @@
     '  justify-content: space-between;',
     '  z-index: 9500;',
     '  background: linear-gradient(180deg, rgba(10, 10, 13, 0.94) 0%, rgba(10, 10, 13, 0.62) 70%, transparent 100%);',
+    '  backdrop-filter: none !important;',
+    '  -webkit-backdrop-filter: none !important;',
+    '}',
+    'html[data-nm-ui="nothing"] #nm-tv-topbar {',
