@@ -14669,3 +14669,5 @@
       '  inset: 0 !important;',
       '  z-index: -1 !important;',
       '  pointer-events: none !important;',
+      '  transform: translateZ(0) !important;',
+      '  contain: strict !important;',
