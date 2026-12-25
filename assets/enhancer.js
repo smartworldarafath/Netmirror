@@ -7593,19 +7593,19 @@
               const deskBase = ep.playBase.replace('/mobile/', '/');
               if (deskBase !== ep.playBase) {
                 const dUrl = deskBase + '?id=' + encodeURIComponent(targetId) + '&t=' + encodeURIComponent(ctx.title || '') + '&tm=' + Math.floor(Date.now() / 1000) + '&hd=1';
-      posterEl.onerror = function () {
-        if (!posterEl.dataset.fb1) { posterEl.dataset.fb1 = '1'; posterEl.src = fallbackPoster; }
-        else if (!posterEl.dataset.fb2) { posterEl.dataset.fb2 = '1'; posterEl.src = 'https://imgcdn.kim/poster/h/' + postId + '.jpg'; }
-      };
-
-      bodyEl.innerHTML = '<div class="nm-dl-state-box"><div class="nm-dl-spin"></div>Reading qualities, audio tracks &amp; real sizes...</div>';
-      modal.classList.add('active');
-
-      try {
-        const ep = getOttEndpoints();
-        const postUrl = ep.postBase + '?id=' + encodeURIComponent(postId) + '&t=' + Math.floor(Date.now() / 1000);
-        const postRes = await fetch(postUrl, { credentials: 'same-origin' });
-        const post = await postRes.json();
+                const dRes = await fetch(dUrl, { credentials: 'same-origin' });
+                const dJson = await dRes.json();
+                const dEntry = Array.isArray(dJson) ? dJson[0] : dJson;
+                const dSrcs = (dEntry && Array.isArray(dEntry.sources)) ? dEntry.sources : [];
+                for (let di = 0; di < dSrcs.length; di++) {
+                  if (String(dSrcs[di].file || '').indexOf('.m3u8') !== -1) {
+                    try { await parseMasterList(resolveUrl(dSrcs[di].file, window.location.origin)); } catch (e) {}
+                  }
+                }
+              }
+            } catch (e) {}
+          }
+        }
 
         const isSeries = post.type === 't' || (Array.isArray(post.episodes) && post.episodes.length > 0 && post.episodes[0] !== null);
         const seasons = Array.isArray(post.season) ? post.season : [];
