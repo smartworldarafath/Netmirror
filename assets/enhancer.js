@@ -7425,18 +7425,18 @@
       ind: 'Indonesian', id: 'Indonesian',
       tha: 'Thai', th: 'Thai',
       vie: 'Vietnamese', vi: 'Vietnamese'
-          if (ln.startsWith('#EXT-X-STREAM-INF:')) {
-            const attrs = parseAttrList(ln.slice(18));
-            let uriLine = '';
-            for (let j = i + 1; j < mLines.length; j++) {
-              const cand = mLines[j].trim();
-              if (cand && !cand.startsWith('#')) { uriLine = cand; i = j; break; }
-            }
-            if (!uriLine) continue;
-            let resH = 0;
-            if (attrs.RESOLUTION) {
-              resH = Number(attrs.RESOLUTION.split('x')[1] || 0);
-            }
+    };
+
+    function formatAudioLabel(rawName, rawLang, fallbackHint, idx) {
+      const cleanName = String(rawName || '').trim();
+      const cleanLang = String(rawLang || '').trim().toLowerCase();
+      const isJunk = function (s) {
+        return !s || /^(unknown|und|undefined|null|none|n\/a|audio)$/i.test(s.trim());
+      };
+      if (!isJunk(cleanName)) {
+        const mapped = AUDIO_LANG_MAP[cleanName.toLowerCase()];
+        return mapped || cleanName;
+      }
             let qName = attrs.NAME || '';
             if (!qName && resH > 0) qName = resH + 'p';
             if (!qName) qName = 'Auto';
