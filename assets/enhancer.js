@@ -7905,19 +7905,19 @@
               if (!sObj || !sObj.id) return;
               try {
                 const er = await fetch(ep.epBase + '?s=' + encodeURIComponent(sObj.id) + '&series=' + encodeURIComponent(postId) + '&t=' + Math.floor(Date.now() / 1000), { credentials: 'same-origin' });
-                  match: ctx.match,
-                  ua: ctx.ua,
-                  desc: (selectedEp && selectedEp.ep_desc) ? selectedEp.ep_desc : ctx.desc,
-                  cast: ctx.cast,
-                  poster: (posterEl.currentSrc && posterEl.currentSrc.startsWith('http') && posterEl.complete && posterEl.naturalWidth > 0) ? posterEl.currentSrc : (livePoster || ottPoster),
-                  vPoster: ottPoster,
-                  ott: ott,
-                  qualityLabel: qObj.label,
-                  audioLabel: audioLabelCombined,
-                  subLabel: subLabelCombined,
-                  isMp4: !!qObj.isMp4,
-                  mp4Url: qObj.isMp4 ? qObj.uri : '',
-                  videoSegUrls: qObj.parsed ? qObj.parsed.segs : [],
+                const ed = await er.json();
+                const list = (Array.isArray(ed.episodes) ? ed.episodes : []).filter(Boolean);
+                if (list.length) {
+                  episodes = list;
+                  selectedEp = episodes[0];
+                  selectedEpIds = new Set([String(episodes[0].id)]);
+                  await refreshStreamsAndRender();
+                }
+              } catch (err) {
+                showToast('Could not switch season');
+              }
+            });
+          }
                   audioSegUrls: firstA ? firstA.segUrls : [],
                   audioTracks: audioTracksPayload,
                   videoDurations: qObj.parsed ? qObj.parsed.durs : [],
