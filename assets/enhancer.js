@@ -14916,19 +14916,19 @@
       installBackHandler();
     }, 1400);
   });
-      '  height: 64px !important;',
-      '  background: rgba(18, 18, 20, 0.94) !important;',
-      '  border: 1px solid rgba(255, 255, 255, 0.16) !important;',
-      '  border-radius: 9999px !important;',
-      '  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85) !important;',
-      '  backdrop-filter: none !important;',
-      '  -webkit-backdrop-filter: none !important;',
-      '}',
-      'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active {',
-      '  background: #ffffff !important;',
-      '  color: #000000 !important;',
-      '  border-radius: 9999px !important;',
-      '  height: 50px !important;',
+
+  window.addEventListener('pageshow', function () {
+    if (typeof window.__NM_REASSERT__ === 'function') {
+      window.__NM_REASSERT__();
+    } else {
+      init();
+    }
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') {
+      if (typeof window.__NM_REASSERT__ === 'function') {
+        window.__NM_REASSERT__();
       '  margin: 7px 2px !important;',
       '  box-shadow: none !important;',
       '}',
