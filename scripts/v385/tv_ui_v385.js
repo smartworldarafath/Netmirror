@@ -57,3 +57,7 @@
     /* ---- TOP HORIZONTAL TV NAV BAR (ZERO BLUR FOR 60FPS) ---- */
     '#nm-tv-topbar {',
     '  position: fixed;',
+    '  top: 0; left: 0; right: 0;',
+    '  height: 72px;',
+    '  padding: 0 var(--tv-overscan);',
+    '  display: flex;',
