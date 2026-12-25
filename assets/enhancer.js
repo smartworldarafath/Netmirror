@@ -5970,19 +5970,19 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      right: 6px;
-      bottom: 4px;
-      min-height: 32px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.78);
-      color: #0b0b0e;
-      font-size: 12px;
-      font-weight: 700;
-      display: none;
+    }
+    .nm-odm-ep-play {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      color: #ffffff;
+      display: flex;
       align-items: center;
-      gap: 5px;
       cursor: pointer;
       z-index: 6;
     }
