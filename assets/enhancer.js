@@ -14813,3 +14813,5 @@
       '  height: 46px !important;',
       '  background: #eaeaeb !important;',
       '  color: #000000 !important;',
+      '  border-radius: 9999px !important;',
+      '  border: none !important;',
