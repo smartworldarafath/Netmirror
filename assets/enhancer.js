@@ -14794,3 +14794,5 @@
       '  border: 1px solid rgba(255, 255, 255, 0.18) !important;',
       '}',
       'html[data-nm-ui="default"] #exampleModalScrollable .model-title {',
+      '  font-size: 24px !important; font-weight: 700 !important; color: #ffffff !important;',
+      '}',
