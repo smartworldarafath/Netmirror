@@ -41,7 +41,7 @@
 
 # virtual methods
 .method public onPageFinished(Landroid/webkit/WebView;Ljava/lang/String;)V
-    .locals 4
+    .locals 7
 
     .line 1850
     invoke-super {p0, p1, p2}, Landroid/webkit/WebViewClient;->onPageFinished(Landroid/webkit/WebView;Ljava/lang/String;)V
@@ -56,27 +56,37 @@
 
     const-string v1, "inject"
 
-    const-class v2, Landroid/webkit/WebView;
+    const/4 v2, 0x2
 
-    const-class v3, Ljava/lang/String;
+    new-array v3, v2, [Ljava/lang/Class;
 
-    filled-new-array {v2, v3}, [Ljava/lang/Class;
+    const-class v4, Landroid/webkit/WebView;
 
-    move-result-object v2
+    const/4 v5, 0x0
+
+    aput-object v4, v3, v5
+
+    const-class v4, Ljava/lang/String;
+
+    const/4 v6, 0x1
+
+    aput-object v4, v3, v6
 
     .line 1853
-    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
-    filled-new-array {p1, p2}, [Ljava/lang/Object;
+    new-array v1, v2, [Ljava/lang/Object;
 
-    move-result-object p1
+    aput-object p1, v1, v5
+
+    aput-object p2, v1, v6
 
     .line 1854
-    const/4 p2, 0x0
+    const/4 p1, 0x0
 
-    invoke-virtual {v0, p2, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, p1, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
