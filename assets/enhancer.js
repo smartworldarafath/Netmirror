@@ -12683,19 +12683,19 @@
               processRelease(cached.data);
               return;
             }
-      });
-    }
-    if (document.body) document.body.appendChild(holdModal);
-    return holdModal;
-  }
+          }
+        } catch (e) {}
+      }
 
-  function closeDlHoldModal() {
-    const holdModal = document.getElementById('nm-dl-hold-modal');
-    if (holdModal) holdModal.classList.remove('active');
-    _activeHoldJobId = '';
-  }
-
-  function openDlHoldModal(job) {
+      if (window.NetMirrorNative && typeof window.NetMirrorNative.checkGithubReleases === 'function') {
+        setTimeout(function () {
+          try {
+            const raw = window.NetMirrorNative.checkGithubReleases();
+            const parsed = JSON.parse(raw || '{}');
+            if (parsed && parsed.ok && parsed.tag_name) {
+              try { localStorage.setItem('nm_cached_gh_release', JSON.stringify({ ts: Date.now(), data: parsed })); } catch (e) {}
+              processRelease(parsed);
+              return;
     if (!job || !job.id) return;
     _activeHoldJobId = String(job.id);
     const holdModal = ensureDlHoldModal();
