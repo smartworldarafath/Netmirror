@@ -7814,19 +7814,19 @@
             streamState = await loadEpisodeOptionsAndStreams(ctx, selectedEp ? String(selectedEp.id) : postId);
             selQIdx = 0;
             const defA = streamState.audios.findIndex(function (a) { return a.isDefault; });
-                }
-                selAIdxs.delete(ai);
-              } else {
-                selAIdxs.add(ai);
-              }
-              updateSelectionChipsVisuals(btn);
-            });
-          });
-          bodyEl.querySelectorAll('[data-s]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              const si = Number(btn.getAttribute('data-s'));
-              if (si === 0) {
-                selSIdxs.clear();
+            selAIdxs = new Set([defA >= 0 ? defA : 0]);
+            selSIdxs = new Set([0]);
+            renderForm();
+          } catch (err) {
+            bodyEl.innerHTML = epSectionHtml +
+              '<div class="nm-dl-state-box" style="color:#f87171;">' + escapeHtml(err.message || 'Could not load download options.') +
+              '<br><button type="button" class="nm-dl-hdr-btn" id="nm-dl-retry-btn" style="margin-top:12px;">Retry</button></div>';
+            bindEpSelects();
+            const rbtn = bodyEl.querySelector('#nm-dl-retry-btn');
+            if (rbtn) rbtn.addEventListener('click', refreshStreamsAndRender);
+          }
+        }
+
                 selSIdxs.add(0);
               } else {
                 selSIdxs.delete(0);
