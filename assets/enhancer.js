@@ -11255,19 +11255,19 @@
             <label class="nm-switch">
               <input type="checkbox" id="nm-sbutton-toggle">
               <span class="nm-slider"></span>
-            <div class="nm-lg-ctrl">
-              <div class="nm-lg-ctrl-top"><span>Depth</span><span class="nm-lg-ctrl-val" id="nm-lg-val-depth">0.21</span></div>
-              <input type="range" class="nm-lg-slider" id="nm-lg-depth" min="0.05" max="1.00" step="0.01" value="0.21">
-            </div>
-            <div class="nm-lg-ctrl">
-              <div class="nm-lg-ctrl-top"><span>Bend</span><span class="nm-lg-ctrl-val" id="nm-lg-val-bend">0.88</span></div>
-              <input type="range" class="nm-lg-slider" id="nm-lg-bend" min="0" max="3.00" step="0.01" value="0.88">
-            </div>
-            <div class="nm-lg-ctrl">
-              <div class="nm-lg-ctrl-top"><span>Dispersion</span><span class="nm-lg-ctrl-val" id="nm-lg-val-dispersion">0.00</span></div>
-              <input type="range" class="nm-lg-slider" id="nm-lg-dispersion" min="0" max="3.00" step="0.01" value="0.00">
-            </div>
-            <div class="nm-lg-ctrl">
+            </label>
+          </div>
+        </div>
+        <div style="font-size:12px; color:var(--nm-subtext); margin: 12px 12px 0 12px; line-height:1.4;">
+          Turn on S-Button to show the floating quick-settings icon on the bottom right corner of the screen.
+        </div>
+      </div>
+    `;
+    document.body.appendChild(assistiveSub);
+
+    // Subpage 8B: System Intensity Hub (3 Dedicated Full-Screen Sections)
+    const intensitySub = document.createElement('div');
+    intensitySub.id = 'nm-sub-system-intensity';
               <div class="nm-lg-ctrl-top"><span>Zoom</span><span class="nm-lg-ctrl-val" id="nm-lg-val-zoom">1.41</span></div>
               <input type="range" class="nm-lg-slider" id="nm-lg-zoom" min="0.80" max="1.80" step="0.01" value="1.41">
             </div>
