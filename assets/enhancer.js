@@ -14747,3 +14747,5 @@
       '  border-radius: 9999px !important;',
       '  background: #eaeaeb !important;',
       '  color: #000000 !important;',
+      '  font-weight: 700 !important;',
+      '  border: none !important;',
