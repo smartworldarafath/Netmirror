@@ -3,7 +3,7 @@
 .source "NMSettingsController.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch$OnToggleListener;
 
 
 # annotations
@@ -22,13 +22,13 @@
 
 .field final synthetic val$ctx:Landroid/content/Context;
 
-.field final synthetic val$radAll:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
+.field final synthetic val$matSub:Landroid/widget/TextView;
 
-.field final synthetic val$radSel:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
+.field final synthetic val$pushPreviewOnly:Ljava/lang/Runnable;
 
 
 # direct methods
-.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;Landroid/content/Context;)V
+.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/widget/TextView;Ljava/lang/Runnable;Landroid/content/Context;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
@@ -51,12 +51,12 @@
         }
     .end annotation
 
-    .line 1702
+    .line 1777
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->val$radAll:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
+    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->val$matSub:Landroid/widget/TextView;
 
-    iput-object p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->val$radSel:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
+    iput-object p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->val$pushPreviewOnly:Ljava/lang/Runnable;
 
     iput-object p4, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->val$ctx:Landroid/content/Context;
 
@@ -67,45 +67,51 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public onToggle(Z)V
     .locals 2
 
-    .line 1705
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
+    .line 1780
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
 
-    move-result-object p1
+    move-result-object v0
 
-    const-string v0, "all"
+    iput-boolean p1, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgEnabled:Z
 
-    iput-object v0, p1, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgScope:Ljava/lang/String;
+    .line 1781
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->val$matSub:Landroid/widget/TextView;
 
-    .line 1706
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->val$radAll:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
+    if-eqz p1, :cond_0
 
-    const/4 v0, 0x1
+    const-string p1, "Enabled - Selected elements refractive glass active"
 
-    invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;->setRadioSelected(Z)V
+    goto :goto_0
 
-    .line 1707
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->val$radSel:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
+    :cond_0
+    const-string p1, "Off - Manual Transparent Blur & Floating Bar active"
 
-    const/4 v1, 0x0
+    :goto_0
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {p1, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;->setRadioSelected(Z)V
+    .line 1782
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->val$pushPreviewOnly:Ljava/lang/Runnable;
 
-    .line 1708
+    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+
+    .line 1783
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->val$ctx:Landroid/content/Context;
 
-    iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$62;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    invoke-static {v1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-static {p1, v1, v0}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
+    const/4 v1, 0x1
 
-    .line 1709
+    invoke-static {p1, v0, v1}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
+
+    .line 1784
     return-void
 .end method
