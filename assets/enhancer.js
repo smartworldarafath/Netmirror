@@ -12099,19 +12099,19 @@
       });
     }
     if (dockTransSlider) {
-        if (!dragging) return;
-        const sr = stage.getBoundingClientRect();
-        const maxDx = Math.max(20, (sr.width - lens.offsetWidth) * 0.5 - 6);
-        const maxDy = Math.max(20, (sr.height - lens.offsetHeight) * 0.5 - 6);
-        curX = Math.max(-maxDx, Math.min(maxDx, e.clientX - startX));
-        curY = Math.max(-maxDy, Math.min(maxDy, e.clientY - startY));
-        lens.style.transform = 'translate(calc(-50% + ' + Math.round(curX) + 'px), calc(-50% + ' + Math.round(curY) + 'px))';
+      dockTransSlider.addEventListener('input', function () {
+        const pct = parseInt(dockTransSlider.value, 10);
+        const applied = applyDockTransparencyIntensity(pct);
+        localStorage.setItem('nm_dock_transparency_pct', String(applied));
+        if (dockTransBadge) dockTransBadge.textContent = applied + '%';
       });
-      function endDrag() { dragging = false; }
-      lens.addEventListener('pointerup', endDrag);
-      lens.addEventListener('pointercancel', endDrag);
-    })();
-
+    }
+    if (dockTransResetBtn) {
+      dockTransResetBtn.addEventListener('click', function () {
+        localStorage.setItem('nm_dock_transparency_pct', String(DEFAULT_DOCK_TRANSPARENCY_PCT));
+        syncIntensityUI();
+        showToast('Floating bar transparency reset to default (' + DEFAULT_DOCK_TRANSPARENCY_PCT + '%)');
+      });
     syncIntensityUI();
     syncLiquidGlassUI();
 
