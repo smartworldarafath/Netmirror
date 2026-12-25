@@ -8372,19 +8372,19 @@
         if (pl && pl.classList.contains('active') && vid) {
           if (vid.paused) vid.play().catch(function () {});
           else vid.pause();
-          ccEnabled = false;
-          parsedSubCues = [];
-          ccBtn.style.color = '#ffffff';
-          subBox.style.display = 'none';
           return;
         }
-        activeSubIdx = idx;
-        ccEnabled = true;
-        ccBtn.style.color = '#e50914';
-        const tr = subTrackList[idx];
-        const fileName = tr && tr.file ? tr.file : 'sub.vtt';
-        if (idx === 0 && fileName === 'sub.vtt' && window.NetMirrorNative && typeof window.NetMirrorNative.getDownloadedSubtitleVtt === 'function') {
-          parsedSubCues = parseVttCues(window.NetMirrorNative.getDownloadedSubtitleVtt(item.id));
+        openOfflinePlayer(item.epId ? item : firstEp);
+      };
+
+      const tabsWrap = modal.querySelector('#nm-odm-tabs-wrap');
+      const panelEl = modal.querySelector('#nm-odm-panel');
+      let odmTab = (item.type === 'series' && eps.length) ? 'episodes' : 'details';
+
+      function renderOdmTabs(dir) {
+        const hasEps = item.type === 'series' && eps.length > 0;
+        tabsWrap.innerHTML = '<div class="nm-odm-tabs">' +
+          (hasEps ? '<div class="nm-odm-tab' + (odmTab === 'episodes' ? ' active' : '') + '" data-ot="episodes">Episodes</div>' : '') +
           ccBtn.style.display = (subTrackList.length || parsedSubCues.length) ? 'inline-flex' : 'none';
           return;
         }
