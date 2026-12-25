@@ -14764,3 +14764,5 @@
       '}',
       'html[data-nm-ui="default"] .tray-link, html[data-nm-ui="default"] .card, html:not([data-nm-ui]) .tray-link {',
       '  border-radius: 12px !important;',
+      '  overflow: hidden !important;',
+      '}',
