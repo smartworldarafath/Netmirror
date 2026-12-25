@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1759
+    .line 1761
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$10;->val$webView:Landroid/webkit/WebView;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$10;->val$base:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 4
 
-    .line 1763
+    .line 1765
     :try_start_0
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$10;->val$webView:Landroid/webkit/WebView;
 
@@ -57,7 +57,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1764
+    .line 1766
     const-string v1, "/offline.html"
 
     if-eqz v0, :cond_0
@@ -89,7 +89,7 @@
 
     return-void
 
-    .line 1765
+    .line 1767
     :cond_0
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$10;->val$webView:Landroid/webkit/WebView;
 
@@ -117,13 +117,13 @@
 
     goto :goto_0
 
-    .line 1766
+    .line 1768
     :catchall_0
     move-exception v0
 
     :goto_0
     nop
 
-    .line 1767
+    .line 1769
     return-void
 .end method
