@@ -14553,19 +14553,19 @@
     if (window.history.length > 1 && !isHome) {
       window.history.back();
       return true;
-        const pos = Math.max(0, Math.min(1, swDrag.startVal + dx / 24));
-        swDrag.pos = pos;
-        swDrag.sw.style.setProperty('--nm-sw-pos', pos.toFixed(3));
-        swDrag.sw.classList.toggle('nm-sw-on-preview', pos >= 0.5);
-        swDrag.sw.classList.toggle('nm-sw-off-preview', pos < 0.5);
-      }, { passive: true });
-      function endSwitchDrag(e) {
-        if (!swDrag) return;
-        if (e && e.pointerId !== swDrag.id) return;
-        const st = swDrag;
-        swDrag = null;
-        try { st.sw.releasePointerCapture(st.id); } catch (err) {}
-        st.sw.classList.remove('nm-sw-dragging', 'nm-sw-on-preview', 'nm-sw-off-preview');
+    }
+
+    // 8. Root Home -> Exit cleanly
+    if (window.NetMirrorNative && window.NetMirrorNative.exitApp) {
+      window.NetMirrorNative.exitApp();
+      return true;
+    }
+    return false;
+  }
+
+  function installBackHandler() {
+    try {
+      if (typeof window.pressfromAPP === 'function' && window.pressfromAPP !== nmPress) {
         st.sw.style.removeProperty('--nm-sw-pos');
         if (st.moved) {
           st.sw._nmSwSuppressClickUntil = Date.now() + 360;
