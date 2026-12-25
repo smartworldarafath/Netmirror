@@ -14985,3 +14985,5 @@
       '  letter-spacing: 0.05em !important;',
       '  color: #ffffff !important;',
       '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-info,',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-match,',
