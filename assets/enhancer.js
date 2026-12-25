@@ -12488,19 +12488,19 @@
     darkCb.addEventListener('change', function (e) {
       e.stopPropagation();
       if (darkCb.disabled) return;
-      const hi = Number.isFinite(max) ? max : 100;
-      const span = hi - lo || 1;
-      const cur = Number.isFinite(v) ? v : lo;
-      return Math.max(0, Math.min(1, (cur - lo) / span));
-    }
-    function syncOneGlisseSlider(inp) {
-      const wrap = inp && inp.parentElement;
-      if (!wrap || !wrap.classList.contains('nm-gs-wrap')) return;
-      wrap.style.setProperty('--nm-sl-ratio', getGlisseSliderRatio(inp).toFixed(4));
-    }
-    window.__NM_SYNC_GLISSE_SLIDERS__ = function () {
-      document.querySelectorAll('.nm-gs-wrap input[type="range"]').forEach(syncOneGlisseSlider);
-    };
+      setThemePreferences({ dark: darkCb.checked, amoled: darkCb.checked ? amoledCb.checked : false });
+    });
+
+    document.getElementById('nm-follow-sys-row').addEventListener('click', function (e) {
+      if (e.target.closest('.nm-switch')) return;
+      setThemePreferences({ followSystem: !followCb.checked });
+    });
+    followCb.addEventListener('change', function (e) {
+      e.stopPropagation();
+      setThemePreferences({ followSystem: followCb.checked });
+    });
+
+    document.getElementById('nm-amoled-row').addEventListener('click', function (e) {
     (function upgradeGlisseSliders() {
       const ids = [
         'nm-blur-slider', 'nm-trans-slider',
