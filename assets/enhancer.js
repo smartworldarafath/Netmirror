@@ -14345,19 +14345,19 @@
         requestAnimationFrame(function () {
           setTimeout(function () { syncJwSettingsTabIndicator(true); }, 24);
         });
+      }
 
-  window.__NM_REASSERT__ = function () {
-    safeRun(mountStyleEl);
-    safeRun(function () { applyThemeClasses(false); });
-    safeRun(function () { applyBlurIntensity(getBlurIntensityPx()); });
-    safeRun(function () { applyTransparencyIntensity(getTransparencyPct()); });
-    safeRun(function () { applyDockBlurIntensity(getDockBlurIntensityPx()); });
-    safeRun(function () { applyDockTransparencyIntensity(getDockTransparencyPct()); });
-    safeRun(neutralizeLegacyRotation);
-    safeRun(syncPlayerOrientationClasses);
-    safeRun(installBackHandler);
-    safeRun(ensureToast);
-    safeRun(checkAndBypassAd);
+      // Intercept JW Player bottom-right Expand/Compress icon for smooth Portrait <-> Landscape toggle
+      if (e.target.closest('#player .jw-icon-fullscreen')) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        const box = document.querySelector('#player .player-box');
+        if (box) {
+          box.classList.remove('nm-rot-anim');
+          void box.offsetWidth;
+          box.classList.add('nm-rot-anim');
+          setTimeout(function () { box.classList.remove('nm-rot-anim'); }, 450);
     safeRun(cleanupTelegramBanner);
     safeRun(syncTopLeftBrandLogo);
     safeRun(function () { NMDownloads.renderOfflineAppShell(); });
