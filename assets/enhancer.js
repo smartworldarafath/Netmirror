@@ -7437,19 +7437,19 @@
         const mapped = AUDIO_LANG_MAP[cleanName.toLowerCase()];
         return mapped || cleanName;
       }
-            let qName = attrs.NAME || '';
-            if (!qName && resH > 0) qName = resH + 'p';
-            if (!qName) qName = 'Auto';
-            if (!resH) resH = parseInt(qName, 10) || 0;
-            const bw = Number(attrs.BANDWIDTH || 0);
-            const uri = resolveUrl(uriLine, masterUrl);
-            const existingIdx = variantDefs.findIndex(function (v) { return v.label === qName; });
-            if (existingIdx === -1) {
-              variantDefs.push({ label: qName, height: resH, bandwidth: bw, uri: uri });
-            } else if (bw > variantDefs[existingIdx].bandwidth) {
-              variantDefs[existingIdx] = { label: qName, height: resH, bandwidth: bw, uri: uri };
-            }
-          }
+      if (cleanLang && !isJunk(cleanLang) && AUDIO_LANG_MAP[cleanLang]) {
+        return AUDIO_LANG_MAP[cleanLang];
+      }
+      if (!isJunk(fallbackHint)) {
+        const mh = AUDIO_LANG_MAP[String(fallbackHint).trim().toLowerCase()];
+        return mh || String(fallbackHint).trim();
+      }
+      return idx === 0 ? 'Original Audio' : ('Audio Track ' + (idx + 1));
+    }
+
+    function convertSrtToVtt(raw) {
+      if (!raw) return '';
+      let clean = raw.replace(/^\uFEFF/, '').trim();
         }
         variantDefs.sort(function (a, b) { return (b.height - a.height) || (b.bandwidth - a.bandwidth); });
 
