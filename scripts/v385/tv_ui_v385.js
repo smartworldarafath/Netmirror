@@ -486,3 +486,7 @@
         var openMenu = p.querySelector('.jw-settings-open .jw-settings-close');
         if (openMenu) { e.preventDefault(); openMenu.click(); return; }
         var pb = p.querySelector('.btn-payer-back');
+        if (pb) { e.preventDefault(); pb.click(); return; }
+      }
+    }
+
