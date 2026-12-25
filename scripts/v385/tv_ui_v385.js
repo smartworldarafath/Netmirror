@@ -382,3 +382,7 @@
       bar.querySelectorAll('.nm-tv-nav-btn').forEach(function (b) { b.classList.remove('active'); });
       if (btn.classList.contains('nm-tv-nav-btn')) btn.classList.add('active');
       if (target === 'settings') {
+        if (window.NetMirrorNative && typeof window.NetMirrorNative.openNativeSettings === 'function') {
+          window.NetMirrorNative.openNativeSettings();
+        } else if (typeof window.__NM_OPEN_SETTINGS__ === 'function') {
+          window.__NM_OPEN_SETTINGS__();
