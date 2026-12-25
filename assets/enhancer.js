@@ -9697,19 +9697,19 @@
       g.addColorStop(0.5, '#c8c8c8');
       g.addColorStop(1, '#000');
       sx.fillStyle = g;
-          mode: 'no-cors',
-          credentials: 'include',
-          cache: 'no-store'
-        }).catch(function () {});
-      } catch (e) {}
-      // Secondary hidden iframe (positioned inside viewport so WebView never freezes timers/loads)
-      try {
-        if (!activeIframe) {
-          activeIframe = document.createElement('iframe');
-          activeIframe.style.cssText = 'position:fixed;top:0;left:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1;';
-          document.body.appendChild(activeIframe);
-        }
-        activeIframe.src = targetUrl;
+      sx.fillRect(0, 0, w, h);
+      sx.globalCompositeOperation = 'multiply';
+      sx.drawImage(img, 0, 0, w, h);
+      const m = eng.getMetrics();
+      ctx.save();
+      ctx.translate(m.W / 2, cy);
+      ctx.scale(bs, bs);
+      ctx.translate(-iw / 2, -ih / 2);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.drawImage(sw, 0, 0, iw, ih);
+      ctx.restore();
+      ctx.setTransform(m.dpr, 0, 0, m.dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
       } catch (e2) {}
     }
 
