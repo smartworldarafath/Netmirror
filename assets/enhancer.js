@@ -13722,19 +13722,19 @@
       }
 
       if (typeof window.suggest_data === 'function' && !window.suggest_data._nmWrapped) {
-      } else {
-        NMDownloads.renderOfflineAppShell(targetSec);
-      }
-      return;
-    }
-    const currentIdx = getRouteSectionIndex();
-    if (sectionIdx === currentIdx && window.scrollY > 40) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    const mainContainer = document.querySelector('.tray-container') ||
-                          document.querySelector('#main') ||
+        const origSuggest = window.suggest_data;
+        const wrappedSuggest = function () {
+          const res = origSuggest.apply(this, arguments);
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              const p = document.getElementById('player');
+              if (!p || p.classList.contains('hide')) {
+                const playBtn = document.querySelector('#exampleModalScrollable .model-btn-play');
+                const lbl = playBtn && playBtn.querySelector('.btn-main-play');
+                if (playBtn && lbl && lbl.textContent.trim() !== 'Pause') {
+                  playBtn.dataset.origLabel = lbl.textContent.trim() || 'Play';
+                }
+                syncModalPlayButtonState('closed');
                           document.querySelector('.content') ||
                           document.body;
 
