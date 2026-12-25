@@ -14319,19 +14319,19 @@
       ind.style.transition = 'none';
       ind.style.width = width + 'px';
       ind.style.height = height + 'px';
-      if (!relevant) return;
-      if (timerId) clearTimeout(timerId);
-      timerId = setTimeout(function () {
-        timerId = 0;
-        if (document.hidden || (document.body && document.body.classList.contains('nm-player-active'))) return;
-        cleanupTelegramBanner();
-        syncTopLeftBrandLogo();
-        if (!document.getElementById('nm-settings-modal')) createSettingsDOM();
-        if (!document.getElementById('nm-floating-dock')) createFloatingDock();
-        if (typeof window.__NM_SYNC_SPOTLIGHT__ === 'function') window.__NM_SYNC_SPOTLIGHT__();
-        const modal = document.getElementById('exampleModalScrollable');
-        if (modal && modal.classList.contains('show')) {
-          enhanceModalUI();
+      ind.style.transform = 'translate3d(' + left + 'px, -50%, 0)';
+      ind.style.opacity = '1';
+      void ind.offsetWidth;
+      ind.style.transition = '';
+    } else {
+      ind.style.width = width + 'px';
+      ind.style.height = height + 'px';
+      ind.style.transform = 'translate3d(' + left + 'px, -50%, 0)';
+      ind.style.opacity = '1';
+    }
+  }
+
+  function setupPlayerNavSync() {
           syncModalMyListState();
           syncModalTabPill(true);
         }
