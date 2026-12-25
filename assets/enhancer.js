@@ -7632,19 +7632,19 @@
 
         // Probe ALL audio tracks + ALL video variants using native CORS-free parallel HEAD/Range prober
         await Promise.all(audios.map(async function (a) {
-          cast: post.cast || ''
-        };
+          if (!a.uri) return;
+          try {
+            const ar = await fetch(a.uri, { mode: 'cors', credentials: 'omit' });
+            a.parsed = parseM3u8Segments(await ar.text(), a.uri);
+          } catch (e) {}
+        }));
 
-        titleEl.textContent = ctx.title;
-        subEl.innerHTML = '<span class="nm-ott-ico">' + getOttIconSvg(ott) + '</span><span>' + (isSeries ? 'Series' : 'Movie') + (ctx.year ? ' • ' + escapeHtml(ctx.year) : '') + '</span>';
-
-        let streamState = null;
-        let selQIdx = 0;
-        let selAIdxs = new Set([0]);
-        let selSIdxs = new Set([0]);
-
-        async function refreshStreamsAndRender() {
-          const epSectionHtml = isSeries ? buildEpHtml() : '';
+        const probeBatch = [];
+        qualities.forEach(function (q, qi) {
+          if (q.parsed && q.parsed.segs.length) {
+            probeBatch.push({ key: 'v_' + qi, segs: q.parsed.segs, durs: q.parsed.durs, totalDur: q.parsed.totalDur, isMp4: false });
+          }
+        });
           bodyEl.innerHTML = epSectionHtml + '<div class="nm-dl-state-box"><div class="nm-dl-spin"></div>Calculating stream sizes...</div>';
           bindEpSelects();
           try {
