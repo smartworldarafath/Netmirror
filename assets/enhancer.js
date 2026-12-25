@@ -14883,3 +14883,5 @@
       '  font-size: 12px !important;',
       '  backdrop-filter: none !important;',
       '  -webkit-backdrop-filter: none !important;',
+      '}',
+      'html[data-nm-ui="nothing"] .spotlight .btn-play {',
