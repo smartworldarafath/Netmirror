@@ -7879,19 +7879,19 @@
 
         function bindEpSelects() {
           const sSel = bodyEl.querySelector('#nm-dl-season-sel');
-                    const sr = await fetch(sObj.file, { mode: 'cors', credentials: 'omit' });
-                    const txt = convertSrtToVtt(await sr.text());
-                    if (txt) subTracksPayload.push({ label: sObj.label, lang: '', vttText: txt });
-                  } catch (e) {}
-                }));
-
-                const primaryAudio = pickedAudios[0] || {};
-                const audioLabelCombined = pickedAudios.map(function (a) { return a.label; }).join(', ') || 'Original Audio';
-                const subLabelCombined = subTracksPayload.map(function (s) { return s.label; }).join(', ');
-                const totalEstBytes = computeTotalBytes(selQIdx);
-
-                const epIdStr = selectedEp ? String(selectedEp.id) : '';
-                const jobId = postId + (epIdStr ? '_' + epIdStr : '') + '_' + String(qObj.label).replace(/[^A-Za-z0-9]/g, '');
+          const allBtn = bodyEl.querySelector('#nm-dl-select-all-season');
+          function hookGlisseMenuSelect(sel, menuTitle) {
+            if (!sel || sel._nmGlisseMenuHooked) return;
+            sel._nmGlisseMenuHooked = true;
+            function interceptDlMenu(ev) {
+              if (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'ArrowDown') return;
+              ev.preventDefault();
+              ev.stopPropagation();
+              if (typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
+              try { sel.blur(); } catch (err) {}
+              if (ev.type === 'click' || ev.type === 'keydown') {
+                openSeasonPopup(sel, menuTitle);
+              }
                 const firstA = audioTracksPayload[0] || null;
                 const spec = {
                   id: jobId,
