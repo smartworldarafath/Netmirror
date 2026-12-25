@@ -13241,19 +13241,19 @@
       btn.type = 'button';
       const isSelected = opt.value === selectEl.value || opt.selected;
       btn.className = 'nm-season-opt' + (isSelected ? ' active' : '');
-    const p = document.getElementById('player');
-    if (p) {
-      p.classList.remove('rotate');
-      p.querySelectorAll('.rotate').forEach(function (el) { el.classList.remove('rotate'); });
-    }
-  }
-
-  function syncPlayerInlineBounds() {
-    const modal = document.getElementById('exampleModalScrollable');
-    const modalImg = modal && modal.querySelector('.modal-img');
-    const isModalOpen = !!(modal && modal.classList.contains('show'));
-    if (isModalOpen && modalImg && document.documentElement) {
-      const r = modalImg.getBoundingClientRect();
+      btn.textContent = opt.textContent.trim();
+      btn.addEventListener('click', function () {
+        if (_activeSeasonSelect) {
+          _activeSeasonSelect.value = opt.value;
+          _activeSeasonSelect.dispatchEvent(new Event('change', { bubbles: true }));
+          setTimeout(function () { syncModalTabPill(true); }, 120);
+        }
+        closeSeasonPopup();
+      });
+      frag.appendChild(btn);
+    });
+    list.innerHTML = '';
+    list.appendChild(frag);
       if (r.width > 80 && r.height > 60 && r.top >= -5 && r.top < 120) {
         document.documentElement.style.setProperty('--nm-inline-top', Math.round(r.top) + 'px');
         document.documentElement.style.setProperty('--nm-inline-left', Math.round(r.left) + 'px');
