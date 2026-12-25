@@ -6178,19 +6178,19 @@
       border: 1.5px solid transparent;
       background: transparent;
       color: rgba(255, 255, 255, 0.72);
-      background: transparent !important;
-      display: block !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
-    .nm-off-brand img.nm-app-brand-img {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      object-fit: cover;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      display: block;
+    .nm-op-menu-tab.active {
+      border-color: #ff2430;
+      background: rgba(229, 9, 20, 0.18);
+      color: #ffffff;
     }
-
-    /* Top 3 Home Buttons (TV Shows, Movies, Categories2) - Original compact size */
+    .nm-op-menu-hdr {
+      padding: 8px 14px 6px;
+      font-size: 13px;
     .cat-row {
       border-radius: 20px !important;
       background: rgba(255, 255, 255, 0.11) !important;
