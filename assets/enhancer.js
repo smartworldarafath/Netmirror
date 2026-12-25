@@ -9892,19 +9892,19 @@
       t1.id = 'nm-loader-t1';
       const tw = document.createElement('span');
       tw.id = 'nm-loader-tw';
-    const cy = cr.top + cr.height / 2;
-    return { dx: Math.round(ix - cx), dy: Math.round(iy - cy) };
-  }
+      tw.textContent = 'Loading';
+      const dt = document.createElement('span');
+      dt.id = 'nm-loader-dt';
+      t1.appendChild(tw);
+      t1.appendChild(dt);
 
-  function openProfilePopup() {
-    if (profileAnimLock) return;
-    createProfilePopupDOM();
-    const pop = document.getElementById('nm-profile-pop');
-    const card = document.getElementById('nm-profile-card');
-    if (!pop || !card) return;
-    if (pop.classList.contains('open')) return;
+      const lbl = document.createElement('div');
+      lbl.className = 'nm-loader-text';
+      lbl.id = 'nm-loader-text';
+      lbl.textContent = 'Connecting NetMirror v' + NM_VERSION + '...';
 
-    profileAnimLock = true;
+      const note = document.createElement('div');
+      note.className = 'nm-loader-note';
     card.style.transition = 'none';
     card.style.transform = 'translate(0px, 0px) scale(1)';
     card.style.opacity = '0';
