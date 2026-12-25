@@ -7373,19 +7373,19 @@
           const sd = (durs && durs[idx] > 0.1) ? durs[idx] : 6.0;
           sumDur += sd;
           hits++;
-
-    async function loadEpisodeOptionsAndStreams(ctx, epId) {
-      const ep = getOttEndpoints();
-      const targetId = epId || ctx.epId || ctx.postId;
-      // Ensure 1080p HD variants are always requested when probing downloadable qualities
-      try { document.cookie = 'hd=on; path=/; max-age=31536000'; } catch (e) {}
-      const playUrl = ep.playBase + '?id=' + encodeURIComponent(targetId) +
-        '&t=' + encodeURIComponent(ctx.title || '') +
-        '&tm=' + Math.floor(Date.now() / 1000) +
-        (ep.ott === 'pv' ? '&lang=' + encodeURIComponent(ctx.dLang || 'hin') + '&hd=1' : '&hd=1');
-
-      const r = await fetch(playUrl, { credentials: 'same-origin' });
-      const data = await r.json();
+        }
+      });
+      if (hits > 0 && sumDur > 0 && totalDur > 0) {
+        return Math.round((sumBytes / sumDur) * totalDur);
+      }
+      if (hits > 0) {
+        return Math.round((sumBytes / hits) * n);
+      }
+      if (fallbackBw > 0 && totalDur > 0) {
+        return Math.round((fallbackBw / 8) * totalDur);
+      }
+      return 0;
+    }
       const entry = Array.isArray(data) ? data[0] : data;
       const sources = (entry && Array.isArray(entry.sources)) ? entry.sources : [];
       const tracks = (entry && Array.isArray(entry.tracks)) ? entry.tracks : [];
