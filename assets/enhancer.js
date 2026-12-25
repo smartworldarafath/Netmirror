@@ -13709,19 +13709,19 @@
             }
           }
           syncModalPlayButtonState('closed');
-  }
+          const res = origClear.apply(this, arguments);
+          if (window.__NM_MODAL_SWEEP_TIMER__) clearTimeout(window.__NM_MODAL_SWEEP_TIMER__);
+          window.__NM_MODAL_SWEEP_TIMER__ = setTimeout(function () {
+            window.__NM_MODAL_SWEEP_TIMER__ = 0;
+            cleanupStaleModalState(false);
+          }, 420);
+          return res;
+        };
+        wrappedClear._nmWrapped = true;
+        window.clear_model_post = wrappedClear;
+      }
 
-  function navigateSectionSpa(targetUrl, sectionIdx) {
-    if (document.body && document.body.hasAttribute('data-nm-offline')) {
-      const targetSec = sectionIdx === 1 ? 'series' : (sectionIdx === 2 ? 'movies' : 'all');
-      const mainEl = document.getElementById('nm-off-main');
-      if (mainEl) {
-        mainEl.classList.add('fade');
-        setTimeout(function () {
-          NMDownloads.renderOfflineAppShell(targetSec);
-          window.scrollTo({ top: 0, behavior: 'instant' });
-          requestAnimationFrame(function () { mainEl.classList.remove('fade'); });
-        }, 160);
+      if (typeof window.suggest_data === 'function' && !window.suggest_data._nmWrapped) {
       } else {
         NMDownloads.renderOfflineAppShell(targetSec);
       }
