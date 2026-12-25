@@ -5801,19 +5801,19 @@
       top: 7px;
       right: 7px;
       padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.74);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
     }
-    html.nm-theme-light .nm-odm-act-btn {
-      background: rgba(255, 255, 255, 0.65);
-      border-color: rgba(15, 23, 42, 0.10);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(15, 23, 42, 0.06);
+    .nm-off-poster-ott {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      transform: scale(0.84);
+      transform-origin: top left;
     }
-    .nm-odm-act-btn:active { transform: scale(0.94); background: rgba(255, 255, 255, 0.16); }
-    .nm-odm-act-btn.on {
-      color: #ff2a36;
-    }
-    .nm-odm-act-btn.on svg path {
-      fill: #ff2430;
-      stroke: #ff2430;
     }
     .nm-odm-tabs {
       position: relative;
