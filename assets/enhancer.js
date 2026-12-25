@@ -11904,19 +11904,19 @@
       } catch (e) {
         return '90';
       }
-      });
     }
 
-    const lgEnableRow = document.getElementById('nm-lg-enable-row');
-    if (lgEnableRow) {
-      lgEnableRow.addEventListener('click', function (e) {
-        if (e.target.closest('.nm-switch')) return;
-        const cur = getLgConfig();
-        saveAndApplyLg({ enabled: !cur.enabled });
-      });
-    }
-    if (liquidCb) {
-      liquidCb.addEventListener('change', function () {
+    function readAssistiveEnabled() {
+      try {
+        if (window.NetMirrorNative && typeof window.NetMirrorNative.isAssistiveButtonEnabled === 'function') {
+          return !!window.NetMirrorNative.isAssistiveButtonEnabled();
+        }
+      } catch (e) {}
+      try {
+        return localStorage.getItem('nm_assistive_sbutton') === '1';
+      } catch (e) {
+        return false;
+      }
         saveAndApplyLg({ enabled: !!liquidCb.checked });
       });
     }
