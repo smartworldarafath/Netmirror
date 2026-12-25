@@ -144,3 +144,7 @@
     'body.nm-tv-10ft .spotlight .box-shadow-img {',
     '  width: 100% !important;',
     '  height: 100% !important;',
+    '  object-fit: cover !important;',
+    '  object-position: center 22% !important;',
+    '  border-radius: 20px !important;',
+    '  border: none !important;',
