@@ -15058,3 +15058,5 @@
       '  background: #141417 !important;',
       '  border-radius: 16px !important;',
       '  min-height: 62px !important;',
+      '  font-family: var(--nt-dot-font) !important;',
+      '  text-transform: uppercase !important;',
