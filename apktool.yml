@@ -7,8 +7,8 @@ sdkInfo:
   minSdkVersion: 24
   targetSdkVersion: 35
 versionInfo:
-  versionCode: 385
-  versionName: 3.8.5-beta.1
+  versionCode: 386
+  versionName: 3.8.6-beta.2
 resourcesInfo:
   packageId: 127
 doNotCompress:
