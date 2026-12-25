@@ -12787,18 +12787,18 @@
       if (!e.target.closest('.nm-sub-menu-wrap')) {
         closeDropdowns();
       }
-        if (!jid) return;
-        ev.preventDefault();
-        dlBtn.dataset.nmLongPressFired = '1';
-        const j = NMDownloads.getItemById(jid) || { id: jid, status: dlBtn.dataset.nmJobStatus };
-        openDlHoldModal(j);
-      });
-    }
-  }
-  window.__NM_SYNC_DOWNLOAD_BTN__ = function () {
-    const m = document.getElementById('exampleModalScrollable');
-    if (m && m.classList.contains('show')) {
-      syncModalDownloadState(m, m.getAttribute('data-post') || '', m.getAttribute('data-type') || '');
+    });
+
+    // Exact 0kzh/glisse Sliders (Magnifying Lens-Lift Thumb + Pointer Scrubbing across all 10 sliders)
+    function getGlisseSliderRatio(inp) {
+      const min = parseFloat(inp.min);
+      const max = parseFloat(inp.max);
+      const v = parseFloat(inp.value);
+      const lo = Number.isFinite(min) ? min : 0;
+      const hi = Number.isFinite(max) ? max : 100;
+      const span = hi - lo || 1;
+      const cur = Number.isFinite(v) ? v : lo;
+      return Math.max(0, Math.min(1, (cur - lo) / span));
     }
   };
 
