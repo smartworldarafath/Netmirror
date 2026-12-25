@@ -11554,18 +11554,18 @@
         </div>
 
         <div class="nm-section-title">Live Preview</div>
-    document.getElementById('nm-dl-data-checkbox').addEventListener('change', function (e) {
-      const cur = readDlNetworkPrefs();
-      saveDlNetworkPrefs(cur.allowWifi, !!e.target.checked);
-    });
-    syncDlNetworkSettingsUI();
-
-    document.getElementById('nm-dl-hdr-select').addEventListener('click', function () { NMDownloads.toggleSelectAll(); });
-    document.getElementById('nm-dl-hdr-delall').addEventListener('click', function () { NMDownloads.deleteAll(); });
-    document.getElementById('nm-dl-sel-all').addEventListener('click', function () { NMDownloads.toggleSelectAll(); });
-    document.getElementById('nm-dl-del-sel').addEventListener('click', function () { NMDownloads.deleteSelected(); });
-    document.getElementById('nm-dl-sel-cancel').addEventListener('click', function () { NMDownloads.cancelSelection(); });
-    NMDownloads.refresh();
+        <div class="nm-lg-preview-card" id="nm-lg-preview-card">
+          <div class="nm-lg-preview-bar">
+            <span class="nm-lg-preview-pill">Preview</span>
+            <div class="nm-lg-swatches" id="nm-lg-swatches">
+              <button type="button" class="nm-lg-swatch" data-wp="crimson" aria-label="Crimson swirl"></button>
+              <button type="button" class="nm-lg-swatch" data-wp="aurora" aria-label="Aurora waves"></button>
+              <button type="button" class="nm-lg-swatch" data-wp="ocean" aria-label="Ocean silk"></button>
+              <button type="button" class="nm-lg-swatch active" data-wp="ribbons" aria-label="Blue sculptural ribbons"></button>
+              <button type="button" class="nm-lg-swatch" data-wp="light" aria-label="Soft studio light"></button>
+            </div>
+          </div>
+          <div class="nm-lg-preview-stage" id="nm-lg-preview-stage">
     document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
       syncVideoQualityUI();
       openSubpage('nm-sub-appearance-hub');
