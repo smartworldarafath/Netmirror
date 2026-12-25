@@ -8814,19 +8814,19 @@
         bumpOverlay();
       };
       muteBtn.onclick = function () {
+        vid.muted = !vid.muted;
+        muteBtn.style.opacity = vid.muted ? '0.45' : '1';
+        bumpOverlay();
+      };
+      ccBtn.onclick = function () {
+        ccEnabled = !ccEnabled;
+        ccBtn.style.color = ccEnabled ? '#e50914' : '#ffffff';
+        if (!ccEnabled) subBox.style.display = 'none';
+        showToast(ccEnabled ? 'Subtitles On' : 'Subtitles Off');
+        bumpOverlay();
+      };
 
-        // Hold (long press) for multi-select deletion
-        let holdTimer = null;
-        let longPressed = false;
-        card.addEventListener('pointerdown', function (e) {
-          if (e.target.closest('button')) return;
-          longPressed = false;
-          holdTimer = setTimeout(function () {
-            longPressed = true;
-            selectionMode = true;
-            selectedIds.add(it.id);
-            try { if (navigator.vibrate) navigator.vibrate(18); } catch (err) {}
-            renderDownloadsList(0);
+      const svgPause = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
           }, 420);
         });
         function clearHold() { clearTimeout(holdTimer); }
