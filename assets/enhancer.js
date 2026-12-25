@@ -10748,19 +10748,19 @@
       </div>
       <div class="nm-content">
         <div class="nm-section-title">Display &amp; Media</div>
+        <div class="nm-card-group">
+          <div class="nm-item" id="nm-btn-appearance">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">${ICONS.appearance}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Appearance</div>
+              <div class="nm-item-subtitle">Dark Mode, Follow system &amp; AMOLED Dark</div>
+            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(vqSub);
 
-    // Subpage 6: App Info (Matches photo_1_2026-11-28_22-13-15.jpg)
-    const infoSub = document.createElement('div');
-    infoSub.id = 'nm-sub-info';
-    infoSub.className = 'nm-subpage';
-    infoSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
+          <div class="nm-item" id="nm-btn-video-quality">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #14b8a6, #0d9488);">${ICONS.quality}</div>
           <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
           <div class="nm-sub-title">App Info</div>
         </div>
