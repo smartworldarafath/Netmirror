@@ -9840,19 +9840,19 @@
       setProgress: function (pct) {
         if (typeof pct === 'number' && !isNaN(pct)) {
           targetPr = Math.max(0.04, Math.min(0.98, pct / 100));
-        inFlight = false;
-        if (stopped) return;
-        if (err && err.message === 'rate_limit') {
-          stopBypassTimers();
-          updateLoaderProgress('Too many requests. Wait 1-2 minutes and tap Retry.');
-          const rb = document.getElementById('nm-loader-retry');
-          if (rb) rb.style.display = 'inline-block';
         }
-      });
-    }
-
-    tickCounter();
-    ticker = setInterval(tickCounter, 1000);
+      },
+      finish: function () {
+        if (!alive || mode !== 'load') return;
+        pr0 = curPr;
+        mode = 'fin';
+        finT = performance.now();
+        if (t1) t1.classList.remove('show');
+      },
+      stop: stop
+    };
+    return loaderAnimControl;
+  }
     setTimeout(function () {
       pollVerify();
       poller = setInterval(pollVerify, 2000);
