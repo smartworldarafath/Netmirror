@@ -7087,19 +7087,19 @@
       if (!iw || !ih) return;
       const bs0 = Math.min(W * 0.6 / iw, H * 0.5 / ih);
       const bs1 = Math.min(W * 0.42 / iw, H * 0.27 / ih);
-    };
-
-    img.onload = function () {
-      if (!alive) return;
-      glow = eng.buildGlow(img);
-      ready = true;
-      t0 = performance.now();
-      rafId = requestAnimationFrame(loop);
-    };
-    img.onerror = function () {
-      if (!alive) return;
-      msg.classList.add('show');
-    };
+      const cy1 = H * 0.33;
+      if (mode === 'off') {
+        const t = (now - t0) / 1000;
+        const build = eng.seg(t, 0.5, 1.9);
+        const mv = eng.out(eng.seg(t, 2.7, 3.6));
+        const bs = (bs0 + (bs1 - bs0) * mv) * (0.9 + 0.1 * eng.out(build));
+        const cy = H * 0.5 + (cy1 - H * 0.5) * mv;
+        const p = [eng.out(eng.seg(t, 0.5, 1.1)), eng.out(eng.seg(t, 0.95, 1.6)), eng.out(eng.seg(t, 1.35, 1.9))];
+        let a = 1, gl = build * 0.8;
+        if (t > 2.2) {
+          const f = eng.out(eng.seg(t, 2.2, 3));
+          a = 1 - 0.7 * f;
+          gl = 0.8 - 0.65 * f;
     img.src = NM_N_LOGO_SRC;
   }
 
