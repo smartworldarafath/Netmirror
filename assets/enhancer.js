@@ -12372,19 +12372,19 @@
           ctx.strokeStyle = 'rgba(15, 23, 42, 0.10)';
           ctx.lineWidth = 2;
           for (let x = 20; x < w; x += 28) {
-            if (cached && cached.ts && (nowTs - cached.ts) < 180000 && cached.data && cached.data.tag_name) {
-              processRelease(cached.data);
-              return;
-            }
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
           }
-        } catch (e) {}
+          for (let y = 20; y < h; y += 28) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+          }
+        }
+        try { return cv.toDataURL('image/png'); } catch (e) { return ''; }
       }
 
-      if (window.NetMirrorNative && typeof window.NetMirrorNative.checkGithubReleases === 'function') {
-        setTimeout(function () {
-          try {
-            const raw = window.NetMirrorNative.checkGithubReleases();
-            const parsed = JSON.parse(raw || '{}');
+      bgImg.src = renderWallpaperDataUrl('ribbons');
+      if (swatchWrap) {
+        swatchWrap.addEventListener('click', function (e) {
+          const sw = e.target.closest('.nm-lg-swatch');
             if (parsed && parsed.ok && parsed.tag_name) {
               try { localStorage.setItem('nm_cached_gh_release', JSON.stringify({ ts: Date.now(), data: parsed })); } catch (e) {}
               processRelease(parsed);
