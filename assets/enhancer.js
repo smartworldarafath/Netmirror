@@ -14202,19 +14202,19 @@
       </button>
     `;
     document.body.appendChild(dock);
-      if (window.NetMirrorNative && typeof window.NetMirrorNative.exitVideoPlayer === 'function') {
-        try { window.NetMirrorNative.exitVideoPlayer(); } catch (err) {}
-      }
-      const backBtn = document.querySelector('.btn-payer-back');
-      if (backBtn) {
-        backBtn.click();
-      } else if (window.$) {
-        $('#player').addClass('hide');
-        $('.body').removeClass('overflow3');
-        if (typeof window.jwplayer === 'function') {
-          try { window.jwplayer().stop().remove(); } catch (err) {}
-        }
-      }
+
+    window.__NM_SYNC_DOCK__ = updateDockIndicator;
+    window.__NM_LAST_ROUTE_IDX__ = getRouteSectionIndex();
+
+    dock.querySelectorAll('.nm-dock-item').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const sec = Number(btn.getAttribute('data-section'));
+        if (sec === 3) {
+          window.__NM_LAST_ROUTE_IDX__ = getRouteSectionIndex();
+          if (window.NetMirrorNative && typeof window.NetMirrorNative.openNativeSettings === 'function') {
+            try {
       const bottomNav = document.querySelector('.bottom-navigation-container');
       if (bottomNav) {
         bottomNav.style.removeProperty('display');
