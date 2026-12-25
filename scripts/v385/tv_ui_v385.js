@@ -93,3 +93,7 @@
     '}',
     '#nm-tv-topbar .nm-tv-nav-btn {',
     '  height: 40px; padding: 0 18px; border-radius: 999px;',
+    '  border: 1px solid transparent; background: transparent;',
+    '  color: rgba(255, 255, 255, 0.78); font-size: 14.5px; font-weight: 600;',
+    '  cursor: pointer; transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;',
+    '  display: inline-flex; align-items: center; gap: 8px;',
