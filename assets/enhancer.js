@@ -10229,19 +10229,19 @@
   function setupProfileClickHook() {
     if (window.__NM_PROFILE_HOOKED__) return;
     window.__NM_PROFILE_HOOKED__ = true;
-    if (darkRow) {
-      darkRow.classList.toggle('nm-disabled', st.followSystem);
-    }
-    if (followCb) followCb.checked = st.followSystem;
-    if (amoledCb) amoledCb.checked = st.amoled;
+    document.addEventListener('click', function (e) {
+      const acc = e.target.closest('.account');
+      if (!acc) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+      openProfilePopup();
+    }, true);
+  }
 
-    if (darkSub) {
-      if (st.followSystem) {
-        darkSub.textContent = 'Managed by system (' + (st.dark ? 'Dark' : 'Light') + ')';
-      } else if (st.dark) {
-        darkSub.textContent = st.effectiveAmoled ? 'Enabled (AMOLED active)' : 'Grey dark mode enabled';
-      } else {
-        darkSub.textContent = 'Light mode active';
+  // ==========================================
+  // 7. SETTINGS SCREENS CREATION & LOGIC
+  // ==========================================
       }
     }
     if (followSub) {
