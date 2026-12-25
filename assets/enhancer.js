@@ -9463,19 +9463,19 @@
       };
       main.querySelectorAll('.nm-off-poster').forEach(function (card) {
         card.onclick = function () {
-      ctx.shadowColor = 'rgba(255,30,60,.9)';
-      ctx.shadowBlur = 12;
-      ctx.fillStyle = g;
-      rr(bx, by, fw, h);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      rr(bx, by, fw, h);
-      ctx.clip();
-      const hx = bx + ((t * 0.8) % 1.5 - 0.3) * fw;
-      const hg = ctx.createLinearGradient(hx, 0, hx + fw * 0.3, 0);
-      hg.addColorStop(0, 'rgba(255,255,255,0)');
-      hg.addColorStop(0.5, 'rgba(255,255,255,.6)');
-      hg.addColorStop(1, 'rgba(255,255,255,0)');
+          const id = card.getAttribute('data-off-id');
+          const found = completed.find(function (x) { return x.id === id; });
+          if (found) openOfflineDetails(found);
+        };
+      });
+    }
+
+    return {
+      openDownloadModal: openDownloadModal,
+      closeDlModal: closeDlModal,
+      openOfflineDetails: openOfflineDetails,
+      closeOfflineDetails: closeOfflineDetails,
+      openOfflinePlayer: openOfflinePlayer,
       ctx.fillStyle = hg;
       ctx.fillRect(bx, by, fw, h);
       ctx.restore();
