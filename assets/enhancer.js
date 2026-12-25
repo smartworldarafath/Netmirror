@@ -12735,19 +12735,19 @@
           });
       }
 
-      lblEl = dlBtn.querySelector('span');
+      fallbackJsFetch();
     }
 
-    if (activeJob) {
-      const st = activeJob.status || '';
-      const isPaused = st === 'paused' || st === 'error' || st === 'waiting_network';
-      dlBtn.dataset.nmJobId = String(activeJob.id);
-      dlBtn.dataset.nmJobStatus = st;
-      dlBtn.classList.toggle('nm-dl-state-resume', isPaused);
-      dlBtn.classList.toggle('nm-dl-state-pause', !isPaused);
-      if (lblEl.textContent !== (isPaused ? 'Resume' : 'Pause')) {
-        lblEl.textContent = isPaused ? 'Resume' : 'Pause';
-      }
+    document.getElementById('nm-check-update-btn').addEventListener('click', function () { fetchLatestGitHubRelease(true); });
+
+    // Advanced Refresh Rate UI
+    function initRefreshRateUI() {
+      let savedRate = '90';
+      try {
+        if (window.NetMirrorNative && typeof window.NetMirrorNative.getPreferredRefreshRate === 'function') {
+          savedRate = String(window.NetMirrorNative.getPreferredRefreshRate());
+        } else {
+          savedRate = localStorage.getItem('nm_pref_hz') || '90';
     } else {
       dlBtn.dataset.nmJobId = '';
       dlBtn.dataset.nmJobStatus = '';
