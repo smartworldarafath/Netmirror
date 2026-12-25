@@ -13748,19 +13748,19 @@
 
       if (typeof window.playerstart === 'function' && !window.playerstart._nmWrapped) {
         const origPlay = window.playerstart;
-      const doc = parser.parseFromString(html, 'text/html');
-      const newTray = doc.querySelector('.tray-container') || doc.querySelector('#main') || doc.querySelector('.content');
-
-      if (newTray && mainContainer) {
-        mainContainer.innerHTML = newTray.innerHTML;
-        window.history.pushState(null, '', targetUrl);
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        syncTopLeftBrandLogo();
-        if (window.lazyLazy && typeof window.lazyLazy.update === 'function') {
-          try { window.lazyLazy.update(); } catch (err) {}
-        }
-        requestAnimationFrame(function () {
-          mainContainer.style.transition = 'opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1)';
+        const wrappedPlay = function (videoId) {
+          const vid = String(videoId || '');
+          const now = Date.now();
+          if (window.__NM_LAST_PLAY__ && window.__NM_LAST_PLAY__.id === vid && (now - window.__NM_LAST_PLAY__.ts) < 800) {
+            return;
+          }
+          window.__NM_LAST_PLAY__ = { id: vid, ts: now };
+          const playBtn = document.querySelector('#exampleModalScrollable .model-btn-play');
+          const lbl = playBtn && playBtn.querySelector('.btn-main-play');
+          if (playBtn && lbl && lbl.textContent.trim() !== 'Pause') {
+            playBtn.dataset.origLabel = lbl.textContent.trim() || 'Play';
+          }
+          recordWatchHistory(videoId);
           mainContainer.style.opacity = '1';
           mainContainer.style.transform = 'translate3d(0, 0, 0)';
           setTimeout(function () {
