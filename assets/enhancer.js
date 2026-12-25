@@ -7399,19 +7399,19 @@
       } catch (e) {}
       return null;
     }
-        const mRes = await fetch(masterUrl, { mode: 'cors', credentials: 'omit' });
-        const mText = await mRes.text();
-        const mLines = mText.split(/\r?\n/);
 
-        for (let i = 0; i < mLines.length; i++) {
-          const ln = mLines[i].trim();
-          if (ln.startsWith('#EXT-X-MEDIA:') && ln.indexOf('TYPE=AUDIO') !== -1) {
-            const attrs = parseAttrList(ln.slice(13));
-            const fallbackLang = (ctx.langList && ctx.langList[audios.length]) || ctx.dLang || '';
-            const label = formatAudioLabel(attrs.NAME, attrs.LANGUAGE, fallbackLang, audios.length);
-            const rawLang = (attrs.LANGUAGE && attrs.LANGUAGE !== 'und' && attrs.LANGUAGE !== 'unknown') ? attrs.LANGUAGE : (fallbackLang || 'hin');
-            const uri = attrs.URI ? resolveUrl(attrs.URI, masterUrl) : '';
-            if (uri && !audios.some(function (a) { return a.uri === uri; })) {
+    const AUDIO_LANG_MAP = {
+      hin: 'Hindi', hi: 'Hindi',
+      eng: 'English', en: 'English',
+      tam: 'Tamil', ta: 'Tamil',
+      tel: 'Telugu', te: 'Telugu',
+      mal: 'Malayalam', ml: 'Malayalam',
+      kan: 'Kannada', kn: 'Kannada',
+      ben: 'Bengali', bn: 'Bengali',
+      mar: 'Marathi', mr: 'Marathi',
+      guj: 'Gujarati', gu: 'Gujarati',
+      pan: 'Punjabi', pa: 'Punjabi',
+      kor: 'Korean', ko: 'Korean',
               audios.push({ label: label, lang: rawLang, uri: uri, isDefault: attrs.DEFAULT === 'YES', bytes: 0 });
             }
           }
