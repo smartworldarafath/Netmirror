@@ -13397,19 +13397,19 @@
     if (!modal._nmHiddenHooked) {
       modal._nmHiddenHooked = true;
       modal.addEventListener('hidden.bs.modal', function () {
-            if (typeof window.jwplayer === 'function') {
-              try { window.jwplayer().stop().remove(); } catch (err) {}
-            }
-          }
-          syncModalPlayButtonState('closed');
-          const res = origClear.apply(this, arguments);
-          if (window.__NM_MODAL_SWEEP_TIMER__) clearTimeout(window.__NM_MODAL_SWEEP_TIMER__);
-          window.__NM_MODAL_SWEEP_TIMER__ = setTimeout(function () {
-            window.__NM_MODAL_SWEEP_TIMER__ = 0;
-            cleanupStaleModalState(false);
-          }, 420);
-          return res;
-        };
+        cleanupStaleModalState(false);
+      });
+    }
+
+    if (modal._nmEnhanced) return;
+    modal._nmEnhanced = true;
+
+    const modalPlayBtn = modal.querySelector('.model-btn-play');
+    if (modalPlayBtn && !modalPlayBtn._nmPlayHooked) {
+      modalPlayBtn._nmPlayHooked = true;
+      modalPlayBtn.addEventListener('click', function (e) {
+        const playerEl = document.getElementById('player');
+        const active = playerEl && !playerEl.classList.contains('hide');
         wrappedClear._nmWrapped = true;
         window.clear_model_post = wrappedClear;
       }
