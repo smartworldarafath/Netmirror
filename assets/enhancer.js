@@ -14777,3 +14777,5 @@
       '  border-radius: 9999px !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.22) !important;',
       '  background: rgba(32, 25, 27, 0.72) !important;',
+      '}',
+      /* Default Details Modal */
