@@ -33,3 +33,7 @@
     '  --tv-focus-blue: #2e9bff;',
     '  --tv-dot-font: "NdotNM", "Ndot 55", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;',
     '}',
+    'html, body {',
+    '  overscroll-behavior: none !important;',
+    '  overflow-x: hidden !important;',
+    '}',
