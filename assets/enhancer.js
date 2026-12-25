@@ -6970,19 +6970,19 @@
     btn.id = 'nm-off-anim-btn';
     btn.textContent = 'Try Again';
     const dlBtn = document.createElement('button');
-      msg.classList.remove('show');
-      if (!rafId) rafId = requestAnimationFrame(loop);
-    }
+    dlBtn.type = 'button';
+    dlBtn.id = 'nm-off-anim-dl';
+    dlBtn.textContent = 'View Downloads';
+    dlBtn.style.display = options.showDownloadsBtn ? 'inline-block' : 'none';
+    msg.appendChild(h1);
+    msg.appendChild(p);
+    msg.appendChild(btn);
+    msg.appendChild(dlBtn);
+    root.appendChild(cv);
+    root.appendChild(msg);
+    document.body.appendChild(root);
 
-    function loop(now) {
-      if (!alive || !document.getElementById('nm-offline-anim-overlay')) {
-        alive = false;
-        rafId = 0;
-        return;
-      }
-      if (document.hidden) {
-        rafId = 0;
-        return;
+    dlBtn.onclick = function () {
       }
       rafId = requestAnimationFrame(loop);
       eng.clearFrame();
