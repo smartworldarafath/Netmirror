@@ -12021,19 +12021,19 @@
     const backGroupEnjoy = document.getElementById('nm-back-group-enjoy');
     if (backGroupEnjoy) backGroupEnjoy.addEventListener('click', function () { groupEnjoySub.classList.remove('active'); });
 
-            ctx.lineTo(w + 40, h);
-            ctx.lineTo(-40, h);
-            ctx.fillStyle = i % 2 ? 'rgba(255, 237, 213, 0.14)' : 'rgba(69, 10, 10, 0.30)';
-            ctx.fill();
-          }
-        } else if (kind === 'aurora') {
-          const g = ctx.createLinearGradient(0, 0, w, h);
-          g.addColorStop(0, '#052e16');
-          g.addColorStop(0.5, '#0f766e');
-          g.addColorStop(1, '#1d4ed8');
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, w, h);
-          for (let i = 0; i < 7; i++) {
+    syncBetaUI();
+
+    // System Intensity (Media Blur/Transparency + Home Floating Bar Blur/Transparency + Live Previews + Liquid Glass lock)
+    const blurSlider = document.getElementById('nm-blur-slider');
+    const blurBadge = document.getElementById('nm-blur-val-badge');
+    const blurResetBtn = document.getElementById('nm-blur-reset-btn');
+    const transSlider = document.getElementById('nm-trans-slider');
+    const transBadge = document.getElementById('nm-trans-val-badge');
+    const transResetBtn = document.getElementById('nm-trans-reset-btn');
+    const dockBlurSlider = document.getElementById('nm-dock-blur-slider');
+    const dockBlurBadge = document.getElementById('nm-dock-blur-val-badge');
+    const dockBlurResetBtn = document.getElementById('nm-dock-blur-reset-btn');
+    const dockTransSlider = document.getElementById('nm-dock-trans-slider');
             const rad = ctx.createRadialGradient(w * (0.2 + i * 0.12), h * 0.45, 20, w * (0.2 + i * 0.12), h * 0.45, 260);
             rad.addColorStop(0, i % 2 ? 'rgba(74, 222, 128, 0.50)' : 'rgba(56, 189, 248, 0.45)');
             rad.addColorStop(1, 'rgba(0,0,0,0)');
