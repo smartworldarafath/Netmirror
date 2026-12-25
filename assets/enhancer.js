@@ -11956,19 +11956,19 @@
       sButtonRow.addEventListener('click', function (e) {
         if (e.target && e.target.closest && e.target.closest('.nm-switch')) return;
         sButtonToggle.checked = !sButtonToggle.checked;
-          baseGrad.addColorStop(0.0, '#092435');
-          baseGrad.addColorStop(0.55, '#03121c');
-          baseGrad.addColorStop(1.0, '#01070d');
-          ctx.fillStyle = baseGrad;
-          ctx.fillRect(0, 0, w, h);
-
-          const ox = w * 0.76;
-          const oy = h * 1.06;
-          const count = 24;
-          for (let i = 0; i < count; i++) {
-            const p = i / count;
-            const a0 = Math.PI * 0.86 + p * (Math.PI * 0.78);
-            const a1 = a0 + 0.082;
+        sButtonToggle.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    }
+    if (sButtonToggle) {
+      sButtonToggle.addEventListener('change', function () {
+        const nextVal = !!sButtonToggle.checked;
+        try { localStorage.setItem('nm_assistive_sbutton', nextVal ? '1' : '0'); } catch (e) {}
+        if (window.NetMirrorNative && typeof window.NetMirrorNative.setAssistiveButtonEnabled === 'function') {
+          try { window.NetMirrorNative.setAssistiveButtonEnabled(nextVal); } catch (e) {}
+        }
+        syncAssistiveUI();
+        showToast(nextVal ? 'S-Button turned on' : 'S-Button turned off');
+      });
             const r = 920;
             ctx.save();
             ctx.beginPath();
