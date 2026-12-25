@@ -6425,19 +6425,19 @@
     #exampleModalScrollable .model-ep-box .season-box,
     .nm-odm-act-btn,
     #search .btn-search-close,
-    #exampleModalScrollable .btn-close2:active,
-    .nm-odm-back:active,
-    .nm-odm-close:active,
-    .search-container .searchIcon:active,
-    .cat-row:active,
-    #exampleModalScrollable .model-rating-box .btn-main:active,
-    #exampleModalScrollable .model-ep-box .season-box:active,
-    .nm-odm-act-btn:active,
-    #search .btn-search-close:active,
-    #player .btn-payer-back:active,
-    #nm-offline-player #nm-op-back:active {
-      transform: none !important;
-    }
+    #player .btn-payer-back,
+    #nm-offline-player #nm-op-back,
+    .nm-reset-btn {
+      background-color: rgba(110, 110, 110, 0.34) !important;
+      -webkit-backdrop-filter: blur(var(--nm-lg-ctrl-blur, 3px)) saturate(1.7) brightness(1.10) !important;
+      backdrop-filter: blur(var(--nm-lg-ctrl-blur, 3px)) saturate(1.7) brightness(1.10) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+        0 0 0 0.5px rgba(0, 0, 0, 0.22),
+        0 3px 10px rgba(0, 0, 0, 0.22) !important;
+      transition: background-color 200ms ease, border-color 180ms ease, box-shadow 200ms ease !important;
     .nm-glisse-press:not(#nm-lg-lens)[data-pressed] {
       filter: brightness(1.06);
       transition-duration: 0s !important;
