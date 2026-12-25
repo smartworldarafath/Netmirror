@@ -13332,19 +13332,19 @@
   function syncOttPlatformClasses() {
     if (!document.body) return;
     const ott = (getCookieVal('ott') || 'nf').toLowerCase();
-          showToast('Open a movie or series first');
-        }
-      }, true);
-    }
+    const isNonNf = !!ott && ott !== 'nf' && ott !== 'netflix';
+    document.body.classList.toggle('nm-ott-non-nf', isNonNf);
+  }
 
-    if (window.__NM_SITE_HOOKED__) return;
-    window.__NM_SITE_HOOKED__ = true;
-
-    enhanceModalUI();
-    neutralizeLegacyRotation();
-    cleanupTelegramBanner();
-    setupOttSmoothSwitcher();
-    NMDownloads.startPolling();
+  function cleanupStaleModalState(force) {
+    try {
+      const modal = document.getElementById('exampleModalScrollable');
+      const isShown = !!(modal && modal.classList.contains('show'));
+      if (force || !isShown) {
+        document.querySelectorAll('.modal-backdrop').forEach(function (bd) {
+          try { bd.remove(); } catch (e) {}
+        });
+        if (document.body) {
 
     // Wrap set_model_post & playerstart once available
     function wrapSiteFns() {
