@@ -12800,19 +12800,19 @@
       const cur = Number.isFinite(v) ? v : lo;
       return Math.max(0, Math.min(1, (cur - lo) / span));
     }
-  };
-
-  function syncModalMyListState(animateTarget) {
-    const modal = document.getElementById('exampleModalScrollable');
-    if (!modal) return;
-    const id = modal.getAttribute('data-post') || '';
-    const btns = getModalRatingButtons(modal);
-
-    // 0: Save / Saved
-    const saveBtn = btns[0] || modal.querySelector('.btn-mylist2');
-    if (saveBtn) {
-      saveBtn.classList.add('btn-mylist2');
-      const saved = id ? NMLibrary.isSaved(id) : false;
+    function syncOneGlisseSlider(inp) {
+      const wrap = inp && inp.parentElement;
+      if (!wrap || !wrap.classList.contains('nm-gs-wrap')) return;
+      wrap.style.setProperty('--nm-sl-ratio', getGlisseSliderRatio(inp).toFixed(4));
+    }
+    window.__NM_SYNC_GLISSE_SLIDERS__ = function () {
+      document.querySelectorAll('.nm-gs-wrap input[type="range"]').forEach(syncOneGlisseSlider);
+    };
+    (function upgradeGlisseSliders() {
+      const ids = [
+        'nm-blur-slider', 'nm-trans-slider',
+        'nm-dock-blur-slider', 'nm-dock-trans-slider',
+        'nm-lg-size', 'nm-lg-depth', 'nm-lg-bend',
       saveBtn.classList.toggle('nm-saved-on', saved);
       setRatingActionIcon(saveBtn, ICONS.bookmark);
       setActionButtonLabel(saveBtn, saved ? 'Saved' : 'Save');
