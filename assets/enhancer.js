@@ -10502,19 +10502,19 @@
 
     if (darkCb) {
       darkCb.checked = st.dark;
-    histSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">History</div>
-        </div>
-        <div class="nm-sub-menu-wrap">
-          <button type="button" class="nm-top-icon-btn" id="nm-hist-menu-btn">${ICONS.dots}</button>
-          <div class="nm-sub-dropdown" id="nm-hist-dropdown">
-            <div class="nm-sub-dropdown-item" id="nm-hist-clear-btn">Clear watch history</div>
-          </div>
-        </div>
-      </div>
+      darkCb.disabled = st.followSystem;
+    }
+    if (darkRow) {
+      darkRow.classList.toggle('nm-disabled', st.followSystem);
+    }
+    if (followCb) followCb.checked = st.followSystem;
+    if (amoledCb) amoledCb.checked = st.amoled;
+
+    if (darkSub) {
+      if (st.followSystem) {
+        darkSub.textContent = 'Managed by system (' + (st.dark ? 'Dark' : 'Light') + ')';
+      } else if (st.dark) {
+        darkSub.textContent = st.effectiveAmoled ? 'Enabled (AMOLED active)' : 'Grey dark mode enabled';
       <div class="nm-content">
         <div id="nm-history-list"></div>
       </div>
