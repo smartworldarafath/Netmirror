@@ -14990,3 +14990,5 @@
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-year,',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-runtime,',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-ua,',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-hdsd {',
+      '  font-family: var(--nt-dot-font) !important;',
