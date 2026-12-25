@@ -11346,19 +11346,19 @@
               <div class="nm-item-title" style="margin-bottom:2px;">Transparency Intensity</div>
               <div class="nm-item-subtitle">Adjust glass transparency across player &amp; season menus</div>
             </div>
-        searchInput.focus();
-      } else {
-        searchInput.value = '';
-        filterSettingsRows('');
-      }
-    });
-    searchInput.addEventListener('input', function () {
-      filterSettingsRows(searchInput.value);
-    });
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+              <span class="nm-blur-badge" id="nm-trans-val-badge">54%</span>
+              <button type="button" class="nm-reset-btn" id="nm-trans-reset-btn">Reset</button>
+            </div>
+          </div>
 
-    function filterSettingsRows(q) {
-      const term = String(q || '').trim().toLowerCase();
-      const content = document.getElementById('nm-settings-content');
+          <input type="range" class="nm-range-input" id="nm-trans-slider" min="0" max="100" step="1" value="${getTransparencyPct()}">
+
+          <div class="nm-blur-preview-box" id="nm-blur-preview-box">
+            <div class="nm-preview-demo-feed">
+              <div class="nm-demo-posters">
+                <div class="nm-demo-card c2"><span class="nm-demo-tag">4K HDR</span><span class="nm-demo-name">Cyber Pulse</span></div>
+                <div class="nm-demo-card c3"><span class="nm-demo-tag">TOP 10</span><span class="nm-demo-name">Golden Era</span></div>
       if (!content) return;
       content.querySelectorAll('.nm-card-group').forEach(function (group) {
         let visibleCount = 0;
