@@ -1400,3 +1400,22 @@
 
     return v2
 .end method
+
+.method public shouldInterceptRequest(Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;)Landroid/webkit/WebResourceResponse;
+    .locals 1
+
+    invoke-static {p1, p2}, Lcom/reactnativecommunity/webview/NMFontServer;->intercept(Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;)Landroid/webkit/WebResourceResponse;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_super
+
+    return-object v0
+
+    :cond_super
+    invoke-super {p0, p1, p2}, Landroid/webkit/WebViewClient;->shouldInterceptRequest(Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;)Landroid/webkit/WebResourceResponse;
+
+    move-result-object v0
+
+    return-object v0
+.end method
