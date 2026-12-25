@@ -14987,3 +14987,6 @@
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-info,',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-match,',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-year,',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-runtime,',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-ua,',
