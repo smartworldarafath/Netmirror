@@ -9827,19 +9827,19 @@
       const iw = img.naturalWidth, ih = img.naturalHeight;
       sw = document.createElement('canvas');
       sw.width = 420;
-          stopBypassTimers();
-          updateLoaderProgress('Server busy. Please wait 1-2 minutes and tap Retry.');
-          const rb = document.getElementById('nm-loader-retry');
-          if (rb) rb.style.display = 'inline-block';
-          return;
-        }
-        if (res && res.c !== 'y' && rehitCount < 6) {
-          rehitCount++;
-          triggerVerificationHit();
-        }
-      })
-      .catch(function (err) {
-        if (timerId) clearTimeout(timerId);
+      sw.height = Math.max(1, Math.round(420 * ih / iw));
+      sx = sw.getContext('2d');
+      ready = true;
+      t0 = performance.now();
+      ci = -1;
+      rafId = requestAnimationFrame(loop);
+    };
+    img.src = NM_N_LOGO_SRC;
+
+    loaderAnimControl = {
+      setProgress: function (pct) {
+        if (typeof pct === 'number' && !isNaN(pct)) {
+          targetPr = Math.max(0.04, Math.min(0.98, pct / 100));
         inFlight = false;
         if (stopped) return;
         if (err && err.message === 'rate_limit') {
