@@ -10995,19 +10995,19 @@
         </div>
       </div>
       <div class="nm-content">
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">System Intensity</div>
-        </div>
-      </div>
-      <div class="nm-content">
-        <div class="nm-section-title">Visual Material Controls</div>
-        <div class="nm-card-group">
-          <div class="nm-item" id="nm-btn-si-blur">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #0ea5e9, #2563eb);">${ICONS.blur}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
+        <div class="nm-section-title">Playback Preference</div>
+        <div class="nm-card-group" style="padding:18px 16px;">
+          <div class="nm-item-title" style="margin-bottom:4px;">Select Video Quality</div>
+          <div class="nm-item-subtitle" style="margin-bottom:14px;">Automatically selects preferred stream quality when available</div>
+          <div class="nm-capsule-bar" id="nm-vq-tabs" style="margin-bottom:0;">
+            <div class="nm-capsule-opt" data-q="low">Low</div>
+            <div class="nm-capsule-opt" data-q="medium">Medium</div>
+            <div class="nm-capsule-opt" data-q="high">High</div>
+          </div>
+          <div class="nm-vq-compare-card">
+            <img class="nm-vq-compare-img" src="${NM_QUALITY_COMPARE_URI}" alt="480p vs 720p vs 1080p Visual Quality Comparison" />
+            <div class="nm-vq-compare-cap">Resolution Comparison: 480p (Low) • 720p (Medium) • 1080p (High)</div>
+          </div>
               <div class="nm-item-title">Transparent Blur</div>
               <div class="nm-item-subtitle" id="nm-si-blur-sub">Blur intensity, transparency &amp; window preview</div>
             </div>
