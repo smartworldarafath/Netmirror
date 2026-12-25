@@ -51,7 +51,7 @@
         }
     .end annotation
 
-    .line 1595
+    .line 1672
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$55;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$55;->val$updateLabels:Ljava/lang/Runnable;
@@ -68,42 +68,22 @@
 
 # virtual methods
 .method public onChanged(FZZ)V
-    .locals 1
+    .locals 0
 
-    .line 1597
+    .line 1674
     iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$55;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     invoke-static {p2}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
 
     move-result-object p2
 
-    const/high16 v0, 0x42c80000    # 100.0f
-
-    mul-float/2addr p1, v0
-
     invoke-static {p1}, Ljava/lang/Math;->round(F)I
 
     move-result p1
 
-    int-to-float p1, p1
+    iput p1, p2, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgSize:I
 
-    div-float/2addr p1, v0
-
-    const/high16 v0, 0x3f800000    # 1.0f
-
-    invoke-static {v0, p1}, Ljava/lang/Math;->min(FF)F
-
-    move-result p1
-
-    const/4 v0, 0x0
-
-    invoke-static {v0, p1}, Ljava/lang/Math;->max(FF)F
-
-    move-result p1
-
-    iput p1, p2, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgDepth:F
-
-    .line 1598
+    .line 1675
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$55;->val$updateLabels:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
@@ -112,7 +92,7 @@
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 1599
+    .line 1676
     if-eqz p3, :cond_0
 
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$55;->val$ctx:Landroid/content/Context;
@@ -127,7 +107,7 @@
 
     invoke-static {p1, p2, p3}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
 
-    .line 1600
+    .line 1677
     :cond_0
     return-void
 .end method
