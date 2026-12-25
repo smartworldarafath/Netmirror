@@ -10580,19 +10580,19 @@
     syncCapsulePill('#nm-vq-tabs', '.nm-capsule-opt', instant !== false);
     const sub = document.getElementById('nm-vq-main-sub');
     if (sub) {
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="nm-content" id="nm-dl-content">
-        <div class="nm-capsule-bar" id="nm-dl-tabs" role="tablist">
-          <div class="nm-capsule-opt active" data-cat="movie" role="tab" tabindex="0">Movies</div>
-          <div class="nm-capsule-opt" data-cat="series" role="tab" tabindex="0">Series</div>
-        </div>
-        <div class="nm-dl-select-bar" id="nm-dl-select-bar">
-          <div class="nm-dl-select-bar-inner">
-            <div class="nm-dl-select-bar-box">
-              <span class="nm-dl-select-count" id="nm-dl-select-count">0 selected</span>
+      sub.textContent = 'Default playback: ' + q.charAt(0).toUpperCase() + q.slice(1);
+    }
+  }
+
+  function createSettingsDOM() {
+    if (!document.body || document.getElementById('nm-settings-screen')) return;
+
+    const isHdOn = document.cookie.indexOf('hd=on') !== -1;
+    const apkSize = (window.NetMirrorNative && window.NetMirrorNative.getApkSizeMb)
+      ? window.NetMirrorNative.getApkSizeMb()
+      : '';
+    const sizeText = apkSize ? ' • ' + apkSize : '';
+
               <div style="display:flex;gap:8px;">
                 <button type="button" class="nm-dl-hdr-btn" id="nm-dl-sel-all">All</button>
                 <button type="button" class="nm-dl-hdr-btn danger" id="nm-dl-del-sel">${ICONS.trash}<span>Delete</span></button>
