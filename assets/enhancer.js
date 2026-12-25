@@ -11839,19 +11839,19 @@
     });
     document.getElementById('nm-dl-data-row').addEventListener('click', function (e) {
       if (e.target.closest('label.nm-switch')) return;
-          ? 'Enabled - Selected elements refractive glass active'
-          : 'Off - Standard blur & transparency';
-      }
-      const hubSub = document.getElementById('nm-si-lg-sub');
-      if (hubSub) {
-        hubSub.textContent = lgOn
-          ? ('Selected elements • Size ' + cfg.size + ' • Depth ' + cfg.depth.toFixed(2))
-          : 'Off (Tap to enable & customize)';
-      }
-      const blurRow = document.getElementById('nm-btn-si-blur');
-      const dockRow = document.getElementById('nm-btn-si-dock');
-      const blurCard = document.getElementById('nm-si-blur-card');
-      const dockCard = document.getElementById('nm-si-dock-card');
+      const cur = readDlNetworkPrefs();
+      saveDlNetworkPrefs(cur.allowWifi, !cur.allowCellular);
+    });
+    document.getElementById('nm-dl-data-checkbox').addEventListener('change', function (e) {
+      const cur = readDlNetworkPrefs();
+      saveDlNetworkPrefs(cur.allowWifi, !!e.target.checked);
+    });
+    syncDlNetworkSettingsUI();
+
+    document.getElementById('nm-dl-hdr-select').addEventListener('click', function () { NMDownloads.toggleSelectAll(); });
+    document.getElementById('nm-dl-hdr-delall').addEventListener('click', function () { NMDownloads.deleteAll(); });
+    document.getElementById('nm-dl-sel-all').addEventListener('click', function () { NMDownloads.toggleSelectAll(); });
+    document.getElementById('nm-dl-del-sel').addEventListener('click', function () { NMDownloads.deleteSelected(); });
       const blurLockMsg = document.getElementById('nm-si-blur-lock-msg');
       const dockLockMsg = document.getElementById('nm-si-dock-lock-msg');
       if (blurRow) blurRow.classList.toggle('nm-si-row-off', lgOn);
