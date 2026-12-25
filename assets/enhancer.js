@@ -11891,19 +11891,19 @@
         sub.textContent = 'Currently active build on this device' + (mb ? ' • ' + mb : '');
       }
       openSubpage('nm-sub-updates');
-        const num = parseFloat(inp.value);
-        if (!Number.isFinite(num)) return;
-        const patch = {};
-        patch[d.key] = num;
-        saveAndApplyLg(patch);
-      });
+      fetchLatestGitHubRelease();
     });
-
-    const lgResetBtn = document.getElementById('nm-lg-reset-btn');
-    if (lgResetBtn) {
-      lgResetBtn.addEventListener('click', function () {
-        saveAndApplyLg(Object.assign({}, DEFAULT_LG_CONFIG));
-        showToast('Liquid Glass defaults restored');
+    function readPreferredHz() {
+      try {
+        if (window.NetMirrorNative && typeof window.NetMirrorNative.getPreferredRefreshRate === 'function') {
+          return String(window.NetMirrorNative.getPreferredRefreshRate());
+        }
+      } catch (e) {}
+      try {
+        return localStorage.getItem('nm_pref_hz') || '90';
+      } catch (e) {
+        return '90';
+      }
       });
     }
 
