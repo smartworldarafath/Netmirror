@@ -9424,19 +9424,19 @@
       }
 
       let sectionsHtml = '';
-      sx.drawImage(img, 0, 0, w, h);
-      const m = eng.getMetrics();
-      ctx.save();
-      ctx.translate(m.W / 2, cy);
-      ctx.scale(bs, bs);
-      ctx.translate(-iw / 2, -ih / 2);
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.drawImage(sw, 0, 0, iw, ih);
-      ctx.restore();
-      ctx.setTransform(m.dpr, 0, 0, m.dpr, 0, 0);
-      ctx.globalCompositeOperation = 'source-over';
-    }
-
+      if (offlineSection === 'all') {
+        if (fSeries.length) {
+          sectionsHtml += '<div class="nm-off-sec-title"><span>Downloaded Series</span><span style="font-size:12.5px;color:var(--nm-subtext);">' + fSeries.length + '</span></div>' +
+            '<div class="nm-off-carousel">' + fSeries.map(cardHtml).join('') + '</div>';
+        }
+        if (fMovies.length) {
+          sectionsHtml += '<div class="nm-off-sec-title"><span>Downloaded Movies</span><span style="font-size:12.5px;color:var(--nm-subtext);">' + fMovies.length + '</span></div>' +
+            '<div class="nm-off-carousel">' + fMovies.map(cardHtml).join('') + '</div>';
+        }
+      } else {
+        const heading = offlineSection === 'series' ? 'Downloaded Series' : 'Downloaded Movies';
+        sectionsHtml += '<div class="nm-off-sec-title"><span>' + heading + '</span><span style="font-size:12.5px;color:var(--nm-subtext);">' + visiblePool.length + '</span></div>' +
+          '<div class="nm-off-grid">' + visiblePool.map(cardHtml).join('') + '</div>';
     function rr(x, y, w, h) {
       const r = h / 2;
       ctx.beginPath();
