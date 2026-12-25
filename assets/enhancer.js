@@ -4646,19 +4646,19 @@
     }
     .nm-dl-head {
       display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .nm-dl-poster {
+      width: 52px;
+      height: 74px;
       border-radius: 10px;
       object-fit: cover;
       background: var(--nm-surface-2);
       flex-shrink: 0;
       border: 1px solid var(--nm-border);
     }
-    .nm-dl-head-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .nm-dl-title {
-      font-size: 16px;
-      font-weight: 700;
       color: var(--nm-text);
       line-height: 1.3;
       display: -webkit-box;
