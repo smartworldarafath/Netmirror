@@ -7347,19 +7347,19 @@
         const res = await fetch(url, { method: 'HEAD', mode: 'cors', credentials: 'omit' });
         const cl = Number(res.headers.get('content-length') || 0);
         if (cl > 0) return cl;
-        const mh = AUDIO_LANG_MAP[String(fallbackHint).trim().toLowerCase()];
-        return mh || String(fallbackHint).trim();
-      }
-      return idx === 0 ? 'Original Audio' : ('Audio Track ' + (idx + 1));
+      } catch (e) {}
+      try {
+        const res = await fetch(url, { headers: { Range: 'bytes=0-0' }, mode: 'cors', credentials: 'omit' });
+        const cr = res.headers.get('content-range') || '';
+        const m = cr.match(/\/(\d+)/);
+        if (m) return Number(m[1]);
+        const cl = Number(res.headers.get('content-length') || 0);
+        if (cl > 0) return cl;
+      } catch (e) {}
+      return 0;
     }
 
-    function convertSrtToVtt(raw) {
-      if (!raw) return '';
-      let clean = raw.replace(/^\uFEFF/, '').trim();
-      if (/^WEBVTT/i.test(clean)) return clean;
-      clean = clean.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
-      return 'WEBVTT\n\n' + clean;
-    }
+    async function estimatePlaylistBytes(segs, fallbackBw, totalDur, durs) {
 
     function getOttEndpoints() {
       const ott = (getCookieVal('ott') || 'nf').toLowerCase();
