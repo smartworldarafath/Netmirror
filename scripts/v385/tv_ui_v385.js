@@ -454,3 +454,7 @@
       var dy = ey - cy;
       var valid = false, primary = 0, secondary = 0;
       if (dir === 'ArrowRight' && dx > 10) { valid = true; primary = dx; secondary = Math.abs(dy); }
+      else if (dir === 'ArrowLeft' && dx < -10) { valid = true; primary = -dx; secondary = Math.abs(dy); }
+      else if (dir === 'ArrowDown' && dy > 10) { valid = true; primary = dy; secondary = Math.abs(dx); }
+      else if (dir === 'ArrowUp' && dy < -10) { valid = true; primary = -dy; secondary = Math.abs(dx); }
+      if (!valid) continue;
