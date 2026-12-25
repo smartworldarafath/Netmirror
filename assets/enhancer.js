@@ -9879,19 +9879,19 @@
 
     if (document.documentElement) document.documentElement.classList.add('nm-loader-active');
     if (!document.getElementById('nm-seamless-loader')) {
-    document.body.appendChild(pop);
-    document.getElementById('nm-profile-backdrop').addEventListener('click', closeProfilePopup);
-    document.getElementById('nm-profile-close').addEventListener('click', closeProfilePopup);
-  }
+      const loader = document.createElement('div');
+      loader.id = 'nm-seamless-loader';
 
-  function getAccountOriginDelta(card) {
-    const icon = document.querySelector('.account .profile-icon') || document.querySelector('.account');
-    if (!icon || !card) return { dx: 120, dy: -260 };
-    const ir = icon.getBoundingClientRect();
-    const cr = card.getBoundingClientRect();
-    const ix = ir.left + ir.width / 2;
-    const iy = ir.top + ir.height / 2;
-    const cx = cr.left + cr.width / 2;
+      const cv = document.createElement('canvas');
+      cv.id = 'nm-loader-canvas';
+
+      const ui = document.createElement('div');
+      ui.id = 'nm-loader-ui';
+
+      const t1 = document.createElement('div');
+      t1.id = 'nm-loader-t1';
+      const tw = document.createElement('span');
+      tw.id = 'nm-loader-tw';
     const cy = cr.top + cr.height / 2;
     return { dx: Math.round(ix - cx), dy: Math.round(iy - cy) };
   }
