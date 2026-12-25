@@ -10060,19 +10060,19 @@
 
       const fetchOpts = {
         method: 'POST',
-    items.forEach(function (it) {
-      const dayLabel = formatDayHeading(it.ts);
-      if (dayLabel !== lastDay) {
-        lastDay = dayLabel;
-        const h = document.createElement('div');
-        h.className = 'nm-hist-day';
-        h.textContent = dayLabel;
-        container.appendChild(h);
-      }
-      const row = document.createElement('div');
-      row.className = 'nm-hist-row';
-      const typeLabel = it.type === 'series' ? 'Series' : 'Movie';
-      const extraPart = it.extra ? ' • ' + escapeHtml(it.extra) : '';
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: 'verify=' + encodeURIComponent(addhash)
+      };
+      if (ctrl) fetchOpts.signal = ctrl.signal;
+
+      fetch(cfg.verifyUrl, fetchOpts)
+      .then(function (r) {
+        if (timerId) clearTimeout(timerId);
       const timeStr = new Date(it.ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       row.innerHTML = `
         <img class="nm-hist-thumb" src="${escapeHtml(it.poster)}" loading="lazy" alt="" onerror="this.src='${escapeHtml(it.vPoster)}'">
