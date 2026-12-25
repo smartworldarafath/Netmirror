@@ -7178,19 +7178,19 @@
     offlineAnimCleanup = function () {
       alive = false;
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-        if (st === 'downloading') rank = 4;
-        else if (st === 'paused') rank = 3;
-        else if (st === 'queued' || st === 'pending' || st === 'waiting_network') rank = 2;
-        if (rank > bestRank) {
-          best = it;
-          bestRank = rank;
-        }
-      }
-      return best;
-    }
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('online', onOnlineEvt);
+      document.removeEventListener('visibilitychange', onVisChange);
+    };
 
-    function resolveUrl(rel, base) {
-      if (!rel) return '';
+    img.onload = function () {
+      if (!alive) return;
+      glow = eng.buildGlow(img);
+      ready = true;
+      t0 = performance.now();
+      rafId = requestAnimationFrame(loop);
+    };
+    img.onerror = function () {
       if (rel.startsWith('//')) return 'https:' + rel;
       if (/^https?:\/\//i.test(rel)) return rel;
       try { return new URL(rel, base).href; } catch (e) { return rel; }
