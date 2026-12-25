@@ -6360,19 +6360,19 @@
     #nm-offline-player #nm-op-back:active {
       transform: none !important;
     }
+
+    /* Glisse Season Button inside Modal */
+    #exampleModalScrollable .model-ep-box .season-box {
+      background-color: rgba(255, 255, 255, 0.10) !important;
+      backdrop-filter: blur(16px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 14px rgba(0, 0, 0, 0.20) !important;
+      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease !important;
     }
-    html.nm-liquid-glass .nm-top-icon-btn,
-    html.nm-liquid-glass .nm-sub-back,
-    html.nm-liquid-glass .nm-dl-hdr-btn,
-    html.nm-liquid-glass .nm-dl-icon-btn,
-    html.nm-liquid-glass .nm-upd-action-btn,
-    html.nm-liquid-glass .nm-off-iconbtn,
-    html.nm-liquid-glass .nm-odm-back,
-    html.nm-liquid-glass .nm-odm-close,
-    html.nm-liquid-glass .search-container .searchIcon,
-    html.nm-liquid-glass .nm-odm-act-btn {
-      -webkit-backdrop-filter: url(#nm-lg-filter) blur(var(--nm-lg-frost, 2px)) saturate(1.7) brightness(1.10) !important;
-      backdrop-filter: url(#nm-lg-filter) blur(var(--nm-lg-frost, 2px)) saturate(1.7) brightness(1.10) !important;
+    html.nm-theme-light #exampleModalScrollable .model-ep-box .season-box {
+      background-color: rgba(255, 255, 255, 0.76) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
     }
     html.nm-theme-light .nm-top-icon-btn,
     html.nm-theme-light .nm-sub-back,
