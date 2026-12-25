@@ -14703,3 +14703,5 @@
       '#exampleModalScrollable .model-morethis .model-row,',
       '#exampleModalScrollable .season-box,',
       '#exampleModalScrollable .btn-play-trailer,',
+      '#exampleModalScrollable .nm-modal-back,',
+      '#exampleModalScrollable .btn-close2 {',
