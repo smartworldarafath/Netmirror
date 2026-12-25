@@ -7412,19 +7412,19 @@
       guj: 'Gujarati', gu: 'Gujarati',
       pan: 'Punjabi', pa: 'Punjabi',
       kor: 'Korean', ko: 'Korean',
-              audios.push({ label: label, lang: rawLang, uri: uri, isDefault: attrs.DEFAULT === 'YES', bytes: 0 });
-            }
-          }
-        }
-
-        if (audios.length === 0) {
-          const fallbackLabel = formatAudioLabel((ctx.langList && ctx.langList[0]) || '', ctx.dLang || '', '', 0);
-          audios.push({ label: fallbackLabel, lang: ctx.dLang || 'hin', uri: '', bytes: 0, muxed: true });
-        }
-
-        const variantDefs = [];
-        for (let i = 0; i < mLines.length; i++) {
-          const ln = mLines[i].trim();
+      jpn: 'Japanese', ja: 'Japanese',
+      spa: 'Spanish', es: 'Spanish',
+      fre: 'French', fra: 'French', fr: 'French',
+      ger: 'German', deu: 'German', de: 'German',
+      ita: 'Italian', it: 'Italian',
+      por: 'Portuguese', pt: 'Portuguese',
+      rus: 'Russian', ru: 'Russian',
+      chi: 'Chinese', zho: 'Chinese', zh: 'Chinese',
+      ara: 'Arabic', ar: 'Arabic',
+      tur: 'Turkish', tr: 'Turkish',
+      ind: 'Indonesian', id: 'Indonesian',
+      tha: 'Thai', th: 'Thai',
+      vie: 'Vietnamese', vi: 'Vietnamese'
           if (ln.startsWith('#EXT-X-STREAM-INF:')) {
             const attrs = parseAttrList(ln.slice(18));
             let uriLine = '';
