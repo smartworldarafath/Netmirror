@@ -12852,19 +12852,19 @@
           if (!e.isPrimary || e.button !== 0) return;
           e.stopPropagation();
           dragId = e.pointerId;
-    const tabs = Array.from(row.querySelectorAll('.model-ep, .model-mlt, .model-md')).filter(function (el) {
-      return el.offsetWidth > 0;
-    });
-    if (!tabs.length) {
-      pill.style.opacity = '0';
-      return;
-    }
-    const active = tabs.find(function (el) {
-      return el.classList.contains('active') || el.classList.contains('selected');
-    }) || tabs[0];
-    const left = active.offsetLeft;
-    const width = active.offsetWidth;
-    if (width <= 0) return;
+          try { wrap.setPointerCapture(dragId); } catch (err) {}
+          wrap.classList.add('nm-gs-dragging');
+          scrubTo(e.clientX);
+        });
+        wrap.addEventListener('pointermove', function (e) {
+          if (dragId !== e.pointerId) return;
+          e.stopPropagation();
+          scrubTo(e.clientX);
+        });
+        function endScrub(e) {
+          if (dragId === null || (e && e.pointerId !== dragId)) return;
+          const pid = dragId;
+          dragId = null;
     if (instant) {
       pill.style.transition = 'none';
       pill.style.width = width + 'px';
