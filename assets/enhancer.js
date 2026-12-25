@@ -9229,19 +9229,19 @@
         ids.forEach(function (id) { selectedIds.delete(id); expandedIds.delete(id); });
         selectionMode = false;
         refreshDownloadsUI();
-        return;
-      } catch (e) {}
+        showToast('Deleted from Downloads');
+      }, 210);
     }
-    createSettingsDOM();
-    const sScreen = document.getElementById('nm-settings-screen');
-    if (sScreen) {
-      sScreen.classList.add('active');
-      window.__NM_SETTINGS_OPEN__ = true;
-    }
-    const dlBtn = document.getElementById('nm-btn-downloads');
-    if (dlBtn) dlBtn.click();
-  };
 
+    function deleteAllInTab() {
+      const ids = fetchListNative().filter(function (it) {
+        return (it.type === 'series' ? 'series' : 'movie') === activeTab;
+      }).map(function (it) { return it.id; });
+      deleteIds(ids);
+    }
+
+    function toggleSelectAll() {
+      selectionMode = true;
   function setupOttSmoothSwitcher() {
     if (window.__NM_OTT_HOOKED__) return;
     window.__NM_OTT_HOOKED__ = true;
