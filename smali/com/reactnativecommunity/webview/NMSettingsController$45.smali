@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 1312
+    .line 1384
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$45;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$45;->val$ctx:Landroid/content/Context;
@@ -56,20 +56,22 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 2
+    .locals 3
 
-    .line 1313
+    .line 1385
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$45;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$45;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$45;->val$ctx:Landroid/content/Context;
 
-    invoke-static {v0, v1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$2400(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/content/Context;)Landroid/view/View;
+    const/4 v2, 0x1
+
+    invoke-static {v0, v1, v2}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$2400(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/content/Context;Z)Landroid/view/View;
 
     move-result-object v0
 
-    const-string v1, "si_liquid"
+    const-string v1, "si_dock"
 
     invoke-virtual {p1, v1, v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->pushPage(Ljava/lang/String;Landroid/view/View;)V
 
