@@ -49,3 +49,7 @@
     '  background-size: 100% 100%, 64px 64px !important;',
     '}',
     'body.nm-tv-10ft {',
+    '  background: transparent !important;',
+    '  padding-top: 72px !important;',
+    '  padding-bottom: 36px !important;',
+    '}',
