@@ -4907,18 +4907,18 @@
       opacity: 0.45;
       cursor: not-allowed;
     }
-    .nm-dl-select-bar.active {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      margin-bottom: 12px;
-      transform: translate3d(0, 0, 0);
-      pointer-events: auto;
-    }
-    .nm-dl-select-count {
+    .nm-dl-start-btn:active:not(:disabled) { transform: scale(0.98); }
+    .nm-dl-state-box {
+      padding: 26px 12px;
+      text-align: center;
+      color: var(--nm-subtext);
       font-size: 13.5px;
-      font-weight: 700;
-      color: var(--nm-text);
     }
+    .nm-dl-spin {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 12px;
+      border: 3px solid var(--nm-border);
     .nm-dl-list {
       display: flex;
       flex-direction: column;
