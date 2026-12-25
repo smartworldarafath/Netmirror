@@ -4802,19 +4802,19 @@
       margin-bottom: 8px;
     }
     .nm-dl-all-btn {
-      justify-content: center;
-      gap: 8px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 26px rgba(229, 9, 20, 0.38);
-      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), opacity 140ms ease, background-color 180ms ease;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 9, 20, 0.55);
+      background: rgba(229, 9, 20, 0.16);
+      color: #ff6b72;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 140ms ease, background-color 140ms ease, color 140ms ease;
     }
-    .nm-dl-start-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .nm-dl-start-btn:active:not(:disabled) { transform: scale(0.98); }
-    .nm-dl-state-box {
+    .nm-dl-all-btn.all-on {
+      background: #e50914;
       padding: 26px 12px;
       text-align: center;
       color: var(--nm-subtext);
