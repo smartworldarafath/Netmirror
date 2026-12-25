@@ -14745,3 +14745,5 @@
       'html[data-nm-ui="default"] .spotlight .btn-play, html:not([data-nm-ui]) .spotlight .btn-play {',
       '  height: 46px !important;',
       '  border-radius: 9999px !important;',
+      '  background: #eaeaeb !important;',
+      '  color: #000000 !important;',
