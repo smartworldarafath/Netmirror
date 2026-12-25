@@ -14514,19 +14514,19 @@
       }
       const backBtn = document.querySelector('.btn-payer-back');
       if (backBtn) {
-        btn.dataset.pressed = '';
-        activePress = {
-          el: btn,
-          id: e.pointerId,
-          x: e.clientX,
-          y: e.clientY,
-          box: r,
-          feel: e.pointerType === 'mouse' ? POINTER_FEEL : TOUCH_FEEL,
-          springs: ensurePressSprings(btn)
-        };
-        trackPress(e);
-      }, true);
-      window.addEventListener('pointermove', function (e) {
+        backBtn.click();
+      } else if (window.$) {
+        $('#player').addClass('hide');
+        $('.body').removeClass('overflow3');
+        if (typeof window.jwplayer === 'function') {
+          try { window.jwplayer().stop().remove(); } catch (err) {}
+        }
+      }
+      const bottomNav = document.querySelector('.bottom-navigation-container');
+      if (bottomNav) {
+        bottomNav.style.removeProperty('display');
+      }
+      setDockHidden(false);
         if (activePress && e.pointerId === activePress.id) trackPress(e);
       }, { passive: true });
       window.addEventListener('pointerup', releasePress, { passive: true });
