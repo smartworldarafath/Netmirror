@@ -259,3 +259,7 @@
     '  background: #ffffff !important; color: #06080b !important; border-radius: 999px !important;',
     '  font-family: var(--tv-dot-font) !important; text-transform: uppercase !important; font-size: 10.5px !important;',
     '}',
+    'html[data-nm-ui="nothing"] body.nm-tv-10ft .recent-badge::before {',
+    '  content: "\\2022 "; color: #e11d24 !important;',
+    '}',
+
