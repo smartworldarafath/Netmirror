@@ -12190,19 +12190,19 @@
       const next = Object.assign({}, getLgConfig(), patch, { scope: 'selected' });
       try { localStorage.setItem('nm_lg_config', JSON.stringify(next)); } catch (e) {}
       applyLiquidGlass(next);
-      setThemePreferences({ followSystem: followCb.checked });
-    });
+      syncLiquidGlassUI();
+      if (typeof window.__NM_SAVE_PREFS_TO_NATIVE__ === 'function') window.__NM_SAVE_PREFS_TO_NATIVE__();
+    }
 
-    document.getElementById('nm-amoled-row').addEventListener('click', function (e) {
-      if (e.target.closest('.nm-switch')) return;
-      setThemePreferences({ amoled: !amoledCb.checked });
-    });
-    amoledCb.addEventListener('change', function (e) {
-      e.stopPropagation();
-      setThemePreferences({ amoled: amoledCb.checked });
-    });
-    syncAppearanceUI(false);
-
+    lgSliderDefs.forEach(function (d) {
+      const inp = document.getElementById(d.id);
+      if (!inp) return;
+      inp.addEventListener('input', function () {
+        const num = parseFloat(inp.value);
+        if (!Number.isFinite(num)) return;
+        const patch = {};
+        patch[d.key] = num;
+        saveAndApplyLg(patch);
     // Video Quality capsule (smooth sliding pill)
     document.querySelectorAll('#nm-vq-tabs .nm-capsule-opt').forEach(function (el) {
       el.addEventListener('click', function () {
