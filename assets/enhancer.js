@@ -10450,19 +10450,19 @@
 
   function renderLikesGrid(cat, animateDir) {
     const prevTab = window.__NM_LIKES_TAB__ || 'series';
-              <div class="nm-item-title">Saved</div>
-              <div class="nm-item-subtitle">Movies &amp; series saved to My List</div>
-            </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(libHubSub);
-
-    // Hub Subpage B: Appearance & Playback
-    const appHubSub = document.createElement('div');
-    appHubSub.id = 'nm-sub-appearance-hub';
+    window.__NM_LIKES_TAB__ = cat || 'series';
+    const tab = window.__NM_LIKES_TAB__;
+    document.querySelectorAll('#nm-likes-tabs .nm-capsule-opt').forEach(function (el) {
+      el.classList.toggle('active', el.getAttribute('data-cat') === tab);
+    });
+    syncCapsulePill('#nm-likes-tabs', '.nm-capsule-opt', !animateDir);
+    const list = NMLibrary.getLikes(tab);
+    renderCategoryGrid(
+      'nm-likes-grid',
+      list,
+      'No Liked ' + (tab === 'series' ? 'Series' : 'Movies') + ' Yet',
+      'Tap "Like" inside any movie or series to add it here.',
+      false
     appHubSub.className = 'nm-subpage';
     appHubSub.innerHTML = `
       <div class="nm-sub-header">
