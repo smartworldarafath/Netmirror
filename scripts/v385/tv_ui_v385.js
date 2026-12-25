@@ -248,3 +248,7 @@
     '  overflow: hidden !important;',
     '  border: 1px solid rgba(255, 255, 255, 0.10) !important;',
     '  transition: transform 170ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 170ms ease, outline 120ms ease !important;',
+    '}',
+    'body.nm-tv-10ft .tray-link img, body.nm-tv-10ft .card img {',
+    '  width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important;',
+    '}',
