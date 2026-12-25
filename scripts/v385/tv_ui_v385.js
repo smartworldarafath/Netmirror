@@ -152,3 +152,7 @@
     'body.nm-tv-10ft .spotlight::after {',
     '  content: "";',
     '  position: absolute;',
+    '  inset: 0;',
+    '  pointer-events: none;',
+    '  background:',
+    '    linear-gradient(90deg, rgba(10, 10, 13, 0.90) 0%, rgba(10, 10, 13, 0.48) 42%, transparent 72%),',
