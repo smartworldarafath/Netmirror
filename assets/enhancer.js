@@ -14979,3 +14979,5 @@
       '  letter-spacing: 0.16em !important;',
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-title {',
+      '  font-family: var(--nt-dot-font) !important;',
+      '  font-size: 25px !important;',
