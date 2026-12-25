@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 1602
+    .line 1618
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$37;->val$runCheck:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 1603
+    .line 1619
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$37;->val$runCheck:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
