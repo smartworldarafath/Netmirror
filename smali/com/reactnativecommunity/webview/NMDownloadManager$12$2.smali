@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 1861
+    .line 1863
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$12$2;->this$0:Lcom/reactnativecommunity/webview/NMDownloadManager$12;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$12$2;->val$wv:Landroid/webkit/WebView;
@@ -58,7 +58,7 @@
 .method public onKey(Landroid/view/View;ILandroid/view/KeyEvent;)Z
     .locals 1
 
-    .line 1864
+    .line 1866
     const/4 p1, 0x4
 
     if-ne p2, p1, :cond_0
@@ -71,7 +71,7 @@
 
     if-ne p1, p2, :cond_0
 
-    .line 1865
+    .line 1867
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$12$2;->val$wv:Landroid/webkit/WebView;
 
     const-string p3, "window.pressfromAPP && window.pressfromAPP()"
@@ -80,10 +80,10 @@
 
     invoke-virtual {p1, p3, v0}, Landroid/webkit/WebView;->evaluateJavascript(Ljava/lang/String;Landroid/webkit/ValueCallback;)V
 
-    .line 1866
+    .line 1868
     return p2
 
-    .line 1868
+    .line 1870
     :cond_0
     const/4 p1, 0x0
 
