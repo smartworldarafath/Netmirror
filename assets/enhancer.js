@@ -11592,19 +11592,19 @@
             <div class="nm-item-text">
               <div class="nm-item-title">Enable Beta Testing</div>
               <div class="nm-item-subtitle" id="nm-beta-status">Off - Enable to access upcoming beta features</div>
-    });
-    document.getElementById('nm-btn-app-info').addEventListener('click', function () {
-      openSubpage('nm-sub-info');
-    });
-    document.getElementById('nm-btn-app-updates').addEventListener('click', function () {
-      const sub = document.getElementById('nm-installed-sub');
-      if (sub && window.NetMirrorNative && window.NetMirrorNative.getApkSizeMb) {
-        const mb = window.NetMirrorNative.getApkSizeMb();
-        sub.textContent = 'Currently active build on this device' + (mb ? ' • ' + mb : '');
-      }
-      openSubpage('nm-sub-updates');
-      fetchLatestGitHubRelease();
-    });
+            </div>
+            <label class="nm-switch">
+              <input type="checkbox" id="nm-beta-checkbox">
+              <span class="nm-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div id="nm-beta-features-wrap" style="display:none;">
+          <div class="nm-section-title">Experimental Features</div>
+          <div class="nm-card-group">
+            <div class="nm-item" id="nm-btn-true-lg">
+              <div class="nm-item-text">
     function readPreferredHz() {
       try {
         if (window.NetMirrorNative && typeof window.NetMirrorNative.getPreferredRefreshRate === 'function') {
