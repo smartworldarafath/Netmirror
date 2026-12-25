@@ -8658,19 +8658,19 @@
         ccBtn.style.color = '#e50914';
         const tr = subTrackList[idx];
         const fileName = tr && tr.file ? tr.file : 'sub.vtt';
-      if (chk) chk.textContent = isSel ? '✓' : '';
-      const ctrls = card.querySelector('.nm-dl-card-ctrls');
-      if (ctrls) {
-        ctrls.style.display = selectionMode ? 'none' : 'flex';
-      }
-    }
-
-    function updateCardInPlace(card, it) {
-      const st = computeItemStats(it);
-      syncCardControlsInPlace(card, it);
-      const subEl = card.querySelector('.nm-dl-card-sub');
-      if (subEl) subEl.textContent = st.subLine;
-      const barEl = card.querySelector('.nm-dl-progress-bar');
+        if (idx === 0 && fileName === 'sub.vtt' && window.NetMirrorNative && typeof window.NetMirrorNative.getDownloadedSubtitleVtt === 'function') {
+          parsedSubCues = parseVttCues(window.NetMirrorNative.getDownloadedSubtitleVtt(item.id));
+          ccBtn.style.display = (subTrackList.length || parsedSubCues.length) ? 'inline-flex' : 'none';
+          return;
+        }
+        if (base) {
+          fetch(base + '/dl/' + encodeURIComponent(item.id) + '/' + encodeURIComponent(fileName))
+            .then(function (r) { return r.ok ? r.text() : ''; })
+            .then(function (txt) {
+              if (txt) {
+                parsedSubCues = parseVttCues(txt);
+                ccBtn.style.display = 'inline-flex';
+              } else if (idx === 0 && window.NetMirrorNative && typeof window.NetMirrorNative.getDownloadedSubtitleVtt === 'function') {
       if (barEl) barEl.style.width = st.pct + '%';
       const statsEl = card.querySelector('.nm-dl-card-stats');
       if (statsEl) {
