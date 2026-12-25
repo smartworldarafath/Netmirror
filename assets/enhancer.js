@@ -11605,19 +11605,19 @@
           <div class="nm-card-group">
             <div class="nm-item" id="nm-btn-true-lg">
               <div class="nm-item-text">
-    function readPreferredHz() {
-      try {
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.getPreferredRefreshRate === 'function') {
-          return String(window.NetMirrorNative.getPreferredRefreshRate());
-        }
-      } catch (e) {}
-      try {
-        return localStorage.getItem('nm_pref_hz') || '90';
-      } catch (e) {
-        return '90';
-      }
-    }
-
+                <div class="nm-item-title">True Liquid Glass <span style="font-size:10px;padding:2px 6px;border-radius:6px;background:#06b6d4;color:#fff;margin-left:6px;font-weight:700;">BETA</span></div>
+                <div class="nm-item-subtitle">Dedicated full-screen experimental glass engine</div>
+              </div>
+              <div class="nm-item-chevron">${ICONS.chevRight}</div>
+            </div>
+            <div class="nm-divider"></div>
+            <div class="nm-item" id="nm-btn-group-enjoy">
+              <div class="nm-item-text">
+                <div class="nm-item-title">Group Enjoy <span style="font-size:10px;padding:2px 6px;border-radius:6px;background:#7c3aed;color:#fff;margin-left:6px;font-weight:700;">BETA</span></div>
+                <div class="nm-item-subtitle">Watch movies &amp; series together in sync (Beta)</div>
+              </div>
+              <div class="nm-item-chevron">${ICONS.chevRight}</div>
+            </div>
     function readAssistiveEnabled() {
       try {
         if (window.NetMirrorNative && typeof window.NetMirrorNative.isAssistiveButtonEnabled === 'function') {
