@@ -10203,19 +10203,19 @@
     const card = document.getElementById('nm-profile-card');
     if (!pop || !pop.classList.contains('visible')) return;
     if (profileAnimLock && !pop.classList.contains('open')) return;
-    renderCategoryGrid(
-      'nm-saved-grid',
-      list,
-      'No Saved ' + (tab === 'series' ? 'Series' : 'Movies') + ' Yet',
-      'Tap "Save" inside any movie or series to save it here.',
-      true
-    );
-    if (animateDir && prevTab !== tab) {
-      animateTabStage('nm-saved-grid', animateDir);
-    }
-  }
 
-  function syncAppearanceUI(animate) {
+    profileAnimLock = true;
+    const d = getAccountOriginDelta(card);
+    pop.classList.remove('open');
+    card.style.transition = 'transform 340ms cubic-bezier(0.4, 0, 0.2, 1), opacity 260ms ease';
+    card.style.transform = 'translate(' + d.dx + 'px, ' + d.dy + 'px) scale(0.06)';
+    card.style.opacity = '0';
+
+    let finished = false;
+    function cleanup() {
+      if (finished) return;
+      finished = true;
+      pop.classList.remove('visible');
     const st = applyThemeClasses(animate === true);
     const darkRow = document.getElementById('nm-dark-row');
     const darkCb = document.getElementById('nm-dark-checkbox');
