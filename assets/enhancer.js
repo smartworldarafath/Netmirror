@@ -11878,19 +11878,19 @@
     });
     document.getElementById('nm-btn-video-quality').addEventListener('click', function () {
       syncVideoQualityUI(true);
-
-    function saveAndApplyLg(patch) {
-      const next = Object.assign({}, getLgConfig(), patch, { scope: 'selected' });
-      try { localStorage.setItem('nm_lg_config', JSON.stringify(next)); } catch (e) {}
-      applyLiquidGlass(next);
-      syncLiquidGlassUI();
-      if (typeof window.__NM_SAVE_PREFS_TO_NATIVE__ === 'function') window.__NM_SAVE_PREFS_TO_NATIVE__();
-    }
-
-    lgSliderDefs.forEach(function (d) {
-      const inp = document.getElementById(d.id);
-      if (!inp) return;
-      inp.addEventListener('input', function () {
+      openSubpage('nm-sub-quality');
+      requestAnimationFrame(function () { syncVideoQualityUI(true); });
+    });
+    document.getElementById('nm-btn-app-info').addEventListener('click', function () {
+      openSubpage('nm-sub-info');
+    });
+    document.getElementById('nm-btn-app-updates').addEventListener('click', function () {
+      const sub = document.getElementById('nm-installed-sub');
+      if (sub && window.NetMirrorNative && window.NetMirrorNative.getApkSizeMb) {
+        const mb = window.NetMirrorNative.getApkSizeMb();
+        sub.textContent = 'Currently active build on this device' + (mb ? ' • ' + mb : '');
+      }
+      openSubpage('nm-sub-updates');
         const num = parseFloat(inp.value);
         if (!Number.isFinite(num)) return;
         const patch = {};
