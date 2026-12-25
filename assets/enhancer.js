@@ -9489,19 +9489,19 @@
       },
       deleteSelected: function () { deleteIds(Array.from(selectedIds)); },
       deleteAll: deleteAllInTab,
-      const m = eng.getMetrics();
-      const W = m.W, H = m.H;
-      const iw = img.naturalWidth, ih = img.naturalHeight;
-      if (!iw || !ih) return;
-      const bs = Math.min(W * 0.52 / iw, H * 0.34 / ih);
-      const cy = H * 0.40;
-      const t = (now - t0) / 1000;
-      if (mode === 'load') {
-        const build = eng.seg(t, 0.5, 1.9);
-        const br = Math.sin(t * 1.6) * eng.seg(t, 1.9, 2.4);
-        const p = [eng.out(eng.seg(t, 0.5, 1.1)), eng.out(eng.seg(t, 0.95, 1.6)), eng.out(eng.seg(t, 1.35, 1.9))];
-        const b = bs * (0.9 + 0.1 * eng.out(build)) * (1 + 0.012 * br);
-        eng.drawN(img, glow, b, cy, 1, build * 0.8 + 0.2 * br, p, 0);
+      toggleSelectAll: toggleSelectAll,
+      cancelSelection: cancelSelection,
+      startPolling: startPolling
+    };
+  })();
+
+  window.__NM_CLOSE_DL_MODAL__ = NMDownloads.closeDlModal;
+  window.__NM_OPEN_OFFLINE_ITEM__ = function (id) {
+    const it = NMDownloads.getItemById(id);
+    if (it) NMDownloads.openOfflineDetails(it);
+  };
+  window.__NM_OPEN_DOWNLOADS__ = function () {
+    if (window.NetMirrorNative && typeof window.NetMirrorNative.openNativeSettingsSubpage === 'function') {
         if (t > 2) sweep(b, cy, t);
         curPr += (Math.max(0.04, targetPr) - curPr) * 0.08;
         bar(curPr, t, eng.seg(t, 1.5, 2.1));
