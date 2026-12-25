@@ -14698,3 +14698,6 @@
       '#exampleModalScrollable .modal-content,',
       '#exampleModalScrollable .modal-dialog,',
       '#exampleModalScrollable .model-btn-play,',
+      '#exampleModalScrollable .model-btn-download,',
+      '#exampleModalScrollable .model-rating-box .btn-main,',
+      '#exampleModalScrollable .model-morethis .model-row,',
