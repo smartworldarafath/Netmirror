@@ -14660,3 +14660,5 @@
       '@font-face {',
       '  font-family: "NdotNM";',
       '  src: url("/__nm__/ndot.ttf") format("truetype");',
+      '  font-display: swap;',
+      '}',
