@@ -172,3 +172,7 @@
     '  max-width: 520px !important;',
     '  text-align: left !important;',
     '  justify-content: flex-start !important;',
+    '  align-items: flex-start !important;',
+    '}',
+    'body.nm-tv-10ft .spotlight .btn-play {',
+    '  min-width: 156px !important;',
