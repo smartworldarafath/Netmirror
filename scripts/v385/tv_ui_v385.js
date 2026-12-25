@@ -184,3 +184,7 @@
     '  border: none !important;',
     '}',
     'body.nm-tv-10ft .spotlight .btn-play.btn-mylist {',
+    '  background: rgba(255, 255, 255, 0.14) !important;',
+    '  color: #ffffff !important;',
+    '  border: 1px solid rgba(255, 255, 255, 0.24) !important;',
+    '}',
