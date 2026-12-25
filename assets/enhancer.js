@@ -10242,19 +10242,19 @@
   // ==========================================
   // 7. SETTINGS SCREENS CREATION & LOGIC
   // ==========================================
-      }
-    }
-    if (followSub) {
-      followSub.textContent = st.followSystem
-        ? 'Matching device theme (' + (st.systemDark ? 'Dark' : 'Light') + ')'
-        : 'Follow your device Dark/Light theme';
-    }
-    if (amoledSub) {
-      if (st.effectiveAmoled) {
-        amoledSub.textContent = 'Pure #000000 OLED black active';
-      } else if (st.amoled && !st.dark) {
-        amoledSub.textContent = 'Enabled (applies when Dark Mode is active)';
-      } else {
+  function parseSemver(tag) {
+    const s = String(tag || '').trim().replace(/^v/i, '');
+    const m = s.match(/(\d+)\.(\d+)(?:\.(\d+))?/);
+    if (!m) return { major: 0, minor: 0, patch: 0, isPre: false, preRank: 0, preNum: 0 };
+    const rest = s.slice(m.index + m[0].length).toLowerCase();
+    const isPre = /(alpha|beta|rc|pre)/.test(rest);
+    let preRank = 99;
+    let preNum = 0;
+    if (isPre) {
+      if (rest.includes('alpha')) preRank = 1;
+      else if (rest.includes('beta')) preRank = 2;
+      else if (rest.includes('rc')) preRank = 3;
+      else preRank = 0;
         amoledSub.textContent = 'Switch on for pure black OLED theme';
       }
     }
