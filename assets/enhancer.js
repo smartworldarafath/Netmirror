@@ -14741,3 +14741,5 @@
       '  font-weight: 600 !important;',
       '  backdrop-filter: none !important;',
       '  -webkit-backdrop-filter: none !important;',
+      '}',
+      'html[data-nm-ui="default"] .spotlight .btn-play, html:not([data-nm-ui]) .spotlight .btn-play {',
