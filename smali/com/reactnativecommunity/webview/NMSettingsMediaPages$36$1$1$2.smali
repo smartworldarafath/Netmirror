@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 1583
+    .line 1599
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$2;->this$2:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$2;->val$dlUrl:Ljava/lang/String;
@@ -58,7 +58,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 1585
+    .line 1601
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$2;->val$dlUrl:Ljava/lang/String;
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
@@ -67,7 +67,7 @@
 
     if-nez p1, :cond_0
 
-    .line 1586
+    .line 1602
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$2;->this$2:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;
 
     iget-object p1, p1, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
@@ -84,7 +84,7 @@
 
     goto :goto_0
 
-    .line 1588
+    .line 1604
     :cond_0
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$2;->this$2:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;
 
@@ -100,7 +100,7 @@
 
     invoke-static {p1, v0}, Lcom/reactnativecommunity/webview/NMUpdateManager;->checkNowAndPrompt(Landroid/app/Activity;Z)V
 
-    .line 1590
+    .line 1606
     :goto_0
     return-void
 .end method
