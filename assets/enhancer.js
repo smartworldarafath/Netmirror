@@ -6464,19 +6464,19 @@
     html.nm-liquid-glass .nm-odm-back,
     html.nm-liquid-glass .nm-odm-close,
     html.nm-liquid-glass .search-container .searchIcon,
-      transition-duration: 0s;
+    html.nm-liquid-glass .nm-odm-act-btn {
+      -webkit-backdrop-filter: url(#nm-lg-filter) blur(var(--nm-lg-frost, 2px)) saturate(1.7) brightness(1.10) !important;
+      backdrop-filter: url(#nm-lg-filter) blur(var(--nm-lg-frost, 2px)) saturate(1.7) brightness(1.10) !important;
     }
-    /* Crisp lightweight Menus (.nm-sub-dropdown & #nm-season-sheet without laggy backdrop-filter blur) */
-    .nm-sub-dropdown,
-    #nm-season-sheet {
-      background: rgba(24, 28, 36, 0.96) !important;
-      border: 0.5px solid rgba(255, 255, 255, 0.24) !important;
-      will-change: transform, opacity !important;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
-        0 20px 52px rgba(0, 0, 0, 0.62) !important;
-    }
-    html.nm-theme-light .nm-sub-dropdown,
+    html.nm-theme-light .nm-top-icon-btn,
+    html.nm-theme-light .nm-sub-back,
+    html.nm-theme-light .nm-dl-chip,
+    html.nm-theme-light .nm-dl-hdr-btn,
+    html.nm-theme-light .nm-dl-icon-btn,
+    html.nm-theme-light .nm-upd-action-btn,
+    html.nm-theme-light .nm-dl-ep-select,
+    html.nm-theme-light .nm-off-iconbtn,
+    html.nm-theme-light .search-container .searchIcon,
     html.nm-theme-light #nm-season-sheet {
       background: rgba(252, 252, 254, 0.78) !important;
       border-color: rgba(15, 23, 42, 0.12) !important;
