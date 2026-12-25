@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 1887
+    .line 1889
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$13;->val$act:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public run()V
     .locals 3
 
-    .line 1890
+    .line 1892
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$13;->val$act:Landroid/app/Activity;
 
     const-string v1, "No internet connection. Connect to Wi-Fi or mobile data."
@@ -56,6 +56,6 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 1891
+    .line 1893
     return-void
 .end method
