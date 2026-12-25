@@ -15055,3 +15055,6 @@
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-rating-box .btn-main {',
       '  border: 1px solid rgba(255, 255, 255, 0.14) !important;',
+      '  background: #141417 !important;',
+      '  border-radius: 16px !important;',
+      '  min-height: 62px !important;',
