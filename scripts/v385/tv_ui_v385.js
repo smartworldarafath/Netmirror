@@ -271,3 +271,7 @@
     '}',
     'body.nm-tv-10ft #exampleModalScrollable .modal-dialog {',
     '  max-width: 96vw !important;',
+    '  width: 96vw !important;',
+    '  margin: 18px auto !important;',
+    '  border-radius: 22px !important;',
+    '  overflow: hidden !important;',
