@@ -5763,19 +5763,19 @@
       border-color: rgba(15, 23, 42, 0.14);
     }
     .nm-off-sec-title {
-      cursor: pointer;
-      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
-    }
-    .nm-odm-back:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.22); }
-    .nm-odm-match {
-      color: #46d369;
+      padding: 4px 16px 10px;
+      font-size: 18px;
       font-weight: 800;
-      font-size: 13px;
-    }
-    .nm-odm-actions {
+      color: var(--nm-text);
       display: flex;
       align-items: center;
-      justify-content: space-around;
+      justify-content: space-between;
+    }
+    .nm-off-carousel {
+      display: flex;
+      gap: 11px;
+      padding: 0 16px 22px;
+      overflow-x: auto;
       gap: 8px;
       margin: 14px 0 12px;
       padding: 4px 0;
