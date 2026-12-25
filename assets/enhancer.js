@@ -14843,3 +14843,5 @@
       '  --nt-surface: #121214;',
       '  --nt-surface-2: #1c1c1f;',
       '  --nt-border: rgba(255, 255, 255, 0.14);',
+      '  --nt-dot-font: "NdotNM", "Ndot 55", ui-monospace, SFMono-Regular, Menlo, monospace;',
+      '}',
