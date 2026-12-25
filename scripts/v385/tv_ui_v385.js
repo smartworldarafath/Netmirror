@@ -204,3 +204,7 @@
     '  width: 84px !important; height: 84px !important;',
     '  min-width: 84px !important; min-height: 84px !important;',
     '  border-radius: 18px !important;',
+    '  box-shadow: 0 0 18px rgba(229, 9, 20, 0.28) !important;',
+    '  border: 1px solid rgba(255, 255, 255, 0.14) !important;',
+    '}',
+    'html[data-nm-ui="nothing"] body.nm-tv-10ft .ott-list .ott-act {',
