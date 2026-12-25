@@ -3,7 +3,7 @@
 .source "NMSettingsController.java"
 
 # interfaces
-.implements Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch$OnToggleListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -20,34 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-.field final synthetic val$betaInfo:Landroid/widget/TextView;
-
-.field final synthetic val$cExp:Landroid/widget/LinearLayout;
-
 .field final synthetic val$ctx:Landroid/content/Context;
-
-.field final synthetic val$hExp:Landroid/widget/TextView;
-
-.field final synthetic val$sub:Landroid/widget/TextView;
 
 
 # direct methods
-.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/content/Context;)V
+.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/content/Context;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
-            0x1010,
-            0x1010,
-            0x1010,
-            0x1010,
             0x1010
         }
         names = {
-            null,
-            null,
-            null,
-            null,
             null,
             null
         }
@@ -59,18 +43,10 @@
         }
     .end annotation
 
-    .line 2347
+    .line 2386
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->val$sub:Landroid/widget/TextView;
-
-    iput-object p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->val$hExp:Landroid/widget/TextView;
-
-    iput-object p4, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->val$cExp:Landroid/widget/LinearLayout;
-
-    iput-object p5, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->val$betaInfo:Landroid/widget/TextView;
-
-    iput-object p6, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->val$ctx:Landroid/content/Context;
+    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -79,93 +55,23 @@
 
 
 # virtual methods
-.method public onToggle(Z)V
-    .locals 4
+.method public onClick(Landroid/view/View;)V
+    .locals 2
 
-    .line 2350
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
-
-    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
-
-    move-result-object v0
-
-    iput-boolean p1, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->betaEnabled:Z
-
-    .line 2351
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->val$sub:Landroid/widget/TextView;
-
-    if-eqz p1, :cond_0
-
-    const-string v1, "On \u2014 Experimental features unlocked"
-
-    goto :goto_0
-
-    :cond_0
-    const-string v1, "Off \u2014 Enable to access upcoming beta features"
-
-    :goto_0
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 2352
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->val$hExp:Landroid/widget/TextView;
-
-    const/4 v1, 0x0
-
-    const/16 v2, 0x8
-
-    if-eqz p1, :cond_1
-
-    const/4 v3, 0x0
-
-    goto :goto_1
-
-    :cond_1
-    const/16 v3, 0x8
-
-    :goto_1
-    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setVisibility(I)V
-
-    .line 2353
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->val$cExp:Landroid/widget/LinearLayout;
-
-    if-eqz p1, :cond_2
-
-    const/4 v3, 0x0
-
-    goto :goto_2
-
-    :cond_2
-    const/16 v3, 0x8
-
-    :goto_2
-    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
-
-    .line 2354
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->val$betaInfo:Landroid/widget/TextView;
-
-    if-eqz p1, :cond_3
-
-    goto :goto_3
-
-    :cond_3
-    const/16 v1, 0x8
-
-    :goto_3
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
-
-    .line 2355
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->val$ctx:Landroid/content/Context;
+    .line 2387
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
+    iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$81;->val$ctx:Landroid/content/Context;
+
+    invoke-static {v0, v1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$2600(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/content/Context;)Landroid/view/View;
 
     move-result-object v0
 
-    const/4 v1, 0x1
+    const-string v1, "true_lg"
 
-    invoke-static {p1, v0, v1}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
+    invoke-virtual {p1, v1, v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->pushPage(Ljava/lang/String;Landroid/view/View;)V
 
-    .line 2356
     return-void
 .end method
