@@ -13410,19 +13410,19 @@
       modalPlayBtn.addEventListener('click', function (e) {
         const playerEl = document.getElementById('player');
         const active = playerEl && !playerEl.classList.contains('hide');
-        wrappedClear._nmWrapped = true;
-        window.clear_model_post = wrappedClear;
-      }
-
-      if (typeof window.suggest_data === 'function' && !window.suggest_data._nmWrapped) {
-        const origSuggest = window.suggest_data;
-        const wrappedSuggest = function () {
-          const res = origSuggest.apply(this, arguments);
-          requestAnimationFrame(function () {
-            setTimeout(function () {
-              const p = document.getElementById('player');
-              if (!p || p.classList.contains('hide')) {
-                const playBtn = document.querySelector('#exampleModalScrollable .model-btn-play');
+        if (!active || typeof window.jwplayer !== 'function') return;
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        try {
+          const pl = window.jwplayer('jw');
+          const st = (pl && typeof pl.getState === 'function') ? pl.getState() : '';
+          if (st === 'playing' || st === 'buffering') {
+            pl.pause(true);
+            syncModalPlayButtonState('paused');
+          } else {
+            pl.play(true);
+            syncModalPlayButtonState('playing');
                 const lbl = playBtn && playBtn.querySelector('.btn-main-play');
                 if (playBtn && lbl && lbl.textContent.trim() !== 'Pause') {
                   playBtn.dataset.origLabel = lbl.textContent.trim() || 'Play';
