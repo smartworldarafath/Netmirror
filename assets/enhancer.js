@@ -15036,3 +15036,5 @@
       '  border: none !important;',
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-btn-download {',
+      '  height: 52px !important;',
+      '  background: #1c1c1f !important;',
