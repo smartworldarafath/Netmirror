@@ -379,3 +379,6 @@
       var btn = e.target.closest('[data-tv-nav]');
       if (!btn) return;
       var target = btn.getAttribute('data-tv-nav');
+      bar.querySelectorAll('.nm-tv-nav-btn').forEach(function (b) { b.classList.remove('active'); });
+      if (btn.classList.contains('nm-tv-nav-btn')) btn.classList.add('active');
+      if (target === 'settings') {
