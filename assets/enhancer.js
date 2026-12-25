@@ -9502,19 +9502,19 @@
   };
   window.__NM_OPEN_DOWNLOADS__ = function () {
     if (window.NetMirrorNative && typeof window.NetMirrorNative.openNativeSettingsSubpage === 'function') {
-        if (t > 2) sweep(b, cy, t);
-        curPr += (Math.max(0.04, targetPr) - curPr) * 0.08;
-        bar(curPr, t, eng.seg(t, 1.5, 2.1));
-        const ni = t > 1.7 ? Math.floor((t - 1.7) / 2.4) : -1;
-        if (ni >= 0 && ni !== ci && t1) {
-          const first = ci < 0;
-          ci = ni;
-          t1.classList.remove('show');
-          setTimeout(function () {
-            if (!alive || mode !== 'load' || ci < 0) return;
-            if (tw) tw.textContent = MSG[ci % MSG.length];
-            t1.classList.add('show');
-          }, first ? 0 : 350);
+      try {
+        window.NetMirrorNative.openNativeSettingsSubpage('downloads');
+        return;
+      } catch (e) {}
+    }
+    createSettingsDOM();
+    const sScreen = document.getElementById('nm-settings-screen');
+    if (sScreen) {
+      sScreen.classList.add('active');
+      window.__NM_SETTINGS_OPEN__ = true;
+    }
+    const dlBtn = document.getElementById('nm-btn-downloads');
+    if (dlBtn) dlBtn.click();
         }
       } else if (mode === 'fin') {
         const f = (now - finT) / 1000;
