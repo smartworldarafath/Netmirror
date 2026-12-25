@@ -12203,19 +12203,19 @@
         const patch = {};
         patch[d.key] = num;
         saveAndApplyLg(patch);
-    // Video Quality capsule (smooth sliding pill)
-    document.querySelectorAll('#nm-vq-tabs .nm-capsule-opt').forEach(function (el) {
-      el.addEventListener('click', function () {
-        const q = el.getAttribute('data-q');
-        localStorage.setItem('nm_video_quality', q);
-        syncVideoQualityUI(false);
-        showToast('Video Quality set to ' + q.charAt(0).toUpperCase() + q.slice(1));
       });
     });
-    syncVideoQualityUI(true);
 
-    // 1080p Toggle (keeps live cookie & backend integration, no double-toggle)
-    const hdCheckbox = document.getElementById('nm-hd-checkbox');
+    const lgResetBtn = document.getElementById('nm-lg-reset-btn');
+    if (lgResetBtn) {
+      lgResetBtn.addEventListener('click', function () {
+        saveAndApplyLg(Object.assign({}, DEFAULT_LG_CONFIG));
+        showToast('Liquid Glass defaults restored');
+      });
+    }
+
+    const lgEnableRow = document.getElementById('nm-lg-enable-row');
+    if (lgEnableRow) {
     const hdStatus = document.getElementById('nm-hd-status');
     function toggleHdQuality() {
       fetch('/mobile/setting.php', {
