@@ -11164,19 +11164,19 @@
             <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
         </div>
-              <div class="nm-dp-item active">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.2L12 3.5l7.5 6.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4.5 19v-8.8z" /><path d="M9.8 20.5v-5.3a1.2 1.2 0 0 1 1.2-1.2h2a1.2 1.2 0 0 1 1.2 1.2v5.3" /></svg>
-                <span>Home</span>
-              </div>
-              <div class="nm-dp-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3.5L12 7l3.5-3.5" /><rect x="4" y="7" width="16" height="11" rx="2.2" /><path d="M8.5 21h7" /><path d="M12 18v3" /></svg>
-                <span>Series</span>
-              </div>
-              <div class="nm-dp-n-wrap">
-                <svg viewBox="0 0 100 110" width="32" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="nmPrevLeftGrad" x1="18" y1="12" x2="38" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF3B1F"/><stop offset="50%" stop-color="#E61414"/><stop offset="100%" stop-color="#9A050A"/></linearGradient>
-                    <linearGradient id="nmPrevRightGrad" x1="72" y1="10" x2="76" y2="96" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#9319E8"/><stop offset="28%" stop-color="#D91686"/><stop offset="65%" stop-color="#FF1E38"/><stop offset="100%" stop-color="#FF2E1F"/></linearGradient>
+
+        <div class="nm-section-title">Assistive</div>
+        <div class="nm-card-group">
+          <div class="nm-item" id="nm-btn-assistive">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #06b6d4, #2563eb);">${ICONS.gear}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Assistive</div>
+              <div class="nm-item-subtitle" id="nm-adv-assistive-sub">Floating S-Button: Off</div>
+            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
+          </div>
+        </div>
                     <linearGradient id="nmPrevDiagGrad" x1="25" y1="12" x2="78" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF381C"/><stop offset="45%" stop-color="#FF1E1E"/><stop offset="85%" stop-color="#E60B19"/><stop offset="100%" stop-color="#FF3B1F"/></linearGradient>
                   </defs>
                   <circle cx="50" cy="55" r="39" fill="url(#nmPrevLeftGrad)" opacity="0.16" />
