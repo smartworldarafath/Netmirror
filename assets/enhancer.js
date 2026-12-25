@@ -6658,19 +6658,19 @@
     if (!el && document.body) {
       el = document.createElement('div');
       el.id = 'nm-toast';
-    const s = Math.max(0, Math.round(Number(sec || 0)));
-    if (s <= 0) return 'Calculating...';
-    if (s < 60) return s + 's left';
-    const m = Math.floor(s / 60);
-    const rs = s % 60;
-    if (m < 60) return m + 'm ' + (rs < 10 ? '0' : '') + rs + 's left';
-    const h = Math.floor(m / 60);
-    return h + 'h ' + (m % 60) + 'm left';
+      document.body.appendChild(el);
+    }
+    return el;
   }
 
-  function cleanupTelegramBanner() {
-    try {
-      document.querySelectorAll('.telemsg, .telegram-btn2222222, .telegram-msg').forEach(function (el) {
+  function showToast(msg) {
+    if (window.NetMirrorNative && window.NetMirrorNative.showToast) {
+      window.NetMirrorNative.showToast(msg);
+      return;
+    }
+    const el = ensureToast();
+    if (!el) return;
+    el.textContent = msg;
         if (el && el.parentNode) el.parentNode.removeChild(el);
       });
     } catch (e) {}
