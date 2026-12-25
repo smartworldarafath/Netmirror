@@ -8463,19 +8463,19 @@
         const en = toSec((times[1] || '').split(' ')[0]);
         const txt = lines.slice(tsIdx + 1).join('\n').replace(/<[^>]+>/g, '').trim();
         if (txt && isFinite(st) && isFinite(en)) cues.push({ start: st, end: en, text: txt });
-                renderOpMenu();
-              };
-            });
-          } else {
-            menuList.innerHTML = '<button type="button" class="nm-op-menu-opt active"><span>▶ ' + escapeHtml(item.audioLabel || 'Original Audio') + '</span></button>';
-          }
-        }
-      }
-
-      menuEl.querySelectorAll('.nm-op-menu-tab').forEach(function (t) {
-        t.onclick = function () { curMenuTab = t.getAttribute('data-omtab'); renderOpMenu(); };
       });
-      el.querySelector('#nm-op-menu-close').onclick = function () { menuEl.classList.remove('open'); };
+      return cues;
+    }
+
+    function ensureOfflinePlayerDOM() {
+      let el = document.getElementById('nm-offline-player');
+      if (el || !document.body) return el;
+      el = document.createElement('div');
+      el.id = 'nm-offline-player';
+      el.innerHTML = `
+        <video id="nm-op-video" playsinline webkit-playsinline></video>
+        <div class="nm-op-tap-left" id="nm-op-tap-l"></div>
+        <div class="nm-op-tap-right" id="nm-op-tap-r"></div>
       gearBtn.onclick = function () {
         renderOpMenu();
         menuEl.classList.toggle('open');
