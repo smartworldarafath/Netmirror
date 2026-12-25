@@ -12138,19 +12138,19 @@
     function syncLiquidGlassUI() {
       const cfg = applyLiquidGlass();
       const lgOn = !!cfg.enabled;
-    });
-    document.querySelectorAll('#nm-saved-tabs .nm-capsule-opt').forEach(function (el) {
-      el.addEventListener('click', function () {
-        const target = el.getAttribute('data-cat');
-        const prev = window.__NM_SAVED_TAB__ || 'series';
-        if (target === prev) return;
-        renderSavedGrid(target, target === 'movie' ? 1 : -1);
-      });
-    });
-
-    // Appearance switches (fixed: no double-toggle when tapping .nm-switch capsule slider)
-    const darkCb = document.getElementById('nm-dark-checkbox');
-    const followCb = document.getElementById('nm-follow-sys-checkbox');
+      applyBlurIntensity();
+      applyTransparencyIntensity();
+      applyDockBlurIntensity();
+      applyDockTransparencyIntensity();
+      if (liquidCb) liquidCb.checked = lgOn;
+      const enableStatus = document.getElementById('nm-lg-enable-status');
+      if (enableStatus) {
+        enableStatus.textContent = lgOn
+          ? 'Enabled - Selected elements refractive glass active'
+          : 'Off - Standard blur & transparency';
+      }
+      const hubSub = document.getElementById('nm-si-lg-sub');
+      if (hubSub) {
     const amoledCb = document.getElementById('nm-amoled-checkbox');
 
     function setThemePreferences(opts) {
