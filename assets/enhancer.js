@@ -5814,19 +5814,19 @@
       transform: scale(0.84);
       transform-origin: top left;
     }
+    .nm-off-poster-title {
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--nm-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .nm-odm-tabs {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      margin: 16px 0 12px;
-      padding: 4px;
-      background: var(--nm-card-glass);
-      border: 1px solid var(--nm-border);
-      border-radius: 999px;
-    }
-    .nm-odm-tabs .nm-capsule-pill {
+    .nm-off-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 12px;
       z-index: 0;
     }
     .nm-odm-tab {
