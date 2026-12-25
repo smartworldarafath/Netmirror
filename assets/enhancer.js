@@ -11138,19 +11138,19 @@
           <div class="nm-sub-title">Advanced</div>
         </div>
       </div>
-
-          <div class="nm-intensity-head">
-            <div>
-              <div class="nm-item-title" style="margin-bottom:2px;">Floating Bar Transparency</div>
-              <div class="nm-item-subtitle">Adjust glass transparency of the home floating bar</div>
+      <div class="nm-content">
+        <div class="nm-section-title">Display</div>
+        <div class="nm-card-group">
+          <div class="nm-item" id="nm-btn-screen-hz">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #7c3aed, #5b21b6);">${ICONS.bolt}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Screen Refresh Rate</div>
+              <div class="nm-item-subtitle" id="nm-adv-hz-sub">60Hz / 90Hz / 120Hz / Dynamic VRR</div>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-              <span class="nm-blur-badge" id="nm-dock-trans-val-badge">10%</span>
-              <button type="button" class="nm-reset-btn" id="nm-dock-trans-reset-btn">Reset</button>
-            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
-
-          <input type="range" class="nm-range-input" id="nm-dock-trans-slider" min="0" max="100" step="1" value="${getDockTransparencyPct()}">
+        </div>
 
           <div class="nm-dock-preview-box" id="nm-dock-preview-box">
             <div class="nm-preview-demo-feed">
