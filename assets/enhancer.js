@@ -14879,3 +14879,5 @@
       '  padding: 0 15px !important;',
       '  background: rgba(20, 20, 22, 0.92) !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.16) !important;',
+      '  color: #ffffff !important;',
+      '  font-size: 12px !important;',
