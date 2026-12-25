@@ -4659,19 +4659,19 @@
       flex-shrink: 0;
       border: 1px solid var(--nm-border);
     }
+    .nm-dl-head-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .nm-dl-title {
+      font-size: 16px;
+      font-weight: 700;
       color: var(--nm-text);
       line-height: 1.3;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-    }
-    .nm-dl-meta-line {
-      font-size: 12.5px;
-      color: var(--nm-subtext);
-      margin-top: 4px;
-      display: flex;
-      align-items: center;
       gap: 6px;
     }
     .nm-dl-close {
