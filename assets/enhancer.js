@@ -9294,19 +9294,19 @@
       const all = fetchListNative();
       const completed = all.filter(function (i) { return i.status === 'completed'; });
       const grouped = groupSeriesUnique(completed);
-    }
 
-    document.addEventListener('click', function (e) {
-      const ottBtn = e.target.closest('.ott-act[data-ott], [data-ott]');
-      if (!ottBtn) return;
-      const targetOtt = ottBtn.getAttribute('data-ott');
-      if (!targetOtt) return;
-      e.preventDefault();
-      e.stopPropagation();
-      if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
-      switchOttSmooth(targetOtt, ottBtn);
-    }, true);
-  }
+      let hdr = document.getElementById('nm-off-header');
+      if (!hdr) {
+        hdr = document.createElement('header');
+        hdr.id = 'nm-off-header';
+        hdr.className = 'nm-off-header';
+        hdr.innerHTML = `
+          <div class="nm-off-toprow">
+            <div class="nm-off-brand">
+              <img src="${NM_APP_ICON_URI}" alt="NetMirror" class="nm-app-brand-img" />
+              <div class="nm-off-badge"><span class="nm-off-dot"></span><span>Offline Mode</span></div>
+            </div>
+            <div class="nm-off-actions">
 
   // ==========================================
   // 5. STARTUP AD BYPASS & HANDSHAKE (FUTURE-PROOF)
