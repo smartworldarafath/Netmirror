@@ -51,7 +51,7 @@
         }
     .end annotation
 
-    .line 1711
+    .line 1786
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->val$radAll:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
@@ -70,32 +70,32 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 1714
+    .line 1789
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     invoke-static {p1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
 
     move-result-object p1
 
-    const-string v0, "selected"
+    const-string v0, "all"
 
     iput-object v0, p1, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgScope:Ljava/lang/String;
 
-    .line 1715
+    .line 1790
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->val$radAll:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;->setRadioSelected(Z)V
-
-    .line 1716
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->val$radSel:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
 
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;->setRadioSelected(Z)V
 
-    .line 1717
+    .line 1791
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->val$radSel:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;->setRadioSelected(Z)V
+
+    .line 1792
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->val$ctx:Landroid/content/Context;
 
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
@@ -106,6 +106,6 @@
 
     invoke-static {p1, v1, v0}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
 
-    .line 1718
+    .line 1793
     return-void
 .end method
