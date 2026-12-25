@@ -14922,3 +14922,5 @@
       '  border-radius: 9999px !important;',
       '  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85) !important;',
       '  backdrop-filter: none !important;',
+      '  -webkit-backdrop-filter: none !important;',
+      '}',
