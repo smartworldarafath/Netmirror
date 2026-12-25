@@ -12891,19 +12891,19 @@
       title: title,
       poster: 'https://imgcdn.kim/poster/h/' + id + '.jpg',
       vPoster: 'https://imgcdn.kim/nf/v/200/' + id + '.jpg',
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
-          '</button>' +
-        '</div>' +
-        '<div class="nm-season-list" id="nm-season-list"></div>' +
-      '</div>';
-    pop.addEventListener('click', function (e) {
-      if (e.target === pop || e.target.id === 'nm-season-backdrop' || e.target.closest('.nm-season-close')) {
-        closeSeasonPopup();
-      }
-    });
-    document.body.appendChild(pop);
-    return pop;
+      type: type
+    };
   }
+
+  function setActionButtonLabel(btn, text) {
+    if (!btn) return;
+    const secondSpan = btn.querySelector('span.btn:nth-child(2)');
+    if (secondSpan) {
+      secondSpan.textContent = text;
+      return;
+    }
+    const nodes = btn.childNodes;
+    for (let i = nodes.length - 1; i >= 0; i--) {
 
   function closeSeasonPopup() {
     const pop = document.getElementById('nm-season-popup');
