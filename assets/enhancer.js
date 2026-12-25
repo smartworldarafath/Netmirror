@@ -7295,19 +7295,19 @@
       const re = /([A-Z0-9-]+)=("([^"]*)"|[^,]*)/g;
       let m;
       while ((m = re.exec(str)) !== null) {
-        const br = getBridge();
-        if (br && typeof br.probeStreamSizes === 'function') {
-          const raw = br.probeStreamSizes(JSON.stringify({ tracks: tracksSpec }));
-          if (raw && raw.trim().startsWith('{')) {
-            return JSON.parse(raw);
-          }
-        }
-      } catch (e) {}
-      return null;
+        out[m[1]] = m[3] !== undefined ? m[3] : m[2];
+      }
+      return out;
     }
 
-    const AUDIO_LANG_MAP = {
-      hin: 'Hindi', hi: 'Hindi',
+    function parseM3u8Segments(text, baseUrl) {
+      const lines = text.split(/\r?\n/);
+      const segs = [];
+      const durs = [];
+      let totalDur = 0;
+      let nextDur = 6.0;
+      let initUri = '';
+      let keyUrl = '';
       eng: 'English', en: 'English',
       tam: 'Tamil', ta: 'Tamil',
       tel: 'Telugu', te: 'Telugu',
