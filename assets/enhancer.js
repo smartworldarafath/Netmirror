@@ -10839,19 +10839,19 @@
     document.body.appendChild(savedSub);
 
     // Subpage 3B: Downloads
-          <div class="nm-item" style="justify-content:center; padding: 24px;">
-            <div style="color: var(--nm-subtext); font-size:14px;" id="nm-update-status-text">Checking for updates from GitHub...</div>
-          </div>
+    const downloadsSub = document.createElement('div');
+    downloadsSub.id = 'nm-sub-downloads';
+    downloadsSub.className = 'nm-subpage';
+    downloadsSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Downloads</div>
         </div>
-
-        <button type="button" id="nm-check-update-btn" class="nm-upd-action-btn">
-          <span>Check for Updates</span>
-          <span style="display:inline-flex;">${ICONS.updates}</span>
-        </button>
-      </div>
-    `;
-    document.body.appendChild(updatesSub);
-
+        <div class="nm-dl-hdr-actions">
+          <button type="button" class="nm-dl-hdr-btn" id="nm-dl-hdr-select">Select</button>
+          <button type="button" class="nm-dl-hdr-btn danger" id="nm-dl-hdr-delall">Delete All</button>
+          <div class="nm-sub-menu-wrap">
     // Subpage 8: Advanced Hub (Screen Refresh Rate & System Intensity)
     const advSub = document.createElement('div');
     advSub.id = 'nm-sub-advanced';
