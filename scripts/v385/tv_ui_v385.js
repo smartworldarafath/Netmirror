@@ -343,3 +343,7 @@
     '  outline-offset: 2px !important;',
     '  box-shadow: 0 0 18px rgba(255, 255, 255, 0.24) !important;',
     '}',
+
+    /* ---- TV PLAYER HUD ---- */
+    'body.nm-tv-10ft #player { inset: 0 !important; width: 100vw !important; height: 100vh !important; border-radius: 0 !important; }',
+    'body.nm-tv-10ft #player .jw-settings-menu { width: 42% !important; max-width: 440px !important; }'
