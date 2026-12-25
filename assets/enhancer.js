@@ -14650,3 +14650,5 @@
       bg.setAttribute('aria-hidden', 'true');
       document.body.insertBefore(bg, document.body.firstChild);
     }
+  }
+
