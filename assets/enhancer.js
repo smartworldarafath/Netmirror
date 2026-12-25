@@ -10437,19 +10437,19 @@
       pill.style.width = width + 'px';
       pill.style.transform = 'translate3d(' + left + 'px, 0, 0)';
       pill.style.opacity = '1';
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #ec4899, #e11d48);">${ICONS.likes}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">Likes</div>
-              <div class="nm-item-subtitle">Liked movies &amp; series (Coming soon)</div>
-            </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
+    }
+  }
 
-          <div class="nm-item" id="nm-btn-saved">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">${ICONS.saved}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
+  function animateTabStage(gridId, dir) {
+    const el = document.getElementById(gridId);
+    if (!el || !dir) return;
+    el.classList.remove('nm-tab-anim-right', 'nm-tab-anim-left');
+    void el.offsetWidth;
+    el.classList.add(dir > 0 ? 'nm-tab-anim-right' : 'nm-tab-anim-left');
+  }
+
+  function renderLikesGrid(cat, animateDir) {
+    const prevTab = window.__NM_LIKES_TAB__ || 'series';
               <div class="nm-item-title">Saved</div>
               <div class="nm-item-subtitle">Movies &amp; series saved to My List</div>
             </div>
