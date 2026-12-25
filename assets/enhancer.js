@@ -7022,19 +7022,19 @@
       ctx.fillStyle = '#fff';
       ctx.lineWidth = r * 0.14;
       ctx.lineCap = 'round';
-        const zu = eng.seg(u, 0.8, 2.2);
-        const bs = (bs1 + (bs0 - bs1) * mv) * Math.exp(Math.log(9) * Math.pow(zu, 2.2));
-        const cy = cy1 + (H * 0.5 - cy1) * mv;
-        const fo = 1 - eng.seg(u, 1.6, 2.2);
-        const a = (0.3 + 0.7 * mv) * fo;
-        eng.drawN(img, glow, bs, cy, a, (0.15 + 0.65 * mv) * fo, [1, 1, 1], 0);
-        eng.drawStreaks(eng.seg(u, 0.9, 1.6) * (1 - eng.seg(u, 1.9, 2.5)), zu, u);
-        const f = eng.seg(u, 2.0, 2.5);
-        if (f > 0) {
-          ctx.fillStyle = 'rgba(0,0,0,' + f + ')';
-          ctx.fillRect(0, 0, W, H);
-        }
-        if (u > 2.3) {
+      const oy = cy + r * 0.55;
+      [1.15, 0.76, 0.4].forEach(function (k) {
+        ctx.beginPath();
+        ctx.arc(cx, oy, r * k, -Math.PI * 0.8, -Math.PI * 0.2);
+        ctx.stroke();
+      });
+      ctx.beginPath();
+      ctx.arc(cx, oy, r * 0.09, 0, 6.3);
+      ctx.fill();
+      if (sp > 0) {
+        const x1 = cx - r * 0.85, y1 = cy - r * 0.7, x2 = x1 + r * 1.7 * sp, y2 = y1 + r * 1.5 * sp;
+        ctx.strokeStyle = '#000';
+        ctx.lineWidth = r * 0.36;
           mode = 'done';
           completeReconnect();
         }
