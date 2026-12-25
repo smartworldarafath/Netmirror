@@ -375,3 +375,7 @@
     ].join('');
     document.body.appendChild(bar);
 
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-tv-nav]');
+      if (!btn) return;
+      var target = btn.getAttribute('data-tv-nav');
