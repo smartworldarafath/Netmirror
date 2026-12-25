@@ -9723,19 +9723,19 @@
       ctx.closePath();
     }
 
-    function updateLoaderProgress(statusMsg, pct) {
-      const lbl = document.getElementById('nm-loader-text');
-      if (lbl && statusMsg) lbl.textContent = statusMsg;
-      if (loaderAnimControl && typeof loaderAnimControl.setProgress === 'function' && typeof pct === 'number') {
-        loaderAnimControl.setProgress(pct);
-      }
-    }
-
-    function stopBypassTimers() {
-      stopped = true;
-      if (poller) { clearInterval(poller); poller = null; }
-      if (ticker) { clearInterval(ticker); ticker = null; }
-    }
+    function bar(pr, t, al) {
+      if (al <= 0) return;
+      const m = eng.getMetrics();
+      const W = m.W, H = m.H;
+      const bw = Math.min(W * 0.52, 280), bx = (W - bw) / 2, by = H * 0.65, h = 4;
+      const fw = Math.max(h, bw * Math.max(0, Math.min(1, pr)));
+      ctx.save();
+      ctx.globalAlpha = al;
+      ctx.fillStyle = 'rgba(255,255,255,.1)';
+      rr(bx, by, bw, h);
+      ctx.fill();
+      const g = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+      g.addColorStop(0, '#ff1a2e');
 
     function tickCounter() {
       if (stopped) return;
