@@ -6723,19 +6723,19 @@
     cellData: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V14"/><path d="M12 20V9"/><path d="M17 20V4"/></svg>'
   };
 
-      const iw = img.naturalWidth || 1, ih = img.naturalHeight || 1;
-      const g = document.createElement('canvas');
-      g.width = 40;
-      g.height = Math.max(1, Math.round(40 * ih / iw));
-      g.getContext('2d').drawImage(img, 0, 0, g.width, g.height);
-      const glow = document.createElement('canvas');
-      glow.width = 320;
-      glow.height = Math.max(1, Math.round(320 * ih / iw));
-      glow.getContext('2d').drawImage(g, 0, 0, glow.width, glow.height);
-      return glow;
+  function getOttIconSvg(ott) {
+    const k = String(ott || 'nf').toLowerCase();
+    if (k === 'pv' || k === 'prime') {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-label="Prime Video"><rect width="24" height="24" rx="6" fill="#00A8E1"/><path d="M5.5 14.2c3.8 2.6 9.2 2.6 13 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M16.2 13.6l2.4.5-.6 2.3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     }
-    function part(img, x, y, w, h) {
-      if (h < 0.5) return;
+    if (k === 'dp' || k === 'disney') {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-label="Disney+"><rect width="24" height="24" rx="6" fill="#0E3B9E"/><path d="M4.5 11.2c3.5-4.4 10.2-5 14.5-1.2" stroke="#60D5FA" stroke-width="1.8" stroke-linecap="round"/><path d="M14.5 13.5h5M17 11v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="4.5" y="17.5" fill="#fff" font-size="8.5" font-weight="800" font-family="sans-serif">D</text></svg>';
+    }
+    if (k === 'hs' || k === 'hotstar') {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-label="Hotstar"><rect width="24" height="24" rx="6" fill="#0B1E4A"/><polygon points="12,4 14.3,9.2 20,9.8 15.6,13.5 17,19 12,16 7,19 8.4,13.5 4,9.8 9.7,9.2" fill="#38BDF8"/></svg>';
+    }
+    return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-label="Netflix"><rect width="24" height="24" rx="6" fill="#141414"/><path d="M7.2 4.5h2.7l4.2 10.6V4.5h2.7v15h-2.7l-4.2-10.6v10.6H7.2v-15z" fill="#E50914"/></svg>';
+  }
       ctx.save();
       ctx.beginPath();
       ctx.rect(x, y, w, h);
