@@ -15134,3 +15134,5 @@
     ensureBackdropEl();
   };
 
+  var initial = 'default';
+  try {
