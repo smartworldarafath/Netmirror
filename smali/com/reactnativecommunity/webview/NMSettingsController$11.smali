@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 498
+    .line 492
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$11;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-boolean p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$11;->val$isRoot:Z
@@ -58,10 +58,10 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 501
+    .line 495
     invoke-static {p1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets;->playIconBounce(Landroid/view/View;)V
 
-    .line 502
+    .line 496
     iget-boolean p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$11;->val$isRoot:Z
 
     if-eqz p1, :cond_0
@@ -72,13 +72,13 @@
 
     goto :goto_0
 
-    .line 503
+    .line 497
     :cond_0
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$11;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     invoke-virtual {p1}, Lcom/reactnativecommunity/webview/NMSettingsController;->popPage()V
 
-    .line 504
+    .line 498
     :goto_0
     return-void
 .end method
