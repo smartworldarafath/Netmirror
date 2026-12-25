@@ -10255,19 +10255,19 @@
       else if (rest.includes('beta')) preRank = 2;
       else if (rest.includes('rc')) preRank = 3;
       else preRank = 0;
-        amoledSub.textContent = 'Switch on for pure black OLED theme';
-      }
+      const pm = rest.match(/(?:alpha|beta|rc|pre)[.\s_-]*(\d+)/);
+      preNum = pm ? parseInt(pm[1], 10) : 0;
     }
+    return {
+      major: parseInt(m[1], 10),
+      minor: parseInt(m[2], 10),
+      patch: parseInt(m[3] || '0', 10),
+      isPre: isPre,
+      preRank: preRank,
+      preNum: preNum
+    };
   }
 
-  function setupSystemThemeWatcher() {
-    if (window.__NM_SYS_THEME_WATCHED__) return;
-    window.__NM_SYS_THEME_WATCHED__ = true;
-
-    let lastSys = getSystemIsDark();
-    function checkSysChange() {
-      const follow = localStorage.getItem('nm_theme_follow_system') === '1';
-      if (!follow) {
         lastSys = getSystemIsDark();
         return;
       }
