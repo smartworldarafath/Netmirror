@@ -14715,3 +14715,6 @@
       '#exampleModalScrollable.show .model-btn-play,',
       '#exampleModalScrollable.show .model-btn-download,',
       '#exampleModalScrollable.show .model-description,',
+      '#exampleModalScrollable.show .casting,',
+      '#exampleModalScrollable.show #audio_lang {',
+      '  visibility: visible !important;',
