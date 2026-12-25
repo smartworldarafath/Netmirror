@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 982
+    .line 976
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$26;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$26;->val$ctx:Landroid/content/Context;
@@ -58,7 +58,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 5
 
-    .line 984
+    .line 978
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$26;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     const-string v1, "Reset Appearance"
@@ -81,6 +81,6 @@
 
     invoke-virtual {v0, p1, v1, v2}, Lcom/reactnativecommunity/webview/NMSettingsController;->showDropdown(Landroid/view/View;[Ljava/lang/String;[Ljava/lang/Runnable;)V
 
-    .line 997
+    .line 991
     return-void
 .end method
