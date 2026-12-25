@@ -14932,3 +14932,5 @@
       '  margin: 7px 2px !important;',
       '  box-shadow: none !important;',
       '}',
+      'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active svg,',
+      'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active span,',
