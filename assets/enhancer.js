@@ -14973,3 +14973,5 @@
       '  border: 1px solid rgba(255, 255, 255, 0.24) !important;',
       '  color: #ffffff !important;',
       '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .nm-type-lbl {',
+      '  font-family: var(--nt-dot-font) !important;',
