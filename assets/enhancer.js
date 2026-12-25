@@ -13774,19 +13774,19 @@
           setTimeout(syncPlayerOrientationClasses, 800);
           attachPlayerQualityHook();
           return res;
-  }
+        };
+        wrappedPlay._nmWrapped = true;
+        window.playerstart = wrappedPlay;
+      }
+    }
 
-  function createFloatingDock() {
-    if (!document.body) return;
-    const isUnverifiedGate = document.body.hasAttribute('data-addhash') &&
-      !document.querySelector('.tray-container, .bottom-navigation-container');
-    if (isUnverifiedGate) return;
+    wrapSiteFns();
+    setTimeout(wrapSiteFns, 800);
+    setTimeout(wrapSiteFns, 2500);
 
-    const existing = document.getElementById('nm-floating-dock');
-    if (existing) {
-      const playerEl = document.getElementById('player');
-      const playerActive = (playerEl && !playerEl.classList.contains('hide')) ||
-        !!(document.body && document.body.classList.contains('nm-player-active'));
+    // Bubble-phase delegated click handler so .post-data cards replaced via SPA navigation keep opening the Details Modal
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.recent-delete')) return;
       if (!playerActive && !window.__NM_OTT_SWITCHING__) {
         setDockHidden(false);
       }
