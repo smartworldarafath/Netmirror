@@ -10943,19 +10943,19 @@
         <div class="nm-card-group">
           <div class="nm-item" id="nm-dark-row">
             <div class="nm-item-text">
-            <div class="nm-item-text">
-              <div class="nm-item-title">Dynamic / Variable (VRR)</div>
-              <div class="nm-item-subtitle">Boosts to max Hz on touch, drops to lowest supported Hz (60Hz / 48Hz / 30Hz / 1Hz) when idle</div>
+              <div class="nm-item-title">Dark Mode</div>
+              <div class="nm-item-subtitle" id="nm-dark-status">Grey dark mode enabled</div>
             </div>
+            <label class="nm-switch">
+              <input type="checkbox" id="nm-dark-checkbox">
+              <span class="nm-slider"></span>
+            </label>
           </div>
-        </div>
-        <div style="font-size:12px; color:var(--nm-subtext); margin: 12px 12px 0 12px; line-height:1.4;">
-          Note: Default is 90Hz. If your device does not physically support a selected mode, standard 60Hz mode will be enforced automatically.
-        </div>
-      </div>
-    `;
-    document.body.appendChild(hzSub);
-
+          <div class="nm-item" id="nm-follow-sys-row">
+            <div class="nm-item-text">
+              <div class="nm-item-title">Follow system</div>
+              <div class="nm-item-subtitle" id="nm-follow-sys-status">Follow your device Dark/Light theme</div>
+            </div>
     // Subpage 8C: Assistive (S-Button Control)
     const assistiveSub = document.createElement('div');
     assistiveSub.id = 'nm-sub-assistive';
