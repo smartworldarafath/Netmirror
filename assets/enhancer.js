@@ -7749,19 +7749,19 @@
         ? ('https://imgcdn.kim/pv/341/' + postId + '.jpg')
         : ((ott === 'dp' || ott === 'hs')
           ? ('https://imgcdn.kim/hs/v/166/' + postId + '.jpg')
-          }
-          bodyEl.querySelectorAll('[data-q]').forEach(function (btn) {
-            const qi = Number(btn.getAttribute('data-q'));
-            btn.classList.toggle('selected', qi === selQIdx);
-            const szEl = btn.querySelector('.nm-dl-chip-size');
-            if (szEl) {
-              const tot = computeTotalBytes(qi);
-              szEl.textContent = tot > 0 ? formatBytesHuman(tot) : '';
-            }
-          });
-          bodyEl.querySelectorAll('[data-a]').forEach(function (btn) {
-            btn.classList.toggle('selected', selAIdxs.has(Number(btn.getAttribute('data-a'))));
-          });
+          : ('https://imgcdn.kim/poster/v/' + postId + '.jpg'));
+      const fallbackPoster = livePoster || ('https://imgcdn.kim/poster/341/' + postId + '.jpg');
+      posterEl.removeAttribute('data-fb1');
+      posterEl.removeAttribute('data-fb2');
+      posterEl.src = ottPoster;
+      posterEl.onerror = function () {
+        if (!posterEl.dataset.fb1) { posterEl.dataset.fb1 = '1'; posterEl.src = fallbackPoster; }
+        else if (!posterEl.dataset.fb2) { posterEl.dataset.fb2 = '1'; posterEl.src = 'https://imgcdn.kim/poster/h/' + postId + '.jpg'; }
+      };
+
+      bodyEl.innerHTML = '<div class="nm-dl-state-box"><div class="nm-dl-spin"></div>Reading qualities, audio tracks &amp; real sizes...</div>';
+      modal.classList.add('active');
+
           bodyEl.querySelectorAll('[data-s]').forEach(function (btn) {
             btn.classList.toggle('selected', selSIdxs.has(Number(btn.getAttribute('data-s'))));
           });
