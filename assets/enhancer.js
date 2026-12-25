@@ -11489,19 +11489,19 @@
       <div class="nm-content">
         <div class="nm-section-title">Material</div>
         <div class="nm-card-group">
-        const target = el.getAttribute('data-cat');
-        NMDownloads.setTab(target, target === 'series' ? 1 : -1);
-      });
-    });
-    // Horizontal swipe gesture between Movies and Series tabs inside Downloads
-    (function setupDlSwipeGesture() {
-      const area = document.getElementById('nm-dl-content');
-      if (!area) return;
-      let startX = 0;
-      let startY = 0;
-      let tracking = false;
-      area.addEventListener('touchstart', function (e) {
-        if (!e.touches || e.touches.length !== 1) return;
+          <div class="nm-item" id="nm-lg-enable-row">
+            <div class="nm-item-text">
+              <div class="nm-item-title">Liquid Glass</div>
+              <div class="nm-item-subtitle" id="nm-lg-enable-status">Enabled - Glisse optical refraction active</div>
+            </div>
+            <label class="nm-switch">
+              <input type="checkbox" id="nm-liquid-glass-checkbox">
+              <span class="nm-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="nm-section-title">Apply To</div>
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
         tracking = true;
