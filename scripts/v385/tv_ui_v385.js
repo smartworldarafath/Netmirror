@@ -25,3 +25,7 @@
 
   var tvStyle = document.createElement('style');
   tvStyle.id = 'nm-tv-10ft-style';
+  tvStyle.textContent = [
+    ':root {',
+    '  --tv-overscan: clamp(28px, 3vw, 48px);',
+    '  --tv-accent: #e50914;',
