@@ -14722,3 +14722,5 @@
       '}',
       '#exampleModalScrollable .modal-dialog { will-change: transform !important; transform: translate3d(0, 48px, 0) scale(0.97) !important; }',
       '#exampleModalScrollable.show .modal-dialog { transform: translate3d(0, 0, 0) scale(1) !important; }',
+
+      /* ---- CLEAN TOP HEADER SCRIM (prevents scrolled row text collision behind N logo) ---- */
