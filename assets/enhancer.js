@@ -6853,19 +6853,19 @@
       ctx.globalCompositeOperation = 'lighten';
       ctx.globalAlpha = a;
       part(img, 0, 0, L + 2, ih * p[0]);
-    const options = opts || {};
-    let root = document.getElementById('nm-offline-anim-overlay');
-    if (root) {
-      const existingDl = document.getElementById('nm-off-anim-dl');
-      if (existingDl) existingDl.style.display = options.showDownloadsBtn ? 'inline-block' : 'none';
-      return;
+      part(img, L - 2, 0, R - L + 4, ih * p[1]);
+      part(img, R - 2, ih * (1 - p[2]), iw - R + 2, ih * p[2] + 1);
+      if (gh && gh > 0) {
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = a * 0.4;
+        ctx.drawImage(img, gh, 0);
+        ctx.drawImage(img, -gh, 0);
+      }
+      ctx.restore();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
     }
-
-    root = document.createElement('div');
-    root.id = 'nm-offline-anim-overlay';
-    const cv = document.createElement('canvas');
-    cv.id = 'nm-off-anim-canvas';
-    const msg = document.createElement('div');
     msg.id = 'nm-off-anim-msg';
     const h1 = document.createElement('h1');
     h1.textContent = 'No Internet Connection';
