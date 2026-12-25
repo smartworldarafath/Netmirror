@@ -14756,3 +14756,5 @@
       '  border-radius: 9999px !important;',
       '  background: rgba(32, 25, 27, 0.78) !important;',
       '  color: #ffffff !important;',
+      '  border: 1px solid rgba(255, 255, 255, 0.20) !important;',
+      '}',
