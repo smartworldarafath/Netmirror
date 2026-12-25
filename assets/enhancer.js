@@ -5477,19 +5477,19 @@
       align-items: center;
       gap: 10px;
       font-size: 12px;
-      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .nm-op-range {
+      flex: 1;
+      accent-color: #e50914;
       cursor: pointer;
-      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
     }
-    html.nm-theme-light .nm-off-iconbtn {
-      background: rgba(255, 255, 255, 0.72);
-      border-color: rgba(15, 23, 42, 0.12);
-    }
-    .nm-off-iconbtn:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.18); }
-    .nm-off-onlinebtn {
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: 999px;
+    .nm-op-subbox {
+      position: absolute;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 86%;
       border: 1px solid rgba(255, 255, 255, 0.18);
       background: rgba(255, 255, 255, 0.10);
       backdrop-filter: blur(18px) saturate(165%);
