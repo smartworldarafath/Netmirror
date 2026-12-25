@@ -9177,19 +9177,19 @@
       });
       if (dlOpen || hasActive) {
         pollTimer = setTimeout(function () {
-        '</div>' +
-        sectionsHtml;
+          pollTimer = 0;
+          refreshDownloadsUI();
+        }, 1000);
+      }
+    }
 
-      main.querySelector('#nm-off-hero-play').onclick = function () {
-        openOfflinePlayer(hero);
-      };
-      main.querySelector('#nm-off-hero-info').onclick = function () {
-        openOfflineDetails(hero);
-      };
-      main.querySelectorAll('.nm-off-poster').forEach(function (card) {
-        card.onclick = function () {
-          const id = card.getAttribute('data-off-id');
-          const found = completed.find(function (x) { return x.id === id; });
+    function startPolling() {
+      const b = getServerBase();
+      if (b && typeof window.Hls !== 'function') {
+        ensureHlsLoaded(b, function () {});
+      }
+      if (!window.__NM_DL_VIS__) {
+        window.__NM_DL_VIS__ = true;
           if (found) openOfflineDetails(found);
         };
       });
