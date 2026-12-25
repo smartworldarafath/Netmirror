@@ -12397,19 +12397,19 @@
       let dragging = false;
       let startX = 0;
       let startY = 0;
-        fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases?per_page=15&_t=' + nowTs)
-          .then(function (r) {
-            if (!r.ok) throw new Error('http_' + r.status);
-            return r.json();
-          })
-          .then(function (releases) {
-            if (!Array.isArray(releases) || releases.length === 0) {
-              return fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases/latest?_t=' + nowTs)
-                .then(function (r2) { return r2.json(); })
-                .then(processRelease);
-            }
-            const valid = releases.filter(function (rel) { return rel && !rel.draft; });
-            if (!valid.length) {
+      let curX = 0;
+      let curY = 0;
+      lens.addEventListener('pointerdown', function (e) {
+        dragging = true;
+        startX = e.clientX - curX;
+        startY = e.clientY - curY;
+        try { lens.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      lens.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        const sr = stage.getBoundingClientRect();
+        const maxDx = Math.max(20, (sr.width - lens.offsetWidth) * 0.5 - 6);
+        const maxDy = Math.max(20, (sr.height - lens.offsetHeight) * 0.5 - 6);
               renderUpdateError('No published releases found on GitHub.');
               return;
             }
