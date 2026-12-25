@@ -14306,19 +14306,19 @@
       ind.className = 'nm-jw-tab-indicator';
       bar.insertBefore(ind, bar.firstChild);
     }
-    if (window.__NM_DOCK_OBSERVER__ || !document.body || typeof MutationObserver !== 'function') return;
-    let timerId = 0;
-    window.__NM_DOCK_OBSERVER__ = new MutationObserver(function (mutations) {
-      if (document.hidden || (document.body && document.body.classList.contains('nm-player-active'))) return;
-      let relevant = false;
-      for (let i = 0; i < mutations.length; i++) {
-        const t = mutations[i].target;
-        if (!t || t.nodeType !== 1) continue;
-        if (t.id === 'exampleModalScrollable') { relevant = true; break; }
-        if (t.closest && (t.closest('[id^="nm-"]') || t.closest('#player') || t.closest('.jwplayer'))) continue;
-        relevant = true;
-        break;
-      }
+    bar.classList.add('nm-has-indicator');
+    const active = bar.querySelector('.jw-icon[aria-expanded="true"]:not(.jw-settings-close)');
+    if (!active || active.offsetWidth <= 0) {
+      ind.style.opacity = '0';
+      return;
+    }
+    const left = active.offsetLeft;
+    const width = active.offsetWidth;
+    const height = active.offsetHeight;
+    if (instant) {
+      ind.style.transition = 'none';
+      ind.style.width = width + 'px';
+      ind.style.height = height + 'px';
       if (!relevant) return;
       if (timerId) clearTimeout(timerId);
       timerId = setTimeout(function () {
