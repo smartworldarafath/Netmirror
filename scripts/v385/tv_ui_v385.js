@@ -279,3 +279,7 @@
     '  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78) !important;',
     '}',
     'body.nm-tv-10ft #exampleModalScrollable .modal-header {',
+    '  height: min(48vh, 420px) !important;',
+    '  max-height: 420px !important;',
+    '  padding: 0 !important;',
+    '  position: relative !important;',
