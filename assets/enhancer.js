@@ -15034,3 +15034,5 @@
       '  text-transform: uppercase !important;',
       '  letter-spacing: 0.06em !important;',
       '  border: none !important;',
+      '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-btn-download {',
