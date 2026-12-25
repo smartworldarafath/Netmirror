@@ -12670,19 +12670,19 @@
             window.NetMirrorNative.downloadUpdate(downloadUrl);
           } else {
             window.open(downloadUrl, '_blank');
-    if (contBtn) contBtn.addEventListener('click', closeDlHoldModal);
-    if (canBtn) {
-      canBtn.addEventListener('click', function () {
-        const jid = _activeHoldJobId;
-        closeDlHoldModal();
-        if (!jid) return;
-        const br = window.NetMirrorNative;
-        if (br && typeof br.deleteMediaDownloads === 'function') {
-          try { br.deleteMediaDownloads(JSON.stringify([jid])); } catch (e) {}
-        }
-        NMDownloads.refresh();
-        if (typeof window.__NM_SYNC_DOWNLOAD_BTN__ === 'function') window.__NM_SYNC_DOWNLOAD_BTN__();
-        showToast('Download cancelled');
+          }
+        });
+      }
+
+      if (forceFresh !== true) {
+        try {
+          const cachedRaw = localStorage.getItem('nm_cached_gh_release');
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (cached && cached.ts && (nowTs - cached.ts) < 180000 && cached.data && cached.data.tag_name) {
+              processRelease(cached.data);
+              return;
+            }
       });
     }
     if (document.body) document.body.appendChild(holdModal);
