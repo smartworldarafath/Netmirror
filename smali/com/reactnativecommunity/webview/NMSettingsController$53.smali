@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 1631
+    .line 1627
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$53;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$53;->val$previewView:Lcom/reactnativecommunity/webview/NMSettingsWidgets$LiquidGlassPreviewView;
@@ -58,7 +58,7 @@
 .method public run()V
     .locals 8
 
-    .line 1633
+    .line 1629
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$53;->val$previewView:Lcom/reactnativecommunity/webview/NMSettingsWidgets$LiquidGlassPreviewView;
 
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$53;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
@@ -87,7 +87,7 @@
 
     iget-object v4, p0, Lcom/reactnativecommunity/webview/NMSettingsController$53;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    .line 1634
+    .line 1630
     invoke-static {v4}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
 
     move-result-object v4
@@ -118,9 +118,9 @@
 
     iget v7, v7, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgFrost:F
 
-    .line 1633
+    .line 1629
     invoke-virtual/range {v0 .. v7}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$LiquidGlassPreviewView;->setParams(ZIFFFFF)V
 
-    .line 1635
+    .line 1631
     return-void
 .end method
