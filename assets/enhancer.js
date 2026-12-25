@@ -5009,19 +5009,19 @@
       pointer-events: auto;
     }
     .nm-dl-select-count {
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--nm-text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
-    .nm-dl-card-sub {
-      font-size: 12.5px;
-      color: var(--nm-subtext);
-      margin-top: 3px;
-      font-variant-numeric: tabular-nums;
+    .nm-dl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 36px;
+      touch-action: pan-y;
     }
+    @keyframes nm-dl-card-in {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.975); }
     .nm-dl-progress-track {
       margin-top: 8px;
       height: 5px;
