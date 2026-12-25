@@ -9710,18 +9710,18 @@
       ctx.restore();
       ctx.setTransform(m.dpr, 0, 0, m.dpr, 0, 0);
       ctx.globalCompositeOperation = 'source-over';
-      } catch (e2) {}
     }
 
-    triggerVerificationHit();
-
-    let rehitCount = 0;
-    let rehitAt12Done = false;
-    let rehitAt24Done = false;
-    let poller = null;
-    let ticker = null;
-    let inFlight = false;
-    let stopped = false;
+    function rr(x, y, w, h) {
+      const r = h / 2;
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.arc(x + w - r, y + r, r, -1.5708, 1.5708);
+      ctx.lineTo(x + r, y + h);
+      ctx.arc(x + r, y + r, r, 1.5708, 4.7124);
+      ctx.closePath();
+    }
 
     function updateLoaderProgress(statusMsg, pct) {
       const lbl = document.getElementById('nm-loader-text');
