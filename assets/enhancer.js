@@ -13982,19 +13982,19 @@
     if (barFollower) {
       const barWidth = Math.min(34, btnRect.width * 0.46);
       barFollower.style.width = barWidth + 'px';
-        window.__NM_CLOSE_SETTINGS__();
-      }
-      const sec = targetUrl.toLowerCase().includes('series') ? 1 : (targetUrl.toLowerCase().includes('movie') ? 2 : 0);
-      updateDockIndicator(sec);
-      navigateSectionSpa(targetUrl, sec);
-    }, true);
-  }
-
-  function syncJwSettingsTabIndicator(instant) {
-    const bar = document.querySelector('#player .jw-settings-topbar-buttons');
-    if (!bar) return;
-    let ind = bar.querySelector('.nm-jw-tab-indicator');
-    if (!ind) {
+      barFollower.style.transform = 'translate3d(' + (centerX - (barWidth / 2)) + 'px, 0, 0)';
+    }
+    if (ambientFollower) {
+      const glowWidth = btnRect.width * 1.15;
+      ambientFollower.style.width = glowWidth + 'px';
+      ambientFollower.style.transform = 'translate3d(' + (centerX - (glowWidth / 2)) + 'px, 0, 0)';
+    }
+    if (topReflectionFollower) {
+      const topWidth = btnRect.width * 0.65;
+      topReflectionFollower.style.width = topWidth + 'px';
+      topReflectionFollower.style.transform = 'translate3d(' + (centerX - (topWidth / 2)) + 'px, 0, 0)';
+    }
+    window.__NM_DOCK_SECTION__ = sectionIdx;
       ind = document.createElement('div');
       ind.className = 'nm-jw-tab-indicator';
       bar.insertBefore(ind, bar.firstChild);
