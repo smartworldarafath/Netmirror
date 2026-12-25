@@ -14774,19 +14774,19 @@
         const { el, box, feel, springs } = activePress;
         const gx = box.width > 0 ? ((e.clientX - box.left) / box.width) * 100 : 50;
         const gy = box.height > 0 ? ((e.clientY - box.top) / box.height) * 100 : 50;
-      '  border-radius: 9999px !important;',
-      '  border: 1px solid rgba(255, 255, 255, 0.22) !important;',
-      '  background: rgba(32, 25, 27, 0.72) !important;',
-      '}',
-      /* Default Details Modal */
-      'html[data-nm-ui="default"] #exampleModalScrollable .modal-content {',
-      '  background: linear-gradient(180deg, rgba(24, 15, 18, 0.99) 0%, #080607 42%) !important;',
-      '}',
-      'html[data-nm-ui="default"] #exampleModalScrollable .nm-modal-back {',
-      '  width: 34px !important; height: 34px !important;',
-      '  background: #ff4d1c !important;',
-      '  color: #ffffff !important;',
-      '  border: none !important;',
+        el.style.setProperty('--lg-x', gx.toFixed(1) + '%');
+        el.style.setProperty('--lg-y', gy.toFixed(1) + '%');
+
+        const w = Math.max(24, box.width);
+        const h = Math.max(24, box.height);
+        const base = 1 + feel.grow / Math.max(w, h);
+        const aspect = w / h;
+        const dx = (e.clientX - activePress.x) / aspect;
+        const dy = e.clientY - activePress.y;
+        const len = Math.hypot(dx, dy);
+        if (!len) {
+          setPressTarget(springs, [base, base, 0, 0], feel.press);
+          return;
       '}',
       'html[data-nm-ui="default"] #exampleModalScrollable .btn-close2 {',
       '  width: 34px !important; height: 34px !important;',
