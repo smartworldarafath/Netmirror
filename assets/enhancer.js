@@ -11152,18 +11152,18 @@
           </div>
         </div>
 
-          <div class="nm-dock-preview-box" id="nm-dock-preview-box">
-            <div class="nm-preview-demo-feed">
-              <div class="nm-demo-posters">
-                <div class="nm-demo-card c2"><span class="nm-demo-tag">NEW</span><span class="nm-demo-name">Horizon</span></div>
-                <div class="nm-demo-card c1"><span class="nm-demo-tag">TOP 10</span><span class="nm-demo-name">Crimson</span></div>
-                <div class="nm-demo-card c3"><span class="nm-demo-tag">FILM</span><span class="nm-demo-name">Solaris</span></div>
-              </div>
+        <div class="nm-section-title">Visual Effects</div>
+        <div class="nm-card-group">
+          <div class="nm-item" id="nm-btn-sys-intensity">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">${ICONS.blur}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">System Intensity</div>
+              <div class="nm-item-subtitle">Blur intensity, transparency &amp; Liquid Glass</div>
             </div>
-            <div class="nm-dock-preview-el" id="nm-dock-preview-el">
-              <div class="nm-dp-ambient"></div>
-              <div class="nm-dp-top-ref"></div>
-              <div class="nm-dp-bar"></div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
+          </div>
+        </div>
               <div class="nm-dp-item active">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.2L12 3.5l7.5 6.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4.5 19v-8.8z" /><path d="M9.8 20.5v-5.3a1.2 1.2 0 0 1 1.2-1.2h2a1.2 1.2 0 0 1 1.2 1.2v5.3" /></svg>
                 <span>Home</span>
