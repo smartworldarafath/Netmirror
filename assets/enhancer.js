@@ -14332,19 +14332,19 @@
   }
 
   function setupPlayerNavSync() {
-          syncModalMyListState();
-          syncModalTabPill(true);
-        }
-      }, 500);
-    });
-    window.__NM_DOCK_OBSERVER__.observe(document.body, { childList: true, subtree: true });
-  }
+    if (window.__NM_PLAYERN_HOOKED__) return;
+    window.__NM_PLAYERN_HOOKED__ = true;
 
-  function safeRun(fn) {
-    try {
-      if (typeof fn === 'function') fn();
-    } catch (e) {}
-  }
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('#player .jw-settings-topbar-buttons .jw-icon:not(.jw-settings-close)')) {
+        requestAnimationFrame(function () {
+          setTimeout(function () { syncJwSettingsTabIndicator(false); }, 16);
+        });
+      }
+      if (e.target.closest('#player .jw-icon-settings, #player .jw-icon-cc, #player [aria-label="Audio Menu"]')) {
+        requestAnimationFrame(function () {
+          setTimeout(function () { syncJwSettingsTabIndicator(true); }, 24);
+        });
 
   window.__NM_REASSERT__ = function () {
     safeRun(mountStyleEl);
