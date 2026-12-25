@@ -14652,3 +14652,5 @@
     }
   }
 
+  function ensureAppUiStyle() {
+    if (document.getElementById('nm-app-ui-style')) return;
