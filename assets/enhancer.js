@@ -12826,19 +12826,19 @@
         syncOneGlisseSlider(inp);
 
         const stepStr = String(inp.step || '1');
-      setActionButtonLabel(likeBtn, liked ? 'Liked' : 'Like');
-      if (animateTarget === 'like') triggerPopAnim(likeBtn);
-    }
+        const step = parseFloat(stepStr) || 1;
+        const dotIdx = stepStr.indexOf('.');
+        const dec = dotIdx !== -1 ? Math.max(0, stepStr.length - dotIdx - 1) : 0;
+        const min = parseFloat(inp.min) || 0;
+        const max = parseFloat(inp.max) || 100;
+        let dragId = null;
 
-    // Inject N SERIES / N MOVIE badge if empty
-    const badgeWrap = modal.querySelector('.model-film-series-img');
-    const dataType = modal.getAttribute('data-type');
-    if (badgeWrap && !badgeWrap.querySelector('img') && id) {
-      const lbl = dataType === 't' ? 'SERIES' : 'FILM';
-      badgeWrap.innerHTML = '<div class="nm-type-badge"><span class="nm-type-n">N</span><span class="nm-type-lbl">' + lbl + '</span></div>';
-    }
-
-    syncModalDownloadState(modal, id, dataType || '');
+        function scrubTo(clientX) {
+          const track = wrap.querySelector('.nm-gs-track');
+          const rect = (track || wrap).getBoundingClientRect();
+          if (rect.width <= 0) return;
+          const rawRatio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          const stepped = Math.max(min, Math.min(max, min + Math.round(((rawRatio * (max - min))) / step) * step));
   }
 
   function syncModalTabPill(instant) {
