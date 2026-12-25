@@ -7554,19 +7554,19 @@
           const sObj = hlsSources[si];
           const mUrl = resolveUrl(sObj.file, window.location.origin);
           if (!firstMasterUrl) firstMasterUrl = mUrl;
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) closeDlModal();
-      });
-      modal.querySelector('#nm-dl-m-close').addEventListener('click', closeDlModal);
-      return modal;
-    }
+          try {
+            const info = await parseMasterList(mUrl);
+            if (!firstMasterText) firstMasterText = info.mText;
+            if (!info.foundInf) {
+              const lbl = String(sObj.label || '');
+              const hGuess = /1080|full/i.test(lbl) ? 1080 : (/720|hd/i.test(lbl) ? 720 : (/480|sd/i.test(lbl) ? 480 : (parseInt(lbl, 10) || 720)));
+              addOrUpgradeVariant({ label: lbl || (hGuess + 'p'), height: hGuess, bandwidth: hGuess * 1800, uri: mUrl });
+            }
+          } catch (e) {}
+        }
 
-    function closeDlModal() {
-      const m = document.getElementById('nm-dl-modal');
-      if (m) m.classList.remove('active');
-    }
-
-    async function openDownloadModal(opts) {
+        // If max variant < 1080p, probe server HD toggle + desktop playlist endpoint once
+        let maxH = variantDefs.reduce(function (mx, v) { return Math.max(mx, v.height || 0); }, 0);
       const modal = ensureDlModalDOM();
       if (!modal) return;
       const postId = String(opts.postId || '');
