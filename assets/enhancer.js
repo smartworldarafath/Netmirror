@@ -6905,19 +6905,19 @@
     };
   }
 
-            } else {
-              btn.textContent = 'Try Again';
-              msg.classList.add('shake');
-              setTimeout(function () { msg.classList.remove('shake'); }, 500);
-            }
-          });
-        }, 600);
-      };
-      return;
+  let offlineAnimCleanup = null;
+  function unmountOfflineCanvasOverlay() {
+    if (typeof offlineAnimCleanup === 'function') {
+      try { offlineAnimCleanup(); } catch (e) {}
+      offlineAnimCleanup = null;
     }
+    const existing = document.getElementById('nm-offline-anim-overlay');
+    if (existing) existing.remove();
+  }
 
-    const ctx = eng.ctx;
-    const img = new Image();
+  function probeLiveOnline(cb) {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      cb(false);
     let ready = false, glow = null, t0 = performance.now(), mode = 'off', okT = 0, busy = false, shown = false, alive = true, rafId = 0;
 
     function wifi(cx, cy, r, al, sp) {
