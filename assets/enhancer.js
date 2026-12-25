@@ -15119,3 +15119,5 @@
       '  color: #ffffff !important;',
       '  font-family: var(--nt-dot-font) !important;',
       '  text-transform: uppercase !important;',
+      '}'
+    ].join('\n');
