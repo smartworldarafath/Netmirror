@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 757
+    .line 768
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch$2;->this$0:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onAnimationUpdate(Landroid/animation/ValueAnimator;)V
     .locals 1
 
-    .line 760
+    .line 771
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch$2;->this$0:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
 
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
@@ -61,11 +61,11 @@
 
     invoke-static {v0, p1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;->access$102(Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;F)F
 
-    .line 761
+    .line 772
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch$2;->this$0:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
 
     invoke-virtual {p1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;->invalidate()V
 
-    .line 762
+    .line 773
     return-void
 .end method
