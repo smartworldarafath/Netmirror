@@ -6827,19 +6827,19 @@
       glow.height = Math.max(1, Math.round(320 * ih / iw));
       glow.getContext('2d').drawImage(g, 0, 0, glow.width, glow.height);
       return glow;
-      cb(true);
-      return;
     }
-    let done = false;
-    function finishProbe(ok) {
-      if (done) return;
-      done = true;
-      cb(!!ok);
+    function part(img, x, y, w, h) {
+      if (h < 0.5) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
+      ctx.clip();
+      ctx.drawImage(img, 0, 0);
+      ctx.restore();
     }
-    const tid = setTimeout(function () { finishProbe(false); }, 2500);
-    const probeOrigin = getActiveOnlineOrigin();
-    fetch(probeOrigin + '/mobile/home?app=1&ping=' + Date.now(), {
-      method: 'HEAD',
+    function drawN(img, glow, bs, cy, a, gl, p, gh) {
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      if (!iw || !ih) return;
       mode: 'no-cors',
       cache: 'no-store'
     }).then(function () {
