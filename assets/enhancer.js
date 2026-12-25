@@ -12060,19 +12060,19 @@
         localStorage.setItem('nm_blur_px', String(applied));
         if (blurBadge) blurBadge.textContent = applied + 'px';
       });
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = 'rgba(15, 23, 42, 0.10)';
-          ctx.lineWidth = 2;
-          for (let x = 20; x < w; x += 28) {
-            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-          }
-          for (let y = 20; y < h; y += 28) {
-            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-          }
-        }
-        try { return cv.toDataURL('image/png'); } catch (e) { return ''; }
-      }
+    }
+    if (blurResetBtn) {
+      blurResetBtn.addEventListener('click', function () {
+        localStorage.setItem('nm_blur_px', String(DEFAULT_BLUR_PX));
+        syncIntensityUI();
+        showToast('Blur intensity reset to default (' + DEFAULT_BLUR_PX + 'px)');
+      });
+    }
+    if (transSlider) {
+      transSlider.addEventListener('input', function () {
+        const pct = parseInt(transSlider.value, 10);
+        const applied = applyTransparencyIntensity(pct);
+        localStorage.setItem('nm_transparency_pct', String(applied));
 
       bgImg.src = renderWallpaperDataUrl('ribbons');
       if (swatchWrap) {
