@@ -3,7 +3,7 @@
 .source "NMSettingsController.java"
 
 # interfaces
-.implements Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider$OnSliderChangeListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -20,17 +20,19 @@
 # instance fields
 .field final synthetic this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
+.field final synthetic val$blurVal:Landroid/widget/TextView;
+
 .field final synthetic val$ctx:Landroid/content/Context;
 
 .field final synthetic val$isDock:Z
 
 .field final synthetic val$preview:Lcom/reactnativecommunity/webview/NMSettingsWidgets$BlurPreviewView;
 
-.field final synthetic val$transVal:Landroid/widget/TextView;
+.field final synthetic val$slBlur:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
 
 
 # direct methods
-.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/widget/TextView;ZLcom/reactnativecommunity/webview/NMSettingsWidgets$BlurPreviewView;Landroid/content/Context;)V
+.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;ZLcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;Landroid/widget/TextView;Lcom/reactnativecommunity/webview/NMSettingsWidgets$BlurPreviewView;Landroid/content/Context;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
@@ -38,9 +40,11 @@
             0x1010,
             0x1010,
             0x1010,
+            0x1010,
             0x1010
         }
         names = {
+            null,
             null,
             null,
             null,
@@ -55,16 +59,18 @@
         }
     .end annotation
 
-    .line 1430
+    .line 1475
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$transVal:Landroid/widget/TextView;
+    iput-boolean p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$isDock:Z
 
-    iput-boolean p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$isDock:Z
+    iput-object p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$slBlur:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
 
-    iput-object p4, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$preview:Lcom/reactnativecommunity/webview/NMSettingsWidgets$BlurPreviewView;
+    iput-object p4, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$blurVal:Landroid/widget/TextView;
 
-    iput-object p5, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$ctx:Landroid/content/Context;
+    iput-object p5, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$preview:Lcom/reactnativecommunity/webview/NMSettingsWidgets$BlurPreviewView;
+
+    iput-object p6, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -73,108 +79,129 @@
 
 
 # virtual methods
-.method public onChanged(FZZ)V
-    .locals 2
+.method public onClick(Landroid/view/View;)V
+    .locals 3
 
-    .line 1433
-    invoke-static {p1}, Ljava/lang/Math;->round(F)I
+    .line 1477
+    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets;->playIconBounce(Landroid/view/View;)V
 
-    move-result p1
+    .line 1478
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    .line 1434
-    iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$transVal:Landroid/widget/TextView;
+    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    move-result-object p1
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    iget-boolean p1, p1, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgEnabled:Z
 
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    if-eqz p1, :cond_0
 
-    move-result-object v0
+    return-void
 
-    const-string v1, "%"
+    .line 1479
+    :cond_0
+    nop
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    .line 1480
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$slBlur:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
 
-    move-result-object v0
+    const/16 v0, 0xc
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    int-to-float v1, v0
 
-    move-result-object v0
+    invoke-virtual {p1, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->setValue(F)V
 
-    invoke-virtual {p2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    .line 1481
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$blurVal:Landroid/widget/TextView;
 
-    .line 1435
-    iget-boolean p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$isDock:Z
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    if-eqz p2, :cond_0
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static {p2}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
+    move-result-object v1
 
-    move-result-object p2
+    const-string v2, "px"
 
-    iput p1, p2, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->dockTransPct:I
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1482
+    iget-boolean p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$isDock:Z
+
+    if-eqz p1, :cond_1
+
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
+
+    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
+
+    move-result-object p1
+
+    iput v0, p1, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->dockBlurPx:I
 
     goto :goto_0
 
-    .line 1436
-    :cond_0
-    iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
+    .line 1483
+    :cond_1
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    invoke-static {p2}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
+    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
 
-    move-result-object p2
+    move-result-object p1
 
-    iput p1, p2, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->transPct:I
+    iput v0, p1, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->blurPx:I
 
-    .line 1437
+    .line 1484
     :goto_0
-    iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$preview:Lcom/reactnativecommunity/webview/NMSettingsWidgets$BlurPreviewView;
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$preview:Lcom/reactnativecommunity/webview/NMSettingsWidgets$BlurPreviewView;
 
-    iget-boolean v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$isDock:Z
+    iget-boolean v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$isDock:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v1, :cond_2
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
+    iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
+    invoke-static {v1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
 
-    move-result-object v0
+    move-result-object v1
 
-    iget v0, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->dockBlurPx:I
+    iget v1, v1, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->dockTransPct:I
 
     goto :goto_1
 
-    :cond_1
+    :cond_2
+    iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
+
+    invoke-static {v1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
+
+    move-result-object v1
+
+    iget v1, v1, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->transPct:I
+
+    :goto_1
+    invoke-virtual {p1, v0, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$BlurPreviewView;->setParams(II)V
+
+    .line 1485
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$ctx:Landroid/content/Context;
+
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
 
     move-result-object v0
 
-    iget v0, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->blurPx:I
+    const/4 v1, 0x1
 
-    :goto_1
-    invoke-virtual {p2, v0, p1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$BlurPreviewView;->setParams(II)V
+    invoke-static {p1, v0, v1}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
 
-    .line 1438
-    if-eqz p3, :cond_2
-
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->val$ctx:Landroid/content/Context;
-
-    iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$49;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
-
-    invoke-static {p2}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
-
-    move-result-object p2
-
-    const/4 p3, 0x1
-
-    invoke-static {p1, p2, p3}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
-
-    .line 1439
-    :cond_2
+    .line 1486
     return-void
 .end method
