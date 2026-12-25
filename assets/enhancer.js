@@ -5074,19 +5074,19 @@
       justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
-      color: var(--nm-text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: transform 200ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease, border-color 180ms ease;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), margin-right 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease;
     }
-    html.nm-theme-light .nm-dl-icon-btn {
-      background: rgba(255, 255, 255, 0.72);
-      border-color: rgba(15, 23, 42, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(15, 23, 42, 0.08);
+    .nm-dl-select-mode .nm-dl-chk {
+      width: 22px;
+      margin-right: 0;
+      opacity: 1;
+      transform: scale(1);
+    }
+    .nm-dl-card.selected .nm-dl-chk {
+      background: #e50914;
     }
     .nm-dl-icon-btn:active {
       transform: scale(0.90);
