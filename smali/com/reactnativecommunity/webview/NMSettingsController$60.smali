@@ -3,7 +3,7 @@
 .source "NMSettingsController.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider$OnSliderChangeListener;
 
 
 # annotations
@@ -22,26 +22,22 @@
 
 .field final synthetic val$ctx:Landroid/content/Context;
 
-.field final synthetic val$kind:I
+.field final synthetic val$pushPreviewOnly:Ljava/lang/Runnable;
 
-.field final synthetic val$previewView:Lcom/reactnativecommunity/webview/NMSettingsWidgets$LiquidGlassPreviewView;
-
-.field final synthetic val$swWraps:[Landroid/widget/FrameLayout;
+.field final synthetic val$updateLabels:Ljava/lang/Runnable;
 
 
 # direct methods
-.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Lcom/reactnativecommunity/webview/NMSettingsWidgets$LiquidGlassPreviewView;I[Landroid/widget/FrameLayout;Landroid/content/Context;)V
+.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Ljava/lang/Runnable;Ljava/lang/Runnable;Landroid/content/Context;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
             0x1010,
             0x1010,
-            0x1010,
             0x1010
         }
         names = {
-            null,
             null,
             null,
             null,
@@ -55,16 +51,14 @@
         }
     .end annotation
 
-    .line 1676
+    .line 1707
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$previewView:Lcom/reactnativecommunity/webview/NMSettingsWidgets$LiquidGlassPreviewView;
+    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$updateLabels:Ljava/lang/Runnable;
 
-    iput p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$kind:I
+    iput-object p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$pushPreviewOnly:Ljava/lang/Runnable;
 
-    iput-object p4, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$swWraps:[Landroid/widget/FrameLayout;
-
-    iput-object p5, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$ctx:Landroid/content/Context;
+    iput-object p4, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -73,110 +67,67 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 5
+.method public onChanged(FZZ)V
+    .locals 1
 
-    .line 1679
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$previewView:Lcom/reactnativecommunity/webview/NMSettingsWidgets$LiquidGlassPreviewView;
+    .line 1709
+    iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    iget v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$kind:I
+    invoke-static {p2}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
 
-    invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$LiquidGlassPreviewView;->setWallpaperKind(I)V
+    move-result-object p2
 
-    .line 1680
-    const/4 p1, 0x0
+    const/high16 v0, 0x41200000    # 10.0f
 
-    move v0, p1
+    mul-float p1, p1, v0
 
-    :goto_0
-    const/4 v1, 0x5
+    invoke-static {p1}, Ljava/lang/Math;->round(F)I
 
-    if-ge v0, v1, :cond_3
+    move-result p1
 
-    .line 1681
-    iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$swWraps:[Landroid/widget/FrameLayout;
+    int-to-float p1, p1
 
-    aget-object v1, v1, v0
+    div-float/2addr p1, v0
 
-    iget v2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$kind:I
+    const/high16 v0, 0x41a00000    # 20.0f
 
-    if-ne v0, v2, :cond_0
+    invoke-static {v0, p1}, Ljava/lang/Math;->min(FF)F
 
-    iget-object v2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$ctx:Landroid/content/Context;
+    move-result p1
 
-    const v3, -0x19000001
+    const/4 v0, 0x0
 
-    const/high16 v4, 0x41700000    # 15.0f
+    invoke-static {v0, p1}, Ljava/lang/Math;->max(FF)F
 
-    invoke-static {v2, p1, v3, v4}, Lcom/reactnativecommunity/webview/NMSettingsWidgets;->makeGlassShape(Landroid/content/Context;IIF)Landroid/graphics/drawable/GradientDrawable;
+    move-result p1
 
-    move-result-object v2
+    iput p1, p2, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgFrost:F
 
-    goto :goto_1
+    .line 1710
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$updateLabels:Ljava/lang/Runnable;
 
+    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$pushPreviewOnly:Ljava/lang/Runnable;
+
+    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+
+    .line 1711
+    if-eqz p3, :cond_0
+
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$ctx:Landroid/content/Context;
+
+    iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
+
+    invoke-static {p2}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
+
+    move-result-object p2
+
+    const/4 p3, 0x1
+
+    invoke-static {p1, p2, p3}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
+
+    .line 1712
     :cond_0
-    const/4 v2, 0x0
-
-    :goto_1
-    invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 1682
-    iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$swWraps:[Landroid/widget/FrameLayout;
-
-    aget-object v1, v1, v0
-
-    invoke-virtual {v1}, Landroid/widget/FrameLayout;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    iget v2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$kind:I
-
-    const v3, 0x3f8a3d71    # 1.08f
-
-    const/high16 v4, 0x3f800000    # 1.0f
-
-    if-ne v0, v2, :cond_1
-
-    move v2, v3
-
-    goto :goto_2
-
-    :cond_1
-    move v2, v4
-
-    :goto_2
-    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    iget v2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$60;->val$kind:I
-
-    if-ne v0, v2, :cond_2
-
-    goto :goto_3
-
-    :cond_2
-    move v3, v4
-
-    :goto_3
-    invoke-virtual {v1, v3}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    const-wide/16 v2, 0x8c
-
-    invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
-
-    .line 1680
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_0
-
-    .line 1684
-    :cond_3
     return-void
 .end method
