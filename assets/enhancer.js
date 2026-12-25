@@ -13203,19 +13203,19 @@
         '</div>' +
         '<div class="nm-season-list" id="nm-season-list"></div>' +
       '</div>';
-      function interceptSeasonSelect(e) {
-        const sel = e.target.closest('.season-box');
-        if (!sel) return;
-        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ' && e.key !== 'ArrowDown') return;
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-        try { sel.blur(); } catch (err) {}
-        if (e.type === 'click' || e.type === 'keydown') {
-          openSeasonPopup(sel);
-        }
+    pop.addEventListener('click', function (e) {
+      if (e.target === pop || e.target.id === 'nm-season-backdrop' || e.target.closest('.nm-season-close')) {
+        closeSeasonPopup();
       }
-      modal.addEventListener('mousedown', interceptSeasonSelect, true);
+    });
+    document.body.appendChild(pop);
+    return pop;
+  }
+
+  function closeSeasonPopup() {
+    const pop = document.getElementById('nm-season-popup');
+    if (pop) {
+      pop.classList.remove('open');
       modal.addEventListener('click', interceptSeasonSelect, true);
       modal.addEventListener('keydown', interceptSeasonSelect, true);
     }
