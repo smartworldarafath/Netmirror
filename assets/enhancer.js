@@ -5827,19 +5827,19 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
       gap: 12px;
-      z-index: 0;
+      padding: 0 16px 24px;
     }
-    .nm-odm-tab {
-      position: relative;
-      z-index: 1;
-      flex: 1;
-      text-align: center;
-      padding: 9px 12px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--nm-subtext);
-      cursor: pointer;
+    .nm-off-grid .nm-off-poster, .nm-off-grid .nm-off-poster img {
+      width: 100%;
+    }
+    .nm-off-grid .nm-off-poster img {
+      aspect-ratio: 2 / 3;
+      height: auto;
+    }
+
+    /* Online-Matching Modal Polish (#nm-offline-detail-modal) */
+    .nm-odm-hero { height: 260px; }
+    .nm-odm-back {
       transition: color 220ms ease;
     }
     .nm-odm-tab.active {
