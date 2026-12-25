@@ -12722,19 +12722,19 @@
             }
             valid.sort(function (a, b) {
               const cmp = compareSemver(b.tag_name || b.name, a.tag_name || a.name);
-    const isMovieDone = (dataType !== 't') && id && NMDownloads.isMovieDownloaded(id);
-    if (isMovieDone) {
-      dlBtn.style.setProperty('display', 'none', 'important');
-      dlBtn.dataset.nmJobId = '';
-      dlBtn.dataset.nmJobStatus = '';
-      return;
-    }
-    dlBtn.style.removeProperty('display');
+              if (cmp !== 0) return cmp;
+              return new Date(b.published_at || b.created_at || 0).getTime() - new Date(a.published_at || a.created_at || 0).getTime();
+            });
+            try { localStorage.setItem('nm_cached_gh_release', JSON.stringify({ ts: Date.now(), data: valid[0] })); } catch (e) {}
+            processRelease(valid[0]);
+          })
+          .catch(function (err) {
+            renderUpdateError((err && err.message === 'http_403')
+              ? 'GitHub API limit reached. Tap Retry or View on GitHub.'
+              : 'Unable to check updates (Offline or unreachable).');
+          });
+      }
 
-    const activeJob = id ? NMDownloads.findModalJob(id) : null;
-    let lblEl = dlBtn.querySelector('.nm-dl-btn-lbl') || dlBtn.querySelector('span');
-    if (!lblEl) {
-      dlBtn.innerHTML = '<span class="nm-dl-btn-lbl">Download</span>';
       lblEl = dlBtn.querySelector('span');
     }
 
