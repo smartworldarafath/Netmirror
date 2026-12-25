@@ -338,7 +338,7 @@
 
     div-double/2addr v2, v15
 
-    mul-double/2addr v2, v7
+    mul-double v2, v2, v7
 
     invoke-static {v2, v3}, Ljava/lang/Math;->round(D)J
 
@@ -378,7 +378,7 @@
 
     int-to-long v3, v11
 
-    mul-long/2addr v9, v3
+    mul-long v9, v9, v3
 
     invoke-static {v9, v10}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
