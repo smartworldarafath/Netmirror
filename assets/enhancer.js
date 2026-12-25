@@ -14936,3 +14936,6 @@
       'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active span,',
       'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active .nm-dock-icon,',
       'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active .nm-dock-label {',
+      '  color: #000000 !important;',
+      '  fill: #000000 !important;',
+      '  font-size: 10px !important;',
