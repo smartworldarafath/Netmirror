@@ -10021,19 +10021,19 @@
       }
       if (elapsedSec >= 8 && !rehitAt12Done && rehitCount < 6) {
         rehitAt12Done = true;
-    const now = new Date();
-    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    const dayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-    const diffDays = Math.round((todayStart - dayStart) / DAY_MS);
-    if (diffDays === 0) return 'Today';
-    if (diffDays === 1) return 'Yesterday';
-    return d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
-  }
-
-  function openItemFromLibrary(item) {
-    if (!item || !item.id) return;
-    if (typeof window.__NM_CLOSE_SETTINGS__ === 'function') {
-      window.__NM_CLOSE_SETTINGS__();
+        rehitCount++;
+        triggerVerificationHit();
+      }
+      if (elapsedSec >= 18 && !rehitAt24Done && rehitCount < 6) {
+        rehitAt24Done = true;
+        rehitCount++;
+        triggerVerificationHit();
+      }
+      if (elapsedSec >= 48) {
+        stopBypassTimers();
+        try { document.cookie = 'addhash=; path=/; max-age=0'; } catch (e) {}
+        let retryCount = 0;
+        try { retryCount = parseInt(sessionStorage.getItem('nm_bypass_autoretry_count') || '0', 10) || 0; } catch (e) {}
     }
     if (typeof window.set_model_post === 'function') {
       window.set_model_post(item.id);
