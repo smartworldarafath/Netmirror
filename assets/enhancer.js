@@ -15083,3 +15083,5 @@
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .ep-duration {',
       '  font-family: var(--nt-dot-font) !important; text-transform: uppercase !important; font-size: 12px !important;',
+      '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-ep-box .ep-img .ep-poster {',
