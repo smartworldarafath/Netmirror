@@ -15009,3 +15009,5 @@
       '  padding: 0 14px !important;',
       '  border-radius: 9999px !important;',
       '  background: #1c1c1f !important;',
+      '  border: 1px solid rgba(255, 255, 255, 0.14) !important;',
+      '  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;',
