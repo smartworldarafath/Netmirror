@@ -252,3 +252,6 @@
     'body.nm-tv-10ft .tray-link img, body.nm-tv-10ft .card img {',
     '  width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important;',
     '}',
+    'html[data-nm-ui="default"] body.nm-tv-10ft .recent-badge, html[data-nm-ui="default"] body.nm-tv-10ft .badge {',
+    '  background: #e50914 !important; color: #ffffff !important; border-radius: 999px !important; font-size: 11px !important; font-weight: 600 !important;',
+    '}',
