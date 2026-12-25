@@ -223,7 +223,7 @@
     .line 584
     const/high16 v0, 0x42100000    # 36.0f
 
-    mul-float/2addr v0, v3
+    mul-float v0, v0, v3
 
     invoke-static {v0}, Ljava/lang/Math;->round(F)I
 
@@ -232,7 +232,7 @@
     .line 585
     const/high16 v4, 0x42b00000    # 88.0f
 
-    mul-float/2addr v4, v3
+    mul-float v4, v4, v3
 
     invoke-static {v4}, Ljava/lang/Math;->round(F)I
 
@@ -241,7 +241,7 @@
     .line 586
     const/high16 v5, 0x41600000    # 14.0f
 
-    mul-float/2addr v3, v5
+    mul-float v3, v3, v5
 
     invoke-static {v3}, Ljava/lang/Math;->round(F)I
 
