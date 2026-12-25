@@ -7048,19 +7048,19 @@
         ctx.lineTo(x2, y2);
         ctx.stroke();
       }
-      if (document.hidden) {
-        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      } else if (alive && ready && !rafId && mode !== 'done') {
-        rafId = requestAnimationFrame(loop);
+      ctx.restore();
+    }
+
+    function completeReconnect() {
+      unmountOfflineCanvasOverlay();
+      if (document.body && document.body.hasAttribute('data-nm-offline')) {
+        if (typeof window.__NM_TRY_GO_ONLINE__ === 'function') window.__NM_TRY_GO_ONLINE__();
+      } else {
+        window.location.reload();
       }
     }
-    function onOnlineEvt() {
-      probeLiveOnline(function (ok) { if (ok) goOk(); });
-    }
-    window.addEventListener('resize', onResize);
-    window.addEventListener('online', onOnlineEvt);
-    document.addEventListener('visibilitychange', onVisChange);
 
+    function goOk() {
     btn.onclick = function () {
       if (busy) return;
       busy = true;
