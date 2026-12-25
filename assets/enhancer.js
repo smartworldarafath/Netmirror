@@ -10969,19 +10969,19 @@
             <div class="nm-item-text">
               <div class="nm-item-title">Amoled Dark</div>
               <div class="nm-item-subtitle" id="nm-amoled-status">Switch on for pure black OLED theme</div>
-        <div class="nm-card-group">
-          <div class="nm-item" id="nm-sbutton-row" style="cursor:pointer;">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #06b6d4, #2563eb);">${ICONS.gear}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">S-Button</div>
-              <div class="nm-item-subtitle" id="nm-sbutton-status">Off — Floating settings icon is hidden</div>
             </div>
             <label class="nm-switch">
-              <input type="checkbox" id="nm-sbutton-toggle">
+              <input type="checkbox" id="nm-amoled-checkbox">
               <span class="nm-slider"></span>
             </label>
           </div>
+        </div>
+        <div style="font-size:12.5px; color:var(--nm-subtext); margin:12px 10px 0 10px; line-height:1.45;">
+          Turning Dark Mode off switches the entire app interface to optimized Light Mode while keeping the video player dark. Enable Follow system to match your device theme automatically.
+        </div>
+      </div>
+    `;
+    document.body.appendChild(appSub);
         </div>
         <div style="font-size:12px; color:var(--nm-subtext); margin: 12px 12px 0 12px; line-height:1.4;">
           Turn on S-Button to show the floating quick-settings icon on the bottom right corner of the screen.
