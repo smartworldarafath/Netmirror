@@ -10151,19 +10151,19 @@
           <img src="${NM_APP_ICON_URI}" alt="NetMirror" />
         </div>
         <div id="nm-profile-title">Netmirror Activated Successfully</div>
-    if (instant) {
-      pill.style.transition = 'none';
-      pill.style.width = width + 'px';
-      pill.style.transform = 'translate3d(' + left + 'px, 0, 0)';
-      pill.style.opacity = '1';
-      void pill.offsetWidth;
-      pill.style.transition = '';
-    } else {
-      pill.style.width = width + 'px';
-      pill.style.transform = 'translate3d(' + left + 'px, 0, 0)';
-      pill.style.opacity = '1';
-    }
+        <div id="nm-profile-sub">✓ Active • v${NM_VERSION} (${NM_CHANNEL})</div>
+      </div>
+    `;
+    document.body.appendChild(pop);
+    document.getElementById('nm-profile-backdrop').addEventListener('click', closeProfilePopup);
+    document.getElementById('nm-profile-close').addEventListener('click', closeProfilePopup);
   }
+
+  function getAccountOriginDelta(card) {
+    const icon = document.querySelector('.account .profile-icon') || document.querySelector('.account');
+    if (!icon || !card) return { dx: 120, dy: -260 };
+    const ir = icon.getBoundingClientRect();
+    const cr = card.getBoundingClientRect();
 
   function animateTabStage(gridId, dir) {
     const el = document.getElementById(gridId);
