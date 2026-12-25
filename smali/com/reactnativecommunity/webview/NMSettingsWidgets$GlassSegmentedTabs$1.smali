@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 872
+    .line 1012
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;
 
     iput p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs$1;->val$idx:I
@@ -58,7 +58,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 875
+    .line 1015
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;
 
     iget v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs$1;->val$idx:I
@@ -67,6 +67,6 @@
 
     invoke-virtual {p1, v0, v1, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->setSelectedIndex(IZZ)V
 
-    .line 876
+    .line 1016
     return-void
 .end method
