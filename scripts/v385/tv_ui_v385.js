@@ -291,3 +291,7 @@
     '  pointer-events: none;',
     '  background:',
     '    linear-gradient(90deg, rgba(10, 10, 13, 0.86) 0%, transparent 55%),',
+    '    linear-gradient(180deg, transparent 40%, rgba(10, 10, 13, 0.96) 100%);',
+    '}',
+    'body.nm-tv-10ft #exampleModalScrollable .modal-img { border-radius: 0 !important; object-fit: cover !important; }',
+    'body.nm-tv-10ft #exampleModalScrollable .modal-body-d {',
