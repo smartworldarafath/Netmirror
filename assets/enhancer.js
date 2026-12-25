@@ -8204,19 +8204,19 @@
                     } else {
                       showToast('Download started - Tap Pause to manage');
                     }
-        <div class="nm-op-overlay" id="nm-op-overlay">
-          <div class="nm-op-top nm-op-top-land">
-            <button type="button" class="nm-op-btn" id="nm-op-back" aria-label="Close player">${ICONS.chevLeft}</button>
-            <div style="flex:1;min-width:0;">
-              <div id="nm-op-title" style="font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
-              <div id="nm-op-meta" style="font-size:12px;color:rgba(255,255,255,0.78);"><span class="nm-op-meta-green" id="nm-op-meta-ep"></span><span id="nm-op-meta-rest"></span></div>
-            </div>
-          </div>
-          <div class="nm-op-jw-center">
-            <button type="button" class="nm-op-jw-icon" id="nm-op-rw" aria-label="Rewind 10 seconds">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><text x="8.2" y="15" fill="currentColor" stroke="none" font-size="7.5" font-weight="800" font-family="sans-serif">10</text></svg>
-            </button>
-            <button type="button" class="nm-op-jw-icon" id="nm-op-play" aria-label="Play or Pause" style="min-width:52px;min-height:52px;">${ICONS.play}</button>
+                    refreshDownloadsUI();
+                  }, 240);
+                } else {
+                  let queuedOk = 0;
+                  let failedCount = 0;
+                  for (let ti = 0; ti < targetEps.length; ti++) {
+                    const epObj = targetEps[ti];
+                    startBtn.innerHTML = '<div class="nm-dl-spin" style="width:18px;height:18px;margin:0;border-width:2px;"></div><span>Queueing Episode ' + (ti + 1) + '/' + targetEps.length + '...</span>';
+                    try {
+                      const reuse = selectedEp && String(epObj.id) === String(selectedEp.id);
+                      const stObj = reuse ? streamState : await loadEpisodeOptionsAndStreams(ctx, String(epObj.id));
+                      await buildAndStartOne(epObj, stObj, ti + 1, targetEps.length);
+                      queuedOk++;
             <button type="button" class="nm-op-jw-icon" id="nm-op-ff" aria-label="Forward 10 seconds">
               <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><text x="7.8" y="15" fill="currentColor" stroke="none" font-size="7.5" font-weight="800" font-family="sans-serif">10</text></svg>
             </button>
