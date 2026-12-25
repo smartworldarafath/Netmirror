@@ -12527,19 +12527,19 @@
     function toggleHdQuality() {
       fetch('/mobile/setting.php', {
         method: 'POST',
-          const track = wrap.querySelector('.nm-gs-track');
-          const rect = (track || wrap).getBoundingClientRect();
-          if (rect.width <= 0) return;
-          const rawRatio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-          const stepped = Math.max(min, Math.min(max, min + Math.round(((rawRatio * (max - min))) / step) * step));
-          const nextStr = dec > 0 ? stepped.toFixed(dec) : String(Math.round(stepped));
-          const visualRatio = Math.max(0, Math.min(1, (parseFloat(nextStr) - min) / (max - min || 1)));
-          wrap.style.setProperty('--nm-sl-ratio', visualRatio.toFixed(4));
-          if (inp.value !== nextStr) {
-            inp.value = nextStr;
-            inp.dispatchEvent(new Event('input', { bubbles: true }));
-          }
-        }
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: 'hd=hd',
+        credentials: 'include'
+      })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        const isHd = (data && data.hd === 'on');
+        hdCheckbox.checked = isHd;
+        hdStatus.textContent = isHd ? 'High-bitrate 1080p active' : 'Standard definition streaming';
+        showToast(isHd ? '1080p Full HD Enabled' : '1080p Standard Quality Enabled');
 
         wrap.addEventListener('pointerdown', function (e) {
           if (!e.isPrimary || e.button !== 0) return;
