@@ -14683,19 +14683,19 @@
     safeRun(function () { window.__NM_LAST_ROUTE_IDX__ = getRouteSectionIndex(); });
     safeRun(function () { applyThemeClasses(false); });
     safeRun(function () { applyBlurIntensity(getBlurIntensityPx()); });
-      '    radial-gradient(circle at 50% 94%, rgba(138, 12, 22, 0.24) 0%, transparent 52%) !important;',
-      '}',
-      'html[data-nm-ui="nothing"] #nm-ui-backdrop {',
-      '  background-color: #000000 !important;',
-      '  background-image:',
-      '    radial-gradient(circle at 82% 8%, rgba(215, 25, 33, 0.16) 0%, transparent 44%),',
-      '    url("' + GRID_SVG + '") !important;',
-      '  background-size: 100% 100%, 56px 56px !important;',
-      '}',
-
-      /* ---- FIX BREAKING BAD / SKIA TILE CORRUPTION: ZERO backdrop-filter INSIDE DETAILS MODAL ---- */
-      '#exampleModalScrollable,',
-      '#exampleModalScrollable .modal-content,',
+    safeRun(function () { applyTransparencyIntensity(getTransparencyPct()); });
+    safeRun(function () { applyDockBlurIntensity(getDockBlurIntensityPx()); });
+    safeRun(function () { applyDockTransparencyIntensity(getDockTransparencyPct()); });
+    safeRun(neutralizeLegacyRotation);
+    safeRun(syncPlayerOrientationClasses);
+    safeRun(installBackHandler);
+    safeRun(ensureToast);
+    safeRun(checkAndBypassAd);
+    safeRun(cleanupTelegramBanner);
+    safeRun(syncTopLeftBrandLogo);
+    safeRun(function () { NMDownloads.renderOfflineAppShell(); });
+    safeRun(createSettingsDOM);
+    safeRun(createFloatingDock);
       '#exampleModalScrollable .modal-dialog,',
       '#exampleModalScrollable .model-btn-play,',
       '#exampleModalScrollable .model-btn-download,',
