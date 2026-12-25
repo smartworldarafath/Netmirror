@@ -51,7 +51,7 @@
         }
     .end annotation
 
-    .line 1961
+    .line 1957
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$70;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$70;->val$selectedCat:[I
@@ -70,24 +70,24 @@
 .method public onSelect(I)V
     .locals 2
 
-    .line 1964
+    .line 1960
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$70;->val$selectedCat:[I
 
     const/4 v1, 0x0
 
     aput p1, v0, v1
 
-    .line 1965
+    .line 1961
     if-nez p1, :cond_0
 
-    .line 1966
+    .line 1962
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$70;->val$titleInput:Landroid/widget/EditText;
 
     const-string v0, "e.g. Describe the bug briefly"
 
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 1967
+    .line 1963
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$70;->val$descInput:Landroid/widget/EditText;
 
     const-string v0, "Steps to reproduce, what happened, and what you expected..."
@@ -96,20 +96,20 @@
 
     goto :goto_0
 
-    .line 1968
+    .line 1964
     :cond_0
     const/4 v0, 0x1
 
     if-ne p1, v0, :cond_1
 
-    .line 1969
+    .line 1965
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$70;->val$titleInput:Landroid/widget/EditText;
 
     const-string v0, "e.g. Thoughts on NetMirror UI or playback"
 
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 1970
+    .line 1966
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$70;->val$descInput:Landroid/widget/EditText;
 
     const-string v0, "Share your feedback or suggestions to help improve the app..."
@@ -118,7 +118,7 @@
 
     goto :goto_0
 
-    .line 1972
+    .line 1968
     :cond_1
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$70;->val$titleInput:Landroid/widget/EditText;
 
@@ -126,14 +126,14 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 1973
+    .line 1969
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$70;->val$descInput:Landroid/widget/EditText;
 
     const-string v0, "Explain the feature you would like and why it would be useful..."
 
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 1975
+    .line 1971
     :goto_0
     return-void
 .end method
