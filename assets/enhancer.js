@@ -9593,19 +9593,19 @@
       if (origin && /^https?:/i.test(origin) && host && !/^(127\.0\.0\.1|localhost)$/i.test(host)) {
         try { localStorage.setItem('nm_last_origin', origin); } catch (e) {}
         return origin;
+      }
+      const saved = localStorage.getItem('nm_last_origin');
+      if (saved && /^https?:/i.test(saved)) return saved;
+    } catch (e) {}
+    return 'https://net89.cc';
+  }
 
-    const isUnverified = document.body && (
-      document.body.hasAttribute('data-addhash') ||
-      document.querySelector('.open-support') ||
-      document.querySelector('.info2')
-    );
+  function getSavedOnlineHomeUrl() {
+    return getActiveOnlineOrigin() + '/mobile/home?app=1';
+  }
 
-    if (!isUnverified) return;
-
-    if (document.documentElement) document.documentElement.classList.add('nm-loader-active');
-    if (!document.getElementById('nm-seamless-loader')) {
-      const loader = document.createElement('div');
-      loader.id = 'nm-seamless-loader';
+  window.__NM_TRY_GO_ONLINE__ = function () {
+    if (window.NetMirrorNative && typeof window.NetMirrorNative.tryGoOnline === 'function') {
 
       const cv = document.createElement('canvas');
       cv.id = 'nm-loader-canvas';
