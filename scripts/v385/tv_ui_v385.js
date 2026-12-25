@@ -474,3 +474,7 @@
     if (playerOpen && !typing) {
       var v = document.querySelector('#player video, video');
       if (k === 'MediaPlayPause' || (k === ' ' && !curFocus)) {
+        if (v) { e.preventDefault(); if (v.paused) v.play(); else v.pause(); return; }
+      }
+      if (k === 'MediaFastForward') {
+        if (v) { e.preventDefault(); v.currentTime = Math.min(v.duration || 1e9, v.currentTime + 10); return; }
