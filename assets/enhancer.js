@@ -15176,3 +15176,16 @@
       '  border-radius: 16px !important;',
       '  overflow: hidden !important;',
       '}',
+
+      /* ---- NOTHING OS MOBILE UI (Pitch Black + Drafting Grid + Dot-Matrix + Nothing Red) ---- */
+      'html[data-nm-ui="nothing"] {',
+      '  --nt-red: #d71921;',
+      '  --nt-green: #4ade80;',
+      '  --nt-surface: #121214;',
+      '  --nt-surface-2: #1c1c1f;',
+      '  --nt-border: rgba(255, 255, 255, 0.14);',
+      '  --nt-dot-font: "NdotNM", "Ndot 55", ui-monospace, SFMono-Regular, Menlo, monospace;',
+      '}',
+      'html[data-nm-ui="nothing"] .app,',
+      'html[data-nm-ui="nothing"] .tray-container,',
+      'html[data-nm-ui="nothing"] .ott-list {',
