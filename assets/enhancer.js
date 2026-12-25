@@ -8450,19 +8450,19 @@
       const cues = [];
       function toSec(t) {
         const p = t.trim().split(':');
-          menuHdr.textContent = 'Audio Track';
-          const hlsTracks = (activeHls && Array.isArray(activeHls.audioTracks) && activeHls.audioTracks.length) ? activeHls.audioTracks : null;
-          if (hlsTracks && hlsTracks.length > 1) {
-            const curAudioIdx = typeof activeHls.audioTrack === 'number' ? activeHls.audioTrack : 0;
-            menuList.innerHTML = hlsTracks.map(function (at, idx) {
-              const on = idx === curAudioIdx;
-              const nm = at.name || at.lang || ('Audio ' + (idx + 1));
-              return '<button type="button" class="nm-op-menu-opt' + (on ? ' active' : '') + '" data-aidx="' + idx + '"><span>' + (on ? '▶ ' : '') + escapeHtml(nm) + '</span></button>';
-            }).join('');
-            menuList.querySelectorAll('[data-aidx]').forEach(function (b) {
-              b.onclick = function () {
-                const idx = Number(b.getAttribute('data-aidx'));
-                if (activeHls) activeHls.audioTrack = idx;
+        if (p.length === 3) return Number(p[0]) * 3600 + Number(p[1]) * 60 + parseFloat(p[2]);
+        if (p.length === 2) return Number(p[0]) * 60 + parseFloat(p[1]);
+        return 0;
+      }
+      blocks.forEach(function (b) {
+        const lines = b.split('\n');
+        const tsIdx = lines.findIndex(function (l) { return l.indexOf('-->') !== -1; });
+        if (tsIdx === -1) return;
+        const times = lines[tsIdx].split('-->');
+        const st = toSec(times[0]);
+        const en = toSec((times[1] || '').split(' ')[0]);
+        const txt = lines.slice(tsIdx + 1).join('\n').replace(/<[^>]+>/g, '').trim();
+        if (txt && isFinite(st) && isFinite(en)) cues.push({ start: st, end: en, text: txt });
                 renderOpMenu();
               };
             });
