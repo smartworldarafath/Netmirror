@@ -15117,3 +15117,5 @@
       'html[data-nm-ui="nothing"] .badge, html[data-nm-ui="nothing"] .recent-badge {',
       '  background: #d71921 !important;',
       '  color: #ffffff !important;',
+      '  font-family: var(--nt-dot-font) !important;',
+      '  text-transform: uppercase !important;',
