@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 793
+    .line 787
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$15;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$15;->val$ctx:Landroid/content/Context;
@@ -64,7 +64,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 5
 
-    .line 796
+    .line 790
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$15;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     const-string v1, "App Info"
@@ -107,6 +107,6 @@
 
     invoke-virtual {v0, p1, v1, v2}, Lcom/reactnativecommunity/webview/NMSettingsController;->showDropdown(Landroid/view/View;[Ljava/lang/String;[Ljava/lang/Runnable;)V
 
-    .line 801
+    .line 795
     return-void
 .end method
