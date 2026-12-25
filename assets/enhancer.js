@@ -14798,3 +14798,5 @@
       '}',
       'html[data-nm-ui="default"] #exampleModalScrollable .model-match { color: #46d369 !important; }',
       'html[data-nm-ui="default"] #exampleModalScrollable #audio_lang .audio_lang_list a {',
+      '  display: inline-flex !important; align-items: center !important;',
+      '  height: 32px !important; padding: 0 12px !important;',
