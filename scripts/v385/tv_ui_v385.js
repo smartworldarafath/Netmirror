@@ -5,3 +5,7 @@
 // Zero-blur compositor-safe surfaces for smooth 60fps TV boxes & desktops
 // ==========================================
 (function initNetMirrorTV10Foot() {
+  if (window.__NM_TV_10FT_INIT__) return;
+  window.__NM_TV_10FT_INIT__ = true;
+  window.__NM_IS_TV__ = true;
+
