@@ -15013,3 +15013,5 @@
       '  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;',
       '  color: #a1a1aa !important;',
       '  font-family: var(--nt-dot-font) !important;',
+      '  text-transform: uppercase !important;',
+      '  font-size: 12px !important;',
