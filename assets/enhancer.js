@@ -14837,3 +14837,5 @@
       '}',
 
       /* ---- NOTHING OS MOBILE UI (Pitch Black + Drafting Grid + Dot-Matrix + Nothing Red) ---- */
+      'html[data-nm-ui="nothing"] {',
+      '  --nt-red: #d71921;',
