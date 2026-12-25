@@ -7009,19 +7009,19 @@
       };
       return;
     }
-        wifi(W / 2, H * 0.56, R, eng.seg(t, 3, 3.6), eng.out(eng.seg(t, 3.4, 3.9)));
-        if (t > 3.6 && !shown) {
-          shown = true;
-          msg.classList.add('show');
-        }
-        // Thermal guard: stop continuous RAF loop once static offline frame settles
-        if (t > 4.05 && rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = 0;
-        }
-      } else if (mode === 'ok') {
-        const u = (now - okT) / 1000;
-        const mv = eng.out(eng.seg(u, 0, 0.8));
+
+    const ctx = eng.ctx;
+    const img = new Image();
+    let ready = false, glow = null, t0 = performance.now(), mode = 'off', okT = 0, busy = false, shown = false, alive = true, rafId = 0;
+
+    function wifi(cx, cy, r, al, sp) {
+      if (al <= 0) return;
+      ctx.save();
+      ctx.globalAlpha = al;
+      ctx.strokeStyle = '#fff';
+      ctx.fillStyle = '#fff';
+      ctx.lineWidth = r * 0.14;
+      ctx.lineCap = 'round';
         const zu = eng.seg(u, 0.8, 2.2);
         const bs = (bs1 + (bs0 - bs1) * mv) * Math.exp(Math.log(9) * Math.pow(zu, 2.2));
         const cy = cy1 + (H * 0.5 - cy1) * mv;
