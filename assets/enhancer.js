@@ -7308,19 +7308,19 @@
       let nextDur = 6.0;
       let initUri = '';
       let keyUrl = '';
-      eng: 'English', en: 'English',
-      tam: 'Tamil', ta: 'Tamil',
-      tel: 'Telugu', te: 'Telugu',
-      mal: 'Malayalam', ml: 'Malayalam',
-      kan: 'Kannada', kn: 'Kannada',
-      ben: 'Bengali', bn: 'Bengali',
-      mar: 'Marathi', mr: 'Marathi',
-      guj: 'Gujarati', gu: 'Gujarati',
-      pan: 'Punjabi', pa: 'Punjabi',
-      kor: 'Korean', ko: 'Korean',
-      jpn: 'Japanese', ja: 'Japanese',
-      spa: 'Spanish', es: 'Spanish',
-      fre: 'French', fra: 'French', fr: 'French',
+      let keyMethod = '';
+      let keyIv = '';
+      for (let i = 0; i < lines.length; i++) {
+        const ln = lines[i].trim();
+        if (!ln) continue;
+        if (ln.startsWith('#EXT-X-KEY:')) {
+          const attrs = parseAttrList(ln.slice(11));
+          if (!keyUrl && attrs.URI) {
+            keyUrl = resolveUrl(attrs.URI, baseUrl);
+            keyMethod = attrs.METHOD || 'AES-128';
+            keyIv = attrs.IV || '';
+          }
+        } else if (ln.startsWith('#EXT-X-MAP:')) {
       ger: 'German', deu: 'German', de: 'German',
       ita: 'Italian', it: 'Italian',
       por: 'Portuguese', pt: 'Portuguese',
