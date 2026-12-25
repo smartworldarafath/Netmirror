@@ -113,3 +113,7 @@
     '  background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16);',
     '  color: #ffffff; display: inline-flex; align-items: center; justify-content: center;',
     '  cursor: pointer;',
+    '}',
+    '#nm-tv-topbar .nm-tv-icon-btn.nm-tv-avatar {',
+    '  background: #e50914; border-color: rgba(255, 255, 255, 0.24); border-radius: 10px;',
+    '}',
