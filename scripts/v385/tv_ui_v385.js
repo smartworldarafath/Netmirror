@@ -307,3 +307,7 @@
     '  border: 2px dotted rgba(255, 255, 255, 0.92) !important;',
     '  background-color: rgba(0, 0, 0, 0.48) !important;',
     '}',
+    'html[data-nm-ui="nothing"] body.nm-tv-10ft #exampleModalScrollable .audio_lang_list a.active {',
+    '  background: #ffffff !important;',
+    '  color: #06080b !important;',
+    '  border-color: #ffffff !important;',
