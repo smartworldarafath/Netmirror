@@ -5957,19 +5957,19 @@
     }
     .nm-odm-ep-card:active { transform: scale(0.98); }
     .nm-odm-ep-thumb {
-      border: none;
-      background: transparent;
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7));
-      transition: transform 120ms ease;
+      position: relative;
+      width: 120px;
+      height: 70px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--nm-surface-2);
     }
-    #nm-offline-player .nm-op-jw-icon:active { transform: scale(0.9); }
-    #nm-offline-player .nm-op-jw-next {
-      position: absolute;
+    .nm-odm-ep-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
       right: 6px;
       bottom: 4px;
       min-height: 32px;
