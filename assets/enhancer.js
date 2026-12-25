@@ -14830,3 +14830,5 @@
       '}',
       'html[data-nm-ui="default"] #exampleModalScrollable .nm-modal-tab-pill { background: #e50914 !important; }',
       'html[data-nm-ui="default"] #exampleModalScrollable .model-table {',
+      '  background: rgba(32, 25, 27, 0.72) !important;',
+      '  border: 1px solid rgba(255, 255, 255, 0.10) !important;',
