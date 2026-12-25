@@ -10372,19 +10372,19 @@
         <div class="nm-empty-state">
           <div class="nm-empty-icon">${isSaved ? ICONS.saved : ICONS.likes}</div>
           <div style="font-size:16px;font-weight:700;color:var(--nm-text);margin-bottom:6px;">${emptyTitle}</div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
+          <div style="font-size:13px;">${emptyDesc}</div>
+        </div>
+      `;
+      return;
+    }
 
-          <div class="nm-item" id="nm-btn-app-updates">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #22c55e, #15803d);">${ICONS.updates}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">App Updates</div>
-              <div class="nm-item-subtitle">Check for new releases &amp; auto-update</div>
-            </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
-
+    const grid = document.createElement('div');
+    grid.className = 'nm-poster-grid';
+    list.forEach(function (it) {
+      const card = document.createElement('div');
+      card.className = 'nm-grid-card';
+      card.innerHTML = `
+        <img src="${escapeHtml(it.vPoster || it.poster)}" alt="${escapeHtml(it.title)}" loading="lazy" onerror="this.src='${escapeHtml(it.poster)}'">
           <div class="nm-item" id="nm-btn-advanced">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #7c3aed, #5b21b6);">${ICONS.bolt}</div>
             <div class="nm-item-vsep"></div>
