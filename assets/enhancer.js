@@ -8593,19 +8593,19 @@
       }
       const odm = document.getElementById('nm-offline-detail-modal');
       if (!odm || !odm.classList.contains('active')) setDockHidden(false);
-        try { window.NetMirrorNative.enterVideoPlayer(); } catch (e) {}
-      }
+    }
 
-      const streamUrl = base + '/dl/' + encodeURIComponent(item.id) + '/' + (item.isMp4 ? 'media.mp4' : 'master.m3u8');
-      if (item.isMp4) {
-        vid.src = streamUrl;
-        vid.play().catch(function () {});
-      } else {
-        ensureHlsLoaded(base, function (HlsCtor) {
-          if (HlsCtor && HlsCtor.isSupported()) {
-            activeHls = new HlsCtor({ enableWorker: true });
-            activeHls.loadSource(streamUrl);
-            activeHls.attachMedia(vid);
+    function openOfflinePlayer(item) {
+      const base = getServerBase();
+      if (!base || !item) { showToast('Offline storage server unavailable'); return; }
+      const el = ensureOfflinePlayerDOM();
+      const vid = el.querySelector('#nm-op-video');
+      const overlay = el.querySelector('#nm-op-overlay');
+      const playBtn = el.querySelector('#nm-op-play');
+      const seekEl = el.querySelector('#nm-op-seek');
+      const curEl = el.querySelector('#nm-op-cur');
+      const durEl = el.querySelector('#nm-op-dur');
+      const ccBtn = el.querySelector('#nm-op-cc');
             activeHls.on(HlsCtor.Events.MANIFEST_PARSED, function () {
               vid.play().catch(function () {});
             });
