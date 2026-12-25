@@ -7100,19 +7100,19 @@
           const f = eng.out(eng.seg(t, 2.2, 3));
           a = 1 - 0.7 * f;
           gl = 0.8 - 0.65 * f;
-    img.src = NM_N_LOGO_SRC;
-  }
-
-  // ==========================================
-  // 4B. IN-APP DOWNLOAD ENGINE, STORAGE, TELEMETRY & OFFLINE PLAYER
-  // ==========================================
-  const NMDownloads = (function () {
-    let cachedList = [];
-    let pollTimer = null;
-    let expandedIds = new Set();
-    let selectedIds = new Set();
-    let selectionMode = false;
-    let activeTab = 'movie';
+        }
+        eng.drawN(img, glow, bs, cy, a, gl, p, 0);
+        const R = Math.min(W, H) * 0.07;
+        wifi(W / 2, H * 0.56, R, eng.seg(t, 3, 3.6), eng.out(eng.seg(t, 3.4, 3.9)));
+        if (t > 3.6 && !shown) {
+          shown = true;
+          msg.classList.add('show');
+        }
+        // Thermal guard: stop continuous RAF loop once static offline frame settles
+        if (t > 4.05 && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
     let lastOpenedKey = '';
 
     function getBridge() {
