@@ -6996,19 +6996,19 @@
         setTimeout(function () {
           probeLiveOnline(function (ok) {
             btn.classList.remove('spin');
-        const build = eng.seg(t, 0.5, 1.9);
-        const mv = eng.out(eng.seg(t, 2.7, 3.6));
-        const bs = (bs0 + (bs1 - bs0) * mv) * (0.9 + 0.1 * eng.out(build));
-        const cy = H * 0.5 + (cy1 - H * 0.5) * mv;
-        const p = [eng.out(eng.seg(t, 0.5, 1.1)), eng.out(eng.seg(t, 0.95, 1.6)), eng.out(eng.seg(t, 1.35, 1.9))];
-        let a = 1, gl = build * 0.8;
-        if (t > 2.2) {
-          const f = eng.out(eng.seg(t, 2.2, 3));
-          a = 1 - 0.7 * f;
-          gl = 0.8 - 0.65 * f;
-        }
-        eng.drawN(img, glow, bs, cy, a, gl, p, 0);
-        const R = Math.min(W, H) * 0.07;
+            if (ok) {
+              unmountOfflineCanvasOverlay();
+              if (typeof window.__NM_TRY_GO_ONLINE__ === 'function') window.__NM_TRY_GO_ONLINE__();
+            } else {
+              btn.textContent = 'Try Again';
+              msg.classList.add('shake');
+              setTimeout(function () { msg.classList.remove('shake'); }, 500);
+            }
+          });
+        }, 600);
+      };
+      return;
+    }
         wifi(W / 2, H * 0.56, R, eng.seg(t, 3, 3.6), eng.out(eng.seg(t, 3.4, 3.9)));
         if (t > 3.6 && !shown) {
           shown = true;
