@@ -7061,19 +7061,19 @@
     }
 
     function goOk() {
-    btn.onclick = function () {
-      if (busy) return;
-      busy = true;
-      btn.classList.add('spin');
-      btn.textContent = 'Connecting\u2026';
-      setTimeout(function () {
-        probeLiveOnline(function (ok) {
-          busy = false;
-          btn.classList.remove('spin');
-          if (ok) {
-            goOk();
-          } else {
-            btn.textContent = 'Try Again';
+      if (!alive || mode !== 'off') return;
+      mode = 'ok';
+      okT = performance.now();
+      msg.classList.remove('show');
+      if (!rafId) rafId = requestAnimationFrame(loop);
+    }
+
+    function loop(now) {
+      if (!alive || !document.getElementById('nm-offline-anim-overlay')) {
+        alive = false;
+        rafId = 0;
+        return;
+      }
             msg.classList.add('shake');
             setTimeout(function () { msg.classList.remove('shake'); }, 500);
           }
