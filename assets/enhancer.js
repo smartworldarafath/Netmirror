@@ -5191,19 +5191,19 @@
     }
     .nm-dl-card.expanded .nm-dl-expand-btn svg {
       transform: rotate(180deg);
-      border-radius: 24px 24px 0 0;
-      border: 1px solid var(--nm-border);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
-      transform: translate3d(0, 64px, 0) scale(0.955);
-      transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: transform;
-      backface-visibility: hidden;
     }
-    @media (min-width: 680px) {
-      .nm-odm-card { border-radius: 24px; }
+    .nm-dl-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, margin-top 300ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #nm-offline-detail-modal.active .nm-odm-card {
-      transform: translate3d(0, 0, 0) scale(1);
+    .nm-dl-drawer-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .nm-dl-drawer-grid {
     }
     .nm-odm-hero {
       position: relative;
