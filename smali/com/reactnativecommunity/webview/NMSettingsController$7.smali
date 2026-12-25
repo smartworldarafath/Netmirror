@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 265
+    .line 266
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$7;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$7;->val$outgoing:Landroid/view/View;
@@ -58,7 +58,7 @@
 .method public run()V
     .locals 3
 
-    .line 268
+    .line 269
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$7;->val$outgoing:Landroid/view/View;
 
     const/4 v1, 0x0
@@ -67,13 +67,13 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/view/View;->setLayerType(ILandroid/graphics/Paint;)V
 
-    .line 269
+    .line 270
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$7;->val$outgoing:Landroid/view/View;
 
     const/4 v1, 0x4
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 270
+    .line 271
     return-void
 .end method
