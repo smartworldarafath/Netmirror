@@ -14046,19 +14046,19 @@
                           document.body;
 
     mainContainer.style.transition = 'opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1)';
-        if (box) {
-          box.classList.remove('nm-rot-anim');
-          void box.offsetWidth;
-          box.classList.add('nm-rot-anim');
-          setTimeout(function () { box.classList.remove('nm-rot-anim'); }, 450);
-        }
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.toggleVideoOrientation === 'function') {
-          try { window.NetMirrorNative.toggleVideoOrientation(); } catch (err) {}
-        }
-        setTimeout(function () {
-          syncPlayerOrientationClasses();
-          syncJwSettingsTabIndicator(true);
-          if (typeof window.jwplayer === 'function') {
+    mainContainer.style.opacity = '0';
+    mainContainer.style.transform = 'translate3d(0, 8px, 0)';
+
+    fetch(targetUrl, {
+      headers: { 'X-Requested-With': getActiveOnlineOrigin() + '/streamtape.php' }
+    })
+    .then(function (r) { return r.text(); })
+    .then(function (html) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      const newTray = doc.querySelector('.tray-container') || doc.querySelector('#main') || doc.querySelector('.content');
+
+      if (newTray && mainContainer) {
             try { window.jwplayer().resize('100%', '100%'); } catch (err) {}
           }
         }, 90);
