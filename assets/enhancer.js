@@ -5048,19 +5048,19 @@
     }
     .nm-dl-card.removing {
       opacity: 0;
+      transform: translate3d(42px, 0, 0) scale(0.94);
+      pointer-events: none;
     }
-    .nm-dl-wait-badge {
-      color: #fbbf24;
+    .nm-dl-card.selected {
+      border-color: #e50914;
+      background: rgba(229, 9, 20, 0.12);
+      box-shadow: 0 6px 20px rgba(229, 9, 20, 0.18);
     }
-    html.nm-theme-light .nm-dl-speed-badge {
-      color: #15803d;
-    }
-    html.nm-theme-light .nm-dl-wait-badge {
-      color: #b45309;
-    }
-    .nm-dl-card-ctrls {
+    .nm-dl-card-main {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
       gap: 4px;
       align-items: center;
       flex-shrink: 0;
