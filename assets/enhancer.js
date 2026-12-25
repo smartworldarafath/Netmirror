@@ -14654,3 +14654,5 @@
 
   function ensureAppUiStyle() {
     if (document.getElementById('nm-app-ui-style')) return;
+    var st = document.createElement('style');
+    st.id = 'nm-app-ui-style';
