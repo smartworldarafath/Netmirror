@@ -12943,17 +12943,17 @@
   function setRatingActionIcon(btn, svgMarkup) {
     if (!btn) return;
     const iconHolder = btn.querySelector('span.btn:first-child, .btn:first-child');
-      frag.appendChild(btn);
-    });
-    list.innerHTML = '';
-    list.appendChild(frag);
-
-    pop.classList.add('visible');
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        pop.classList.add('open');
-      });
-    });
+    if (iconHolder) {
+      iconHolder.innerHTML = svgMarkup;
+      return;
+    }
+    const rawIcon = btn.querySelector('svg, img, i');
+    if (rawIcon && rawIcon.parentNode) {
+      const wrap = document.createElement('span');
+      wrap.className = 'btn nm-dyn-rating-icon';
+      wrap.innerHTML = svgMarkup;
+      rawIcon.parentNode.replaceChild(wrap, rawIcon);
+    }
   }
 
   function syncModalPlayButtonState(forceState) {
