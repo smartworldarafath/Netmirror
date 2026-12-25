@@ -4607,19 +4607,19 @@
       box-sizing: border-box;
     }
     .nm-dl-sheet::-webkit-scrollbar,
+    .nm-dl-ep-list::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+    #nm-dl-modal.active .nm-dl-sheet {
+      transform: translate3d(0, 0, 0) scale(1);
     }
     @keyframes nmChipPop {
       0% { transform: scale(0.90); }
       55% { transform: scale(1.06); }
       100% { transform: scale(1.0); }
     }
-    .nm-dl-chip.nm-chip-pop {
-      animation: nmChipPop 300ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @keyframes nmStartWave {
-      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.55); }
-      50% { transform: scale(1.02); box-shadow: 0 0 0 14px rgba(229, 9, 20, 0); }
-      100% { transform: scale(1.0); box-shadow: 0 10px 26px rgba(229, 9, 20, 0.36); }
     }
     .nm-dl-start-btn.nm-starting {
       animation: nmStartWave 520ms cubic-bezier(0.16, 1, 0.3, 1);
