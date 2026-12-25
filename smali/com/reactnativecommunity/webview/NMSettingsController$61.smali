@@ -55,7 +55,7 @@
         }
     .end annotation
 
-    .line 1760
+    .line 1756
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$61;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$61;->val$previewView:Lcom/reactnativecommunity/webview/NMSettingsWidgets$LiquidGlassPreviewView;
@@ -76,14 +76,14 @@
 .method public onClick(Landroid/view/View;)V
     .locals 5
 
-    .line 1763
+    .line 1759
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$61;->val$previewView:Lcom/reactnativecommunity/webview/NMSettingsWidgets$LiquidGlassPreviewView;
 
     iget v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$61;->val$kind:I
 
     invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$LiquidGlassPreviewView;->setWallpaperKind(I)V
 
-    .line 1764
+    .line 1760
     const/4 p1, 0x0
 
     const/4 v0, 0x0
@@ -93,7 +93,7 @@
 
     if-ge v0, v1, :cond_3
 
-    .line 1765
+    .line 1761
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$61;->val$swWraps:[Landroid/widget/FrameLayout;
 
     aget-object v1, v1, v0
@@ -120,7 +120,7 @@
     :goto_1
     invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1766
+    .line 1762
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$61;->val$swWraps:[Landroid/widget/FrameLayout;
 
     aget-object v1, v1, v0
@@ -171,12 +171,12 @@
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 1764
+    .line 1760
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 1768
+    .line 1764
     :cond_3
     return-void
 .end method
