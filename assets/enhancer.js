@@ -4685,19 +4685,19 @@
       min-width: 44px;
       min-height: 44px;
       border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(0, 0, 0, 0.24);
+      color: var(--nm-text);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
       transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
     }
-    .nm-dl-close:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.20); }
-    .nm-dl-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--nm-subtext);
       margin: 14px 0 8px;
       display: flex;
       align-items: center;
