@@ -12709,19 +12709,19 @@
             if (!r.ok) throw new Error('http_' + r.status);
             return r.json();
           })
-    let dlBtn = modal.querySelector('.model-btn-download');
-    if (!dlBtn && id) {
-      const playBtn = modal.querySelector('.model-btn-play, .model-btn-play2, .btn-play2');
-      if (playBtn && playBtn.parentElement) {
-        dlBtn = document.createElement('button');
-        dlBtn.type = 'button';
-        dlBtn.className = 'btn model-btn-download nm-injected-dl-btn';
-        dlBtn.innerHTML = '<span>Download</span>';
-        playBtn.parentElement.insertBefore(dlBtn, playBtn.nextSibling);
-      }
-    }
-    if (!dlBtn) return;
-
+          .then(function (releases) {
+            if (!Array.isArray(releases) || releases.length === 0) {
+              return fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases/latest?_t=' + nowTs)
+                .then(function (r2) { return r2.json(); })
+                .then(processRelease);
+            }
+            const valid = releases.filter(function (rel) { return rel && !rel.draft; });
+            if (!valid.length) {
+              renderUpdateError('No published releases found on GitHub.');
+              return;
+            }
+            valid.sort(function (a, b) {
+              const cmp = compareSemver(b.tag_name || b.name, a.tag_name || a.name);
     const isMovieDone = (dataType !== 't') && id && NMDownloads.isMovieDownloaded(id);
     if (isMovieDone) {
       dlBtn.style.setProperty('display', 'none', 'important');
