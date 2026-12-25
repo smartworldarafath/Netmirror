@@ -15128,3 +15128,5 @@
     var s = styleName === 'nothing' ? 'nothing' : 'default';
     try { localStorage.setItem('nm_app_ui_style', s); } catch (e) {}
     ensureAppUiStyle();
+    if (document.documentElement) {
+      document.documentElement.setAttribute('data-nm-ui', s);
