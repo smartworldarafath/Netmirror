@@ -13254,19 +13254,19 @@
     });
     list.innerHTML = '';
     list.appendChild(frag);
-      if (r.width > 80 && r.height > 60 && r.top >= -5 && r.top < 120) {
-        document.documentElement.style.setProperty('--nm-inline-top', Math.round(r.top) + 'px');
-        document.documentElement.style.setProperty('--nm-inline-left', Math.round(r.left) + 'px');
-        document.documentElement.style.setProperty('--nm-inline-width', Math.round(r.width) + 'px');
-        document.documentElement.style.setProperty('--nm-inline-height', Math.round(r.height) + 'px');
-      }
-    }
-    return isModalOpen;
+
+    pop.classList.add('visible');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        pop.classList.add('open');
+      });
+    });
   }
 
-  function syncPlayerOrientationClasses() {
-    const playerEl = document.getElementById('player');
-    const isActive = playerEl && !playerEl.classList.contains('hide');
+  function syncModalPlayButtonState(forceState) {
+    const modal = document.getElementById('exampleModalScrollable');
+    if (!modal) return;
+    const playBtn = modal.querySelector('.model-btn-play');
     if (!isActive) {
       document.body.classList.remove('nm-player-portrait', 'nm-player-landscape', 'nm-player-inline');
       return;
