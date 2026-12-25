@@ -7126,19 +7126,19 @@
         const f = eng.seg(u, 2.0, 2.5);
         if (f > 0) {
           ctx.fillStyle = 'rgba(0,0,0,' + f + ')';
-          if (arr) {
-            cachedList = arr;
-            return cachedList;
-          }
-        } catch (e) {}
+          ctx.fillRect(0, 0, W, H);
+        }
+        if (u > 2.3) {
+          mode = 'done';
+          completeReconnect();
+        }
       }
-      return cachedList;
     }
 
-    function getServerBase() {
-      const br = getBridge();
-      if (br && typeof br.getLocalServerUrl === 'function') {
-        try {
+    function onResize() {
+      eng.resize();
+      if (alive && ready && !rafId && !document.hidden) {
+        rafId = requestAnimationFrame(loop);
           const u = br.getLocalServerUrl();
           if (u) return u;
         } catch (e) {}
