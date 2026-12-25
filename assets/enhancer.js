@@ -10112,19 +10112,19 @@
           rehitCount++;
           triggerVerificationHit();
         }
-      card.querySelector('.nm-grid-remove').addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (isSaved) {
-          NMLibrary.removeSaved(it.id);
-          showToast('Removed from Saved');
-          renderSavedGrid(window.__NM_SAVED_TAB__ || 'series');
-        } else {
-          NMLibrary.unlike(it.id);
-          showToast('Removed from Likes');
-          renderLikesGrid(window.__NM_LIKES_TAB__ || 'series');
+      })
+      .catch(function (err) {
+        if (timerId) clearTimeout(timerId);
+        inFlight = false;
+        if (stopped) return;
+        if (err && err.message === 'rate_limit') {
+          stopBypassTimers();
+          updateLoaderProgress('Too many requests. Wait 1-2 minutes and tap Retry.');
+          const rb = document.getElementById('nm-loader-retry');
+          if (rb) rb.style.display = 'inline-block';
         }
-        syncModalMyListState();
       });
+    }
       card.addEventListener('click', function () {
         openItemFromLibrary(it);
       });
