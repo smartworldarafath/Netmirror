@@ -14800,3 +14800,6 @@
       'html[data-nm-ui="default"] #exampleModalScrollable #audio_lang .audio_lang_list a {',
       '  display: inline-flex !important; align-items: center !important;',
       '  height: 32px !important; padding: 0 12px !important;',
+      '  border-radius: 9999px !important; border: 1px solid transparent !important;',
+      '  border-bottom: none !important; color: #a6a1a3 !important;',
+      '  text-decoration: none !important; margin-right: 4px !important;',
