@@ -13592,19 +13592,19 @@
 
   function setupSiteIntegrations() {
     if (!window.__NM_DL_CLICK_HOOKED__) {
-            }
-          }, true);
+      window.__NM_DL_CLICK_HOOKED__ = true;
+      document.addEventListener('click', function (e) {
+        const dlBtn = e.target.closest('.model-btn-download, .downloadStart');
+        if (!dlBtn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+
+        if (dlBtn.dataset && dlBtn.dataset.nmLongPressFired === '1') {
+          dlBtn.dataset.nmLongPressFired = '0';
+          return;
         }
 
-        function applyPreferredQuality() {
-          if (applied || userManual) return;
-          const levels = pl.getQualityLevels && pl.getQualityLevels();
-          if (!levels || levels.length <= 1) return;
-
-          // Build non-Auto list with original indices
-          const candidates = [];
-          for (let i = 0; i < levels.length; i++) {
-            const lbl = String(levels[i].label || '').toLowerCase();
             if (lbl === 'auto' || lbl === '') continue;
             const h = Number(levels[i].height) || parseInt(lbl, 10) || 0;
             const br = Number(levels[i].bitrate) || 0;
