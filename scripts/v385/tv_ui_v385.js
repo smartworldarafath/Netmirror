@@ -434,3 +434,7 @@
       try { el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' }); } catch (e) {}
     }
   }
+
+  function findNext(dir) {
+    var list = getFocusable();
+    if (!list.length) return null;
