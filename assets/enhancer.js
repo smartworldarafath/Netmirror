@@ -12592,19 +12592,19 @@
     });
 
     function renderUpdateError(msg) {
-      secondSpan.textContent = text;
-      return;
-    }
-    const nodes = btn.childNodes;
-    for (let i = nodes.length - 1; i >= 0; i--) {
-      if (nodes[i].nodeType === 3 && nodes[i].nodeValue.trim().length > 0) {
-        nodes[i].nodeValue = text;
-        return;
-      }
-    }
-    const firstIcon = btn.querySelector('span.btn:first-child');
-    const candidates = btn.querySelectorAll('span, p, div');
-    for (let i = candidates.length - 1; i >= 0; i--) {
+      const resultGroup = document.getElementById('nm-update-result');
+      const lastTs = parseInt(localStorage.getItem('nm_last_update_check') || '0', 10) || Date.now();
+      resultGroup.innerHTML = `
+        <div class="nm-item" style="cursor:default;">
+          <div class="nm-upd-circle err">${ICONS.alert}</div>
+          <div class="nm-item-text">
+            <div class="nm-item-title" style="font-size:15.5px;font-weight:500;">${escapeHtml(msg)}</div>
+            <div class="nm-item-subtitle" style="margin-top:4px;">Last checked: ${escapeHtml(formatLastChecked(lastTs))}</div>
+          </div>
+          <div class="nm-retry-btn" id="nm-upd-retry-inline">RETRY</div>
+        </div>
+      `;
+      document.getElementById('nm-upd-retry-inline').addEventListener('click', fetchLatestGitHubRelease);
       if (candidates[i] !== firstIcon && candidates[i].children.length === 0) {
         candidates[i].textContent = text;
         return;
