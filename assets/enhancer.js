@@ -14501,19 +14501,19 @@
       }
       return true;
     }
-        const { el, feel, springs } = activePress;
-        activePress = null;
-        delete el.dataset.pressed;
-        setPressTarget(springs, [1, 1, 0, 0], feel.release);
-      }
 
-      document.addEventListener('pointerdown', function (e) {
-        if (!e.isPrimary || e.button !== 0 || activePress) return;
-        const btn = e.target && e.target.closest && e.target.closest(GLISSE_SEL);
-        if (!btn || btn.disabled) return;
-        const r = btn.getBoundingClientRect();
-        if (r.width <= 0 || r.height <= 0) return;
-        btn.classList.add('nm-glisse-press');
+    // 4. Video player active?
+    const playerEl = document.getElementById('player');
+    const isPlayerVisible = playerEl && !playerEl.classList.contains('hide');
+    const hasJw = window.$ && $('#jw').hasClass('jwplayer');
+    if (isPlayerVisible || hasJw || (document.body && document.body.classList.contains('overflow3'))) {
+      document.body.classList.remove('nm-player-portrait', 'nm-player-landscape', 'nm-player-inline');
+      syncModalPlayButtonState('closed');
+      if (window.NetMirrorNative && typeof window.NetMirrorNative.exitVideoPlayer === 'function') {
+        try { window.NetMirrorNative.exitVideoPlayer(); } catch (err) {}
+      }
+      const backBtn = document.querySelector('.btn-payer-back');
+      if (backBtn) {
         btn.dataset.pressed = '';
         activePress = {
           el: btn,
