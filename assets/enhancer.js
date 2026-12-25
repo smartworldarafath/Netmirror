@@ -4815,19 +4815,19 @@
     }
     .nm-dl-all-btn.all-on {
       background: #e50914;
-      padding: 26px 12px;
-      text-align: center;
-      color: var(--nm-subtext);
-      font-size: 13.5px;
+      color: #ffffff;
+      border-color: #e50914;
     }
-    .nm-dl-spin {
-      width: 30px;
-      height: 30px;
-      margin: 0 auto 12px;
-      border: 3px solid var(--nm-border);
-      border-top-color: #e50914;
-      border-radius: 50%;
-      animation: nm-dl-rotate 0.8s linear infinite;
+    .nm-dl-all-btn:active { transform: scale(0.95); }
+    .nm-dl-ep-list {
+      max-height: 168px;
+      overflow-y: auto;
+      scrollbar-width: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+      padding-right: 2px;
     }
     @keyframes nm-dl-rotate { to { transform: rotate(360deg); } }
 
