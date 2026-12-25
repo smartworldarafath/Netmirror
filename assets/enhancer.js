@@ -7282,19 +7282,19 @@
       }
       return best;
     }
-        return Math.round((sumBytes / sumDur) * totalDur);
-      }
-      if (hits > 0) {
-        return Math.round((sumBytes / hits) * n);
-      }
-      if (fallbackBw > 0 && totalDur > 0) {
-        return Math.round((fallbackBw / 8) * totalDur);
-      }
-      return 0;
+
+    function resolveUrl(rel, base) {
+      if (!rel) return '';
+      if (rel.startsWith('//')) return 'https:' + rel;
+      if (/^https?:\/\//i.test(rel)) return rel;
+      try { return new URL(rel, base).href; } catch (e) { return rel; }
     }
 
-    function probeSizesWithNativeBatch(tracksSpec) {
-      try {
+    function parseAttrList(str) {
+      const out = {};
+      const re = /([A-Z0-9-]+)=("([^"]*)"|[^,]*)/g;
+      let m;
+      while ((m = re.exec(str)) !== null) {
         const br = getBridge();
         if (br && typeof br.probeStreamSizes === 'function') {
           const raw = br.probeStreamSizes(JSON.stringify({ tracks: tracksSpec }));
