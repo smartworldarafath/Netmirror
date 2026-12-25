@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 118
+    .line 119
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,7 +32,7 @@
 .method public run()V
     .locals 1
 
-    .line 121
+    .line 122
     invoke-static {}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$000()Lcom/reactnativecommunity/webview/NMSettingsController;
 
     move-result-object v0
@@ -45,7 +45,7 @@
 
     invoke-virtual {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->closeAll()V
 
-    .line 122
+    .line 123
     :cond_0
     return-void
 .end method
