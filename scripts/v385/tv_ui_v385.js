@@ -45,3 +45,7 @@
     '  background-color: #06080b !important;',
     '  background-image:',
     '    radial-gradient(circle at 82% 8%, rgba(225, 29, 36, 0.14) 0%, transparent 45%),',
+    '    url("' + TV_GRID_SVG + '") !important;',
+    '  background-size: 100% 100%, 64px 64px !important;',
+    '}',
+    'body.nm-tv-10ft {',
