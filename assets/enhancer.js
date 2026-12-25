@@ -14851,3 +14851,6 @@
       '  background: transparent !important;',
       '}',
       'html[data-nm-ui="nothing"] h1, html[data-nm-ui="nothing"] h2, html[data-nm-ui="nothing"] h3,',
+      'html[data-nm-ui="nothing"] .tray-title, html[data-nm-ui="nothing"] .section-title,',
+      'html[data-nm-ui="nothing"] .nm-dock-label, html[data-nm-ui="nothing"] .model-title,',
+      'html[data-nm-ui="nothing"] .model-btn-play, html[data-nm-ui="nothing"] .model-btn-download,',
