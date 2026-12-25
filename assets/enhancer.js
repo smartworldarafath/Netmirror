@@ -5711,19 +5711,19 @@
     .nm-off-spot-tags {
       font-size: 12.5px;
       font-weight: 600;
-      font-weight: 700;
+      color: var(--nm-subtext);
     }
-    .nm-off-poster-ott {
-      position: absolute;
-      top: 7px;
-      left: 7px;
-      transform: scale(0.84);
-      transform-origin: top left;
+    .nm-off-spot-btns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 340px;
+      margin-top: 4px;
     }
-    .nm-off-poster-title {
-      margin-top: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
+    .nm-off-play-pill {
+      flex: 1;
       color: var(--nm-text);
       white-space: nowrap;
       overflow: hidden;
