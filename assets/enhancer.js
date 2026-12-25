@@ -4763,19 +4763,19 @@
     }
     .nm-dl-chip.selected .nm-dl-chip-size {
       background: #e50914;
+      color: #ffffff;
+    }
+    .nm-dl-ep-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 28px 10px 14px;
+      text-overflow: ellipsis;
       overflow: hidden;
       white-space: nowrap;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.18);
       background: rgba(255, 255, 255, 0.10);
       backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 12px rgba(0, 0, 0, 0.18);
-      color: var(--nm-text);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 200ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
     }
     html.nm-theme-light .nm-dl-ep-select {
       background: rgba(255, 255, 255, 0.72);
