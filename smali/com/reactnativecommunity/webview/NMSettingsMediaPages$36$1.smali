@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 1509
+    .line 1523
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,12 +46,12 @@
 .method public run()V
     .locals 3
 
-    .line 1512
+    .line 1526
     invoke-static {}, Lcom/reactnativecommunity/webview/NMDownloadManager;->checkGithubReleasesNative()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1513
+    .line 1527
     invoke-static {}, Lcom/reactnativecommunity/webview/NMSettingsMediaPages;->access$500()Landroid/os/Handler;
 
     move-result-object v1
@@ -62,6 +62,6 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1597
+    .line 1613
     return-void
 .end method
