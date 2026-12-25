@@ -101,3 +101,7 @@
     '#nm-tv-topbar .nm-tv-nav-btn.active {',
     '  background: #e50914; color: #ffffff; box-shadow: 0 0 18px rgba(229, 9, 20, 0.45);',
     '}',
+    'html[data-nm-ui="nothing"] #nm-tv-topbar .nm-tv-nav-btn {',
+    '  font-family: var(--tv-dot-font); text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px;',
+    '}',
+    'html[data-nm-ui="nothing"] #nm-tv-topbar .nm-tv-nav-btn.active {',
