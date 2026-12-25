@@ -14885,3 +14885,6 @@
       '  -webkit-backdrop-filter: none !important;',
       '}',
       'html[data-nm-ui="nothing"] .spotlight .btn-play {',
+      '  height: 46px !important;',
+      '  border-radius: 9999px !important;',
+      '  background: #ffffff !important;',
