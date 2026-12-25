@@ -97,3 +97,7 @@
     '  color: rgba(255, 255, 255, 0.78); font-size: 14.5px; font-weight: 600;',
     '  cursor: pointer; transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;',
     '  display: inline-flex; align-items: center; gap: 8px;',
+    '}',
+    '#nm-tv-topbar .nm-tv-nav-btn.active {',
+    '  background: #e50914; color: #ffffff; box-shadow: 0 0 18px rgba(229, 9, 20, 0.45);',
+    '}',
