@@ -14826,19 +14826,19 @@
           el: btn,
           id: e.pointerId,
           x: e.clientX,
-      '  min-height: 60px !important;',
-      '}',
-      'html[data-nm-ui="default"] #exampleModalScrollable .nm-modal-tab-pill { background: #e50914 !important; }',
-      'html[data-nm-ui="default"] #exampleModalScrollable .model-table {',
-      '  background: rgba(32, 25, 27, 0.72) !important;',
-      '  border: 1px solid rgba(255, 255, 255, 0.10) !important;',
-      '  border-radius: 16px !important;',
-      '  overflow: hidden !important;',
-      '}',
-
-      /* ---- NOTHING OS MOBILE UI (Pitch Black + Drafting Grid + Dot-Matrix + Nothing Red) ---- */
-      'html[data-nm-ui="nothing"] {',
-      '  --nt-red: #d71921;',
+          y: e.clientY,
+          box: r,
+          feel: e.pointerType === 'mouse' ? POINTER_FEEL : TOUCH_FEEL,
+          springs: ensurePressSprings(btn)
+        };
+        trackPress(e);
+      }, true);
+      window.addEventListener('pointermove', function (e) {
+        if (activePress && e.pointerId === activePress.id) trackPress(e);
+      }, { passive: true });
+      window.addEventListener('pointerup', releasePress, { passive: true });
+      window.addEventListener('pointercancel', releasePress, { passive: true });
+    }
       '  --nt-green: #4ade80;',
       '  --nt-surface: #121214;',
       '  --nt-surface-2: #1c1c1f;',
