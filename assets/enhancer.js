@@ -14679,3 +14679,5 @@
       '  background-image: none !important;',
       '  background-attachment: scroll !important;',
       '}',
+      'html[data-nm-ui="default"] #nm-ui-backdrop, html:not([data-nm-ui]) #nm-ui-backdrop {',
+      '  background-color: #080607 !important;',
