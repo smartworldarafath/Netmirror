@@ -9554,19 +9554,19 @@
 
         await Promise.all([
           new Promise(function (res) { setTimeout(res, 290); }),
-      ready = true;
-      t0 = performance.now();
-      ci = -1;
-      rafId = requestAnimationFrame(loop);
-    };
-    img.src = NM_N_LOGO_SRC;
+          fetch('/mobile/setting.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: fd.toString(),
+            credentials: 'same-origin'
+          }).catch(function () {})
+        ]);
 
-    loaderAnimControl = {
-      setProgress: function (pct) {
-        if (typeof pct === 'number' && !isNaN(pct)) {
-          targetPr = Math.max(0.04, Math.min(0.98, pct / 100));
-        }
-      },
+        window.location.href = '/mobile/home?app=1';
+      } catch (err) {
+        if (curtain) curtain.classList.remove('show');
+        try { sessionStorage.removeItem('nm_ott_entering'); } catch (e) {}
+        setDockHidden(false);
       finish: function () {
         if (!alive || mode !== 'load') return;
         pr0 = curPr;
