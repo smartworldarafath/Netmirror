@@ -15094,3 +15094,5 @@
       /* Nothing Search Input */
       'html[data-nm-ui="nothing"] #search input[type="search"],',
       'html[data-nm-ui="nothing"] #search input[type="text"] {',
+      '  height: 48px !important; border-radius: 9999px !important;',
+      '  background: #161619 !important; border: 1px solid rgba(255, 255, 255, 0.18) !important;',
