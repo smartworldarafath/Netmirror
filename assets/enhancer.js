@@ -12956,19 +12956,19 @@
     }
   }
 
-  function syncModalPlayButtonState(forceState) {
-    const modal = document.getElementById('exampleModalScrollable');
-    if (!modal) return;
-    const playBtn = modal.querySelector('.model-btn-play');
-    if (!playBtn) return;
-    const labelSpan = playBtn.querySelector('.btn-main-play');
-    const origImg = playBtn.querySelector('img');
-    const playerEl = document.getElementById('player');
-    const isPlayerActive = !!(playerEl && !playerEl.classList.contains('hide')) && forceState !== 'closed';
+  let _activeHoldJobId = '';
 
-    if (!isPlayerActive) {
-      if (labelSpan) {
-        if (playBtn.dataset.origLabel && playBtn.dataset.origLabel !== 'Pause') {
+  function ensureDlHoldModal() {
+    let holdModal = document.getElementById('nm-dl-hold-modal');
+    if (holdModal) return holdModal;
+    holdModal = document.createElement('div');
+    holdModal.id = 'nm-dl-hold-modal';
+    holdModal.innerHTML =
+      '<div class="nm-dl-hold-card">' +
+        '<div class="nm-dl-hold-title" id="nm-dl-hold-title">Active Download</div>' +
+        '<div class="nm-dl-hold-sub" id="nm-dl-hold-sub">Choose whether to continue or cancel this download.</div>' +
+        '<div class="nm-dl-hold-btns">' +
+          '<button type="button" class="nm-dl-hold-btn cancel" id="nm-dl-hold-cancel">Cancel Download</button>' +
           labelSpan.textContent = playBtn.dataset.origLabel;
         } else {
           const cur = labelSpan.textContent.trim();
