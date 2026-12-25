@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 305
+    .line 310
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$3;->val$urls:Ljava/util/List;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$3;->val$appCtx:Landroid/content/Context;
@@ -55,13 +55,13 @@
 .method public run()V
     .locals 4
 
-    .line 308
+    .line 313
     nop
 
-    .line 309
+    .line 314
     nop
 
-    .line 310
+    .line 315
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$3;->val$urls:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -85,38 +85,38 @@
 
     check-cast v2, Ljava/lang/String;
 
-    .line 311
+    .line 316
     iget-object v3, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$3;->val$appCtx:Landroid/content/Context;
 
     invoke-static {v3, v2}, Lcom/reactnativecommunity/webview/NMSettingsStore;->access$000(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/Bitmap;
 
     move-result-object v3
 
-    .line 312
+    .line 317
     if-eqz v3, :cond_0
 
-    .line 313
+    .line 318
     nop
 
-    .line 314
+    .line 319
     move-object v1, v2
 
     move-object v2, v3
 
     goto :goto_1
 
-    .line 316
+    .line 321
     :cond_0
     move-object v2, v3
 
     goto :goto_0
 
-    .line 317
+    .line 322
     :cond_1
     :goto_1
     if-eqz v2, :cond_2
 
-    .line 318
+    .line 323
     invoke-static {}, Lcom/reactnativecommunity/webview/NMSettingsStore;->access$100()Landroid/util/LruCache;
 
     move-result-object v0
@@ -125,7 +125,7 @@
 
     invoke-virtual {v0, v3, v2}, Landroid/util/LruCache;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 319
+    .line 324
     if-eqz v1, :cond_2
 
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$3;->val$primary:Ljava/lang/String;
@@ -136,18 +136,18 @@
 
     if-nez v0, :cond_2
 
-    .line 320
+    .line 325
     invoke-static {}, Lcom/reactnativecommunity/webview/NMSettingsStore;->access$100()Landroid/util/LruCache;
 
     move-result-object v0
 
     invoke-virtual {v0, v1, v2}, Landroid/util/LruCache;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 323
+    .line 328
     :cond_2
     nop
 
-    .line 324
+    .line 329
     invoke-static {}, Lcom/reactnativecommunity/webview/NMSettingsStore;->access$200()Landroid/os/Handler;
 
     move-result-object v0
@@ -158,6 +158,6 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 335
+    .line 340
     return-void
 .end method
