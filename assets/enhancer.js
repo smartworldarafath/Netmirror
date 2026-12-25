@@ -13345,19 +13345,19 @@
           try { bd.remove(); } catch (e) {}
         });
         if (document.body) {
-
-    // Wrap set_model_post & playerstart once available
-    function wrapSiteFns() {
-      neutralizeLegacyRotation();
-      if (typeof window.set_model_post === 'function' && !window.set_model_post._nmWrapped) {
-        const origSet = window.set_model_post;
-        const wrappedSet = function (postId) {
-          const sid = String(postId || '');
-          const now = Date.now();
-          if (sid && window.__NM_LAST_MODAL_POST__ && window.__NM_LAST_MODAL_POST__.id === sid && (now - window.__NM_LAST_MODAL_POST__.ts) < 850) {
-            return;
-          }
-          if (window.__NM_MODAL_SWEEP_TIMER__) {
+          document.body.classList.remove('modal-open', 'nm-modal-open');
+          if (document.body.style.overflow === 'hidden') document.body.style.overflow = '';
+          if (document.body.style.paddingRight) document.body.style.paddingRight = '';
+        }
+        if (modal && !isShown) {
+          modal.style.display = 'none';
+          try {
+            const bs = window.bootstrap && window.bootstrap.Modal && window.bootstrap.Modal.getInstance(modal);
+            if (bs) bs._isTransitioning = false;
+          } catch (e) {}
+        }
+      } else {
+        const bds = document.querySelectorAll('.modal-backdrop');
             clearTimeout(window.__NM_MODAL_SWEEP_TIMER__);
             window.__NM_MODAL_SWEEP_TIMER__ = 0;
           }
