@@ -13696,19 +13696,19 @@
       if (typeof window.clear_model_post === 'function' && !window.clear_model_post._nmWrapped) {
         const origClear = window.clear_model_post;
         const wrappedClear = function () {
-      matchLink = links.find(function (a) { return /home/i.test(a.textContent || '') || /home/i.test(a.getAttribute('onclick') || ''); });
-    } else if (sectionIdx === 1) {
-      matchLink = links.find(function (a) { return /series/i.test(a.textContent || '') || /series/i.test(a.getAttribute('onclick') || ''); });
-    } else if (sectionIdx === 2) {
-      matchLink = links.find(function (a) { return /movie/i.test(a.textContent || '') || /movie/i.test(a.getAttribute('onclick') || ''); });
-    }
-    if (matchLink) {
-      const m = (matchLink.getAttribute('onclick') || '').match(/location\.href\s*=\s*['"]([^'"]+)['"]/);
-      if (m) return m[1];
-    }
-    if (sectionIdx === 1) return '/mobile/series?app=1';
-    if (sectionIdx === 2) return '/mobile/movies?app=1';
-    return '/mobile/home?app=1';
+          const p = document.getElementById('player');
+          if (p && !p.classList.contains('hide')) {
+            document.body.classList.remove('nm-player-portrait', 'nm-player-landscape', 'nm-player-inline');
+            if (window.NetMirrorNative && typeof window.NetMirrorNative.exitVideoPlayer === 'function') {
+              try { window.NetMirrorNative.exitVideoPlayer(); } catch (err) {}
+            }
+            p.classList.add('hide');
+            if (document.body) document.body.classList.remove('overflow3');
+            if (typeof window.jwplayer === 'function') {
+              try { window.jwplayer().stop().remove(); } catch (err) {}
+            }
+          }
+          syncModalPlayButtonState('closed');
   }
 
   function navigateSectionSpa(targetUrl, sectionIdx) {
