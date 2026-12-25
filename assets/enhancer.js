@@ -13358,19 +13358,19 @@
         }
       } else {
         const bds = document.querySelectorAll('.modal-backdrop');
-            clearTimeout(window.__NM_MODAL_SWEEP_TIMER__);
-            window.__NM_MODAL_SWEEP_TIMER__ = 0;
-          }
-          if (sid) window.__NM_LAST_MODAL_POST__ = { id: sid, ts: now };
-          enhanceModalUI();
-          const modal = document.getElementById('exampleModalScrollable');
-          if (modal) {
-            modal.classList.remove('nm-modal-anim-out', 'nm-modal-anim-in');
-            modal.classList.add('fade');
-            try {
-              const bs = window.bootstrap && window.bootstrap.Modal && window.bootstrap.Modal.getInstance(modal);
-              if (bs) bs._isTransitioning = false;
-            } catch (e) {}
+        for (let i = 0; i < bds.length - 1; i++) {
+          try { bds[i].remove(); } catch (e) {}
+        }
+      }
+    } catch (e) {}
+  }
+
+  function enhanceModalUI() {
+    syncOttPlatformClasses();
+    const modal = document.getElementById('exampleModalScrollable');
+    if (!modal) return;
+    modal.classList.add('fade');
+
             if (!modal.classList.contains('show')) {
               cleanupStaleModalState(false);
             }
