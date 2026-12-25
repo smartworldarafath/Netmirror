@@ -14008,19 +14008,19 @@
       matchLink = links.find(function (a) { return /series/i.test(a.textContent || '') || /series/i.test(a.getAttribute('onclick') || ''); });
     } else if (sectionIdx === 2) {
       matchLink = links.find(function (a) { return /movie/i.test(a.textContent || '') || /movie/i.test(a.getAttribute('onclick') || ''); });
-    if (instant) {
-      ind.style.transition = 'none';
-      ind.style.width = width + 'px';
-      ind.style.height = height + 'px';
-      ind.style.transform = 'translate3d(' + left + 'px, -50%, 0)';
-      ind.style.opacity = '1';
-      void ind.offsetWidth;
-      ind.style.transition = '';
-    } else {
-      ind.style.width = width + 'px';
-      ind.style.height = height + 'px';
-      ind.style.transform = 'translate3d(' + left + 'px, -50%, 0)';
-      ind.style.opacity = '1';
+    }
+    if (matchLink) {
+      const m = (matchLink.getAttribute('onclick') || '').match(/location\.href\s*=\s*['"]([^'"]+)['"]/);
+      if (m) return m[1];
+    }
+    if (sectionIdx === 1) return '/mobile/series?app=1';
+    if (sectionIdx === 2) return '/mobile/movies?app=1';
+    return '/mobile/home?app=1';
+  }
+
+  function navigateSectionSpa(targetUrl, sectionIdx) {
+    if (document.body && document.body.hasAttribute('data-nm-offline')) {
+      const targetSec = sectionIdx === 1 ? 'series' : (sectionIdx === 2 ? 'movies' : 'all');
     }
   }
 
