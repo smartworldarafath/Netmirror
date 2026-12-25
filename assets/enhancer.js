@@ -9567,19 +9567,19 @@
         if (curtain) curtain.classList.remove('show');
         try { sessionStorage.removeItem('nm_ott_entering'); } catch (e) {}
         setDockHidden(false);
-      finish: function () {
-        if (!alive || mode !== 'load') return;
-        pr0 = curPr;
-        mode = 'fin';
-        finT = performance.now();
-        if (t1) t1.classList.remove('show');
-      },
-      stop: stop
-    };
-    return loaderAnimControl;
-  }
+        window.location.href = '/mobile/home?app=1';
+      }
+    }
 
-  function checkAndBypassAd() {
+    document.addEventListener('click', function (e) {
+      const ottBtn = e.target.closest('.ott-act[data-ott], [data-ott]');
+      if (!ottBtn) return;
+      const targetOtt = ottBtn.getAttribute('data-ott');
+      if (!targetOtt) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+      switchOttSmooth(targetOtt, ottBtn);
     const hasCatalog = !!document.querySelector('.tray-container, .bottom-navigation-container');
     if (hasCatalog) {
       getActiveOnlineOrigin();
