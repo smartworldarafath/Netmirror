@@ -3,7 +3,7 @@
 .source "NMSettingsController.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch$OnToggleListener;
 
 
 # annotations
@@ -20,41 +20,21 @@
 # instance fields
 .field final synthetic this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-.field final synthetic val$categories:[Ljava/lang/String;
-
 .field final synthetic val$ctx:Landroid/content/Context;
 
-.field final synthetic val$descInput:Landroid/widget/EditText;
-
-.field final synthetic val$deviceInfo:Ljava/lang/String;
-
-.field final synthetic val$labels:[Ljava/lang/String;
-
-.field final synthetic val$selectedCat:[I
-
-.field final synthetic val$titleInput:Landroid/widget/EditText;
+.field final synthetic val$logSub:Landroid/widget/TextView;
 
 
 # direct methods
-.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/widget/EditText;Landroid/widget/EditText;Landroid/content/Context;[I[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)V
+.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/widget/TextView;Landroid/content/Context;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
             0x1010,
-            0x1010,
-            0x1010,
-            0x1010,
-            0x1010,
-            0x1010,
             0x1010
         }
         names = {
-            null,
-            null,
-            null,
-            null,
-            null,
             null,
             null,
             null
@@ -67,22 +47,12 @@
         }
     .end annotation
 
-    .line 1977
+    .line 2030
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$titleInput:Landroid/widget/EditText;
+    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$logSub:Landroid/widget/TextView;
 
-    iput-object p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$descInput:Landroid/widget/EditText;
-
-    iput-object p4, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$ctx:Landroid/content/Context;
-
-    iput-object p5, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$selectedCat:[I
-
-    iput-object p6, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$categories:[Ljava/lang/String;
-
-    iput-object p7, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$labels:[Ljava/lang/String;
-
-    iput-object p8, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$deviceInfo:Ljava/lang/String;
+    iput-object p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -91,318 +61,40 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 7
+.method public onToggle(Z)V
+    .locals 2
 
-    .line 1980
-    const-string p1, "UTF-8"
+    .line 2033
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$logSub:Landroid/widget/TextView;
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$titleInput:Landroid/widget/EditText;
+    if-eqz p1, :cond_0
 
-    invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
-
-    move-result-object v0
-
-    const-string v1, ""
-
-    if-eqz v0, :cond_0
-
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$titleInput:Landroid/widget/EditText;
-
-    invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v0
+    .line 2034
+    const-string p1, "Beta mode \u2014 Log attachment is currently inactive"
 
     goto :goto_0
 
+    .line 2035
     :cond_0
-    move-object v0, v1
+    const-string p1, "Off \u2022 Currently in Beta mode \u2014 log collection is inactive"
 
-    .line 1981
+    .line 2033
     :goto_0
-    iget-object v2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$descInput:Landroid/widget/EditText;
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {v2}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_1
-
-    iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$descInput:Landroid/widget/EditText;
-
-    invoke-virtual {v1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 1982
-    :cond_1
-    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v2
-
-    const/4 v3, 0x0
-
-    if-eqz v2, :cond_2
-
-    .line 1983
+    .line 2036
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$ctx:Landroid/content/Context;
 
-    const-string v0, "Please enter a brief title first."
+    const-string v0, "Diagnostic Log is in Beta mode and is not active yet."
 
-    invoke-static {p1, v0, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    const/4 v1, 0x0
+
+    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 1984
-    return-void
-
-    .line 1986
-    :cond_2
-    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_3
-
-    .line 1987
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$ctx:Landroid/content/Context;
-
-    const-string v0, "Please enter a description."
-
-    invoke-static {p1, v0, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-
-    .line 1988
-    return-void
-
-    .line 1991
-    :cond_3
-    :try_start_0
-    iget-object v2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$selectedCat:[I
-
-    aget v2, v2, v3
-
-    .line 1992
-    iget-object v4, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$categories:[Ljava/lang/String;
-
-    aget-object v4, v4, v2
-
-    .line 1993
-    iget-object v5, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$labels:[Ljava/lang/String;
-
-    aget-object v2, v5, v2
-
-    .line 1994
-    new-instance v5, Ljava/lang/StringBuilder;
-
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v6, "["
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    const-string v6, "] "
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 1995
-    new-instance v5, Ljava/lang/StringBuilder;
-
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v6, "**Type:** "
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v5, "\n**App Version:** v"
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v5, "3.8.0"
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v5, " (build "
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const/16 v5, 0x17c
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v5, ")\n**Device:** "
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    iget-object v5, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$deviceInfo:Ljava/lang/String;
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v5, "\n**Diagnostic Log:** Inactive (Beta)\n\n### Description\n"
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 2000
-    new-instance v4, Ljava/lang/StringBuilder;
-
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v5, "https://github.com/smartworldarafath/Netmirror/issues/new?title="
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    .line 2001
-    invoke-static {v0, p1}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v4, "&body="
-
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    .line 2002
-    invoke-static {v1, p1}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v1, "&labels="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    .line 2003
-    invoke-static {v2, p1}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    .line 2004
-    new-instance v0, Landroid/content/Intent;
-
-    const-string v1, "android.intent.action.VIEW"
-
-    invoke-static {p1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
-
-    move-result-object p1
-
-    invoke-direct {v0, v1, p1}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-
-    .line 2005
-    const/high16 p1, 0x10000000
-
-    invoke-virtual {v0, p1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-
-    .line 2006
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$ctx:Landroid/content/Context;
-
-    invoke-virtual {p1, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    .line 2009
-    goto :goto_1
-
-    .line 2007
-    :catchall_0
-    move-exception p1
-
-    .line 2008
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$72;->val$ctx:Landroid/content/Context;
-
-    const-string v0, "Unable to open GitHub link on this device."
-
-    invoke-static {p1, v0, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-
-    .line 2010
-    :goto_1
+    .line 2037
     return-void
 .end method
