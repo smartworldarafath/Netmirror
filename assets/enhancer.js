@@ -8113,19 +8113,19 @@
                         aObj.parsed = parseM3u8Segments(await ar.text(), aObj.uri);
                       }
                       if (aObj.parsed && aObj.parsed.segs.length) {
-        tabsWrap.querySelectorAll('.nm-odm-tab').forEach(function (t) {
-          t.addEventListener('click', function () {
-            const next = t.getAttribute('data-ot');
-            if (next === odmTab) return;
-            const slideDir = next === 'details' ? 1 : -1;
-            odmTab = next;
-            renderOdmTabs(slideDir);
-          });
-        });
+                        audioTracksPayload.push({
+                          label: aObj.label,
+                          lang: aObj.lang || 'hin',
+                          segUrls: aObj.parsed.segs,
+                          durs: aObj.parsed.durs,
+                          keyUrl: aObj.parsed.keyUrl || '',
+                          keyMethod: aObj.parsed.keyMethod || '',
+                          keyIv: aObj.parsed.keyIv || ''
+                        });
+                      }
+                    }
+                  }
 
-        if (odmTab === 'episodes' && hasEps) {
-          panelEl.innerHTML = eps.map(function (epItem, idx) {
-            const tImg = base ? (base + '/dl/' + encodeURIComponent(epItem.id) + '/poster.jpg') : (epItem.poster || '');
             const epLbl = (epItem.epNum || ('E' + (idx + 1))) + (epItem.epTitle ? ' • ' + epItem.epTitle : '');
             return '<div class="nm-odm-ep-card" data-odm-ep="' + escapeHtml(epItem.id) + '">' +
               '<div class="nm-odm-ep-thumb"><img src="' + escapeHtml(tImg) + '" alt=""><div class="nm-odm-ep-play">' + ICONS.play + '</div></div>' +
