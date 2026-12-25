@@ -13813,19 +13813,19 @@
       const playEl = document.querySelector('.spotlight .btn-play[data-post], .spotlight [data-post]');
       if (playEl && playEl.getAttribute('data-post')) return playEl.getAttribute('data-post');
       const poster = document.querySelector('.spotlight .header-poster');
-        <span class="nm-dock-label">Home</span>
-      </button>
+      if (poster) {
+        const bg = poster.style.backgroundImage || '';
+        const m = bg.match(/\/([0-9]{5,})(?:\.[a-z0-9]+)?/i);
+        if (m) return m[1];
+      }
+      return '';
+    }
 
-      <button type="button" data-section="1" class="nm-dock-item" aria-label="Series">
-        <div class="nm-dock-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8.5 3.5L12 7l3.5-3.5" />
-            <rect x="4" y="7" width="16" height="11" rx="2.2" />
-            <path d="M8.5 21h7" />
-            <path d="M12 18v3" />
-          </svg>
-        </div>
-        <span class="nm-dock-label">Series</span>
+    function syncSpotlightSaveBtn() {
+      const btn = document.querySelector('.spotlight .btn-mylist');
+      if (!btn) return;
+      const pid = getSpotlightPostId();
+      const saved = pid ? NMLibrary.isSaved(pid) : false;
       </button>
 
       <div class="nm-dock-center">
