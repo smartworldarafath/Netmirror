@@ -7139,19 +7139,19 @@
       eng.resize();
       if (alive && ready && !rafId && !document.hidden) {
         rafId = requestAnimationFrame(loop);
-          const u = br.getLocalServerUrl();
-          if (u) return u;
-        } catch (e) {}
       }
-      if (window.location.origin && window.location.origin.indexOf('http://127.0.0.1:') === 0) {
-        return window.location.origin;
-      }
-      return '';
     }
-
-    function isMovieDownloaded(postId) {
-      if (!postId) return false;
-      const list = fetchListNative();
+    function onVisChange() {
+      if (document.hidden) {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      } else if (alive && ready && !rafId && mode !== 'done') {
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+    function onOnlineEvt() {
+      probeLiveOnline(function (ok) { if (ok) goOk(); });
+    }
+    window.addEventListener('resize', onResize);
       return list.some(function (it) {
         return String(it.postId || '') === String(postId) && it.type === 'movie' && it.status === 'completed';
       });
