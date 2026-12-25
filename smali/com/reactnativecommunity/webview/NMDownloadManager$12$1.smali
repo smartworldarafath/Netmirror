@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 1837
+    .line 1839
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$12$1;->this$0:Lcom/reactnativecommunity/webview/NMDownloadManager$12;
 
     invoke-direct {p0}, Landroid/webkit/WebViewClient;-><init>()V
@@ -43,10 +43,10 @@
 .method public onPageFinished(Landroid/webkit/WebView;Ljava/lang/String;)V
     .locals 7
 
-    .line 1850
+    .line 1852
     invoke-super {p0, p1, p2}, Landroid/webkit/WebViewClient;->onPageFinished(Landroid/webkit/WebView;Ljava/lang/String;)V
 
-    .line 1852
+    .line 1854
     :try_start_0
     const-string v0, "com.reactnativecommunity.webview.UIEnhancer"
 
@@ -72,7 +72,7 @@
 
     aput-object v4, v3, v6
 
-    .line 1853
+    .line 1855
     invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
@@ -83,7 +83,7 @@
 
     aput-object p2, v1, v6
 
-    .line 1854
+    .line 1856
     const/4 p1, 0x0
 
     invoke-virtual {v0, p1, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
@@ -92,21 +92,21 @@
 
     goto :goto_0
 
-    .line 1855
+    .line 1857
     :catchall_0
     move-exception p1
 
     :goto_0
     nop
 
-    .line 1856
+    .line 1858
     return-void
 .end method
 
 .method public shouldOverrideUrlLoading(Landroid/webkit/WebView;Ljava/lang/String;)Z
     .locals 1
 
-    .line 1840
+    .line 1842
     const/4 p1, 0x0
 
     if-eqz p2, :cond_0
@@ -121,7 +121,7 @@
 
     return p1
 
-    .line 1841
+    .line 1843
     :cond_0
     if-eqz p2, :cond_1
 
@@ -133,19 +133,19 @@
 
     if-eqz p2, :cond_1
 
-    .line 1842
+    .line 1844
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$12$1;->this$0:Lcom/reactnativecommunity/webview/NMDownloadManager$12;
 
     iget-object p1, p1, Lcom/reactnativecommunity/webview/NMDownloadManager$12;->val$act:Landroid/app/Activity;
 
     invoke-static {p1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->tryGoOnline(Landroid/app/Activity;)V
 
-    .line 1843
+    .line 1845
     const/4 p1, 0x1
 
     return p1
 
-    .line 1845
+    .line 1847
     :cond_1
     return p1
 .end method
