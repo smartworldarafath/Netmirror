@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/reactnativecommunity/webview/NMSettingsController;->buildTextSwitchRow(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;)Landroid/widget/LinearLayout;
+    value = Lcom/reactnativecommunity/webview/NMSettingsController;->buildBetaPage(Landroid/content/Context;)Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,11 +20,11 @@
 # instance fields
 .field final synthetic this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-.field final synthetic val$sw:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
+.field final synthetic val$ctx:Landroid/content/Context;
 
 
 # direct methods
-.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;)V
+.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/content/Context;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
@@ -43,10 +43,10 @@
         }
     .end annotation
 
-    .line 2394
+    .line 2393
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$82;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$82;->val$sw:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
+    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$82;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -58,20 +58,20 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 2395
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$82;->val$sw:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
+    .line 2394
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$82;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$82;->val$sw:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$82;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    invoke-virtual {v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;->isChecked()Z
+    iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$82;->val$ctx:Landroid/content/Context;
 
-    move-result v0
+    invoke-static {v0, v1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$2700(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/content/Context;)Landroid/view/View;
 
-    const/4 v1, 0x1
+    move-result-object v0
 
-    xor-int/2addr v0, v1
+    const-string v1, "group_enjoy"
 
-    invoke-virtual {p1, v0, v1, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;->setChecked(ZZZ)V
+    invoke-virtual {p1, v1, v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->pushPage(Ljava/lang/String;Landroid/view/View;)V
 
     return-void
 .end method
