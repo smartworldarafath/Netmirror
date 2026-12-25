@@ -15670,3 +15670,16 @@
       '}',
       'html[data-nm-ui="nothing"] #nm-sub-true-lg h1, html[data-nm-ui="nothing"] #nm-sub-true-lg h2,',
       'html[data-nm-ui="nothing"] #nm-sub-group-enjoy h1, html[data-nm-ui="nothing"] #nm-sub-group-enjoy h2 {',
+      '  font-family: var(--nt-dot-font) !important;',
+      '  text-transform: uppercase !important;',
+      '}'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  window.__NM_APPLY_APP_UI__ = function (styleName) {
+    var s = styleName === 'nothing' ? 'nothing' : 'default';
+    try { localStorage.setItem('nm_app_ui_style', s); } catch (e) {}
+    ensureAppUiStyle();
+    if (document.documentElement) {
+      document.documentElement.setAttribute('data-nm-ui', s);
