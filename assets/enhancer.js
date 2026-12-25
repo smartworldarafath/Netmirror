@@ -6801,19 +6801,19 @@
     const streaks = Array.from({ length: 170 }, function () {
       return {
         x: rnd(),
-      out: out,
-      resize: resize,
-      buildGlow: buildGlow,
-      drawN: drawN,
-      drawStreaks: drawStreaks,
-      clearFrame: clearFrame,
-      getMetrics: function () { return { W: W, H: H, dpr: dpr }; }
-    };
-  }
-
-  let offlineAnimCleanup = null;
-  function unmountOfflineCanvasOverlay() {
-    if (typeof offlineAnimCleanup === 'function') {
+        w: 0.6 + rnd() * rnd() * 5,
+        c: COL[(rnd() * COL.length) | 0],
+        a: 0.25 + rnd() * 0.75,
+        ph: rnd() * 6.28,
+        sp: 3 + rnd() * 9
+      };
+    });
+    let W = 0, H = 0, dpr = 1;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 360;
+      H = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 800;
+      cv.width = Math.max(1, Math.round(W * dpr));
       try { offlineAnimCleanup(); } catch (e) {}
       offlineAnimCleanup = null;
     }
