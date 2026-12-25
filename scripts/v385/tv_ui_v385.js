@@ -232,3 +232,7 @@
     '}',
     'html[data-nm-ui="nothing"] body.nm-tv-10ft .tray-title,',
     'html[data-nm-ui="nothing"] body.nm-tv-10ft h2.tray-title,',
+    'html[data-nm-ui="nothing"] body.nm-tv-10ft h3 {',
+    '  font-family: var(--tv-dot-font) !important; text-transform: uppercase !important; letter-spacing: 0.06em !important;',
+    '}',
+    'html[data-nm-ui="nothing"] body.nm-tv-10ft h2.tray-title::after {',
