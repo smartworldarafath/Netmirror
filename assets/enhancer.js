@@ -5568,19 +5568,19 @@
       backdrop-filter: blur(18px) saturate(165%);
       -webkit-backdrop-filter: blur(18px) saturate(165%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(0, 0, 0, 0.22);
-      margin: 6px 14px 20px;
-      height: 410px;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--nm-border);
-      background: var(--nm-surface);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+      color: var(--nm-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
     }
-    @media (min-width: 720px) and (orientation: landscape) {
-      .nm-off-spot {
-        margin: 8px 28px 24px;
-        height: 440px;
-      }
+    html.nm-theme-light .nm-off-iconbtn {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+    .nm-off-iconbtn:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.18); }
+    .nm-off-onlinebtn {
     }
     .nm-off-spot img {
       width: 100%;
