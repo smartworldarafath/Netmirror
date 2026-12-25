@@ -4983,19 +4983,19 @@
       grid-template-rows: 0fr;
       opacity: 0;
       margin-bottom: 0;
-      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), margin-right 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease;
+      transform: translate3d(0, -8px, 0);
+      pointer-events: none;
+      transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1), margin-bottom 260ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .nm-dl-select-mode .nm-dl-chk {
-      width: 22px;
-      margin-right: 0;
-      opacity: 1;
-      transform: scale(1);
+    .nm-dl-select-bar-inner {
+      overflow: hidden;
+      min-height: 0;
     }
-    .nm-dl-card.selected .nm-dl-chk {
-      background: #e50914;
-      border-color: #e50914;
-      animation: nm-dl-chk-pop 280ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .nm-dl-select-bar-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     .nm-dl-card-thumb {
       width: 62px;
       height: 86px;
