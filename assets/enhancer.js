@@ -14475,19 +14475,19 @@
     const seasonPop = document.getElementById('nm-season-popup');
     if (seasonPop && (seasonPop.classList.contains('open') || seasonPop.classList.contains('visible'))) {
       closeSeasonPopup();
-        const dy = e.clientY - activePress.y;
-        const len = Math.hypot(dx, dy);
-        if (!len) {
-          setPressTarget(springs, [base, base, 0, 0], feel.press);
-          return;
-        }
-        const nx = dx / len;
-        const ny = dy / len;
-        const rubber = 1 - 1 / (1 + len / h / (5 * aspect));
-        const stretch = 1 + (6 / h) * rubber * Math.abs(Math.abs(nx) - Math.abs(ny));
-        const horiz = Math.abs(nx) > Math.abs(ny);
-        setPressTarget(
-          springs,
+      return true;
+    }
+
+    // 1. Profile popup open?
+    const profilePop = document.getElementById('nm-profile-pop');
+    if (profilePop && profilePop.classList.contains('visible')) {
+      closeProfilePopup();
+      return true;
+    }
+
+    // 2. Settings sub-screen open? (History, Likes, Saved, Appearance, Quality, Info, Updates, Advanced)
+    if (window.__NM_SETTINGS_SUBPAGE_OPEN__ || document.querySelector('.nm-subpage.active')) {
+      if (typeof window.__NM_CLOSE_SUBPAGE__ === 'function') {
           [
             base * (horiz ? stretch : 1 / stretch),
             base * (horiz ? 1 / stretch : stretch),
