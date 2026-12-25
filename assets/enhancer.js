@@ -11372,19 +11372,19 @@
             <div class="nm-blur-preview-panel">
               <div class="nm-preview-top">
                 <span>Menu</span>
-      });
-    }
+                <span class="nm-preview-cc-badge">CC</span>
+              </div>
+              <div class="nm-preview-row active">▶ Off</div>
+              <div class="nm-preview-row">English</div>
+              <div class="nm-preview-row">Hindi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(siBlurSub);
 
-    // Multi-level subpage stack helpers
-    const subpageStack = [];
-    window.__NM_SUBPAGE_STACK__ = subpageStack;
-
-    function closeDropdowns() {
-      document.querySelectorAll('.nm-sub-dropdown.open').forEach(function (d) {
-        d.classList.remove('open');
-        animateGlisseMenuEl(d, false, false);
-      });
-    }
+    // Subpage 8B-2: Home Floating Bar (Full Screen)
 
     function openSubpage(subId) {
       closeDropdowns();
