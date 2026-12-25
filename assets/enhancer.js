@@ -11424,19 +11424,19 @@
               <button type="button" class="nm-reset-btn" id="nm-dock-trans-reset-btn">Reset</button>
             </div>
           </div>
-      if (typeof window.__NM_SYNC_DOCK__ === 'function') {
-        window.__NM_SYNC_DOCK__(getRouteSectionIndex());
-      }
-    };
 
-    // Main settings & nested hub navigation bindings
-    document.getElementById('nm-btn-library-hub').addEventListener('click', function () {
-      openSubpage('nm-sub-library');
-    });
-    function readDlNetworkPrefs() {
-      let allowWifi = true;
-      let allowCellular = true;
-      try {
+          <input type="range" class="nm-range-input" id="nm-dock-trans-slider" min="0" max="100" step="1" value="${getDockTransparencyPct()}">
+
+          <div class="nm-dock-preview-box" id="nm-dock-preview-box">
+            <div class="nm-preview-demo-feed">
+              <div class="nm-demo-posters">
+                <div class="nm-demo-card c2"><span class="nm-demo-tag">NEW</span><span class="nm-demo-name">Horizon</span></div>
+                <div class="nm-demo-card c1"><span class="nm-demo-tag">TOP 10</span><span class="nm-demo-name">Crimson</span></div>
+                <div class="nm-demo-card c3"><span class="nm-demo-tag">FILM</span><span class="nm-demo-name">Solaris</span></div>
+              </div>
+            </div>
+            <div class="nm-dock-preview-el" id="nm-dock-preview-el">
+              <div class="nm-dp-ambient"></div>
         if (window.NetMirrorNative && typeof window.NetMirrorNative.getDownloadNetworkPrefs === 'function') {
           const parsed = JSON.parse(window.NetMirrorNative.getDownloadNetworkPrefs() || '{}');
           if (typeof parsed.allowWifi === 'boolean') allowWifi = parsed.allowWifi;
