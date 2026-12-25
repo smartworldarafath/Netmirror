@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 1195
+    .line 1267
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$39;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$39;->val$ctx:Landroid/content/Context;
@@ -58,7 +58,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 1196
+    .line 1268
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$39;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$39;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
@@ -69,7 +69,7 @@
 
     move-result-object v0
 
-    const-string v1, "assistive"
+    const-string v1, "app_ui"
 
     invoke-virtual {p1, v1, v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->pushPage(Ljava/lang/String;Landroid/view/View;)V
 
