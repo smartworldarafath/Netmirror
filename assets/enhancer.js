@@ -15049,3 +15049,5 @@
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-description {',
       '  font-size: 13px !important; line-height: 1.5 !important; color: #e4e4e7 !important;',
       '  text-transform: uppercase !important; letter-spacing: 0.02em !important;',
+      '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .casting {',
