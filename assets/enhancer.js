@@ -11294,19 +11294,19 @@
             <div class="nm-item-text">
               <div class="nm-item-title">Home Floating Bar</div>
               <div class="nm-item-subtitle" id="nm-si-dock-sub">Dock blur, transparency &amp; live dock preview</div>
+            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
+          </div>
+          <div class="nm-item" id="nm-btn-si-liquid">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #38bdf8, #818cf8);">${ICONS.quality}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Liquid Glass</div>
+              <div class="nm-item-subtitle" id="nm-si-lg-sub">Refraction, dispersion &amp; live optical preview</div>
+            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
+          </div>
         </div>
-      </div>
-    `;
-    document.body.appendChild(siLiquidSub);
-
-    // Subpage 9: Beta Testing
-    const betaSub = document.createElement('div');
-    betaSub.id = 'nm-sub-beta';
-    betaSub.className = 'nm-subpage';
-    betaSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
           <div class="nm-sub-title">Beta Testing</div>
         </div>
       </div>
