@@ -15136,3 +15136,5 @@
 
   var initial = 'default';
   try {
+    if (localStorage.getItem('nm_app_ui_style') === 'nothing') initial = 'nothing';
+  } catch (e) {}
