@@ -14924,3 +14924,5 @@
       '  backdrop-filter: none !important;',
       '  -webkit-backdrop-filter: none !important;',
       '}',
+      'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active {',
+      '  background: #ffffff !important;',
