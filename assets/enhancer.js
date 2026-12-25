@@ -14280,19 +14280,19 @@
       }
 
       const onclickAttr = link.getAttribute('onclick') || '';
+      let targetUrl = '';
+      const m = onclickAttr.match(/location\.href\s*=\s*['"]([^'"]+)['"]/);
+      if (m) targetUrl = m[1];
+      if (!targetUrl || onclickAttr.includes('reload')) return;
 
-  function syncTopLeftBrandLogo() {
-    try {
-      const logos = document.querySelectorAll('.nav-logo img.brand-logo, .header .nav-logo img, header .nav-logo img');
-      for (let i = 0; i < logos.length; i++) {
-        const img = logos[i];
-        if (!img) continue;
-        const orig = img.getAttribute('data-nm-orig-src') || img.getAttribute('src') || '';
-        const isDefaultN = !orig || /nf2|icon_x192|netflix|netmirror|n-logo/i.test(orig) || orig.indexOf('data:image/webp;base64,') === 0;
-        if (!isDefaultN) {
-          if (img.hasAttribute('data-nm-app-icon')) img.removeAttribute('data-nm-app-icon');
-          continue;
-        }
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (window.__NM_SETTINGS_OPEN__ && typeof window.__NM_CLOSE_SETTINGS__ === 'function') {
+        window.__NM_CLOSE_SETTINGS__();
+      }
+      const sec = targetUrl.toLowerCase().includes('series') ? 1 : (targetUrl.toLowerCase().includes('movie') ? 2 : 0);
+      updateDockIndicator(sec);
         if (!img.getAttribute('data-nm-orig-src') && orig && orig.indexOf('data:') !== 0) {
           img.setAttribute('data-nm-orig-src', orig);
         }
