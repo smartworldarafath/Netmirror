@@ -12540,19 +12540,19 @@
         hdCheckbox.checked = isHd;
         hdStatus.textContent = isHd ? 'High-bitrate 1080p active' : 'Standard definition streaming';
         showToast(isHd ? '1080p Full HD Enabled' : '1080p Standard Quality Enabled');
-
-        wrap.addEventListener('pointerdown', function (e) {
-          if (!e.isPrimary || e.button !== 0) return;
-          e.stopPropagation();
-          dragId = e.pointerId;
-          try { wrap.setPointerCapture(dragId); } catch (err) {}
-          wrap.classList.add('nm-gs-dragging');
-          scrubTo(e.clientX);
-        });
-        wrap.addEventListener('pointermove', function (e) {
-          if (dragId !== e.pointerId) return;
-          e.stopPropagation();
-          scrubTo(e.clientX);
+      })
+      .catch(function () {
+        showToast('Error toggling 1080p setting');
+      });
+    }
+    document.getElementById('nm-1080p-row').addEventListener('click', function (e) {
+      if (e.target.closest('.nm-switch')) return;
+      toggleHdQuality();
+    });
+    hdCheckbox.addEventListener('change', function (e) {
+      e.stopPropagation();
+      toggleHdQuality();
+    });
         });
         function endScrub(e) {
           if (dragId === null || (e && e.pointerId !== dragId)) return;
