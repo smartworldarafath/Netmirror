@@ -10528,19 +10528,19 @@
       if (st.effectiveAmoled) {
         amoledSub.textContent = 'Pure #000000 OLED black active';
       } else if (st.amoled && !st.dark) {
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">Likes</div>
-        </div>
-      </div>
-      <div class="nm-content">
-        <div class="nm-capsule-bar" id="nm-likes-tabs">
-          <div class="nm-capsule-opt active" data-cat="series">Series</div>
-          <div class="nm-capsule-opt" data-cat="movie">Movies</div>
-        </div>
-        <div class="nm-tab-stage"><div id="nm-likes-grid"></div></div>
-      </div>
-    `;
-    document.body.appendChild(likesSub);
+        amoledSub.textContent = 'Enabled (applies when Dark Mode is active)';
+      } else {
+        amoledSub.textContent = 'Switch on for pure black OLED theme';
+      }
+    }
+  }
+
+  function setupSystemThemeWatcher() {
+    if (window.__NM_SYS_THEME_WATCHED__) return;
+    window.__NM_SYS_THEME_WATCHED__ = true;
+
+    let lastSys = getSystemIsDark();
+    function checkSysChange() {
 
     // Subpage 3: Saved
     const savedSub = document.createElement('div');
