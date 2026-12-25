@@ -8281,19 +8281,19 @@
       el.addEventListener('click', function (e) {
         if (e.target === el) closeOfflineDetails();
       });
-      const h = Math.floor(s / 3600);
-      const m = Math.floor((s % 3600) / 60);
-      const sec = s % 60;
-      const mm = (m < 10 ? '0' : '') + m;
-      const ss = (sec < 10 ? '0' : '') + sec;
-      if (h > 0) return (h < 10 ? '0' : '') + h + ':' + mm + ':' + ss;
-      return mm + ':' + ss;
+      el.querySelector('#nm-odm-close').addEventListener('click', closeOfflineDetails);
+      el.querySelector('#nm-odm-back').addEventListener('click', closeOfflineDetails);
+      return el;
     }
 
-    function ensureHlsLoaded(baseUrl, cb) {
-      if (typeof window.Hls === 'function') { cb(window.Hls); return; }
-      const s = document.createElement('script');
-      s.src = baseUrl + '/assets/hls.min.js';
+    function openOfflineDetails(item) {
+      const modal = ensureOfflineDetailDOM();
+      if (!modal || !item) return;
+      const base = getServerBase();
+      const posterImg = modal.querySelector('#nm-odm-poster');
+      posterImg.src = base ? (base + '/dl/' + encodeURIComponent(item.id) + '/poster.jpg') : (item.poster || '');
+      posterImg.onerror = function () { if (item.poster && posterImg.src !== item.poster) posterImg.src = item.poster; };
+
       s.onload = function () { cb(window.Hls || null); };
       s.onerror = function () { cb(null); };
       document.head.appendChild(s);
