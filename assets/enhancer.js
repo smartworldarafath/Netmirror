@@ -14892,3 +14892,5 @@
       '  border: none !important;',
       '}',
       'html[data-nm-ui="nothing"] .spotlight .btn-play.btn-mylist {',
+      '  height: 46px !important;',
+      '  border-radius: 9999px !important;',
