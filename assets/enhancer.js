@@ -10632,19 +10632,19 @@
             <div class="nm-item-vsep"></div>
             <div class="nm-item-text">
               <div class="nm-item-title">Appearance &amp; Playback</div>
-          <div class="nm-item" id="nm-dl-data-row">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #10b981, #059669);">${ICONS.cellData}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">Download with Mobile Data</div>
-              <div class="nm-item-subtitle" id="nm-dl-data-status">Enabled - Allow downloads over cellular data</div>
+              <div class="nm-item-subtitle">Appearance, Themes &amp; Video Quality</div>
             </div>
-            <label class="nm-switch">
-              <input type="checkbox" id="nm-dl-data-checkbox">
-              <span class="nm-slider"></span>
-            </label>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
         </div>
+
+        <div class="nm-section-title" data-sec="general">General &amp; Preferences</div>
+        <div class="nm-card-group" data-sec="general">
+          <div class="nm-item" id="nm-btn-app-info">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">${ICONS.info}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">App Info</div>
         <div style="font-size:12px; color:var(--nm-subtext); margin: 12px 12px 0 12px; line-height:1.45;">
           Active downloads will automatically pause when using a disabled network type and resume automatically once an allowed connection becomes available.
         </div>
