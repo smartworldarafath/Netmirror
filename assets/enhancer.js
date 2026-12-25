@@ -5386,19 +5386,19 @@
     html.nm-theme-light .nm-odm-watch-btn {
       background: #111827;
       color: #ffffff;
-      flex: 1;
-      accent-color: #e50914;
-      cursor: pointer;
     }
-    .nm-op-subbox {
-      position: absolute;
-      bottom: 86px;
-      left: 50%;
-      transform: translateX(-50%);
-      max-width: 86%;
-      text-align: center;
-      font-size: 16px;
-      font-weight: 600;
+    .nm-odm-desc {
+      margin-top: 14px;
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: var(--nm-text);
+    }
+    .nm-odm-cast {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--nm-subtext);
+    }
+
       line-height: 1.4;
       color: #ffffff;
       background: rgba(0, 0, 0, 0.65);
