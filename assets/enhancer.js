@@ -8996,19 +8996,19 @@
       }
 
       const sig = computeRenderSig(items);
-            seenSeries.add(key);
-            const epCount = completedItems.filter(function (x) {
-              return x.type === 'series' && String(x.postId || x.seriesTitle || x.id) === key;
-            }).length;
-            series.push(Object.assign({}, it, { _epCount: epCount }));
-          }
-        } else {
-          movies.push(it);
-        }
-      });
-      return { movies: movies, series: series };
-    }
+      if (!animateDir && sig === lastRenderSig && listEl.children.length === items.length) {
+        items.forEach(function (it) {
+          const card = listEl.querySelector('.nm-dl-card[data-dl-id="' + CSS.escape(it.id) + '"]');
+          if (card) updateCardInPlace(card, it);
+        });
+        return;
+      }
+      lastRenderSig = sig;
 
+      const base = getServerBase();
+      listEl.innerHTML = '';
+      items.forEach(function (it, idx) {
+        const st = computeItemStats(it);
     function renderOfflineAppShell(sectionOverride) {
       if (!document.body || !document.body.hasAttribute('data-nm-offline')) return;
       if (sectionOverride) offlineSection = sectionOverride;
