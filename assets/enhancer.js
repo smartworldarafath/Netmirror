@@ -5399,19 +5399,19 @@
       color: var(--nm-subtext);
     }
 
-      line-height: 1.4;
-      color: #ffffff;
-      background: rgba(0, 0, 0, 0.65);
-      padding: 4px 10px;
-      border-radius: 8px;
-      pointer-events: none;
+    #nm-offline-player {
+      position: fixed;
+      inset: 0;
+      z-index: 1000040;
+      background: #000000;
       display: none;
+      flex-direction: column;
+      justify-content: center;
+      color: #ffffff;
     }
-
-    /* ==========================================
-       14. FULL OFFLINE MODE APP SHELL + ONLINE-MATCHING MODAL & PLAYER UI
-       ========================================== */
-    body[data-nm-offline="1"] {
+    #nm-offline-player.active {
+      display: flex;
+    }
       background: var(--nm-bg-site) !important;
       color: var(--nm-text) !important;
       overflow-x: hidden;
