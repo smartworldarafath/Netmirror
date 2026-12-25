@@ -478,3 +478,7 @@
       }
       if (k === 'MediaFastForward') {
         if (v) { e.preventDefault(); v.currentTime = Math.min(v.duration || 1e9, v.currentTime + 10); return; }
+      }
+      if (k === 'MediaRewind') {
+        if (v) { e.preventDefault(); v.currentTime = Math.max(0, v.currentTime - 10); return; }
+      }
