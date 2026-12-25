@@ -14805,3 +14805,5 @@
       '  text-decoration: none !important; margin-right: 4px !important;',
       '}',
       'html[data-nm-ui="default"] #exampleModalScrollable #audio_lang .audio_lang_list a.active {',
+      '  background: rgba(229, 9, 20, 0.20) !important;',
+      '  border-color: #8a1c22 !important;',
