@@ -8853,19 +8853,19 @@
           else subBox.style.display = 'none';
         } else {
           subBox.style.display = 'none';
+        }
+      };
+      seekEl.oninput = function () {
+        seekEl._dragging = true;
+        if (isFinite(Number(seekEl.value))) vid.currentTime = Number(seekEl.value);
+      };
+      seekEl.onchange = function () { seekEl._dragging = false; };
 
-        listEl.appendChild(card);
-      });
-
-      if (animateDir) animateTabStage('nm-downloads-list', animateDir);
-    }
-
-    function refreshDownloadsUI() {
-      const sub = document.getElementById('nm-dl-settings-sub');
-      const list = fetchListNative();
-      if (sub) {
-        const doneCount = list.filter(function (i) { return i.status === 'completed'; }).length;
-        const activeCount = list.filter(function (i) { return i.status === 'downloading'; }).length;
+      if (activeHls) { try { activeHls.destroy(); } catch (e) {} activeHls = null; }
+      el.classList.add('active');
+      if (document.body) document.body.classList.add('nm-player-active');
+      setDockHidden(true);
+      syncOfflinePlayerBounds();
         if (activeCount > 0) sub.textContent = activeCount + ' downloading • ' + doneCount + ' offline';
         else if (doneCount > 0) sub.textContent = doneCount + ' downloaded for offline play';
         else sub.textContent = 'Offline movies & series';
