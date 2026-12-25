@@ -13047,19 +13047,19 @@
 
     if (activeJob) {
       const st = activeJob.status || '';
-          } catch (e) {}
-        }
-      } else {
-        const bds = document.querySelectorAll('.modal-backdrop');
-        for (let i = 0; i < bds.length - 1; i++) {
-          try { bds[i].remove(); } catch (e) {}
-        }
+      const isPaused = st === 'paused' || st === 'error' || st === 'waiting_network';
+      dlBtn.dataset.nmJobId = String(activeJob.id);
+      dlBtn.dataset.nmJobStatus = st;
+      dlBtn.classList.toggle('nm-dl-state-resume', isPaused);
+      dlBtn.classList.toggle('nm-dl-state-pause', !isPaused);
+      if (lblEl.textContent !== (isPaused ? 'Resume' : 'Pause')) {
+        lblEl.textContent = isPaused ? 'Resume' : 'Pause';
       }
-    } catch (e) {}
-  }
-
-  function enhanceModalUI() {
-    syncOttPlatformClasses();
+    } else {
+      dlBtn.dataset.nmJobId = '';
+      dlBtn.dataset.nmJobStatus = '';
+      dlBtn.classList.remove('nm-dl-state-pause', 'nm-dl-state-resume');
+      if (lblEl.textContent !== 'Download') {
     const modal = document.getElementById('exampleModalScrollable');
     if (!modal) return;
     modal.classList.add('fade');
