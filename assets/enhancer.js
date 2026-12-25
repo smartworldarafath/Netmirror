@@ -14728,3 +14728,5 @@
       '  background: linear-gradient(180deg, rgba(8, 6, 7, 0.92) 0%, rgba(8, 6, 7, 0.60) 70%, transparent 100%) !important;',
       '}',
       'html[data-nm-ui="nothing"] #header {',
+      '  background: linear-gradient(180deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.62) 72%, transparent 100%) !important;',
+      '}',
