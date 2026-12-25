@@ -6204,19 +6204,19 @@
     .nm-op-menu-opt {
       min-height: 40px;
       padding: 0 14px;
+      border: none;
+      border-left: 3px solid transparent;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
     }
-    html.nm-theme-light .cat-row {
-      background: rgba(255, 255, 255, 0.76) !important;
-      color: #111827 !important;
-      border: 1px solid rgba(15, 23, 42, 0.13) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 6px 16px rgba(15, 23, 42, 0.08) !important;
-    }
-    .cat-row:active {
-      transform: none !important;
-    }
-
-    /* Glisse SearchField Overlay & Smooth Animation */
-    #search {
+    .nm-op-menu-opt.active {
       transition: left 440ms cubic-bezier(0.16, 1, 0.3, 1), transform 440ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease !important;
       will-change: left, transform, opacity !important;
     }
