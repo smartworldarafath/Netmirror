@@ -104,10 +104,10 @@
 .method public constructor <init>(Landroid/content/Context;II)V
     .locals 1
 
-    .line 331
+    .line 342
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 327
+    .line 338
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 v0, 0x1
@@ -116,48 +116,48 @@
 
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
-    .line 328
+    .line 339
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
 
-    .line 332
+    .line 343
     iput p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->iconType:I
 
-    .line 333
+    .line 344
     iput p3, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->tintColor:I
 
-    .line 334
+    .line 345
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 335
+    .line 346
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 336
+    .line 347
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 337
+    .line 348
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 338
+    .line 349
     return-void
 .end method
 
@@ -166,28 +166,28 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .locals 21
 
-    .line 347
+    .line 358
     move-object/from16 v0, p0
 
     move-object/from16 v7, p1
 
     invoke-super/range {p0 .. p1}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
 
-    .line 348
+    .line 359
     invoke-virtual/range {p0 .. p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->getWidth()I
 
     move-result v1
 
     int-to-float v1, v1
 
-    .line 349
+    .line 360
     invoke-virtual/range {p0 .. p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->getHeight()I
 
     move-result v2
 
     int-to-float v2, v2
 
-    .line 350
+    .line 361
     const/4 v3, 0x0
 
     cmpg-float v3, v1, v3
@@ -202,7 +202,7 @@
 
     goto/16 :goto_4
 
-    .line 351
+    .line 362
     :cond_0
     invoke-static {v1, v2}, Ljava/lang/Math;->min(FF)F
 
@@ -212,18 +212,18 @@
 
     div-float/2addr v3, v4
 
-    .line 352
+    .line 363
     const/high16 v4, 0x3f000000    # 0.5f
 
     mul-float v1, v1, v4
 
-    .line 353
+    .line 364
     mul-float v2, v2, v4
 
-    .line 354
+    .line 365
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 355
+    .line 366
     const/high16 v8, 0x41400000    # 12.0f
 
     mul-float v4, v3, v8
@@ -234,31 +234,31 @@
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 356
+    .line 367
     invoke-virtual {v7, v3, v3}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 357
+    .line 368
     iget-object v1, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     iget v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->tintColor:I
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 358
+    .line 369
     iget-object v1, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
 
     iget v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->tintColor:I
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 359
+    .line 370
     iget-object v1, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     const/high16 v2, 0x40000000    # 2.0f
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 361
+    .line 372
     iget v1, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->iconType:I
 
     const/high16 v2, 0x40c00000    # 6.0f
@@ -289,42 +289,42 @@
 
     goto/16 :goto_3
 
-    .line 685
+    .line 696
     :pswitch_0
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 686
+    .line 697
     invoke-virtual {v1, v9, v14}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 687
+    .line 698
     invoke-virtual {v1, v11, v14}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 688
+    .line 699
     invoke-virtual {v1, v11, v12}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 689
+    .line 700
     invoke-virtual {v1, v4, v12}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 690
+    .line 701
     invoke-virtual {v1, v2, v11}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 691
+    .line 702
     invoke-virtual {v1, v2, v12}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 692
+    .line 703
     invoke-virtual {v1, v9, v12}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 693
+    .line 704
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 694
+    .line 705
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 695
+    .line 706
     const v5, 0x41233333    # 10.2f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -339,7 +339,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 696
+    .line 707
     const/high16 v5, 0x41500000    # 13.0f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -350,37 +350,37 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 697
+    .line 708
     goto/16 :goto_3
 
-    .line 677
+    .line 688
     :pswitch_1
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 678
+    .line 689
     invoke-virtual {v1, v14, v10}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 679
+    .line 690
     const/high16 v2, 0x41700000    # 15.0f
 
     invoke-virtual {v1, v8, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 680
+    .line 691
     const/high16 v2, 0x418c0000    # 17.5f
 
     invoke-virtual {v1, v2, v10}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 681
+    .line 692
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 682
+    .line 693
     goto/16 :goto_3
 
-    .line 671
+    .line 682
     :pswitch_2
     const/high16 v5, 0x40f00000    # 7.5f
 
@@ -396,7 +396,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 672
+    .line 683
     const/high16 v5, 0x40a00000    # 5.0f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -409,7 +409,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 673
+    .line 684
     new-instance v1, Landroid/graphics/RectF;
 
     const/high16 v2, 0x41880000    # 17.0f
@@ -428,10 +428,10 @@
 
     invoke-virtual {v7, v1, v4, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 674
+    .line 685
     goto/16 :goto_3
 
-    .line 666
+    .line 677
     :pswitch_3
     new-instance v1, Landroid/graphics/RectF;
 
@@ -445,7 +445,7 @@
 
     invoke-virtual {v7, v1, v5, v2, v4}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 667
+    .line 678
     new-instance v1, Landroid/graphics/RectF;
 
     const/high16 v2, 0x41580000    # 13.5f
@@ -462,38 +462,38 @@
 
     invoke-virtual {v7, v1, v4, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 668
+    .line 679
     goto/16 :goto_3
 
-    .line 657
+    .line 668
     :pswitch_4
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 658
+    .line 669
     const/high16 v2, 0x40f00000    # 7.5f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 659
+    .line 670
     invoke-virtual {v1, v6, v8}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 660
+    .line 671
     invoke-virtual {v1, v2, v6}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 661
+    .line 672
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 662
+    .line 673
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 663
+    .line 674
     goto/16 :goto_3
 
-    .line 648
+    .line 659
     :pswitch_5
     iget-object v1, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
@@ -501,35 +501,35 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 649
+    .line 660
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 650
+    .line 661
     const v2, 0x41433333    # 12.2f
 
     invoke-virtual {v1, v14, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 651
+    .line 662
     const v2, 0x4181999a    # 16.2f
 
     invoke-virtual {v1, v5, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 652
+    .line 663
     const v2, 0x40f9999a    # 7.8f
 
     invoke-virtual {v1, v15, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 653
+    .line 664
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 654
+    .line 665
     goto/16 :goto_3
 
-    .line 637
+    .line 648
     :pswitch_6
     const v1, 0x40466666    # 3.1f
 
@@ -539,7 +539,7 @@
 
     invoke-virtual {v7, v8, v3, v1, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 638
+    .line 649
     new-instance v2, Landroid/graphics/RectF;
 
     const v1, 0x4159999a    # 13.6f
@@ -562,10 +562,10 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 639
+    .line 650
     goto/16 :goto_3
 
-    .line 630
+    .line 641
     :pswitch_7
     new-instance v1, Landroid/graphics/RectF;
 
@@ -585,7 +585,7 @@
 
     invoke-virtual {v7, v1, v4, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 631
+    .line 642
     new-instance v2, Landroid/graphics/RectF;
 
     const v1, 0x4109999a    # 8.6f
@@ -610,7 +610,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 632
+    .line 643
     const v5, 0x4129999a    # 10.6f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -623,7 +623,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 633
+    .line 644
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     const v2, 0x41766666    # 15.4f
@@ -632,29 +632,29 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 634
+    .line 645
     goto/16 :goto_3
 
-    .line 618
+    .line 629
     :pswitch_8
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 619
+    .line 630
     const v2, 0x408ccccd    # 4.4f
 
     invoke-virtual {v1, v8, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 620
+    .line 631
     const v2, 0x4191999a    # 18.2f
 
     invoke-virtual {v1, v2, v13}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 621
+    .line 632
     invoke-virtual {v1, v2, v8}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 622
+    .line 633
     const/high16 v19, 0x41400000    # 12.0f
 
     const v20, 0x419ccccd    # 19.6f
@@ -671,7 +671,7 @@
 
     invoke-virtual/range {v14 .. v20}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 623
+    .line 634
     const v19, 0x40b9999a    # 5.8f
 
     const/high16 v20, 0x41400000    # 12.0f
@@ -686,23 +686,23 @@
 
     invoke-virtual/range {v14 .. v20}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 624
+    .line 635
     const v2, 0x40b9999a    # 5.8f
 
     invoke-virtual {v1, v2, v13}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 625
+    .line 636
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 626
+    .line 637
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 627
+    .line 638
     goto/16 :goto_3
 
-    .line 642
+    .line 653
     :pswitch_9
     new-instance v2, Landroid/graphics/RectF;
 
@@ -728,7 +728,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 643
+    .line 654
     const v5, 0x41166666    # 9.4f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -741,7 +741,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 644
+    .line 655
     const/high16 v1, 0x41500000    # 13.0f
 
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
@@ -750,10 +750,10 @@
 
     invoke-virtual {v7, v8, v1, v3, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 645
+    .line 656
     goto/16 :goto_3
 
-    .line 592
+    .line 603
     :pswitch_a
     new-instance v1, Landroid/graphics/RectF;
 
@@ -775,7 +775,7 @@
 
     invoke-virtual {v7, v1, v5, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 593
+    .line 604
     new-instance v1, Landroid/graphics/RectF;
 
     const/high16 v2, 0x41600000    # 14.0f
@@ -790,14 +790,14 @@
 
     invoke-virtual {v7, v1, v4, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 594
+    .line 605
     const/4 v1, 0x2
 
     new-array v8, v1, [F
 
     fill-array-data v8, :array_0
 
-    .line 595
+    .line 606
     const/4 v1, 0x0
 
     const/4 v9, 0x0
@@ -809,7 +809,7 @@
 
     aget v10, v8, v9
 
-    .line 596
+    .line 607
     const v5, 0x40e66666    # 7.2f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -824,7 +824,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 597
+    .line 608
     const/high16 v5, 0x419c0000    # 19.5f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -833,7 +833,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 598
+    .line 609
     const v4, 0x40e66666    # 7.2f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -846,7 +846,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 599
+    .line 610
     const/high16 v4, 0x419c0000    # 19.5f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -855,22 +855,22 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 595
+    .line 606
     add-int/lit8 v9, v9, 0x1
 
     goto :goto_0
 
-    .line 601
+    .line 612
     :cond_1
     goto/16 :goto_3
 
-    .line 605
+    .line 616
     :pswitch_b
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 606
+    .line 617
     new-instance v2, Landroid/graphics/RectF;
 
     const v4, 0x41033333    # 8.2f
@@ -885,15 +885,15 @@
 
     invoke-virtual {v1, v2, v3, v4}, Landroid/graphics/Path;->addArc(Landroid/graphics/RectF;FF)V
 
-    .line 607
+    .line 618
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 608
+    .line 619
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 609
+    .line 620
     const/high16 v5, 0x41100000    # 9.0f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -908,7 +908,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 610
+    .line 621
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     const v2, 0x417ccccd    # 15.8f
@@ -917,19 +917,19 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 611
+    .line 622
     new-instance v1, Landroid/graphics/Paint;
 
     const/4 v2, 0x1
 
     invoke-direct {v1, v2}, Landroid/graphics/Paint;-><init>(I)V
 
-    .line 612
+    .line 623
     const v2, -0xf5993e
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 613
+    .line 624
     const v2, 0x413ccccd    # 11.8f
 
     const v3, 0x3f733333    # 0.95f
@@ -938,57 +938,57 @@
 
     invoke-virtual {v7, v4, v2, v3, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 614
+    .line 625
     const v4, 0x41633333    # 14.2f
 
     invoke-virtual {v7, v4, v2, v3, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 615
+    .line 626
     goto/16 :goto_3
 
-    .line 576
+    .line 587
     :pswitch_c
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 577
+    .line 588
     const v2, 0x40866666    # 4.2f
 
     invoke-virtual {v1, v8, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 578
+    .line 589
     const v2, 0x41966666    # 18.8f
 
     const/high16 v3, 0x41000000    # 8.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 579
+    .line 590
     invoke-virtual {v1, v2, v12}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 580
+    .line 591
     const v2, 0x419e6666    # 19.8f
 
     invoke-virtual {v1, v8, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 581
+    .line 592
     const v2, 0x40a66666    # 5.2f
 
     invoke-virtual {v1, v2, v12}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 582
+    .line 593
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 583
+    .line 594
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 584
+    .line 595
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 585
+    .line 596
     const v5, 0x413ccccd    # 11.8f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -1001,14 +1001,14 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 586
+    .line 597
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     const v2, 0x41966666    # 18.8f
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 587
+    .line 598
     const v5, 0x419e6666    # 19.8f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -1019,10 +1019,10 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 588
+    .line 599
     goto/16 :goto_3
 
-    .line 564
+    .line 575
     :pswitch_d
     new-instance v1, Landroid/graphics/RectF;
 
@@ -1038,37 +1038,37 @@
 
     invoke-virtual {v7, v1, v5, v2, v4}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 565
+    .line 576
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 566
+    .line 577
     const/high16 v2, 0x41780000    # 15.5f
 
     invoke-virtual {v1, v14, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 567
+    .line 578
     invoke-virtual {v1, v3, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 568
+    .line 579
     invoke-virtual {v1, v3, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 569
+    .line 580
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 570
+    .line 581
     invoke-virtual {v1, v2, v14}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 571
+    .line 582
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 572
+    .line 583
     goto/16 :goto_3
 
-    .line 559
+    .line 570
     :pswitch_e
     const/high16 v5, 0x418c0000    # 17.5f
 
@@ -1084,7 +1084,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 560
+    .line 571
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     const/high16 v2, 0x418c0000    # 17.5f
@@ -1093,10 +1093,10 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 561
+    .line 572
     goto/16 :goto_3
 
-    .line 553
+    .line 564
     :pswitch_f
     iget-object v1, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
@@ -1104,24 +1104,24 @@
 
     invoke-virtual {v7, v8, v8, v2, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 554
+    .line 565
     const v1, 0x40866666    # 4.2f
 
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v8, v8, v1, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 555
+    .line 566
     iget-object v1, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
 
     const v2, 0x3fa66666    # 1.3f
 
     invoke-virtual {v7, v8, v8, v2, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 556
+    .line 567
     goto/16 :goto_3
 
-    .line 547
+    .line 558
     :pswitch_10
     const/high16 v5, 0x41600000    # 14.0f
 
@@ -1137,7 +1137,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 548
+    .line 559
     const v5, 0x41233333    # 10.2f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -1148,7 +1148,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 549
+    .line 560
     const/high16 v5, 0x40d00000    # 6.5f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -1159,10 +1159,10 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 550
+    .line 561
     goto/16 :goto_3
 
-    .line 541
+    .line 552
     :pswitch_11
     new-instance v2, Landroid/graphics/RectF;
 
@@ -1184,7 +1184,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 542
+    .line 553
     new-instance v2, Landroid/graphics/RectF;
 
     const v1, 0x41833333    # 16.4f
@@ -1209,7 +1209,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 543
+    .line 554
     const v1, 0x3fb33333    # 1.4f
 
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
@@ -1218,61 +1218,61 @@
 
     invoke-virtual {v7, v8, v3, v1, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 544
+    .line 555
     goto/16 :goto_3
 
-    .line 530
+    .line 541
     :pswitch_12
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 531
+    .line 542
     const v2, 0x40d9999a    # 6.8f
 
     invoke-virtual {v1, v2, v9}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 532
+    .line 543
     const v2, 0x4189999a    # 17.2f
 
     invoke-virtual {v1, v2, v9}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 533
+    .line 544
     invoke-virtual {v1, v2, v11}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 534
+    .line 545
     const v2, 0x4179999a    # 15.6f
 
     invoke-virtual {v1, v8, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 535
+    .line 546
     const v2, 0x40d9999a    # 6.8f
 
     invoke-virtual {v1, v2, v11}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 536
+    .line 547
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 537
+    .line 548
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 538
+    .line 549
     goto/16 :goto_3
 
-    .line 517
+    .line 528
     :pswitch_13
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 518
+    .line 529
     const v2, 0x4199999a    # 19.2f
 
     invoke-virtual {v1, v8, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 519
+    .line 530
     const/high16 v13, 0x40800000    # 4.0f
 
     const v14, 0x41066666    # 8.4f
@@ -1289,7 +1289,7 @@
 
     invoke-virtual/range {v8 .. v14}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 520
+    .line 531
     const v13, 0x41066666    # 8.4f
 
     const/high16 v14, 0x40900000    # 4.5f
@@ -1304,7 +1304,7 @@
 
     invoke-virtual/range {v8 .. v14}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 521
+    .line 532
     const/high16 v13, 0x41400000    # 12.0f
 
     const v14, 0x40d33333    # 6.6f
@@ -1319,7 +1319,7 @@
 
     invoke-virtual/range {v8 .. v14}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 522
+    .line 533
     const v13, 0x4179999a    # 15.6f
 
     const/high16 v14, 0x40900000    # 4.5f
@@ -1334,7 +1334,7 @@
 
     invoke-virtual/range {v8 .. v14}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 523
+    .line 534
     const/high16 v13, 0x41a00000    # 20.0f
 
     const v14, 0x41066666    # 8.4f
@@ -1349,7 +1349,7 @@
 
     invoke-virtual/range {v8 .. v14}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 524
+    .line 535
     const/high16 v13, 0x41400000    # 12.0f
 
     const v14, 0x4199999a    # 19.2f
@@ -1364,18 +1364,18 @@
 
     invoke-virtual/range {v8 .. v14}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 525
+    .line 536
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 526
+    .line 537
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 527
+    .line 538
     goto/16 :goto_3
 
-    .line 511
+    .line 522
     :pswitch_14
     iget-object v1, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
@@ -1383,7 +1383,7 @@
 
     invoke-virtual {v7, v8, v8, v2, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 512
+    .line 523
     const/high16 v5, 0x41400000    # 12.0f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -1398,7 +1398,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 513
+    .line 524
     const v5, 0x415ccccd    # 13.8f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -1409,111 +1409,111 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 514
+    .line 525
     goto/16 :goto_3
 
-    .line 498
+    .line 509
     :pswitch_15
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 499
+    .line 510
     invoke-virtual {v1, v10, v9}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 500
+    .line 511
     const/high16 v3, 0x41680000    # 14.5f
 
     invoke-virtual {v1, v3, v9}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 501
+    .line 512
     invoke-virtual {v1, v5, v9}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 502
+    .line 513
     invoke-virtual {v1, v5, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 503
+    .line 514
     const v3, 0x4191999a    # 18.2f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 504
+    .line 515
     const/high16 v2, 0x41900000    # 18.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 505
+    .line 516
     const/high16 v2, 0x41580000    # 13.5f
 
     invoke-virtual {v1, v2, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 506
+    .line 517
     invoke-virtual {v1, v2, v9}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 507
+    .line 518
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 508
+    .line 519
     goto/16 :goto_3
 
-    .line 486
+    .line 497
     :pswitch_16
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 487
+    .line 498
     const v2, 0x41533333    # 13.2f
 
     const v3, 0x40733333    # 3.8f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 488
+    .line 499
     const v2, 0x40d9999a    # 6.8f
 
     const/high16 v3, 0x41500000    # 13.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 489
+    .line 500
     const v2, 0x4139999a    # 11.6f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 490
+    .line 501
     const v2, 0x412ccccd    # 10.8f
 
     const v3, 0x41a1999a    # 20.2f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 491
+    .line 502
     const v2, 0x4189999a    # 17.2f
 
     const/high16 v3, 0x41300000    # 11.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 492
+    .line 503
     const v2, 0x41466666    # 12.4f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 493
+    .line 504
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 494
+    .line 505
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 495
+    .line 506
     goto/16 :goto_3
 
-    .line 470
+    .line 481
     :pswitch_17
     const v6, 0x40c66666    # 6.2f
 
@@ -1529,7 +1529,7 @@
 
     invoke-direct {v8, v3, v4, v1, v2}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 471
+    .line 482
     const/4 v5, 0x0
 
     iget-object v9, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -1548,73 +1548,73 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 472
+    .line 483
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     const/high16 v3, 0x41f00000    # 30.0f
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 473
+    .line 484
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 474
+    .line 485
     const v2, 0x4181999a    # 16.2f
 
     invoke-virtual {v1, v2, v11}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 475
+    .line 486
     const v2, 0x41966666    # 18.8f
 
     const/high16 v3, 0x41080000    # 8.5f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 476
+    .line 487
     const v2, 0x41766666    # 15.4f
 
     invoke-virtual {v1, v2, v10}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 477
+    .line 488
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 478
+    .line 489
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 479
+    .line 490
     const v2, 0x40f9999a    # 7.8f
 
     invoke-virtual {v1, v2, v15}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 480
+    .line 491
     const v2, 0x40a66666    # 5.2f
 
     const/high16 v3, 0x41780000    # 15.5f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 481
+    .line 492
     const v2, 0x4109999a    # 8.6f
 
     const/high16 v3, 0x41680000    # 14.5f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 482
+    .line 493
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 483
+    .line 494
     goto/16 :goto_3
 
-    .line 459
+    .line 470
     :pswitch_18
     new-instance v1, Landroid/graphics/RectF;
 
@@ -1628,42 +1628,42 @@
 
     invoke-virtual {v7, v1, v4, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 460
+    .line 471
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 461
+    .line 472
     const v2, 0x411ccccd    # 9.8f
 
     const v3, 0x41133333    # 9.2f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 462
+    .line 473
     const v2, 0x416ccccd    # 14.8f
 
     invoke-virtual {v1, v2, v8}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 463
+    .line 474
     const v2, 0x411ccccd    # 9.8f
 
     const v3, 0x416ccccd    # 14.8f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 464
+    .line 475
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 465
+    .line 476
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 466
+    .line 477
     goto/16 :goto_3
 
-    .line 451
+    .line 462
     :pswitch_19
     iget-object v1, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
@@ -1671,7 +1671,7 @@
 
     invoke-virtual {v7, v8, v8, v2, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 452
+    .line 463
     const v1, 0x41133333    # 9.2f
 
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
@@ -1680,14 +1680,14 @@
 
     invoke-virtual {v7, v1, v10, v3, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 453
+    .line 464
     const v1, 0x4169999a    # 14.6f
 
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v10, v3, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 454
+    .line 465
     const v1, 0x4109999a    # 8.6f
 
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
@@ -1696,7 +1696,7 @@
 
     invoke-virtual {v7, v1, v4, v3, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 455
+    .line 466
     const v1, 0x3fe66666    # 1.8f
 
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -1705,10 +1705,10 @@
 
     invoke-virtual {v7, v3, v3, v1, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 456
+    .line 467
     goto/16 :goto_3
 
-    .line 439
+    .line 450
     :pswitch_1a
     const/high16 v1, 0x40800000    # 4.0f
 
@@ -1716,7 +1716,7 @@
 
     invoke-virtual {v7, v8, v8, v1, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 440
+    .line 451
     const/4 v1, 0x0
 
     const/4 v9, 0x0
@@ -1726,7 +1726,7 @@
 
     if-ge v9, v1, :cond_2
 
-    .line 441
+    .line 452
     int-to-double v1, v9
 
     const-wide v3, 0x400921fb54442d18L    # Math.PI
@@ -1737,7 +1737,7 @@
 
     div-double/2addr v1, v3
 
-    .line 442
+    .line 453
     invoke-static {v1, v2}, Ljava/lang/Math;->cos(D)D
 
     move-result-wide v3
@@ -1748,7 +1748,7 @@
 
     add-float/2addr v3, v8
 
-    .line 443
+    .line 454
     invoke-static {v1, v2}, Ljava/lang/Math;->sin(D)D
 
     move-result-wide v4
@@ -1759,7 +1759,7 @@
 
     add-float/2addr v4, v8
 
-    .line 444
+    .line 455
     invoke-static {v1, v2}, Ljava/lang/Math;->cos(D)D
 
     move-result-wide v5
@@ -1772,7 +1772,7 @@
 
     add-float/2addr v5, v8
 
-    .line 445
+    .line 456
     invoke-static {v1, v2}, Ljava/lang/Math;->sin(D)D
 
     move-result-wide v1
@@ -1785,7 +1785,7 @@
 
     add-float v6, v1, v8
 
-    .line 446
+    .line 457
     iget-object v10, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     move-object/from16 v1, p1
@@ -1802,16 +1802,16 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 440
+    .line 451
     add-int/lit8 v9, v9, 0x1
 
     goto :goto_1
 
-    .line 448
+    .line 459
     :cond_2
     goto/16 :goto_3
 
-    .line 424
+    .line 435
     :pswitch_1b
     const/high16 v5, 0x41680000    # 14.5f
 
@@ -1831,61 +1831,61 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 425
+    .line 436
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 426
+    .line 437
     const/high16 v2, 0x41000000    # 8.0f
 
     const v3, 0x412ccccd    # 10.8f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 427
+    .line 438
     const v2, 0x416ccccd    # 14.8f
 
     invoke-virtual {v1, v8, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 428
+    .line 439
     const v2, 0x412ccccd    # 10.8f
 
     invoke-virtual {v1, v12, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 429
+    .line 440
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 430
+    .line 441
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 431
+    .line 442
     const/high16 v2, 0x41780000    # 15.5f
 
     invoke-virtual {v1, v9, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 432
+    .line 443
     invoke-virtual {v1, v9, v13}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 433
+    .line 444
     invoke-virtual {v1, v11, v13}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 434
+    .line 445
     invoke-virtual {v1, v11, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 435
+    .line 446
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 436
+    .line 447
     goto/16 :goto_3
 
-    .line 415
+    .line 426
     :pswitch_1c
     const/high16 v13, 0x41940000    # 18.5f
 
@@ -1901,19 +1901,19 @@
 
     invoke-virtual {v7, v1, v4, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 416
+    .line 427
     new-instance v8, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
 
     invoke-direct {v8, v1}, Landroid/graphics/Paint;-><init>(I)V
 
-    .line 417
+    .line 428
     const v1, -0xb2e6
 
     invoke-virtual {v8, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 418
+    .line 429
     const/high16 v4, 0x41380000    # 11.5f
 
     const v5, 0x41433333    # 12.2f
@@ -1928,7 +1928,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 419
+    .line 430
     const v4, 0x41866666    # 16.8f
 
     const/high16 v5, 0x41180000    # 9.5f
@@ -1939,7 +1939,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 420
+    .line 431
     const v5, 0x4164cccd    # 14.3f
 
     const/high16 v2, 0x40f00000    # 7.5f
@@ -1948,10 +1948,10 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 421
+    .line 432
     goto/16 :goto_3
 
-    .line 409
+    .line 420
     :pswitch_1d
     const/high16 v1, 0x41100000    # 9.0f
 
@@ -1959,7 +1959,7 @@
 
     invoke-virtual {v7, v8, v8, v1, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 410
+    .line 421
     const v1, 0x3f933333    # 1.15f
 
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
@@ -1968,7 +1968,7 @@
 
     invoke-virtual {v7, v8, v3, v1, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 411
+    .line 422
     const v5, 0x4184cccd    # 16.6f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -1983,10 +1983,10 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 412
+    .line 423
     goto/16 :goto_3
 
-    .line 390
+    .line 401
     :pswitch_1e
     const v11, 0x40c66666    # 6.2f
 
@@ -1996,20 +1996,20 @@
 
     invoke-virtual {v7, v11, v8, v2, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 391
+    .line 402
     iget-object v1, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v8, v8, v2, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 392
+    .line 403
     iget-object v1, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v15, v8, v2, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 393
+    .line 404
     goto/16 :goto_3
 
-    .line 384
+    .line 395
     :pswitch_1f
     const v2, 0x3fc66666    # 1.55f
 
@@ -2019,20 +2019,20 @@
 
     invoke-virtual {v7, v8, v11, v2, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 385
+    .line 396
     iget-object v1, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v8, v8, v2, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 386
+    .line 397
     iget-object v1, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->fillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v8, v15, v2, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 387
+    .line 398
     goto/16 :goto_3
 
-    .line 379
+    .line 390
     :pswitch_20
     const v11, 0x40c66666    # 6.2f
 
@@ -2040,7 +2040,7 @@
 
     invoke-virtual {v7, v5, v5, v11, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 380
+    .line 391
     const/high16 v5, 0x419c0000    # 19.5f
 
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
@@ -2055,68 +2055,68 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 381
+    .line 392
     goto/16 :goto_3
 
-    .line 371
+    .line 382
     :pswitch_21
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 372
+    .line 383
     invoke-virtual {v1, v10, v13}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 373
+    .line 384
     const/high16 v2, 0x41680000    # 14.5f
 
     invoke-virtual {v1, v2, v8}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 374
+    .line 385
     const/high16 v2, 0x41880000    # 17.0f
 
     invoke-virtual {v1, v10, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 375
+    .line 386
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 376
+    .line 387
     goto/16 :goto_3
 
-    .line 363
+    .line 374
     :pswitch_22
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 364
+    .line 375
     const/high16 v3, 0x41700000    # 15.0f
 
     invoke-virtual {v1, v3, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 365
+    .line 376
     const/high16 v2, 0x41100000    # 9.0f
 
     invoke-virtual {v1, v2, v8}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 366
+    .line 377
     const/high16 v2, 0x41700000    # 15.0f
 
     const/high16 v3, 0x41900000    # 18.0f
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 367
+    .line 378
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v7, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 368
+    .line 379
     goto :goto_3
 
-    .line 396
+    .line 407
     :pswitch_23
     const v1, 0x404ccccd    # 3.2f
 
@@ -2124,7 +2124,7 @@
 
     invoke-virtual {v7, v8, v8, v1, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 397
+    .line 408
     const/4 v1, 0x0
 
     const/4 v9, 0x0
@@ -2134,7 +2134,7 @@
 
     if-ge v9, v1, :cond_3
 
-    .line 398
+    .line 409
     int-to-double v1, v9
 
     const-wide v3, 0x400921fb54442d18L    # Math.PI
@@ -2145,7 +2145,7 @@
 
     div-double/2addr v1, v3
 
-    .line 399
+    .line 410
     invoke-static {v1, v2}, Ljava/lang/Math;->cos(D)D
 
     move-result-wide v3
@@ -2158,7 +2158,7 @@
 
     add-float/2addr v3, v8
 
-    .line 400
+    .line 411
     invoke-static {v1, v2}, Ljava/lang/Math;->sin(D)D
 
     move-result-wide v4
@@ -2171,7 +2171,7 @@
 
     add-float/2addr v4, v8
 
-    .line 401
+    .line 412
     invoke-static {v1, v2}, Ljava/lang/Math;->cos(D)D
 
     move-result-wide v5
@@ -2184,7 +2184,7 @@
 
     add-float/2addr v5, v8
 
-    .line 402
+    .line 413
     invoke-static {v1, v2}, Ljava/lang/Math;->sin(D)D
 
     move-result-wide v1
@@ -2197,7 +2197,7 @@
 
     add-float v6, v1, v8
 
-    .line 403
+    .line 414
     iget-object v10, v0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->paint:Landroid/graphics/Paint;
 
     move-object/from16 v1, p1
@@ -2214,12 +2214,12 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 397
+    .line 408
     add-int/lit8 v9, v9, 0x1
 
     goto :goto_2
 
-    .line 405
+    .line 416
     :cond_3
     const v1, 0x40c9999a    # 6.3f
 
@@ -2227,17 +2227,17 @@
 
     invoke-virtual {v7, v8, v8, v1, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 406
+    .line 417
     nop
 
-    .line 702
+    .line 713
     :goto_3
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 703
+    .line 714
     return-void
 
-    .line 350
+    .line 361
     :cond_4
     :goto_4
     return-void
@@ -2293,12 +2293,12 @@
 .method public setTintColor(I)V
     .locals 0
 
-    .line 341
+    .line 352
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->tintColor:I
 
-    .line 342
+    .line 353
     invoke-virtual {p0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$VectorIconView;->invalidate()V
 
-    .line 343
+    .line 354
     return-void
 .end method
