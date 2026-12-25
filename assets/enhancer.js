@@ -12696,19 +12696,19 @@
               try { localStorage.setItem('nm_cached_gh_release', JSON.stringify({ ts: Date.now(), data: parsed })); } catch (e) {}
               processRelease(parsed);
               return;
-    if (!job || !job.id) return;
-    _activeHoldJobId = String(job.id);
-    const holdModal = ensureDlHoldModal();
-    const titleEl = holdModal.querySelector('#nm-dl-hold-title');
-    const subEl = holdModal.querySelector('#nm-dl-hold-sub');
-    if (titleEl) titleEl.textContent = job.title || 'Active Download';
-    const isPaused = job.status === 'paused' || job.status === 'error' || job.status === 'waiting_network';
-    if (subEl) subEl.textContent = isPaused ? 'Download is currently paused. Continue or cancel it?' : 'Download is currently in progress. Continue or cancel it?';
-    requestAnimationFrame(function () { holdModal.classList.add('active'); });
-  }
+            }
+          } catch (e) {}
+          fallbackJsFetch();
+        }, 30);
+        return;
+      }
 
-  function syncModalDownloadState(modal, id, dataType) {
-    if (!modal) return;
+      function fallbackJsFetch() {
+        fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases?per_page=15&_t=' + nowTs)
+          .then(function (r) {
+            if (!r.ok) throw new Error('http_' + r.status);
+            return r.json();
+          })
     let dlBtn = modal.querySelector('.model-btn-download');
     if (!dlBtn && id) {
       const playBtn = modal.querySelector('.model-btn-play, .model-btn-play2, .btn-play2');
