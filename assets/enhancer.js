@@ -11112,19 +11112,19 @@
           </div>
         </div>
 
-    siDockSub.className = 'nm-subpage';
-    siDockSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">Home Floating Bar</div>
+        <div class="nm-section-title">Latest Release Status</div>
+        <div class="nm-card-group" id="nm-update-result">
+          <div class="nm-item" style="justify-content:center; padding: 24px;">
+            <div style="color: var(--nm-subtext); font-size:14px;" id="nm-update-status-text">Checking for updates from GitHub...</div>
+          </div>
         </div>
+
+        <button type="button" id="nm-check-update-btn" class="nm-upd-action-btn">
+          <span>Check for Updates</span>
+          <span style="display:inline-flex;">${ICONS.updates}</span>
+        </button>
       </div>
-      <div class="nm-content">
-        <div class="nm-si-lock-banner" id="nm-si-dock-lock-msg">Home Floating Bar blur &amp; transparency is Off while Liquid Glass is active. Turn off Liquid Glass to customize.</div>
-        <div class="nm-section-title">Dock Glass &amp; Transparency</div>
-        <div class="nm-card-group" id="nm-si-dock-card" style="padding:18px 16px;">
-          <div class="nm-intensity-head">
+    `;
             <div>
               <div class="nm-item-title" style="margin-bottom:2px;">Floating Bar Blur</div>
               <div class="nm-item-subtitle">Adjust backdrop blur behind the home navigation dock</div>
