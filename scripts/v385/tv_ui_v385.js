@@ -77,3 +77,7 @@
     '  opacity: 0; pointer-events: none; transform: translate3d(0, -100%, 0);',
     '  transition: opacity 180ms ease, transform 200ms ease;',
     '}',
+    '#nm-tv-topbar .nm-tv-left { display: flex; align-items: center; gap: 10px; }',
+    '#nm-tv-topbar .nm-tv-brand {',
+    '  display: inline-flex; align-items: center; gap: 8px;',
+    '  font-weight: 800; font-size: 20px; color: #ffffff; letter-spacing: 0.03em; margin-right: 18px;',
