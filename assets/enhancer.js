@@ -10047,19 +10047,19 @@
     }
 
     function pollVerify() {
-    if (!items.length) {
-      container.innerHTML = `
-        <div class="nm-empty-state">
-          <div class="nm-empty-icon">${ICONS.history}</div>
-          <div style="font-size:16px;font-weight:700;color:var(--nm-text);margin-bottom:6px;">No Watch History Yet</div>
-          <div style="font-size:13px;">Movies and series you watch will appear here for up to 15 days.</div>
-        </div>
-      `;
-      return;
-    }
+      if (stopped || inFlight) return;
+      inFlight = true;
+      let timerId = null;
+      let ctrl = null;
+      try {
+        if (typeof AbortController === 'function') {
+          ctrl = new AbortController();
+          timerId = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 8000);
+        }
+      } catch (e) {}
 
-    container.innerHTML = '';
-    let lastDay = '';
+      const fetchOpts = {
+        method: 'POST',
     items.forEach(function (it) {
       const dayLabel = formatDayHeading(it.ts);
       if (dayLabel !== lastDay) {
