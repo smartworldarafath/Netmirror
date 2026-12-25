@@ -8710,19 +8710,19 @@
             const lbl = (st && (st.label || st.lang)) || ('Subtitle ' + (idx + 1));
             html += '<button type="button" class="nm-op-menu-opt' + (on ? ' active' : '') + '" data-subidx="' + idx + '"><span>' + (on ? '▶ ' : '') + escapeHtml(lbl) + '</span></button>';
           });
-          <div class="nm-empty-state">
-            <div class="nm-empty-icon">${ICONS.download}</div>
-            <div style="font-size:16px;font-weight:700;color:var(--nm-text);margin-bottom:6px;">No ${activeTab === 'series' ? 'Series' : 'Movies'} Downloaded</div>
-            <div style="font-size:13px;">Open any ${activeTab === 'series' ? 'series' : 'movie'} and tap Download to save it for offline viewing.</div>
-          </div>
-        `;
-        if (animateDir) animateTabStage('nm-downloads-list', animateDir);
-        return;
-      }
-
-      const sig = computeRenderSig(items);
-      if (!animateDir && sig === lastRenderSig && listEl.children.length === items.length) {
-        items.forEach(function (it) {
+          menuList.innerHTML = html;
+          menuList.querySelectorAll('[data-subidx]').forEach(function (b) {
+            b.onclick = function () {
+              const idx = Number(b.getAttribute('data-subidx'));
+              if (idx < 0) {
+                ccEnabled = false;
+                ccBtn.style.color = '#ffffff';
+                subBox.style.display = 'none';
+              } else {
+                loadOfflineSubTrack(idx);
+              }
+              renderOpMenu();
+            };
           const card = listEl.querySelector('.nm-dl-card[data-dl-id="' + CSS.escape(it.id) + '"]');
           if (card) updateCardInPlace(card, it);
         });
