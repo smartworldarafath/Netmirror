@@ -14815,3 +14815,5 @@
       '  color: #000000 !important;',
       '  border-radius: 9999px !important;',
       '  border: none !important;',
+      '}',
+      'html[data-nm-ui="default"] #exampleModalScrollable .model-btn-download {',
