@@ -13735,19 +13735,19 @@
                   playBtn.dataset.origLabel = lbl.textContent.trim() || 'Play';
                 }
                 syncModalPlayButtonState('closed');
-                          document.querySelector('.content') ||
-                          document.body;
+              }
+              syncModalMyListState();
+              syncModalTabPill(true);
+            }, 30);
+          });
+          return res;
+        };
+        wrappedSuggest._nmWrapped = true;
+        window.suggest_data = wrappedSuggest;
+      }
 
-    mainContainer.style.transition = 'opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1)';
-    mainContainer.style.opacity = '0';
-    mainContainer.style.transform = 'translate3d(0, 8px, 0)';
-
-    fetch(targetUrl, {
-      headers: { 'X-Requested-With': getActiveOnlineOrigin() + '/streamtape.php' }
-    })
-    .then(function (r) { return r.text(); })
-    .then(function (html) {
-      const parser = new DOMParser();
+      if (typeof window.playerstart === 'function' && !window.playerstart._nmWrapped) {
+        const origPlay = window.playerstart;
       const doc = parser.parseFromString(html, 'text/html');
       const newTray = doc.querySelector('.tray-container') || doc.querySelector('#main') || doc.querySelector('.content');
 
