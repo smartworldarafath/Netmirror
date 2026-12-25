@@ -14566,19 +14566,19 @@
   function installBackHandler() {
     try {
       if (typeof window.pressfromAPP === 'function' && window.pressfromAPP !== nmPress) {
-        st.sw.style.removeProperty('--nm-sw-pos');
-        if (st.moved) {
-          st.sw._nmSwSuppressClickUntil = Date.now() + 360;
-          const nextChecked = st.pos >= 0.5;
-          if (nextChecked !== st.cb.checked) {
-            st.cb.checked = nextChecked;
-            st.cb.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
+        window.__NM_SITE_PRESS__ = window.pressfromAPP;
       }
-      window.addEventListener('pointerup', endSwitchDrag, { passive: true });
-      window.addEventListener('pointercancel', endSwitchDrag, { passive: true });
-      document.addEventListener('click', function (e) {
+      const desc = Object.getOwnPropertyDescriptor(window, 'pressfromAPP');
+      if (!desc || desc.configurable) {
+        Object.defineProperty(window, 'pressfromAPP', {
+          configurable: true,
+          enumerable: true,
+          get: function () { return nmPress; },
+          set: function (fn) {
+            if (typeof fn === 'function' && fn !== nmPress) {
+              window.__NM_SITE_PRESS__ = fn;
+            }
+          }
         const sw = e.target && e.target.closest && e.target.closest('label.nm-switch');
         if (sw && sw._nmSwSuppressClickUntil && Date.now() < sw._nmSwSuppressClickUntil) {
           e.preventDefault();
