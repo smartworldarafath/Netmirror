@@ -13267,19 +13267,19 @@
     const modal = document.getElementById('exampleModalScrollable');
     if (!modal) return;
     const playBtn = modal.querySelector('.model-btn-play');
-    if (!isActive) {
-      document.body.classList.remove('nm-player-portrait', 'nm-player-landscape', 'nm-player-inline');
-      return;
-    }
-    const isLandscape = window.innerWidth > window.innerHeight;
-    const isModalOpen = syncPlayerInlineBounds();
-    document.body.classList.toggle('nm-player-landscape', isLandscape);
-    document.body.classList.toggle('nm-player-portrait', !isLandscape);
-    document.body.classList.toggle('nm-player-inline', !isLandscape && isModalOpen);
-    playerEl.classList.remove('rotate');
-    playerEl.querySelectorAll('.rotate').forEach(function (el) { el.classList.remove('rotate'); });
-    if (typeof window.jwplayer === 'function') {
-      try { window.jwplayer().resize('100%', '100%'); } catch (e) {}
+    if (!playBtn) return;
+    const labelSpan = playBtn.querySelector('.btn-main-play');
+    const origImg = playBtn.querySelector('img');
+    const playerEl = document.getElementById('player');
+    const isPlayerActive = !!(playerEl && !playerEl.classList.contains('hide')) && forceState !== 'closed';
+
+    if (!isPlayerActive) {
+      if (labelSpan) {
+        if (playBtn.dataset.origLabel && playBtn.dataset.origLabel !== 'Pause') {
+          labelSpan.textContent = playBtn.dataset.origLabel;
+        } else {
+          const cur = labelSpan.textContent.trim();
+          if (cur && cur !== 'Pause') playBtn.dataset.origLabel = cur;
     }
   }
 
