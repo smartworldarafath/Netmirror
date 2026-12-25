@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 324
+    .line 329
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$3$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsStore$3;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$3$1;->val$result:Landroid/graphics/Bitmap;
@@ -58,7 +58,7 @@
 .method public run()V
     .locals 3
 
-    .line 327
+    .line 332
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$3$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsStore$3;
 
     iget-object v0, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$3;->val$ref:Ljava/lang/ref/WeakReference;
@@ -69,7 +69,7 @@
 
     check-cast v0, Landroid/widget/ImageView;
 
-    .line 328
+    .line 333
     if-eqz v0, :cond_0
 
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$3$1;->val$result:Landroid/graphics/Bitmap;
@@ -90,17 +90,17 @@
 
     if-eqz v1, :cond_0
 
-    .line 329
+    .line 334
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setAlpha(F)V
 
-    .line 330
+    .line 335
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$3$1;->val$result:Landroid/graphics/Bitmap;
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    .line 331
+    .line 336
     invoke-virtual {v0}, Landroid/widget/ImageView;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
@@ -119,7 +119,7 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 333
+    .line 338
     :cond_0
     return-void
 .end method
