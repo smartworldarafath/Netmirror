@@ -4698,19 +4698,19 @@
       flex-shrink: 0;
       transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
     }
+    .nm-dl-close:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.20); }
+    .nm-dl-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--nm-subtext);
       margin: 14px 0 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
     .nm-dl-label-opt {
-      font-size: 11px;
-      font-weight: 500;
-      text-transform: none;
-      letter-spacing: 0;
-      color: var(--nm-muted);
-    }
-    .nm-dl-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
