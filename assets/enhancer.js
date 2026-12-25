@@ -7723,19 +7723,19 @@
     }
 
     function closeDlModal() {
-              const chosen = episodes.find(function (e) { return String(e.id) === String(eSel.value); });
-              if (chosen) {
-                selectedEp = chosen;
-                refreshStreamsAndRender();
-              }
-            });
-          }
-        }
+      const m = document.getElementById('nm-dl-modal');
+      if (m) m.classList.remove('active');
+    }
 
-        function computeTotalBytes(qIdx) {
-          const q = streamState.qualities[qIdx];
-          if (!q) return 0;
-          if (q.isMp4) return q.videoBytes || 0;
+    async function openDownloadModal(opts) {
+      const modal = ensureDlModalDOM();
+      if (!modal) return;
+      const postId = String(opts.postId || '');
+      if (!postId) return;
+
+      const bodyEl = modal.querySelector('#nm-dl-m-body');
+      const titleEl = modal.querySelector('#nm-dl-m-title');
+      const subEl = modal.querySelector('#nm-dl-m-sub');
           let aSum = 0;
           selAIdxs.forEach(function (ai) {
             const ao = streamState.audios[ai];
