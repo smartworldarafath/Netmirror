@@ -6788,19 +6788,19 @@
   function createNCanvasEngine(cv) {
     if (!cv || typeof cv.getContext !== 'function') return null;
     const ctx = cv.getContext('2d');
-    }
-    function clearFrame() {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0, 0, W, H);
-    }
-    resize();
-    return {
-      ctx: ctx,
-      cl: cl,
-      seg: seg,
+    if (!ctx) return null;
+    const cl = function (x) { return Math.max(0, Math.min(1, x)); };
+    const seg = function (t, a, b) { return cl((t - a) / (b - a)); };
+    const out = function (u) { return 1 - Math.pow(1 - u, 3); };
+    const COL = ['255,20,40', '255,60,90', '210,20,150', '130,40,230', '70,90,255', '255,140,40'];
+    let seed = 7;
+    const rnd = function () {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    };
+    const streaks = Array.from({ length: 170 }, function () {
+      return {
+        x: rnd(),
       out: out,
       resize: resize,
       buildGlow: buildGlow,
