@@ -15111,3 +15111,5 @@
       '  background: rgba(255, 255, 255, 0.06) !important;',
       '}',
       'html[data-nm-ui="nothing"] #player .jw-settings-topbar-buttons .jw-icon[aria-expanded="true"] {',
+      '  border: 1.5px solid #d71921 !important;',
+      '  border-radius: 10px !important;',
