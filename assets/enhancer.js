@@ -14783,3 +14783,6 @@
       '  background: linear-gradient(180deg, rgba(24, 15, 18, 0.99) 0%, #080607 42%) !important;',
       '}',
       'html[data-nm-ui="default"] #exampleModalScrollable .nm-modal-back {',
+      '  width: 34px !important; height: 34px !important;',
+      '  background: #ff4d1c !important;',
+      '  color: #ffffff !important;',
