@@ -8476,19 +8476,19 @@
         <video id="nm-op-video" playsinline webkit-playsinline></video>
         <div class="nm-op-tap-left" id="nm-op-tap-l"></div>
         <div class="nm-op-tap-right" id="nm-op-tap-r"></div>
-      gearBtn.onclick = function () {
-        renderOpMenu();
-        menuEl.classList.toggle('open');
-        bumpOverlay();
-      };
-
-      function bumpOverlay() {
-        overlay.classList.remove('idle');
-        clearTimeout(overlayTimer);
-        overlayTimer = setTimeout(function () {
-          if (!vid.paused && !menuEl.classList.contains('open')) overlay.classList.add('idle');
-        }, 3200);
-      }
+        <div class="nm-op-seek-pop left" id="nm-op-pop-l">-10s</div>
+        <div class="nm-op-seek-pop right" id="nm-op-pop-r">+10s</div>
+        <div class="nm-op-subbox" id="nm-op-subbox"></div>
+        <div class="nm-op-overlay" id="nm-op-overlay">
+          <div class="nm-op-top nm-op-top-land">
+            <button type="button" class="nm-op-btn" id="nm-op-back" aria-label="Close player">${ICONS.chevLeft}</button>
+            <div style="flex:1;min-width:0;">
+              <div id="nm-op-title" style="font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+              <div id="nm-op-meta" style="font-size:12px;color:rgba(255,255,255,0.78);"><span class="nm-op-meta-green" id="nm-op-meta-ep"></span><span id="nm-op-meta-rest"></span></div>
+            </div>
+          </div>
+          <div class="nm-op-jw-center">
+            <button type="button" class="nm-op-jw-icon" id="nm-op-rw" aria-label="Rewind 10 seconds">
       function toggleOverlay() {
         if (menuEl.classList.contains('open')) { menuEl.classList.remove('open'); return; }
         if (overlay.classList.contains('idle')) bumpOverlay();
