@@ -11709,19 +11709,19 @@
       window.__NM_SETTINGS_OPEN__ = false;
       document.querySelectorAll('.bottom-navigation-container .link-container').forEach(function (li) {
         li.classList.remove('active');
-    });
-    betaCb.addEventListener('change', function (e) {
-      e.stopPropagation();
-      setBetaEnabled(betaCb.checked);
-    });
-    syncBetaUI();
+      });
+      const homeLi = document.querySelector('.bottom-navigation-container .link-container:first-child');
+      if (homeLi) homeLi.classList.add('active');
+      if (typeof window.__NM_SYNC_DOCK__ === 'function') {
+        window.__NM_SYNC_DOCK__(getRouteSectionIndex());
+      }
+    };
 
-    // System Intensity (Media Blur/Transparency + Home Floating Bar Blur/Transparency + Live Previews + Liquid Glass lock)
-    const blurSlider = document.getElementById('nm-blur-slider');
-    const blurBadge = document.getElementById('nm-blur-val-badge');
-    const blurResetBtn = document.getElementById('nm-blur-reset-btn');
-    const transSlider = document.getElementById('nm-trans-slider');
-    const transBadge = document.getElementById('nm-trans-val-badge');
+    // Main settings & nested hub navigation bindings
+    document.getElementById('nm-btn-library-hub').addEventListener('click', function () {
+      openSubpage('nm-sub-library');
+    });
+    function readDlNetworkPrefs() {
     const transResetBtn = document.getElementById('nm-trans-reset-btn');
     const dockBlurSlider = document.getElementById('nm-dock-blur-slider');
     const dockBlurBadge = document.getElementById('nm-dock-blur-val-badge');
