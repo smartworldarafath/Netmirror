@@ -14085,19 +14085,19 @@
 
   function createFloatingDock() {
     if (!document.body) return;
-        setTimeout(syncPlayerOrientationClasses, 60);
-      }
+    const isUnverifiedGate = document.body.hasAttribute('data-addhash') &&
+      !document.querySelector('.tray-container, .bottom-navigation-container');
+    if (isUnverifiedGate) return;
 
-      if (e.target.closest('.btn-payer-back')) {
-        document.body.classList.remove('nm-player-portrait', 'nm-player-landscape', 'nm-player-inline');
-        syncModalPlayButtonState('closed');
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.exitVideoPlayer === 'function') {
-          try { window.NetMirrorNative.exitVideoPlayer(); } catch (err) {}
-        }
-        const bottomNav = document.querySelector('.bottom-navigation-container');
-        if (bottomNav) {
-          bottomNav.style.removeProperty('display');
-        }
+    const existing = document.getElementById('nm-floating-dock');
+    if (existing) {
+      const playerEl = document.getElementById('player');
+      const playerActive = (playerEl && !playerEl.classList.contains('hide')) ||
+        !!(document.body && document.body.classList.contains('nm-player-active'));
+      if (!playerActive && !window.__NM_OTT_SWITCHING__) {
+        setDockHidden(false);
+      }
+      return;
         setDockHidden(false);
         requestAnimationFrame(function () {
           updateDockIndicator(window.__NM_SETTINGS_OPEN__ ? 3 : getRouteSectionIndex());
