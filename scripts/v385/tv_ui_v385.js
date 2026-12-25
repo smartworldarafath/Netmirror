@@ -367,3 +367,7 @@
       '  <button type="button" class="nm-tv-nav-btn" data-tv-nav="series">' + SVG_SERIES + '<span>Series</span></button>',
       '  <button type="button" class="nm-tv-nav-btn" data-tv-nav="movies">' + SVG_MOVIES + '<span>Movies</span></button>',
       '  <button type="button" class="nm-tv-nav-btn" data-tv-nav="settings">' + SVG_SETTINGS + '<span>Setting</span></button>',
+      '</div>',
+      '<div class="nm-tv-right">',
+      '  <button type="button" class="nm-tv-icon-btn" data-tv-nav="search" aria-label="Search">' + SVG_SEARCH + '</button>',
+      '  <button type="button" class="nm-tv-icon-btn nm-tv-avatar" data-tv-nav="settings" aria-label="Profile">' + SVG_PROFILE + '</button>',
