@@ -14358,19 +14358,19 @@
           void box.offsetWidth;
           box.classList.add('nm-rot-anim');
           setTimeout(function () { box.classList.remove('nm-rot-anim'); }, 450);
-    safeRun(cleanupTelegramBanner);
-    safeRun(syncTopLeftBrandLogo);
-    safeRun(function () { NMDownloads.renderOfflineAppShell(); });
-    safeRun(createSettingsDOM);
-    safeRun(createFloatingDock);
-    safeRun(setupSiteIntegrations);
-    safeRun(setupDockObserver);
-  };
-
-  // ==========================================
-  // 12. INITIALIZATION
-  // ==========================================
-  function init() {
+        }
+        if (window.NetMirrorNative && typeof window.NetMirrorNative.toggleVideoOrientation === 'function') {
+          try { window.NetMirrorNative.toggleVideoOrientation(); } catch (err) {}
+        }
+        setTimeout(function () {
+          syncPlayerOrientationClasses();
+          syncJwSettingsTabIndicator(true);
+          if (typeof window.jwplayer === 'function') {
+            try { window.jwplayer().resize('100%', '100%'); } catch (err) {}
+          }
+        }, 90);
+        setTimeout(function () {
+          syncPlayerOrientationClasses();
     safeRun(mountStyleEl);
     safeRun(syncOttPlatformClasses);
     safeRun(function () { window.__NM_LAST_ROUTE_IDX__ = getRouteSectionIndex(); });
