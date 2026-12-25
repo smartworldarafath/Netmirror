@@ -450,3 +450,7 @@
       var r = el.getBoundingClientRect();
       var ex = r.left + r.width / 2;
       var ey = r.top + r.height / 2;
+      var dx = ex - cx;
+      var dy = ey - cy;
+      var valid = false, primary = 0, secondary = 0;
+      if (dir === 'ArrowRight' && dx > 10) { valid = true; primary = dx; secondary = Math.abs(dy); }
