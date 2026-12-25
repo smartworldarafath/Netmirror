@@ -51,7 +51,7 @@
         }
     .end annotation
 
-    .line 1786
+    .line 1782
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->val$radAll:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
@@ -70,7 +70,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 1789
+    .line 1785
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     invoke-static {p1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
@@ -81,21 +81,21 @@
 
     iput-object v0, p1, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgScope:Ljava/lang/String;
 
-    .line 1790
+    .line 1786
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->val$radAll:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
 
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;->setRadioSelected(Z)V
 
-    .line 1791
+    .line 1787
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->val$radSel:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
 
     const/4 v1, 0x0
 
     invoke-virtual {p1, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;->setRadioSelected(Z)V
 
-    .line 1792
+    .line 1788
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->val$ctx:Landroid/content/Context;
 
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$63;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
@@ -106,6 +106,6 @@
 
     invoke-static {p1, v1, v0}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
 
-    .line 1793
+    .line 1789
     return-void
 .end method
