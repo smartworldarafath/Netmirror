@@ -5983,19 +5983,19 @@
       color: #ffffff;
       display: flex;
       align-items: center;
-      cursor: pointer;
-      z-index: 6;
+      justify-content: center;
     }
-    #nm-offline-player .nm-op-jw-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 2px;
+
+    /* Cross-Load OTT Switch Choreography (100% Native OTT DOM Preserved) */
+    html.nm-ott-boot-ready body > :not(#nm-floating-dock):not([id^="nm-"]):not(script):not(style):not(link) {
+      opacity: 0 !important;
+      transform: translate3d(0, -64px, 0) !important;
+      transition: none !important;
     }
-    #nm-offline-player .nm-op-jw-left,
-    #nm-offline-player .nm-op-jw-right {
-      display: flex;
+    html.nm-ott-boot-ready #nm-floating-dock {
+      opacity: 0 !important;
+      transform: translateX(-50%) translateY(155%) !important;
+      transition: none !important;
       align-items: center;
       gap: 4px;
     }
