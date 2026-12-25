@@ -498,3 +498,7 @@
     }
     if (!typing && (k === 'Enter' || k === 'Select') && curFocus) {
       e.preventDefault();
+      try { curFocus.click(); } catch (err) {}
+      return;
+    }
+    if (!typing && (k === 'Escape' || k === 'Backspace')) {
