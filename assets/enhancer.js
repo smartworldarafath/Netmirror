@@ -14796,3 +14796,5 @@
       'html[data-nm-ui="default"] #exampleModalScrollable .model-title {',
       '  font-size: 24px !important; font-weight: 700 !important; color: #ffffff !important;',
       '}',
+      'html[data-nm-ui="default"] #exampleModalScrollable .model-match { color: #46d369 !important; }',
+      'html[data-nm-ui="default"] #exampleModalScrollable #audio_lang .audio_lang_list a {',
