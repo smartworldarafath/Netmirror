@@ -6918,19 +6918,19 @@
   function probeLiveOnline(cb) {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       cb(false);
-    let ready = false, glow = null, t0 = performance.now(), mode = 'off', okT = 0, busy = false, shown = false, alive = true, rafId = 0;
-
-    function wifi(cx, cy, r, al, sp) {
-      if (al <= 0) return;
-      ctx.save();
-      ctx.globalAlpha = al;
-      ctx.strokeStyle = '#fff';
-      ctx.fillStyle = '#fff';
-      ctx.lineWidth = r * 0.14;
-      ctx.lineCap = 'round';
-      const oy = cy + r * 0.55;
-      [1.15, 0.76, 0.4].forEach(function (k) {
-        ctx.beginPath();
+      return;
+    }
+    if (typeof fetch !== 'function') {
+      cb(true);
+      return;
+    }
+    let done = false;
+    function finishProbe(ok) {
+      if (done) return;
+      done = true;
+      cb(!!ok);
+    }
+    const tid = setTimeout(function () { finishProbe(false); }, 2500);
         ctx.arc(cx, oy, r * k, -Math.PI * 0.8, -Math.PI * 0.2);
         ctx.stroke();
       });
