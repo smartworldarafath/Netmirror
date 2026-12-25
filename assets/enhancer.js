@@ -7827,19 +7827,19 @@
           }
         }
 
-                selSIdxs.add(0);
-              } else {
-                selSIdxs.delete(0);
-                if (selSIdxs.has(si)) selSIdxs.delete(si);
-                else selSIdxs.add(si);
-                if (selSIdxs.size === 0) selSIdxs.add(0);
-              }
-              updateSelectionChipsVisuals(btn);
-            });
-          });
-
-          const startBtn = bodyEl.querySelector('#nm-dl-start-btn');
-          if (startBtn) {
+        function buildEpHtml() {
+          if (!isSeries || !episodes.length) return '';
+          let sOpts = seasons.map(function (s, idx) {
+            return '<option value="' + idx + '"' + (idx === curSeasonIdx ? ' selected' : '') + '>Season ' + escapeHtml(String(s.s || (idx + 1))) + '</option>';
+          }).join('');
+          const allSelected = selectedEpIds.size >= episodes.length;
+          const itemsHtml = episodes.map(function (e, idx) {
+            const eid = String(e.id);
+            const isSel = selectedEpIds.has(eid);
+            const label = (e.ep || ('E' + (idx + 1))) + ' - ' + (e.t || ('Episode ' + (idx + 1)));
+            const rt = e.time ? '<span class="nm-dl-ep-meta">' + escapeHtml(String(e.time)) + '</span>' : '';
+            return '<button type="button" class="nm-dl-ep-item' + (isSel ? ' selected' : '') + '" data-epid="' + escapeHtml(eid) + '">' +
+              '<span class="nm-dl-ep-chk">&#10003;</span>' +
             startBtn.addEventListener('click', async function () {
               const qObj = streamState.qualities[selQIdx];
               if (!qObj) return;
