@@ -9411,19 +9411,19 @@
       const heroType = hero.type === 'series' ? 'SERIES' : 'FILM';
       const heroMeta = [hero.year, hero.qualityLabel, hero.audioLabel, formatBytesHuman(hero.downloadedBytes)].filter(Boolean).join(' • ');
 
-      const iw = img.naturalWidth, ih = img.naturalHeight, w = sw.width, h = sw.height;
-      if (!iw || !ih) return;
-      sx.globalCompositeOperation = 'source-over';
-      sx.fillStyle = '#000';
-      sx.fillRect(0, 0, w, h);
-      const x = (-0.35 + 1.7 * ph) * w;
-      const g = sx.createLinearGradient(x, 0, x + w * 0.3, h * 0.35);
-      g.addColorStop(0, '#000');
-      g.addColorStop(0.5, '#c8c8c8');
-      g.addColorStop(1, '#000');
-      sx.fillStyle = g;
-      sx.fillRect(0, 0, w, h);
-      sx.globalCompositeOperation = 'multiply';
+      function cardHtml(it) {
+        const imgSrc = base ? (base + '/dl/' + encodeURIComponent(it.id) + '/poster.jpg') : (it.vPoster || it.poster || '');
+        const ttl = it.seriesTitle || it.title || 'Untitled';
+        const epTag = (it.type === 'series' && it._epCount) ? ('<span class="nm-off-poster-badge">' + it._epCount + ' Ep</span>') : ('<span class="nm-off-poster-badge">' + escapeHtml(it.qualityLabel || 'HD') + '</span>');
+        return '<div class="nm-off-poster" data-off-id="' + escapeHtml(it.id) + '">' +
+          '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(ttl) + '" loading="lazy">' +
+          '<div class="nm-off-poster-ott">' + getOttIconSvg(it.ott) + '</div>' +
+          epTag +
+          '<div class="nm-off-poster-title">' + escapeHtml(ttl) + '</div>' +
+        '</div>';
+      }
+
+      let sectionsHtml = '';
       sx.drawImage(img, 0, 0, w, h);
       const m = eng.getMetrics();
       ctx.save();
