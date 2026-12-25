@@ -7762,19 +7762,19 @@
       bodyEl.innerHTML = '<div class="nm-dl-state-box"><div class="nm-dl-spin"></div>Reading qualities, audio tracks &amp; real sizes...</div>';
       modal.classList.add('active');
 
-          bodyEl.querySelectorAll('[data-s]').forEach(function (btn) {
-            btn.classList.toggle('selected', selSIdxs.has(Number(btn.getAttribute('data-s'))));
-          });
-          const startSpan = bodyEl.querySelector('#nm-dl-start-btn span');
-          if (startSpan) {
-            const tot = computeTotalBytes(selQIdx);
-            startSpan.textContent = 'Start Download' + (tot > 0 ? (' (' + formatBytesHuman(tot) + ')') : '');
-          }
-        }
+      try {
+        const ep = getOttEndpoints();
+        const postUrl = ep.postBase + '?id=' + encodeURIComponent(postId) + '&t=' + Math.floor(Date.now() / 1000);
+        const postRes = await fetch(postUrl, { credentials: 'same-origin' });
+        const post = await postRes.json();
 
-        function renderForm() {
-          const qHtml = streamState.qualities.map(function (q, i) {
-            const tot = computeTotalBytes(i);
+        const isSeries = post.type === 't' || (Array.isArray(post.episodes) && post.episodes.length > 0 && post.episodes[0] !== null);
+        const seasons = Array.isArray(post.season) ? post.season : [];
+        let episodes = (Array.isArray(post.episodes) ? post.episodes : []).filter(Boolean);
+        let curSeasonIdx = Math.max(0, seasons.findIndex(function (s) {
+          return episodes[0] && String(s.s) === String(episodes[0].s || '').replace(/\D/g, '');
+        }));
+        if (curSeasonIdx === -1) curSeasonIdx = 0;
             const sz = tot > 0 ? '<span class="nm-dl-chip-size">' + escapeHtml(formatBytesHuman(tot)) + '</span>' : '';
             return '<button type="button" class="nm-dl-chip' + (i === selQIdx ? ' selected' : '') + '" data-q="' + i + '">' +
               '<span>' + escapeHtml(q.label) + '</span>' + sz + '</button>';
