@@ -19,7 +19,7 @@
 
 # virtual methods
 .method protected onCreate(Landroid/os/Bundle;)V
-    .locals 3
+    .locals 4
 
     .line 1
     invoke-super {p0, p1}, Ld1/s;->onCreate(Landroid/os/Bundle;)V
@@ -61,7 +61,12 @@
     const/4 v0, 0x0
 
     .line 14
-    invoke-static {p1, v0}, Landroidx/core/view/m0;->b(Landroid/view/Window;Z)V
+    # NM issue #12: legacy M0 immersive block removed; see nmApplySafeAreaInsets()
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v1, 0x1e
+    if-lt v0, v1, :nm_no_insets
+    invoke-virtual {p0}, Lapp/netmirror/nmv2/MainActivity;->nmApplySafeAreaInsets()V
+:nm_no_insets
 
     .line 15
     .line 16
@@ -83,82 +88,7 @@
     .line 24
     .line 25
     .line 26
-    new-instance p1, Landroidx/core/view/M0;
-
-    .line 27
-    .line 28
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    .line 29
-    .line 30
-    .line 31
-    move-result-object v1
-
-    .line 32
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    .line 33
-    .line 34
-    .line 35
-    move-result-object v2
-
-    .line 36
-    invoke-virtual {v2}, Landroid/view/Window;->getDecorView()Landroid/view/View;
-
-    .line 37
-    .line 38
-    .line 39
-    move-result-object v2
-
-    .line 40
-    invoke-direct {p1, v1, v2}, Landroidx/core/view/M0;-><init>(Landroid/view/Window;Landroid/view/View;)V
-
-    .line 41
-    .line 42
-    .line 43
-    invoke-static {}, Landroidx/core/view/n0$m;->e()I
-
-    .line 44
-    .line 45
-    .line 46
-    move-result v1
-
-    .line 47
-    invoke-virtual {p1, v1}, Landroidx/core/view/M0;->a(I)V
-
-    .line 48
-    .line 49
-    .line 50
-    const/4 v1, 0x2
-
-    .line 51
-    invoke-virtual {p1, v1}, Landroidx/core/view/M0;->e(I)V
-
-    .line 52
-    .line 53
-    .line 54
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    .line 55
-    .line 56
-    .line 57
-    move-result-object p1
-
-    .line 58
-    invoke-virtual {p1, v0}, Landroid/view/Window;->setNavigationBarColor(I)V
-
-    .line 59
-    .line 60
-    .line 61
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    .line 62
-    .line 63
-    .line 64
-    move-result-object p1
-
-    .line 65
-    invoke-virtual {p1, v0}, Landroid/view/Window;->setStatusBarColor(I)V
+    # NM issue #12: legacy M0 immersive block removed; see nmApplySafeAreaInsets()
 
     .line 66
     .line 67
@@ -239,62 +169,9 @@
 .method public onWindowFocusChanged(Z)V
     .locals 1
 
-    .line 1
+    # NM issue #12: legacy M0 re-apply on focus removed; safe-area insets are static
     invoke-super {p0, p1}, Ld1/s;->onWindowFocusChanged(Z)V
 
-    .line 2
-    .line 3
-    .line 4
-    if-eqz p1, :cond_0
-
-    .line 5
-    .line 6
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    .line 7
-    .line 8
-    .line 9
-    move-result-object p1
-
-    .line 10
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    .line 11
-    .line 12
-    .line 13
-    move-result-object v0
-
-    .line 14
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
-
-    .line 15
-    .line 16
-    .line 17
-    move-result-object v0
-
-    .line 18
-    invoke-static {p1, v0}, Landroidx/core/view/m0;->a(Landroid/view/Window;Landroid/view/View;)Landroidx/core/view/M0;
-
-    .line 19
-    .line 20
-    .line 21
-    move-result-object p1
-
-    .line 22
-    invoke-static {}, Landroidx/core/view/n0$m;->e()I
-
-    .line 23
-    .line 24
-    .line 25
-    move-result v0
-
-    .line 26
-    invoke-virtual {p1, v0}, Landroidx/core/view/M0;->a(I)V
-
-    .line 27
-    .line 28
-    .line 29
-    :cond_0
     return-void
 .end method
 
@@ -429,4 +306,43 @@
     :cond_1
     :goto_0
     return v1
+.end method
+
+
+.method public nmApplySafeAreaInsets()V
+    .locals 4
+
+    # NM issue #12: on edge-to-edge (Android 15+) the WebView draws behind the
+    # status bar; pad the content view with the top system inset instead.
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v0
+
+    if-eqz v0, :nm_done
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v0
+
+    if-eqz v0, :nm_done
+
+    const v1, 0x1020003
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+    move-result-object v0
+
+    if-eqz v0, :nm_done
+
+    invoke-virtual {v0}, Landroid/view/View;->getRootWindowInsets()Landroid/view/WindowInsets;
+    move-result-object v1
+
+    if-eqz v1, :nm_done
+
+    invoke-virtual {v1}, Landroid/view/WindowInsets;->getSystemWindowInsetTop()I
+    move-result v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2, v1, v2, v2}, Landroid/view/View;->setPadding(IIII)V
+
+:nm_done
+    return-void
 .end method

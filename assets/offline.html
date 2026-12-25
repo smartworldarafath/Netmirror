@@ -16,6 +16,11 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
   </style>
+    /* NM issue #12: keep content clear of the system bars on edge-to-edge devices */
+    .nm-offline-root {
+      padding-top: var(--nm-safe-top, env(safe-area-inset-top, 0px));
+      padding-bottom: var(--nm-safe-bottom, env(safe-area-inset-bottom, 0px));
+    }
 </head>
 <body class="body" data-nm-offline="1">
   <div class="app" id="nm-offline-app"></div>
