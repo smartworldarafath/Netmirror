@@ -8749,19 +8749,19 @@
 
       menuEl.querySelectorAll('.nm-op-menu-tab').forEach(function (t) {
         t.onclick = function () { curMenuTab = t.getAttribute('data-omtab'); renderOpMenu(); };
+      });
+      el.querySelector('#nm-op-menu-close').onclick = function () { menuEl.classList.remove('open'); };
+      gearBtn.onclick = function () {
+        renderOpMenu();
+        menuEl.classList.toggle('open');
+        bumpOverlay();
+      };
 
-        const card = document.createElement('div');
-        card.className = 'nm-dl-card anim-in' + (isExp ? ' expanded' : '') + (isSel ? ' selected' : '');
-        card.style.animationDelay = Math.min(idx * 42, 260) + 'ms';
-        card.setAttribute('data-dl-id', it.id);
-
-        let ctrlsHtml = '';
-        if (isActive) {
-          ctrlsHtml = '<div class="nm-dl-card-ctrls" style="display:' + (selectionMode ? 'none' : 'flex') + ';">' +
-            '<button type="button" class="nm-dl-icon-btn nm-dl-toggle-btn" aria-label="' + ((isPaused || isErr) ? 'Resume' : 'Pause') + '">' +
-              ((isPaused || isErr) ? ICONS.play : ICONS.pause) +
-            '</button>' +
-            '<button type="button" class="nm-dl-icon-btn nm-dl-expand-btn" aria-label="Show download details">' + ICONS.chevDown + '</button>' +
+      function bumpOverlay() {
+        overlay.classList.remove('idle');
+        clearTimeout(overlayTimer);
+        overlayTimer = setTimeout(function () {
+          if (!vid.paused && !menuEl.classList.contains('open')) overlay.classList.add('idle');
             '</div>';
         }
 
