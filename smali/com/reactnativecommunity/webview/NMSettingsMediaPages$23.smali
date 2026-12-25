@@ -101,7 +101,7 @@
 
     neg-float v1, v1
 
-    mul-float/2addr v1, p1
+    mul-float v1, v1, p1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setTranslationY(F)V
 
