@@ -192,3 +192,7 @@
     '  font-family: var(--tv-dot-font) !important;',
     '  text-transform: uppercase !important;',
     '  letter-spacing: 0.06em !important;',
+    '}',
+
+    /* ---- OTT SWITCHER RAIL (84x84 SQUIRCLES) ---- */
+    'body.nm-tv-10ft .ott-list {',
