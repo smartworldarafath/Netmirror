@@ -13878,19 +13878,19 @@
         type: isSeries ? 'series' : 'movie',
         ts: Date.now(),
         extra: extra
-            <polygon points="10.3,13.5 10.3,17.5 14.3,15.5" fill="currentColor" stroke="none" />
-          </svg>
-        </div>
-        <span class="nm-dock-label">Movies</span>
-      </button>
+      });
+    } catch (e) {}
+  }
 
-      <button type="button" data-section="3" class="nm-dock-item" aria-label="Setting">
-        <div class="nm-dock-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-          </svg>
-        </div>
+  function attachPlayerQualityHook() {
+    setTimeout(function () {
+      try {
+        if (typeof window.jwplayer !== 'function') return;
+        const pl = window.jwplayer('jw');
+        if (!pl || typeof pl.on !== 'function') return;
+
+        let applied = false;
+        let userManual = false;
         <span class="nm-dock-label">Setting</span>
       </button>
     `;
