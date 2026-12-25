@@ -12501,19 +12501,19 @@
     });
 
     document.getElementById('nm-amoled-row').addEventListener('click', function (e) {
-    (function upgradeGlisseSliders() {
-      const ids = [
-        'nm-blur-slider', 'nm-trans-slider',
-        'nm-dock-blur-slider', 'nm-dock-trans-slider',
-        'nm-lg-size', 'nm-lg-depth', 'nm-lg-bend',
-        'nm-lg-dispersion', 'nm-lg-zoom', 'nm-lg-frost'
-      ];
-      ids.forEach(function (id) {
-        const inp = document.getElementById(id);
-        if (!inp || !inp.parentElement || inp.parentElement.classList.contains('nm-gs-wrap')) return;
-        const wrap = document.createElement('div');
-        wrap.className = 'nm-gs-wrap';
-        wrap.innerHTML = '<div class="nm-gs-track"><div class="nm-gs-fill"></div></div><div class="nm-gs-thumb"></div>';
+      if (e.target.closest('.nm-switch')) return;
+      setThemePreferences({ amoled: !amoledCb.checked });
+    });
+    amoledCb.addEventListener('change', function (e) {
+      e.stopPropagation();
+      setThemePreferences({ amoled: amoledCb.checked });
+    });
+    syncAppearanceUI(false);
+
+    // Video Quality capsule (smooth sliding pill)
+    document.querySelectorAll('#nm-vq-tabs .nm-capsule-opt').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const q = el.getAttribute('data-q');
         inp.parentElement.insertBefore(wrap, inp);
         wrap.appendChild(inp);
         syncOneGlisseSlider(inp);
