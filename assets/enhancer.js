@@ -7658,19 +7658,19 @@
           const nVal = nativeSizes ? Number(nativeSizes['v_' + qi] || 0) : 0;
           q.videoBytes = nVal > 0 ? nVal : await estimatePlaylistBytes(q.parsed.segs, q.bandwidth, q.parsed.totalDur, q.parsed.durs);
         }
-            bindEpSelects();
-            const rbtn = bodyEl.querySelector('#nm-dl-retry-btn');
-            if (rbtn) rbtn.addEventListener('click', refreshStreamsAndRender);
-          }
+        for (let ai = 0; ai < audios.length; ai++) {
+          const a = audios[ai];
+          if (!a.parsed || !a.parsed.segs.length) continue;
+          const nVal = nativeSizes ? Number(nativeSizes['a_' + ai] || 0) : 0;
+          a.bytes = nVal > 0 ? nVal : await estimatePlaylistBytes(a.parsed.segs, 128000, a.parsed.totalDur, a.parsed.durs);
         }
-
-        function buildEpHtml() {
-          if (!isSeries || !episodes.length) return '';
-          let sOpts = seasons.map(function (s, idx) {
-            return '<option value="' + idx + '"' + (idx === curSeasonIdx ? ' selected' : '') + '>Season ' + escapeHtml(String(s.s || (idx + 1))) + '</option>';
-          }).join('');
-          let eOpts = episodes.map(function (e, idx) {
-            const active = selectedEp && String(e.id) === String(selectedEp.id);
+      } else {
+        const fallbackLabel = formatAudioLabel((ctx.langList && ctx.langList[0]) || '', ctx.dLang || '', '', 0);
+        audios.push({ label: fallbackLabel, lang: ctx.dLang || 'hin', uri: '', bytes: 0, muxed: true });
+        const mp4Specs = sources.map(function (s, idx) {
+          return { key: 'm_' + idx, isMp4: true, mp4Url: resolveUrl(s.file, window.location.origin) };
+        });
+        const nativeSizes = probeSizesWithNativeBatch(mp4Specs);
             const label = (e.ep || ('E' + (idx + 1))) + ' - ' + (e.t || ('Episode ' + (idx + 1)));
             return '<option value="' + escapeHtml(String(e.id)) + '"' + (active ? ' selected' : '') + '>' + escapeHtml(label) + '</option>';
           }).join('');
