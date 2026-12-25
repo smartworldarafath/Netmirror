@@ -275,3 +275,7 @@
     '  margin: 18px auto !important;',
     '  border-radius: 22px !important;',
     '  overflow: hidden !important;',
+    '  border: 1px solid rgba(255, 255, 255, 0.14) !important;',
+    '  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78) !important;',
+    '}',
+    'body.nm-tv-10ft #exampleModalScrollable .modal-header {',
