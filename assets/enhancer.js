@@ -7801,19 +7801,19 @@
         titleEl.textContent = ctx.title;
         subEl.innerHTML = '<span class="nm-ott-ico">' + getOttIconSvg(ott) + '</span><span>' + (isSeries ? 'Series' : 'Movie') + (ctx.year ? ' • ' + escapeHtml(ctx.year) : '') + '</span>';
 
-          bodyEl.querySelectorAll('[data-q]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              selQIdx = Number(btn.getAttribute('data-q'));
-              updateSelectionChipsVisuals(btn);
-            });
-          });
-          bodyEl.querySelectorAll('[data-a]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              const ai = Number(btn.getAttribute('data-a'));
-              if (selAIdxs.has(ai)) {
-                if (selAIdxs.size <= 1) {
-                  showToast('At least 1 audio track must remain selected');
-                  return;
+        let streamState = null;
+        let selQIdx = 0;
+        let selAIdxs = new Set([0]);
+        let selSIdxs = new Set([0]);
+
+        async function refreshStreamsAndRender() {
+          const epSectionHtml = isSeries ? buildEpHtml() : '';
+          bodyEl.innerHTML = epSectionHtml + '<div class="nm-dl-state-box"><div class="nm-dl-spin"></div>Calculating stream sizes...</div>';
+          bindEpSelects();
+          try {
+            streamState = await loadEpisodeOptionsAndStreams(ctx, selectedEp ? String(selectedEp.id) : postId);
+            selQIdx = 0;
+            const defA = streamState.audios.findIndex(function (a) { return a.isDefault; });
                 }
                 selAIdxs.delete(ai);
               } else {
