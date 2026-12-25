@@ -5139,19 +5139,19 @@
       color: var(--nm-subtext);
       font-variant-numeric: tabular-nums;
       gap: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--nm-text);
-      font-variant-numeric: tabular-nums;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
-    .nm-ott-ico {
-      width: 24px;
-      height: 24px;
-      display: inline-flex;
-      align-items: center;
+    .nm-dl-speed-badge {
+      color: #4ade80;
+    }
+    .nm-dl-wait-badge {
+      color: #fbbf24;
+    }
+    html.nm-theme-light .nm-dl-speed-badge {
+      color: #15803d;
+    }
+    html.nm-theme-light .nm-dl-wait-badge {
+      color: #b45309;
+    }
       justify-content: center;
       border-radius: 6px;
     }
