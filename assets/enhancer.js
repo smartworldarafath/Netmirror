@@ -6516,19 +6516,19 @@
     .nm-dl-icon-btn:active,
     .nm-upd-action-btn:active,
     .nm-dl-start-btn:active:not(:disabled),
-      transform: scale(0.88) !important;
-      transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-    }
-    #exampleModalScrollable .btn:not(.nm-glisse-press):active,
-    #exampleModalScrollable .nav-tabs .nav-link:active,
-    .nm-odm-watch-btn:not(.nm-glisse-press):active {
-      transform: scale(0.94) !important;
-    }
-    #nm-toast {
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease !important;
-    }
-  `;
-  try {
+    .nm-dl-ep-select:active,
+    .nm-off-iconbtn:active,
+    .nm-modal-back:active,
+    #exampleModalScrollable .btn-close2:active,
+    .nm-odm-back:active,
+    .nm-odm-close:active,
+    .search-container .searchIcon:active,
+    .cat-row:active,
+    #exampleModalScrollable .model-rating-box .btn-main:active,
+    #exampleModalScrollable .model-ep-box .season-box:active,
+    .nm-odm-act-btn:active,
+    #search .btn-search-close:active,
+    #player .btn-payer-back:active,
     const _ottTs = Number(sessionStorage.getItem('nm_ott_entering') || 0);
     if (_ottTs > 0 && (Date.now() - _ottTs) < 10000 && document.documentElement) {
       document.documentElement.classList.add('nm-ott-boot-ready');
