@@ -13280,19 +13280,19 @@
         } else {
           const cur = labelSpan.textContent.trim();
           if (cur && cur !== 'Pause') playBtn.dataset.origLabel = cur;
+        }
+      }
+      const dynIcon = playBtn.querySelector('.nm-playbtn-dyn-icon');
+      if (dynIcon) dynIcon.style.display = 'none';
+      if (origImg) origImg.style.display = '';
+      return;
     }
-  }
 
-  function setupSiteIntegrations() {
-    if (!window.__NM_DL_CLICK_HOOKED__) {
-      window.__NM_DL_CLICK_HOOKED__ = true;
-      document.addEventListener('click', function (e) {
-        const dlBtn = e.target.closest('.model-btn-download, .downloadStart');
-        if (!dlBtn) return;
-        e.preventDefault();
-        e.stopPropagation();
-        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
-
+    if (labelSpan) {
+      const curTxt = labelSpan.textContent.trim();
+      if (curTxt && curTxt !== 'Pause') {
+        playBtn.dataset.origLabel = curTxt;
+      } else if (!playBtn.dataset.origLabel) {
         if (dlBtn.dataset && dlBtn.dataset.nmLongPressFired === '1') {
           dlBtn.dataset.nmLongPressFired = '0';
           return;
