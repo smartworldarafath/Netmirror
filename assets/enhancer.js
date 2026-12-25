@@ -12605,19 +12605,19 @@
         </div>
       `;
       document.getElementById('nm-upd-retry-inline').addEventListener('click', fetchLatestGitHubRelease);
-      if (candidates[i] !== firstIcon && candidates[i].children.length === 0) {
-        candidates[i].textContent = text;
-        return;
-      }
     }
-  }
 
-  function triggerPopAnim(el) {
-    if (!el) return;
-    el.classList.remove('nm-pop-anim');
-    void el.offsetWidth;
-    el.classList.add('nm-pop-anim');
-  }
+    function fetchLatestGitHubRelease(forceFresh) {
+      const resultGroup = document.getElementById('nm-update-result');
+      resultGroup.innerHTML = `
+        <div class="nm-item" style="justify-content:center; padding: 24px;">
+          <div style="color: var(--nm-subtext); font-size:14px;">Checking for updates from GitHub...</div>
+        </div>
+      `;
+
+      const nowTs = Date.now();
+      localStorage.setItem('nm_last_update_check', String(nowTs));
+      const installedVerStr = (NM_CHANNEL && NM_CHANNEL.toLowerCase() !== 'stable') ? (NM_VERSION + '-' + NM_CHANNEL.replace(/\s+/g, '.')) : NM_VERSION;
 
   function getModalRatingButtons(modal) {
     if (!modal) return [];
