@@ -14605,19 +14605,19 @@
         }
         if (img.getAttribute('src') !== NM_APP_ICON_URI) {
           img.setAttribute('src', NM_APP_ICON_URI);
-      createFloatingDock();
-      installBackHandler();
-    }, 1400);
-  });
+        }
+        img.setAttribute('data-nm-app-icon', '1');
+        img.alt = 'NetMirror';
+      }
+    } catch (e) {}
+  }
 
-  window.addEventListener('pageshow', function () {
-    if (typeof window.__NM_REASSERT__ === 'function') {
-      window.__NM_REASSERT__();
-    } else {
-      init();
-    }
-  });
-
+  function setupDockObserver() {
+    if (window.__NM_DOCK_OBSERVER__ || !document.body || typeof MutationObserver !== 'function') return;
+    let timerId = 0;
+    window.__NM_DOCK_OBSERVER__ = new MutationObserver(function (mutations) {
+      if (document.hidden || (document.body && document.body.classList.contains('nm-player-active'))) return;
+      let relevant = false;
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') {
       if (typeof window.__NM_REASSERT__ === 'function') {
