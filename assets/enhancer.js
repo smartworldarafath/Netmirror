@@ -8217,19 +8217,19 @@
                       const stObj = reuse ? streamState : await loadEpisodeOptionsAndStreams(ctx, String(epObj.id));
                       await buildAndStartOne(epObj, stObj, ti + 1, targetEps.length);
                       queuedOk++;
-            <button type="button" class="nm-op-jw-icon" id="nm-op-ff" aria-label="Forward 10 seconds">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><text x="7.8" y="15" fill="currentColor" stroke="none" font-size="7.5" font-weight="800" font-family="sans-serif">10</text></svg>
-            </button>
-            <button type="button" class="nm-op-jw-next" id="nm-op-next">${ICONS.play}<span>Next EP</span></button>
-          </div>
-          <div class="nm-op-bottom">
-            <input type="range" class="nm-op-range" id="nm-op-seek" min="0" max="100" value="0" step="0.1">
-            <div class="nm-op-jw-controls">
-              <div class="nm-op-jw-left">
-                <button type="button" class="nm-op-jw-btn" id="nm-op-mute" aria-label="Mute or Unmute">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                </button>
-                <span class="nm-op-jw-time"><span id="nm-op-cur">00:00</span> / <span id="nm-op-dur">00:00</span></span>
+                    } catch (epErr) {
+                      failedCount++;
+                    }
+                  }
+                  if (queuedOk === 0) throw new Error('Could not queue selected episodes.');
+                  setTimeout(function () {
+                    closeDlModal();
+                    showToast(failedCount > 0
+                      ? ('Queued ' + queuedOk + ' episodes (' + failedCount + ' skipped)')
+                      : ('Queued ' + queuedOk + ' episodes for download'));
+                    refreshDownloadsUI();
+                  }, 240);
+                }
               </div>
               <div class="nm-op-jw-right">
                 <button type="button" class="nm-op-jw-btn" id="nm-op-cc" aria-label="Toggle Subtitles" style="display:none;">${ICONS.subtitles}</button>
