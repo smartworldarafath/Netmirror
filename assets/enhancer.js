@@ -8165,19 +8165,19 @@
                     qualityLabel: useQ.label,
                     audioLabel: audioLabelCombined,
                     subLabel: subLabelCombined,
-    let activeHls = null;
-    let overlayTimer = null;
-    let parsedSubCues = [];
-
-    function parseVttCues(vtt) {
-      if (!vtt) return [];
-      const blocks = vtt.replace(/\r/g, '').split('\n\n');
-      const cues = [];
-      function toSec(t) {
-        const p = t.trim().split(':');
-        if (p.length === 3) return Number(p[0]) * 3600 + Number(p[1]) * 60 + parseFloat(p[2]);
-        if (p.length === 2) return Number(p[0]) * 60 + parseFloat(p[1]);
-        return 0;
+                    isMp4: !!useQ.isMp4,
+                    mp4Url: useQ.isMp4 ? useQ.uri : '',
+                    videoSegUrls: useQ.parsed ? useQ.parsed.segs : [],
+                    audioSegUrls: firstA ? firstA.segUrls : [],
+                    audioTracks: audioTracksPayload,
+                    videoDurations: useQ.parsed ? useQ.parsed.durs : [],
+                    audioDurations: firstA ? firstA.durs : [],
+                    videoKeyUrl: useQ.parsed ? (useQ.parsed.keyUrl || '') : '',
+                    videoKeyMethod: useQ.parsed ? (useQ.parsed.keyMethod || '') : '',
+                    videoKeyIv: useQ.parsed ? (useQ.parsed.keyIv || '') : '',
+                    audioKeyUrl: firstA ? firstA.keyUrl : '',
+                    audioKeyMethod: firstA ? firstA.keyMethod : '',
+                    audioKeyIv: firstA ? firstA.keyIv : '',
       }
       blocks.forEach(function (b) {
         const lines = b.split('\n');
