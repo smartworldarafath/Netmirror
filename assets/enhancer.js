@@ -14754,3 +14754,5 @@
       'html[data-nm-ui="default"] .spotlight .btn-play.btn-mylist, html:not([data-nm-ui]) .spotlight .btn-play.btn-mylist {',
       '  height: 46px !important;',
       '  border-radius: 9999px !important;',
+      '  background: rgba(32, 25, 27, 0.78) !important;',
+      '  color: #ffffff !important;',
