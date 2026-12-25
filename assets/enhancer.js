@@ -5178,19 +5178,19 @@
       transition: transform 200ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease, border-color 180ms ease;
     }
     html.nm-theme-light .nm-dl-icon-btn {
-      pointer-events: auto;
-      transition: opacity 480ms ease, visibility 0s linear 0s;
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(15, 23, 42, 0.08);
     }
-    @media (min-width: 680px) {
-      #nm-offline-detail-modal { align-items: center; padding: 20px; }
+    .nm-dl-icon-btn:active {
+      transform: scale(0.90);
+      background: rgba(255, 255, 255, 0.18);
     }
-    .nm-odm-card {
-      width: 100%;
-      max-width: 560px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: var(--nm-bg);
-      color: var(--nm-text);
+    .nm-dl-icon-btn svg {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nm-dl-card.expanded .nm-dl-expand-btn svg {
+      transform: rotate(180deg);
       border-radius: 24px 24px 0 0;
       border: 1px solid var(--nm-border);
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
