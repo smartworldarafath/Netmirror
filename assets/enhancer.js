@@ -6308,19 +6308,19 @@
     .cat-row:active {
       transform: none !important;
     }
-    .cat-row {
-      position: relative;
+
+    /* Glisse SearchField Overlay & Smooth Animation */
+    #search {
+      transition: left 440ms cubic-bezier(0.16, 1, 0.3, 1), transform 440ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease !important;
+      will-change: left, transform, opacity !important;
     }
-    /* All Glisse Glass Buttons share crisp translucent field glass, specular top/bottom rim, and spring grow/flex */
-    .nm-top-icon-btn,
-    .nm-sub-back,
-    .nm-dl-chip,
-    .nm-dl-hdr-btn,
-    .nm-dl-icon-btn,
-    .nm-upd-action-btn,
-    .nm-dl-ep-select,
-    .nm-off-iconbtn,
-    .nm-off-onlinebtn,
+    #search .search-box {
+      border-radius: 9999px !important;
+      background: rgba(255, 255, 255, 0.09) !important;
+      backdrop-filter: blur(22px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.20) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 10px 28px rgba(0, 0, 0, 0.34) !important;
     .nm-modal-back,
     #exampleModalScrollable .btn-close2,
     .nm-odm-back,
