@@ -8892,19 +8892,19 @@
       }
       bumpOverlay();
     }
-      if (pollTimer) { clearTimeout(pollTimer); pollTimer = 0; }
-      if (document.hidden) return;
-      const dlSub = document.getElementById('nm-sub-downloads');
-      const dlOpen = !!(dlSub && dlSub.classList.contains('active'));
-      const curList = Array.isArray(list) ? list : fetchListNative();
-      const hasActive = curList.some(function (i) {
-        return i.status === 'downloading' || i.status === 'queued' || i.status === 'pending';
-      });
-      if (dlOpen || hasActive) {
-        pollTimer = setTimeout(function () {
-          pollTimer = 0;
-          refreshDownloadsUI();
-        }, 1000);
+
+    let lastRenderSig = '';
+
+    function computeRenderSig(items) {
+      return activeTab + '|' + items.map(function (it) { return it.id + ':' + it.status; }).join(';');
+    }
+
+    function computeItemStats(it) {
+      const isActive = it.status === 'downloading' || it.status === 'paused' || it.status === 'error';
+      const isPaused = it.status === 'paused';
+      const isWaitNet = isPaused && !!it.waitingNetwork;
+      const isErr = it.status === 'error';
+      const isDone = it.status === 'completed';
       }
     }
 
