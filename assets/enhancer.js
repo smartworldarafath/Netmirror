@@ -11969,19 +11969,19 @@
         syncAssistiveUI();
         showToast(nextVal ? 'S-Button turned on' : 'S-Button turned off');
       });
-            const r = 920;
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(ox, oy);
-            ctx.bezierCurveTo(
-              ox + Math.cos(a0) * r * 0.34 + 34, oy + Math.sin(a0) * r * 0.34 - 24,
-              ox + Math.cos(a0) * r * 0.70 - 18, oy + Math.sin(a0) * r * 0.70 + 18,
-              ox + Math.cos(a0) * r, oy + Math.sin(a0) * r
-            );
-            ctx.arc(ox, oy, r, a0, a1);
-            ctx.bezierCurveTo(
-              ox + Math.cos(a1) * r * 0.70 - 10, oy + Math.sin(a1) * r * 0.70 + 10,
-              ox + Math.cos(a1) * r * 0.34 + 22, oy + Math.sin(a1) * r * 0.34 - 16,
+    }
+    syncAssistiveUI();
+    document.getElementById('nm-btn-beta-testing').addEventListener('click', function () {
+      syncBetaUI();
+      openSubpage('nm-sub-beta');
+    });
+
+    // Beta Testing Toggle
+    const betaCb = document.getElementById('nm-beta-checkbox');
+    const betaStatus = document.getElementById('nm-beta-status');
+    const betaWrap = document.getElementById('nm-beta-features-wrap');
+    function syncBetaUI() {
+      const on = localStorage.getItem('nm_beta_enabled') === '1';
               ox, oy
             );
             ctx.closePath();
