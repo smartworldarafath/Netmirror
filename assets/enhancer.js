@@ -8736,19 +8736,19 @@
             }).join('');
             menuList.querySelectorAll('[data-aidx]').forEach(function (b) {
               b.onclick = function () {
-        const isWaitNet = st.isWaitNet;
-        const isErr = st.isErr;
-        const isDone = st.isDone;
-        const isExp = expandedIds.has(it.id);
-        const isSel = selectedIds.has(it.id);
-        const totalBytes = st.totalBytes;
-        const downBytes = st.downBytes;
-        const remBytes = st.remBytes;
-        const pct = st.pct;
-        const speedText = st.speedText;
-        const subLine = st.subLine;
+                const idx = Number(b.getAttribute('data-aidx'));
+                if (activeHls) activeHls.audioTrack = idx;
+                renderOpMenu();
+              };
+            });
+          } else {
+            menuList.innerHTML = '<button type="button" class="nm-op-menu-opt active"><span>▶ ' + escapeHtml(item.audioLabel || 'Original Audio') + '</span></button>';
+          }
+        }
+      }
 
-        const thumbSrc = base ? (base + '/dl/' + encodeURIComponent(it.id) + '/poster.jpg') : (it.vPoster || it.poster || '');
+      menuEl.querySelectorAll('.nm-op-menu-tab').forEach(function (t) {
+        t.onclick = function () { curMenuTab = t.getAttribute('data-omtab'); renderOpMenu(); };
 
         const card = document.createElement('div');
         card.className = 'nm-dl-card anim-in' + (isExp ? ' expanded' : '') + (isSel ? ' selected' : '');
