@@ -62,94 +62,104 @@
 
 # virtual methods
 .method public run()V
-    .locals 9
+    .locals 10
 
     .line 716
     iget-wide v0, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$total:J
 
     const-wide/16 v2, 0x0
 
-    cmp-long v0, v0, v2
-
-    const-wide/high16 v1, 0x4130000000000000L    # 1048576.0
-
-    if-lez v0, :cond_0
-
-    .line 717
-    iget-wide v3, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$cur:J
-
-    const-wide/16 v5, 0x64
-
-    mul-long/2addr v3, v5
-
-    iget-wide v7, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$total:J
-
-    div-long/2addr v3, v7
-
-    invoke-static {v5, v6, v3, v4}, Ljava/lang/Math;->min(JJ)J
-
-    move-result-wide v3
-
-    long-to-int v0, v3
-
-    .line 718
-    iget-object v3, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$7;
-
-    iget-object v3, v3, Lcom/reactnativecommunity/webview/NMUpdateManager$7;->val$progBar:Landroid/widget/ProgressBar;
-
     const/4 v4, 0x0
 
-    invoke-virtual {v3, v4}, Landroid/widget/ProgressBar;->setIndeterminate(Z)V
+    const-wide/high16 v5, 0x4130000000000000L    # 1048576.0
+
+    const/4 v7, 0x1
+
+    cmp-long v8, v0, v2
+
+    if-lez v8, :cond_0
+
+    .line 717
+    iget-wide v0, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$cur:J
+
+    const-wide/16 v2, 0x64
+
+    mul-long v0, v0, v2
+
+    iget-wide v8, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$total:J
+
+    div-long/2addr v0, v8
+
+    invoke-static {v2, v3, v0, v1}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide v0
+
+    long-to-int v1, v0
+
+    .line 718
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$7;
+
+    iget-object v0, v0, Lcom/reactnativecommunity/webview/NMUpdateManager$7;->val$progBar:Landroid/widget/ProgressBar;
+
+    invoke-virtual {v0, v4}, Landroid/widget/ProgressBar;->setIndeterminate(Z)V
 
     .line 719
-    iget-object v3, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$7;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$7;
 
-    iget-object v3, v3, Lcom/reactnativecommunity/webview/NMUpdateManager$7;->val$progBar:Landroid/widget/ProgressBar;
+    iget-object v0, v0, Lcom/reactnativecommunity/webview/NMUpdateManager$7;->val$progBar:Landroid/widget/ProgressBar;
 
-    invoke-virtual {v3, v0}, Landroid/widget/ProgressBar;->setProgress(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setProgress(I)V
 
     .line 720
-    iget-object v3, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$7;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$7;
 
-    iget-object v3, v3, Lcom/reactnativecommunity/webview/NMUpdateManager$7;->val$progText:Landroid/widget/TextView;
+    iget-object v0, v0, Lcom/reactnativecommunity/webview/NMUpdateManager$7;->val$progText:Landroid/widget/TextView;
 
-    sget-object v4, Ljava/util/Locale;->US:Ljava/util/Locale;
+    sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v0
-
-    iget-wide v5, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$cur:J
-
-    long-to-double v5, v5
-
-    div-double/2addr v5, v1
-
-    invoke-static {v5, v6}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
-
-    move-result-object v5
-
-    iget-wide v6, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$total:J
-
-    long-to-double v6, v6
-
-    div-double/2addr v6, v1
-
-    invoke-static {v6, v7}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v1
 
-    filled-new-array {v0, v5, v1}, [Ljava/lang/Object;
+    iget-wide v8, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$cur:J
 
-    move-result-object v0
+    long-to-double v8, v8
+
+    div-double/2addr v8, v5
+
+    invoke-static {v8, v9}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object v3
+
+    iget-wide v8, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$total:J
+
+    long-to-double v8, v8
+
+    div-double/2addr v8, v5
+
+    invoke-static {v8, v9}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object v5
+
+    const/4 v6, 0x3
+
+    new-array v6, v6, [Ljava/lang/Object;
+
+    aput-object v1, v6, v4
+
+    aput-object v3, v6, v7
+
+    const/4 v1, 0x2
+
+    aput-object v5, v6, v1
 
     const-string v1, "Downloading... %d%% (%.1f / %.1f MB)"
 
-    invoke-static {v4, v1, v0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v2, v1, v6}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-virtual {v3, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 721
     goto :goto_0
@@ -160,34 +170,32 @@
 
     iget-object v0, v0, Lcom/reactnativecommunity/webview/NMUpdateManager$7;->val$progBar:Landroid/widget/ProgressBar;
 
-    const/4 v3, 0x1
-
-    invoke-virtual {v0, v3}, Landroid/widget/ProgressBar;->setIndeterminate(Z)V
+    invoke-virtual {v0, v7}, Landroid/widget/ProgressBar;->setIndeterminate(Z)V
 
     .line 723
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->this$0:Lcom/reactnativecommunity/webview/NMUpdateManager$7;
 
     iget-object v0, v0, Lcom/reactnativecommunity/webview/NMUpdateManager$7;->val$progText:Landroid/widget/TextView;
 
-    sget-object v3, Ljava/util/Locale;->US:Ljava/util/Locale;
+    sget-object v1, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    iget-wide v4, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$cur:J
+    iget-wide v2, p0, Lcom/reactnativecommunity/webview/NMUpdateManager$7$1;->val$cur:J
 
-    long-to-double v4, v4
+    long-to-double v2, v2
 
-    div-double/2addr v4, v1
+    div-double/2addr v2, v5
 
-    invoke-static {v4, v5}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+    invoke-static {v2, v3}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
-    move-result-object v1
+    move-result-object v2
 
-    filled-new-array {v1}, [Ljava/lang/Object;
+    new-array v3, v7, [Ljava/lang/Object;
 
-    move-result-object v1
+    aput-object v2, v3, v4
 
     const-string v2, "Downloading... %.1f MB"
 
-    invoke-static {v3, v2, v1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v1, v2, v3}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
 
