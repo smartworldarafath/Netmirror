@@ -8866,19 +8866,19 @@
       if (document.body) document.body.classList.add('nm-player-active');
       setDockHidden(true);
       syncOfflinePlayerBounds();
-        if (activeCount > 0) sub.textContent = activeCount + ' downloading • ' + doneCount + ' offline';
-        else if (doneCount > 0) sub.textContent = doneCount + ' downloaded for offline play';
-        else sub.textContent = 'Offline movies & series';
+      setTimeout(syncOfflinePlayerBounds, 60);
+      if (window.NetMirrorNative && typeof window.NetMirrorNative.enterVideoPlayer === 'function') {
+        try { window.NetMirrorNative.enterVideoPlayer(); } catch (e) {}
       }
-      const subpage = document.getElementById('nm-sub-downloads');
-      if (subpage && subpage.classList.contains('active')) {
-        renderDownloadsList(0);
-      }
-      if (typeof window.__NM_SYNC_DOWNLOAD_BTN__ === 'function') {
-        window.__NM_SYNC_DOWNLOAD_BTN__();
-      }
-      if (document.body && document.body.hasAttribute('data-nm-offline')) {
-        // Re-render only if count changed to preserve scroll position
+
+      const streamUrl = base + '/dl/' + encodeURIComponent(item.id) + '/' + (item.isMp4 ? 'media.mp4' : 'master.m3u8');
+      if (item.isMp4) {
+        vid.src = streamUrl;
+        vid.play().catch(function () {});
+      } else {
+        ensureHlsLoaded(base, function (HlsCtor) {
+          if (HlsCtor && HlsCtor.isSupported()) {
+            activeHls = new HlsCtor({ enableWorker: true });
         const doneCount = list.filter(function (i) { return i.status === 'completed'; }).length;
         if (window.__NM_OFF_LAST_DONE__ !== doneCount) {
           window.__NM_OFF_LAST_DONE__ = doneCount;
