@@ -14645,3 +14645,5 @@
   function ensureBackdropEl() {
     if (!document.body) return;
     if (!document.getElementById('nm-ui-backdrop')) {
+      var bg = document.createElement('div');
+      bg.id = 'nm-ui-backdrop';
