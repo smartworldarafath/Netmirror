@@ -15028,3 +15028,5 @@
       '  height: 52px !important;',
       '  background: #ffffff !important;',
       '  color: #000000 !important;',
+      '  border-radius: 9999px !important;',
+      '  font-family: var(--nt-dot-font) !important;',
