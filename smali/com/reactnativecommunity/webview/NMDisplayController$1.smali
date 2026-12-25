@@ -77,7 +77,11 @@
 
     .line 206
     :cond_1
-    nop
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x17
+
+    if-lt v2, v3, :cond_2
 
     .line 207
     iget v2, p0, Lcom/reactnativecommunity/webview/NMDisplayController$1;->val$modeId:I
@@ -85,16 +89,17 @@
     iput v2, v1, Landroid/view/WindowManager$LayoutParams;->preferredDisplayModeId:I
 
     .line 209
+    :cond_2
     sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v3, 0x1a
 
-    if-lt v2, v3, :cond_3
+    if-lt v2, v3, :cond_4
 
     .line 210
     iget v2, p0, Lcom/reactnativecommunity/webview/NMDisplayController$1;->val$targetHz:I
 
-    if-lez v2, :cond_2
+    if-lez v2, :cond_3
 
     iget v2, p0, Lcom/reactnativecommunity/webview/NMDisplayController$1;->val$targetHz:I
 
@@ -102,14 +107,14 @@
 
     goto :goto_0
 
-    :cond_2
+    :cond_3
     const/4 v2, 0x0
 
     :goto_0
     iput v2, v1, Landroid/view/WindowManager$LayoutParams;->preferredRefreshRate:F
 
     .line 212
-    :cond_3
+    :cond_4
     invoke-virtual {v0, v1}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
 
     .line 213
