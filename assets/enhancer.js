@@ -10658,19 +10658,19 @@
               <div class="nm-item-subtitle">Check for new releases &amp; auto-update</div>
             </div>
             <div class="nm-chevron">${ICONS.chevRight}</div>
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">Appearance</div>
-        </div>
-      </div>
-      <div class="nm-content">
-        <div class="nm-section-title">Theme Mode</div>
-        <div class="nm-card-group">
-          <div class="nm-item" id="nm-dark-row">
+          </div>
+
+          <div class="nm-item" id="nm-btn-advanced">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #7c3aed, #5b21b6);">${ICONS.bolt}</div>
+            <div class="nm-item-vsep"></div>
             <div class="nm-item-text">
-              <div class="nm-item-title">Dark Mode</div>
-              <div class="nm-item-subtitle" id="nm-dark-status">Grey dark mode enabled</div>
+              <div class="nm-item-title">Advanced</div>
+              <div class="nm-item-subtitle">Screen Refresh Rate, System Intensity &amp; Assistive</div>
             </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
+          </div>
+        </div>
+
             <label class="nm-switch">
               <input type="checkbox" id="nm-dark-checkbox">
               <span class="nm-slider"></span>
