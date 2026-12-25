@@ -5776,18 +5776,18 @@
       gap: 11px;
       padding: 0 16px 22px;
       overflow-x: auto;
-      gap: 8px;
-      margin: 14px 0 12px;
-      padding: 4px 0;
+      -webkit-overflow-scrolling: touch;
     }
-    .nm-odm-act-btn {
-      flex: 1;
-      min-width: 68px;
-      min-height: 44px;
-      padding: 6px 8px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.08);
+    .nm-off-carousel::-webkit-scrollbar { display: none; }
+    .nm-off-poster {
+      position: relative;
+      width: 122px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 140ms ease;
+    }
+    .nm-off-poster:active { transform: scale(0.96); }
+    .nm-off-poster img {
       backdrop-filter: blur(16px) saturate(160%);
       -webkit-backdrop-filter: blur(16px) saturate(160%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 4px 14px rgba(0, 0, 0, 0.18);
