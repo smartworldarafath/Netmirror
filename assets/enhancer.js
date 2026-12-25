@@ -15126,3 +15126,5 @@
 
   window.__NM_APPLY_APP_UI__ = function (styleName) {
     var s = styleName === 'nothing' ? 'nothing' : 'default';
+    try { localStorage.setItem('nm_app_ui_style', s); } catch (e) {}
+    ensureAppUiStyle();
