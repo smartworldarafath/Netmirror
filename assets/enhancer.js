@@ -6542,19 +6542,19 @@
     }
     .nm-glisse-press:not(#nm-lg-lens)::after {
       content: "";
-          const curTarget = document.head || document.documentElement;
-          if (curTarget && !curTarget.contains(styleEl)) {
-            curTarget.appendChild(styleEl);
-          }
-        });
-        window.__NM_STYLE_GUARD__.observe(target, { childList: true });
-      }
-    } catch (e) {}
-  }
-  mountStyleEl();
-  if (!document.head && !document.documentElement) {
-    document.addEventListener('DOMContentLoaded', mountStyleEl, { once: true });
-  }
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle 160px at var(--lg-x, 50%) var(--lg-y, 50%),
+        rgba(255, 255, 255, 0.065),
+        rgba(255, 255, 255, 0.018) 52%,
+        transparent
+      );
+      transition: opacity 220ms ease-in-out;
+    }
 
   // ==========================================
   // 3. TOAST NOTIFICATION HELPER
