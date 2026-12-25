@@ -14449,19 +14449,19 @@
         if (window.NetMirrorNative.closeNativeSettingsIfOpen()) return true;
       } catch (err) {}
     }
-            paint();
-          });
-        });
-        return el._nmGlisseSprings;
-      }
 
-      function setPressTarget(springs, next, cfg) {
-        springs.forEach(function (sp, idx) {
-          sp.tune(cfg[0], cfg[1]);
-          sp.set(next[idx] || 0);
-        });
-      }
+    // -3. Offline Video Player active?
+    const offlinePlayer = document.getElementById('nm-offline-player');
+    if (offlinePlayer && offlinePlayer.classList.contains('active')) {
+      NMDownloads.closeOfflinePlayer();
+      return true;
+    }
 
+    // -2. Download Options Modal open?
+    const dlModal = document.getElementById('nm-dl-modal');
+    if (dlModal && dlModal.classList.contains('active')) {
+      NMDownloads.closeDlModal();
+      return true;
       function trackPress(e) {
         if (!activePress) return;
         const { el, box, feel, springs } = activePress;
