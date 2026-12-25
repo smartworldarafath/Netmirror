@@ -5204,18 +5204,18 @@
       min-height: 0;
     }
     .nm-dl-drawer-grid {
+      padding-top: 10px;
+      border-top: 1px solid var(--nm-divider);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 12px;
+      transform: translate3d(0, -6px, 0);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .nm-odm-hero {
-      position: relative;
-      height: 230px;
-      background: #0d0d11;
-      overflow: hidden;
-    }
-    .nm-odm-hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .nm-dl-card.expanded .nm-dl-drawer {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 10px;
     }
     .nm-odm-hero-grad {
       position: absolute;
