@@ -355,3 +355,7 @@
   }
   activateTvClass();
   if (!document.body) document.addEventListener('DOMContentLoaded', activateTvClass);
+
+  function buildTvTopBar() {
+    if (!document.body || document.getElementById('nm-tv-topbar')) return;
+    var bar = document.createElement('div');
