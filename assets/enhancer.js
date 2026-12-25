@@ -14787,19 +14787,19 @@
         if (!len) {
           setPressTarget(springs, [base, base, 0, 0], feel.press);
           return;
-      '}',
-      'html[data-nm-ui="default"] #exampleModalScrollable .btn-close2 {',
-      '  width: 34px !important; height: 34px !important;',
-      '  background-color: rgba(32, 25, 27, 0.86) !important;',
-      '  border: 1px solid rgba(255, 255, 255, 0.18) !important;',
-      '}',
-      'html[data-nm-ui="default"] #exampleModalScrollable .model-title {',
-      '  font-size: 24px !important; font-weight: 700 !important; color: #ffffff !important;',
-      '}',
-      'html[data-nm-ui="default"] #exampleModalScrollable .model-match { color: #46d369 !important; }',
-      'html[data-nm-ui="default"] #exampleModalScrollable #audio_lang .audio_lang_list a {',
-      '  display: inline-flex !important; align-items: center !important;',
-      '  height: 32px !important; padding: 0 12px !important;',
+        }
+        const nx = dx / len;
+        const ny = dy / len;
+        const rubber = 1 - 1 / (1 + len / h / (5 * aspect));
+        const stretch = 1 + (6 / h) * rubber * Math.abs(Math.abs(nx) - Math.abs(ny));
+        const horiz = Math.abs(nx) > Math.abs(ny);
+        setPressTarget(
+          springs,
+          [
+            base * (horiz ? stretch : 1 / stretch),
+            base * (horiz ? 1 / stretch : stretch),
+            nx * 8 * rubber,
+            ny * 8 * rubber
       '  border-radius: 9999px !important; border: 1px solid transparent !important;',
       '  border-bottom: none !important; color: #a6a1a3 !important;',
       '  text-decoration: none !important; margin-right: 4px !important;',
