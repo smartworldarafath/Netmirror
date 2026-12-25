@@ -11930,19 +11930,19 @@
       if (toggle) toggle.checked = enabled;
     }
 
-    const lgScopeSel = document.getElementById('nm-lg-scope-selected');
-    if (lgScopeSel) {
-      lgScopeSel.addEventListener('click', function () {
-        saveAndApplyLg({ scope: 'selected' });
-      });
-    }
-
-    // High-resolution procedural wallpaper generator matching https://glisse.kelvinzhang.com/ & Screenshot 2026-12-01 144149.png
-    (function setupLgPreviewAndSwatches() {
-      const stage = document.getElementById('nm-lg-preview-stage');
-      const lens = document.getElementById('nm-lg-lens');
-      const bgImg = document.getElementById('nm-lg-bg-img');
-      const swatchWrap = document.getElementById('nm-lg-swatches');
+    document.getElementById('nm-btn-advanced').addEventListener('click', function () {
+      const savedRate = readPreferredHz();
+      const sub = document.getElementById('nm-adv-hz-sub');
+      if (sub) sub.textContent = savedRate === '0' ? 'Active: Dynamic / Variable (VRR)' : 'Active: ' + savedRate + 'Hz display mode';
+      syncAssistiveUI();
+      openSubpage('nm-sub-advanced');
+    });
+    document.getElementById('nm-btn-screen-hz').addEventListener('click', function () {
+      openSubpage('nm-sub-refresh-rate');
+      initRefreshRateUI();
+    });
+    document.getElementById('nm-btn-sys-intensity').addEventListener('click', function () {
+      syncIntensityUI();
       if (!stage || !lens || !bgImg) return;
 
       function renderWallpaperDataUrl(kind) {
