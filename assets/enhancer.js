@@ -7788,18 +7788,18 @@
           postId: postId,
           epId: selectedEp ? String(selectedEp.id) : postId,
           title: post.title || fallbackTitle,
-          }).join('');
+          dLang: post.d_lang || 'hin',
+          langList: langList,
+          year: post.year || '',
+          runtime: post.runtime || '',
+          match: post.match || '',
+          ua: post.ua || '',
+          desc: post.desc || '',
+          cast: post.cast || ''
+        };
 
-          const totEst = computeTotalBytes(selQIdx);
-          const estStr = totEst > 0 ? ' (' + formatBytesHuman(totEst) + ')' : '';
-
-          bodyEl.innerHTML = buildEpHtml() +
-            '<div class="nm-dl-label">Quality</div><div class="nm-dl-chips">' + qHtml + '</div>' +
-            '<div class="nm-dl-label">Audio <span class="nm-dl-label-opt">Multi-select (Min 1)</span></div><div class="nm-dl-chips">' + aHtml + '</div>' +
-            '<div class="nm-dl-label">Subtitles <span class="nm-dl-label-opt">Multi-select</span></div><div class="nm-dl-chips">' + sHtml + '</div>' +
-            '<button type="button" class="nm-dl-start-btn" id="nm-dl-start-btn">' + ICONS.download + '<span>Start Download' + estStr + '</span></button>';
-
-          bindEpSelects();
+        titleEl.textContent = ctx.title;
+        subEl.innerHTML = '<span class="nm-ott-ico">' + getOttIconSvg(ott) + '</span><span>' + (isSeries ? 'Series' : 'Movie') + (ctx.year ? ' • ' + escapeHtml(ctx.year) : '') + '</span>';
 
           bodyEl.querySelectorAll('[data-q]').forEach(function (btn) {
             btn.addEventListener('click', function () {
