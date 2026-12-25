@@ -14975,3 +14975,5 @@
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .nm-type-lbl {',
       '  font-family: var(--nt-dot-font) !important;',
+      '  text-transform: uppercase !important;',
+      '  letter-spacing: 0.16em !important;',
