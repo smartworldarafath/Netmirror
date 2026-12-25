@@ -5931,19 +5931,19 @@
       padding: 9px 12px;
       border-radius: 999px;
       font-size: 13.5px;
+      font-weight: 700;
+      color: var(--nm-subtext);
+      cursor: pointer;
+      transition: color 220ms ease;
     }
-    #nm-offline-player .nm-op-overlay {
-      padding: 10px 12px 8px;
-      background: linear-gradient(180deg, rgba(0,0,0,0.58) 0%, transparent 28%, transparent 66%, rgba(0,0,0,0.78) 100%);
+    .nm-odm-tab.active {
+      background: transparent;
+      color: #ffffff;
     }
-    body.nm-op-portrait.nm-op-inline #nm-offline-player .nm-op-top-land > div {
-      display: none !important;
+    .nm-odm-tabs:not(.nm-has-pill) .nm-odm-tab.active {
+      background: #c81020;
     }
-    body.nm-op-portrait.nm-op-inline #nm-offline-player .nm-op-btn {
-      min-width: 44px;
-      min-height: 44px;
-      width: 44px;
-      height: 44px;
+    .nm-odm-ep-card {
       background: rgba(12, 12, 16, 0.56);
     }
     #nm-offline-player .nm-op-jw-center {
