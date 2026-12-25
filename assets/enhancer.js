@@ -8424,19 +8424,19 @@
             '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Subtitles</div><div class="nm-item-subtitle">' + escapeHtml(item.subLabel || 'None') + '</div></div></div>' +
             '<div class="nm-item"><div class="nm-item-text"><div class="nm-item-title">Source Platform</div><div class="nm-item-subtitle" style="display:flex;align-items:center;gap:6px;margin-top:2px;">' + getOttIconSvg(item.ott) + '</div></div></div>' +
             '</div>';
-          menuList.querySelectorAll('[data-sp]').forEach(function (b) {
-            b.onclick = function () { vid.playbackRate = Number(b.getAttribute('data-sp')); renderOpMenu(); };
-          });
-        } else if (curMenuTab === 'subs') {
-          menuHdr.textContent = 'Subtitle Settings';
-          let html = '<button type="button" class="nm-op-menu-opt' + (!ccEnabled ? ' active' : '') + '" data-subidx="-1"><span>' + (!ccEnabled ? '▶ ' : '') + 'Off</span></button>';
-          subTrackList.forEach(function (st, idx) {
-            const on = ccEnabled && activeSubIdx === idx;
-            const lbl = (st && (st.label || st.lang)) || ('Subtitle ' + (idx + 1));
-            html += '<button type="button" class="nm-op-menu-opt' + (on ? ' active' : '') + '" data-subidx="' + idx + '"><span>' + (on ? '▶ ' : '') + escapeHtml(lbl) + '</span></button>';
-          });
-          menuList.innerHTML = html;
-          menuList.querySelectorAll('[data-subidx]').forEach(function (b) {
+        }
+        if (dir) animateTabStage('nm-odm-panel', dir);
+      }
+      renderOdmTabs(0);
+      modal.classList.add('active');
+      requestAnimationFrame(function () {
+        syncCapsulePill('#nm-odm-tabs-wrap .nm-odm-tabs', '.nm-odm-tab', true);
+      });
+    }
+
+    function closeOfflineDetails() {
+      closeOfflinePlayer();
+      const m = document.getElementById('nm-offline-detail-modal');
             b.onclick = function () {
               const idx = Number(b.getAttribute('data-subidx'));
               if (idx < 0) {
