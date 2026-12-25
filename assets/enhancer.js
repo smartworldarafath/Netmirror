@@ -5892,19 +5892,19 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-    /* Cross-Load OTT Switch Choreography (100% Native OTT DOM Preserved) */
-    html.nm-ott-boot-ready body > :not(#nm-floating-dock):not([id^="nm-"]):not(script):not(style):not(link) {
-      opacity: 0 !important;
-      transform: translate3d(0, -64px, 0) !important;
-      transition: none !important;
+      gap: 5px;
+      cursor: pointer;
+      transition: color 220ms ease, transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
     }
-    html.nm-ott-boot-ready #nm-floating-dock {
-      opacity: 0 !important;
-      transform: translateX(-50%) translateY(155%) !important;
-      transition: none !important;
+    html.nm-theme-light .nm-odm-act-btn {
+      background: rgba(255, 255, 255, 0.65);
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(15, 23, 42, 0.06);
     }
-    html.nm-ott-boot-enter body > :not(#nm-floating-dock):not([id^="nm-"]):not(script):not(style):not(link) {
-      opacity: 1 !important;
+    .nm-odm-act-btn:active { transform: scale(0.94); background: rgba(255, 255, 255, 0.16); }
+    .nm-odm-act-btn.on {
+      color: #ff2a36;
+    }
       transform: translate3d(0, 0, 0) !important;
       transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1), opacity 520ms ease !important;
       will-change: transform, opacity !important;
