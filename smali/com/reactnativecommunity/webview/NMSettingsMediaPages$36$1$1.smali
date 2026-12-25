@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 1513
+    .line 1527
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->val$res:Ljava/lang/String;
@@ -58,7 +58,7 @@
 .method public run()V
     .locals 9
 
-    .line 1516
+    .line 1530
     const-string v0, ""
 
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
@@ -69,7 +69,7 @@
 
     invoke-virtual {v1}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 1518
+    .line 1532
     :try_start_0
     new-instance v1, Lorg/json/JSONObject;
 
@@ -77,7 +77,7 @@
 
     invoke-direct {v1, v2}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    .line 1519
+    .line 1533
     const-string v2, "ok"
 
     const/4 v3, 0x0
@@ -88,7 +88,7 @@
 
     if-nez v2, :cond_0
 
-    .line 1520
+    .line 1534
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v2, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
@@ -99,7 +99,7 @@
 
     invoke-direct {v0, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1521
+    .line 1535
     const-string v2, "error"
 
     const-string v3, "Could not check GitHub releases."
@@ -110,17 +110,17 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1522
+    .line 1536
     const v1, -0x78e8f
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1523
+    .line 1537
     const/high16 v1, 0x41580000    # 13.5f
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1524
+    .line 1538
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
     iget-object v1, v1, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
@@ -129,10 +129,10 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1525
+    .line 1539
     return-void
 
-    .line 1527
+    .line 1541
     :cond_0
     const-string v2, "tag_name"
 
@@ -140,21 +140,21 @@
 
     move-result-object v2
 
-    .line 1528
+    .line 1542
     const-string v4, "^[vV]"
 
     invoke-virtual {v2, v4, v0}, Ljava/lang/String;->replaceFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 1529
-    const-string v5, "3.8.5"
+    .line 1543
+    const-string v5, "3.8.6"
 
     invoke-static {v4, v5}, Lcom/reactnativecommunity/webview/NMSettingsMediaPages;->access$800(Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v4
 
-    .line 1530
+    .line 1544
     new-instance v5, Landroid/widget/TextView;
 
     iget-object v6, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
@@ -165,7 +165,7 @@
 
     invoke-direct {v5, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1531
+    .line 1545
     if-lez v4, :cond_1
 
     new-instance v6, Ljava/lang/StringBuilder;
@@ -212,27 +212,106 @@
 
     goto :goto_0
 
+    .line 1546
     :goto_1
+    iget-object v7, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
+
+    iget-object v7, v7, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
+
+    iget-object v7, v7, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;->val$pal:Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;
+
+    iget-boolean v7, v7, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->isNothing:Z
+
+    if-eqz v7, :cond_2
+
+    sget-object v7, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-virtual {v6, v7}, Ljava/lang/String;->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v6
+
+    :cond_2
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1532
-    const/high16 v6, 0x41780000    # 15.5f
+    .line 1547
+    iget-object v6, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
+    iget-object v6, v6, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
 
-    .line 1533
-    sget-object v6, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+    iget-object v6, v6, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;->val$pal:Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;
 
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    iget-boolean v6, v6, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->isNothing:Z
 
-    .line 1534
-    if-lez v4, :cond_2
+    if-eqz v6, :cond_3
 
-    const v6, -0xdd3aa2
+    const/high16 v6, 0x41680000    # 14.5f
 
     goto :goto_2
 
-    :cond_2
+    :cond_3
+    const/high16 v6, 0x41780000    # 15.5f
+
+    :goto_2
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 1548
+    iget-object v6, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
+
+    iget-object v6, v6, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
+
+    iget-object v6, v6, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;->val$pal:Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;
+
+    iget-boolean v6, v6, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->isNothing:Z
+
+    if-eqz v6, :cond_4
+
+    iget-object v6, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
+
+    iget-object v6, v6, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
+
+    iget-object v6, v6, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;->val$ctx:Landroid/content/Context;
+
+    invoke-static {v6}, Lcom/reactnativecommunity/webview/NMSettingsWidgets;->getNothingTypeface(Landroid/content/Context;)Landroid/graphics/Typeface;
+
+    move-result-object v6
+
+    goto :goto_3
+
+    :cond_4
+    sget-object v6, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+
+    :goto_3
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 1549
+    iget-object v6, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
+
+    iget-object v6, v6, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
+
+    iget-object v6, v6, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;->val$pal:Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;
+
+    iget-boolean v6, v6, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->isNothing:Z
+
+    if-eqz v6, :cond_5
+
+    const v6, 0x3d4ccccd    # 0.05f
+
+    goto :goto_4
+
+    :cond_5
+    const/4 v6, 0x0
+
+    :goto_4
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setLetterSpacing(F)V
+
+    .line 1550
+    if-lez v4, :cond_6
+
+    const v6, -0xdd3aa2
+
+    goto :goto_5
+
+    :cond_6
     iget-object v6, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
     iget-object v6, v6, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
@@ -241,10 +320,10 @@
 
     iget v6, v6, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textPrimary:I
 
-    :goto_2
+    :goto_5
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1535
+    .line 1551
     iget-object v6, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
     iget-object v6, v6, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
@@ -253,21 +332,21 @@
 
     invoke-virtual {v6, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1537
+    .line 1553
     const-string v5, "body"
 
     invoke-virtual {v1, v5, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
-    .line 1538
+    .line 1554
     invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
 
     move-result v6
 
-    if-nez v6, :cond_3
+    if-nez v6, :cond_7
 
-    .line 1539
+    .line 1555
     new-instance v6, Landroid/widget/TextView;
 
     iget-object v7, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
@@ -278,15 +357,15 @@
 
     invoke-direct {v6, v7}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1540
+    .line 1556
     invoke-virtual {v6, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1541
+    .line 1557
     const/high16 v5, 0x41500000    # 13.0f
 
     invoke-virtual {v6, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1542
+    .line 1558
     iget-object v5, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
     iget-object v5, v5, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
@@ -297,17 +376,17 @@
 
     invoke-virtual {v6, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1543
+    .line 1559
     const/4 v5, 0x6
 
     invoke-virtual {v6, v5}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 1544
+    .line 1560
     sget-object v5, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v6, v5}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 1545
+    .line 1561
     iget-object v5, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
     iget-object v5, v5, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
@@ -322,7 +401,7 @@
 
     invoke-virtual {v6, v3, v5, v3, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1546
+    .line 1562
     iget-object v5, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
     iget-object v5, v5, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
@@ -331,7 +410,7 @@
 
     invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1548
+    .line 1564
     new-instance v5, Landroid/widget/TextView;
 
     iget-object v7, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
@@ -342,27 +421,27 @@
 
     invoke-direct {v5, v7}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1549
+    .line 1565
     const-string v7, "Show full changelog"
 
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1550
+    .line 1566
     const/high16 v7, 0x41480000    # 12.5f
 
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1551
+    .line 1567
     sget-object v7, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 1552
+    .line 1568
     const v7, -0x9f5a06
 
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1553
+    .line 1569
     iget-object v7, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
     iget-object v7, v7, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
@@ -377,21 +456,21 @@
 
     invoke-virtual {v5, v3, v7, v3, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1554
+    .line 1570
     const/4 v7, 0x1
 
     new-array v7, v7, [Z
 
     aput-boolean v3, v7, v3
 
-    .line 1555
+    .line 1571
     new-instance v8, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$1;
 
     invoke-direct {v8, p0, v7, v6, v5}, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$1;-><init>(Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;[ZLandroid/widget/TextView;Landroid/widget/TextView;)V
 
     invoke-virtual {v5, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1563
+    .line 1579
     iget-object v6, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
     iget-object v6, v6, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
@@ -400,9 +479,9 @@
 
     invoke-virtual {v6, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1566
-    :cond_3
-    if-lez v4, :cond_5
+    .line 1582
+    :cond_7
+    if-lez v4, :cond_9
 
     iget-object v4, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
@@ -412,28 +491,28 @@
 
     instance-of v4, v4, Landroid/app/Activity;
 
-    if-eqz v4, :cond_5
+    if-eqz v4, :cond_9
 
-    .line 1567
+    .line 1583
     const-string v4, "assets"
 
     invoke-virtual {v1, v4}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object v1
 
-    .line 1568
+    .line 1584
     nop
 
-    .line 1569
-    if-eqz v1, :cond_4
+    .line 1585
+    if-eqz v1, :cond_8
 
     invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
 
     move-result v4
 
-    if-lez v4, :cond_4
+    if-lez v4, :cond_8
 
-    .line 1570
+    .line 1586
     invoke-virtual {v1, v3}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v1
@@ -444,11 +523,11 @@
 
     move-result-object v0
 
-    .line 1572
-    :cond_4
+    .line 1588
+    :cond_8
     nop
 
-    .line 1573
+    .line 1589
     new-instance v1, Landroid/widget/TextView;
 
     iget-object v3, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
@@ -459,12 +538,12 @@
 
     invoke-direct {v1, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1574
+    .line 1590
     const v3, 0x3f75c28f    # 0.96f
 
     invoke-static {v1, v3}, Lcom/reactnativecommunity/webview/NMSettingsWidgets;->attachPressAnim(Landroid/view/View;F)V
 
-    .line 1575
+    .line 1591
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -485,22 +564,22 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1576
+    .line 1592
     const/4 v2, -0x1
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1577
+    .line 1593
     sget-object v3, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 1578
+    .line 1594
     const/16 v3, 0x11
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1579
+    .line 1595
     iget-object v3, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
     iget-object v3, v3, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
@@ -519,7 +598,7 @@
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1580
+    .line 1596
     iget-object v3, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
     iget-object v3, v3, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
@@ -566,14 +645,14 @@
 
     invoke-virtual {v1, v3, v5, v4, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1581
+    .line 1597
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v4, -0x2
 
     invoke-direct {v3, v2, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1582
+    .line 1598
     iget-object v2, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
     iget-object v2, v2, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
@@ -588,14 +667,14 @@
 
     iput v2, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 1583
+    .line 1599
     new-instance v2, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$2;
 
     invoke-direct {v2, p0, v0}, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1$2;-><init>(Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;Ljava/lang/String;)V
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1592
+    .line 1608
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1$1;->this$1:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;
 
     iget-object v0, v0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36$1;->this$0:Lcom/reactnativecommunity/webview/NMSettingsMediaPages$36;
@@ -606,16 +685,16 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_3
+    goto :goto_6
 
-    .line 1594
+    .line 1610
     :catchall_0
     move-exception v0
 
-    :cond_5
-    :goto_3
+    :cond_9
+    :goto_6
     nop
 
-    .line 1595
+    .line 1611
     return-void
 .end method
