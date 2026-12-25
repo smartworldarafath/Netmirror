@@ -7334,19 +7334,19 @@
           durs.push(nextDur);
           nextDur = 6.0;
         }
-      const cleanName = String(rawName || '').trim();
-      const cleanLang = String(rawLang || '').trim().toLowerCase();
-      const isJunk = function (s) {
-        return !s || /^(unknown|und|undefined|null|none|n\/a|audio)$/i.test(s.trim());
-      };
-      if (!isJunk(cleanName)) {
-        const mapped = AUDIO_LANG_MAP[cleanName.toLowerCase()];
-        return mapped || cleanName;
       }
-      if (cleanLang && !isJunk(cleanLang) && AUDIO_LANG_MAP[cleanLang]) {
-        return AUDIO_LANG_MAP[cleanLang];
+      if (initUri) {
+        segs.unshift(initUri);
+        durs.unshift(0.1);
       }
-      if (!isJunk(fallbackHint)) {
+      return { segs: segs, durs: durs, totalDur: totalDur, keyUrl: keyUrl, keyMethod: keyMethod, keyIv: keyIv };
+    }
+
+    async function probeSegLength(url) {
+      try {
+        const res = await fetch(url, { method: 'HEAD', mode: 'cors', credentials: 'omit' });
+        const cl = Number(res.headers.get('content-length') || 0);
+        if (cl > 0) return cl;
         const mh = AUDIO_LANG_MAP[String(fallbackHint).trim().toLowerCase()];
         return mh || String(fallbackHint).trim();
       }
