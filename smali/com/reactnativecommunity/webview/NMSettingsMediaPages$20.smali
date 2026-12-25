@@ -110,7 +110,7 @@
     .line 670
     const/4 v1, 0x0
 
-    move v2, v1
+    const/4 v2, 0x0
 
     :goto_1
     const-wide/16 v3, 0xdc
@@ -155,7 +155,7 @@
 
     const v7, 0x3f59999a    # 0.85f
 
-    mul-float/2addr v5, v7
+    mul-float v5, v5, v7
 
     invoke-virtual {v6, v5}, Landroid/view/ViewPropertyAnimator;->translationX(F)Landroid/view/ViewPropertyAnimator;
 
