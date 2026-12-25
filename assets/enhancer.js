@@ -11034,19 +11034,19 @@
     infoSub.id = 'nm-sub-info';
     infoSub.className = 'nm-subpage';
     infoSub.innerHTML = `
-    document.body.appendChild(intensitySub);
-
-    // Subpage 8B-1: Transparent Blur (Full Screen)
-    const siBlurSub = document.createElement('div');
-    siBlurSub.id = 'nm-sub-si-blur';
-    siBlurSub.className = 'nm-subpage';
-    siBlurSub.innerHTML = `
       <div class="nm-sub-header">
         <div class="nm-sub-left">
           <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">Transparent Blur</div>
+          <div class="nm-sub-title">App Info</div>
+        </div>
+        <div class="nm-sub-menu-wrap">
+          <button type="button" class="nm-top-icon-btn" id="nm-info-menu-btn">${ICONS.dots}</button>
+          <div class="nm-sub-dropdown" id="nm-info-dropdown">
+            <div class="nm-sub-dropdown-item" id="nm-info-copy-all">Copy details</div>
+          </div>
         </div>
       </div>
+      <div class="nm-content">
       <div class="nm-content">
         <div class="nm-si-lock-banner" id="nm-si-blur-lock-msg">Transparent Blur is Off while Liquid Glass is active. Turn off Liquid Glass to customize.</div>
         <div class="nm-section-title">Media Window Blur &amp; Transparency</div>
