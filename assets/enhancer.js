@@ -6983,19 +6983,19 @@
     document.body.appendChild(root);
 
     dlBtn.onclick = function () {
-      }
-      rafId = requestAnimationFrame(loop);
-      eng.clearFrame();
-      if (!ready || mode === 'done') return;
-      const m = eng.getMetrics();
-      const W = m.W, H = m.H;
-      const iw = img.naturalWidth, ih = img.naturalHeight;
-      if (!iw || !ih) return;
-      const bs0 = Math.min(W * 0.6 / iw, H * 0.5 / ih);
-      const bs1 = Math.min(W * 0.42 / iw, H * 0.27 / ih);
-      const cy1 = H * 0.33;
-      if (mode === 'off') {
-        const t = (now - t0) / 1000;
+      unmountOfflineCanvasOverlay();
+    };
+
+    const eng = createNCanvasEngine(cv);
+    if (!eng || typeof Image !== 'function') {
+      msg.classList.add('show');
+      btn.onclick = function () {
+        if (btn.classList.contains('spin')) return;
+        btn.classList.add('spin');
+        btn.textContent = 'Connecting\u2026';
+        setTimeout(function () {
+          probeLiveOnline(function (ok) {
+            btn.classList.remove('spin');
         const build = eng.seg(t, 0.5, 1.9);
         const mv = eng.out(eng.seg(t, 2.7, 3.6));
         const bs = (bs0 + (bs1 - bs0) * mv) * (0.9 + 0.1 * eng.out(build));
