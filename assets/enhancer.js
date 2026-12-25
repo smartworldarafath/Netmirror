@@ -4672,19 +4672,19 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+    }
+    .nm-dl-meta-line {
+      font-size: 12.5px;
+      color: var(--nm-subtext);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
       gap: 6px;
     }
     .nm-dl-close {
       min-width: 44px;
       min-height: 44px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(0, 0, 0, 0.24);
-      color: var(--nm-text);
-      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
