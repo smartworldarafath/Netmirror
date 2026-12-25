@@ -337,9 +337,9 @@
     if-eqz v7, :cond_9
 
     .line 476
-    move v11, v4
+    const/4 v11, 0x0
 
-    move v12, v11
+    const/4 v12, 0x0
 
     :goto_2
     :try_start_1
