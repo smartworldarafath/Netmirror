@@ -10619,19 +10619,19 @@
 
           <div class="nm-item" id="nm-btn-downloads" data-keywords="downloads offline movies series paused saved storage">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #10b981, #059669);">${ICONS.download}</div>
-        <div class="nm-card-group">
-          <div class="nm-item" id="nm-dl-wifi-row">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">${ICONS.wifi}</div>
             <div class="nm-item-vsep"></div>
             <div class="nm-item-text">
-              <div class="nm-item-title">Download with Wi-Fi</div>
-              <div class="nm-item-subtitle" id="nm-dl-wifi-status">Enabled - Allow downloads over Wi-Fi</div>
+              <div class="nm-item-title">Downloads</div>
+              <div class="nm-item-subtitle" id="nm-dl-settings-sub">Offline movies &amp; series</div>
             </div>
-            <label class="nm-switch">
-              <input type="checkbox" id="nm-dl-wifi-checkbox">
-              <span class="nm-slider"></span>
-            </label>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
+
+          <div class="nm-item" id="nm-btn-appearance-hub" data-keywords="appearance playback theme dark mode light amoled follow system video quality 1080p full hd streaming">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">${ICONS.appearanceHub}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Appearance &amp; Playback</div>
           <div class="nm-item" id="nm-dl-data-row">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #10b981, #059669);">${ICONS.cellData}</div>
             <div class="nm-item-vsep"></div>
