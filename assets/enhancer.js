@@ -13008,19 +13008,19 @@
     const holdModal = ensureDlHoldModal();
     const titleEl = holdModal.querySelector('#nm-dl-hold-title');
     const subEl = holdModal.querySelector('#nm-dl-hold-sub');
-
-    if (st === 'playing' || st === 'buffering') {
-      if (dynIcon) {
-        dynIcon.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.3"/><rect x="14" y="4" width="4" height="16" rx="1.3"/></svg>';
-      }
-      if (labelSpan) labelSpan.textContent = 'Pause';
-    } else {
-      if (dynIcon) {
-        dynIcon.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>';
-      }
-      if (labelSpan) labelSpan.textContent = 'Resume';
-    }
+    if (titleEl) titleEl.textContent = job.title || 'Active Download';
+    const isPaused = job.status === 'paused' || job.status === 'error' || job.status === 'waiting_network';
+    if (subEl) subEl.textContent = isPaused ? 'Download is currently paused. Continue or cancel it?' : 'Download is currently in progress. Continue or cancel it?';
+    requestAnimationFrame(function () { holdModal.classList.add('active'); });
   }
+
+  function syncModalDownloadState(modal, id, dataType) {
+    if (!modal) return;
+    let dlBtn = modal.querySelector('.model-btn-download');
+    if (!dlBtn && id) {
+      const playBtn = modal.querySelector('.model-btn-play, .model-btn-play2, .btn-play2');
+      if (playBtn && playBtn.parentElement) {
+        dlBtn = document.createElement('button');
 
   function syncOttPlatformClasses() {
     if (!document.body) return;
