@@ -8957,19 +8957,19 @@
       if (kvs && kvs.length >= 3) {
         kvs[0].textContent = formatBytesHuman(st.downBytes);
         kvs[1].textContent = st.totalBytes > 0 ? formatBytesHuman(st.remBytes) : 'Estimating...';
-
-    function deleteAllInTab() {
-      const ids = fetchListNative().filter(function (it) {
-        return (it.type === 'series' ? 'series' : 'movie') === activeTab;
-      }).map(function (it) { return it.id; });
-      deleteIds(ids);
+        kvs[2].textContent = st.isWaitNet ? (it.errorMsg || 'Waiting for network') : (st.isPaused ? 'Paused' : (st.isErr ? 'Error' : (formatBytesHuman(it.speedBps || 0) + '/s • ' + formatEtaHuman(it.etaSec))));
+      }
     }
 
-    function toggleSelectAll() {
-      selectionMode = true;
+    function renderDownloadsList(animateDir) {
+      const listEl = document.getElementById('nm-downloads-list');
+      const selBar = document.getElementById('nm-dl-select-bar');
+      const selCount = document.getElementById('nm-dl-select-count');
+      const hdrSelectBtn = document.getElementById('nm-dl-hdr-select');
+      const hdrDelAllBtn = document.getElementById('nm-dl-hdr-delall');
+      if (!listEl) return;
+
       const items = fetchListNative().filter(function (it) {
-        return (it.type === 'series' ? 'series' : 'movie') === activeTab;
-      });
       if (selectedIds.size >= items.length) {
         selectedIds.clear();
         selectionMode = false;
