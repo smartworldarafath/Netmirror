@@ -10177,19 +10177,19 @@
     const pop = document.getElementById('nm-profile-pop');
     const card = document.getElementById('nm-profile-card');
     if (!pop || !card) return;
-    document.querySelectorAll('#nm-likes-tabs .nm-capsule-opt').forEach(function (el) {
-      el.classList.toggle('active', el.getAttribute('data-cat') === tab);
-    });
-    syncCapsulePill('#nm-likes-tabs', '.nm-capsule-opt', !animateDir);
-    const list = NMLibrary.getLikes(tab);
-    renderCategoryGrid(
-      'nm-likes-grid',
-      list,
-      'No Liked ' + (tab === 'series' ? 'Series' : 'Movies') + ' Yet',
-      'Tap "Like" inside any movie or series to add it here.',
-      false
-    );
-    if (animateDir && prevTab !== tab) {
+    if (pop.classList.contains('open')) return;
+
+    profileAnimLock = true;
+    card.style.transition = 'none';
+    card.style.transform = 'translate(0px, 0px) scale(1)';
+    card.style.opacity = '0';
+    pop.classList.add('visible');
+
+    const d = getAccountOriginDelta(card);
+    card.style.transform = 'translate(' + d.dx + 'px, ' + d.dy + 'px) scale(0.06)';
+    void card.offsetHeight;
+
+    requestAnimationFrame(function () {
       animateTabStage('nm-likes-grid', animateDir);
     }
   }
