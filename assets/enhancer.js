@@ -9658,19 +9658,19 @@
     const cv = document.getElementById('nm-loader-canvas');
     const t1 = document.getElementById('nm-loader-t1');
     const tw = document.getElementById('nm-loader-tw');
-      ui.appendChild(note);
-      ui.appendChild(retryBtn);
-      ui.appendChild(updLoaderBtn);
-      loader.appendChild(cv);
-      loader.appendChild(ui);
-      document.body.appendChild(loader);
-      try {
-        startLoaderCanvasAnimation(loader);
-      } catch (e) {}
+    const dt = document.getElementById('nm-loader-dt');
+    const eng = createNCanvasEngine(cv);
+    if (!eng || typeof Image !== 'function') {
+      if (t1) t1.classList.add('show');
+      return {
+        setProgress: function () {},
+        finish: function () {},
+        stop: function () {}
+      };
     }
 
-    const addhash = document.body.getAttribute('data-addhash');
-    if (!addhash) return;
+    const ctx = eng.ctx;
+    const MSG = ['Loading', 'Loading server', 'Loading content', 'Loading NetMirror'];
 
     // Strict single-flight guard per addhash so duplicate init()/load never spams userver or verify2.php
     if (window.__NM_BYPASS_HASH__ === addhash) return;
