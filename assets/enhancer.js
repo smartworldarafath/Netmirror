@@ -11566,19 +11566,19 @@
             </div>
           </div>
           <div class="nm-lg-preview-stage" id="nm-lg-preview-stage">
-    document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
-      syncVideoQualityUI();
-      openSubpage('nm-sub-appearance-hub');
-    });
-    document.getElementById('nm-btn-history').addEventListener('click', function () {
-      renderHistoryList();
-      openSubpage('nm-sub-history');
-    });
-    document.getElementById('nm-btn-likes').addEventListener('click', function () {
-      renderLikesGrid(window.__NM_LIKES_TAB__ || 'series', 0);
-      openSubpage('nm-sub-likes');
-      requestAnimationFrame(function () { syncCapsulePill('#nm-likes-tabs', '.nm-capsule-opt', true); });
-    });
+            <img id="nm-lg-bg-img" alt="">
+            <div class="nm-lg-lens" id="nm-lg-lens"></div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(siLiquidSub);
+
+    // Subpage 9: Beta Testing
+    const betaSub = document.createElement('div');
+    betaSub.id = 'nm-sub-beta';
+    betaSub.className = 'nm-subpage';
+    betaSub.innerHTML = `
     document.getElementById('nm-btn-saved').addEventListener('click', function () {
       renderSavedGrid(window.__NM_SAVED_TAB__ || 'series', 0);
       openSubpage('nm-sub-saved');
