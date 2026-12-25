@@ -5269,19 +5269,19 @@
       transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 520ms;
       will-change: opacity;
     }
-      font-weight: 600;
-      color: var(--nm-text);
+    #nm-offline-detail-modal.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 480ms ease, visibility 0s linear 0s;
     }
-    .nm-odm-watch-btn {
-      margin-top: 16px;
+    @media (min-width: 680px) {
+      #nm-offline-detail-modal { align-items: center; padding: 20px; }
+    }
+    .nm-odm-card {
       width: 100%;
-      min-height: 48px;
-      border: none;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #000000;
-      font-size: 16px;
-      font-weight: 700;
+      max-width: 560px;
+      max-height: 92vh;
       display: flex;
       align-items: center;
       justify-content: center;
