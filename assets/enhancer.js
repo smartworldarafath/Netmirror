@@ -11735,19 +11735,19 @@
       try {
         allowWifi = localStorage.getItem('nm_dl_wifi') !== '0';
         allowCellular = localStorage.getItem('nm_dl_cellular') !== '0';
-      if (blurSlider) blurSlider.value = String(px);
-      if (blurBadge) blurBadge.textContent = px + 'px';
-      if (transSlider) transSlider.value = String(pct);
-      if (transBadge) transBadge.textContent = pct + '%';
-      if (dockBlurSlider) dockBlurSlider.value = String(dpx);
-      if (dockBlurBadge) dockBlurBadge.textContent = dpx + 'px';
-      if (dockTransSlider) dockTransSlider.value = String(dpct);
-      if (dockTransBadge) dockTransBadge.textContent = dpct + '%';
-      if (typeof window.__NM_SYNC_GLISSE_SLIDERS__ === 'function') window.__NM_SYNC_GLISSE_SLIDERS__();
-      if (typeof syncLiquidGlassUI === 'function') syncLiquidGlassUI();
+      } catch (e) {}
+      return { allowWifi, allowCellular };
     }
-    if (blurSlider) {
-      blurSlider.addEventListener('input', function () {
+
+    function syncDlNetworkSettingsUI() {
+      const prefs = readDlNetworkPrefs();
+      const wifiCb = document.getElementById('nm-dl-wifi-checkbox');
+      const dataCb = document.getElementById('nm-dl-data-checkbox');
+      const wifiSt = document.getElementById('nm-dl-wifi-status');
+      const dataSt = document.getElementById('nm-dl-data-status');
+      if (wifiCb) wifiCb.checked = prefs.allowWifi;
+      if (dataCb) dataCb.checked = prefs.allowCellular;
+      if (wifiSt) wifiSt.textContent = prefs.allowWifi ? 'Enabled - Allow downloads over Wi-Fi' : 'Disabled - Downloads pause on Wi-Fi';
         const px = parseInt(blurSlider.value, 10);
         const applied = applyBlurIntensity(px);
         localStorage.setItem('nm_blur_px', String(applied));
