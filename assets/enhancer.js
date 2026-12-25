@@ -9125,19 +9125,19 @@
           } else {
             if (expandedIds.has(it.id)) expandedIds.delete(it.id);
             else expandedIds.add(it.id);
-        `;
-        return;
-      }
-      unmountOfflineCanvasOverlay();
+            card.classList.toggle('expanded', expandedIds.has(it.id));
+          }
+        });
 
-      const hero = visiblePool[0];
-      const heroPoster = base ? (base + '/dl/' + encodeURIComponent(hero.id) + '/poster.jpg') : (hero.poster || '');
-      const heroTitle = hero.seriesTitle || hero.title || 'Offline Title';
-      const heroType = hero.type === 'series' ? 'SERIES' : 'FILM';
-      const heroMeta = [hero.year, hero.qualityLabel, hero.audioLabel, formatBytesHuman(hero.downloadedBytes)].filter(Boolean).join(' • ');
+        listEl.appendChild(card);
+      });
 
-      function cardHtml(it) {
-        const imgSrc = base ? (base + '/dl/' + encodeURIComponent(it.id) + '/poster.jpg') : (it.vPoster || it.poster || '');
+      if (animateDir) animateTabStage('nm-downloads-list', animateDir);
+    }
+
+    function refreshDownloadsUI() {
+      const sub = document.getElementById('nm-dl-settings-sub');
+      const list = fetchListNative();
         const ttl = it.seriesTitle || it.title || 'Untitled';
         const epTag = (it.type === 'series' && it._epCount) ? ('<span class="nm-off-poster-badge">' + it._epCount + ' Ep</span>') : ('<span class="nm-off-poster-badge">' + escapeHtml(it.qualityLabel || 'HD') + '</span>');
         return '<div class="nm-off-poster" data-off-id="' + escapeHtml(it.id) + '">' +
