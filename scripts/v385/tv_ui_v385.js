@@ -482,3 +482,7 @@
       if (k === 'MediaRewind') {
         if (v) { e.preventDefault(); v.currentTime = Math.max(0, v.currentTime - 10); return; }
       }
+      if (k === 'Escape' || k === 'Backspace') {
+        var openMenu = p.querySelector('.jw-settings-open .jw-settings-close');
+        if (openMenu) { e.preventDefault(); openMenu.click(); return; }
+        var pb = p.querySelector('.btn-payer-back');
