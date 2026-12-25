@@ -6100,19 +6100,19 @@
       background: transparent;
       color: #ffffff;
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0 4px;
     }
-    .nm-op-menu-list {
-      padding: 6px 0;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
+    #nm-offline-player .nm-op-jw-time {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.92);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    .nm-op-menu-opt {
-      min-height: 40px;
-      padding: 0 14px;
-      border: none;
-      border-left: 3px solid transparent;
-      background: transparent;
+    #nm-offline-player .nm-op-range {
       color: rgba(255, 255, 255, 0.86);
       font-size: 13px;
       font-weight: 500;
