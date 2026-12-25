@@ -132,3 +132,7 @@
     'body.nm-tv-10ft .spotlight {',
     '  position: relative !important;',
     '  width: calc(100% - var(--tv-overscan) * 2) !important;',
+    '  max-width: none !important;',
+    '  height: clamp(320px, 46vh, 480px) !important;',
+    '  margin: 4px var(--tv-overscan) 24px var(--tv-overscan) !important;',
+    '  border-radius: 20px !important;',
