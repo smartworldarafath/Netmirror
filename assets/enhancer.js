@@ -5905,19 +5905,19 @@
     .nm-odm-act-btn.on {
       color: #ff2a36;
     }
-      transform: translate3d(0, 0, 0) !important;
-      transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1), opacity 520ms ease !important;
-      will-change: transform, opacity !important;
+    .nm-odm-act-btn.on svg path {
+      fill: #ff2430;
+      stroke: #ff2430;
     }
-
-    /* Online JW Player Matching Overlay, Portrait-Inline & Frosted Glass Drawer (#nm-offline-player) */
-    body.nm-op-portrait.nm-op-inline #nm-offline-player.active {
-      position: fixed !important;
-      top: var(--nm-op-top, 40px) !important;
-      left: var(--nm-op-left, 10px) !important;
-      right: auto !important;
-      bottom: auto !important;
-      width: var(--nm-op-width, calc(100vw - 20px)) !important;
+    .nm-odm-tabs {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 16px 0 12px;
+      padding: 4px;
+      background: var(--nm-card-glass);
+      border: 1px solid var(--nm-border);
       height: var(--nm-op-height, 232px) !important;
       border-radius: 18px !important;
       overflow: hidden !important;
