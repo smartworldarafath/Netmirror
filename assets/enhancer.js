@@ -5347,19 +5347,19 @@
       color: var(--nm-text);
       margin-top: 6px;
       line-height: 1.25;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(18,18,22,0.68);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
     }
-    .nm-op-center {
+    .nm-odm-specs {
+      margin-top: 8px;
       display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
-      justify-content: center;
-      gap: 28px;
+      font-size: 13px;
+      color: var(--nm-subtext);
+    }
+    .nm-odm-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
     }
     .nm-op-play {
       width: 60px;
