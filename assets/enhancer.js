@@ -13138,19 +13138,19 @@
     }
 
     // Inject N SERIES / N MOVIE badge if empty
-      modal._nmRatingHooked = true;
-      modal.addEventListener('click', function (e) {
-        const box = modal.querySelector('.model-rating-box');
-        if (!box || !box.contains(e.target)) return;
-        const btns = getModalRatingButtons(modal);
-        const clicked = btns.findIndex(function (b) { return b === e.target || b.contains(e.target); });
-        if (clicked === -1) return;
+    const badgeWrap = modal.querySelector('.model-film-series-img');
+    const dataType = modal.getAttribute('data-type');
+    if (badgeWrap && !badgeWrap.querySelector('img') && id) {
+      const lbl = dataType === 't' ? 'SERIES' : 'FILM';
+      badgeWrap.innerHTML = '<div class="nm-type-badge"><span class="nm-type-n">N</span><span class="nm-type-lbl">' + lbl + '</span></div>';
+    }
 
-        if (clicked === 0) {
-          e.preventDefault();
-          e.stopPropagation();
-          e.stopImmediatePropagation();
-          const item = getModalCurrentItem();
+    syncModalDownloadState(modal, id, dataType || '');
+  }
+
+  function syncModalTabPill(instant) {
+    const modal = document.getElementById('exampleModalScrollable');
+    if (!modal) return;
           if (item) {
             const res = NMLibrary.toggleSaved(item);
             syncModalMyListState('save');
