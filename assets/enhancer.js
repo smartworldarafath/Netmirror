@@ -5282,19 +5282,19 @@
       width: 100%;
       max-width: 560px;
       max-height: 92vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+      overflow-y: auto;
+      background: var(--nm-bg);
+      color: var(--nm-text);
+      border-radius: 24px 24px 0 0;
+      border: 1px solid var(--nm-border);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+      transform: translate3d(0, 64px, 0) scale(0.955);
+      transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+      backface-visibility: hidden;
     }
-    html.nm-theme-light .nm-odm-watch-btn {
-      background: #111827;
-      color: #ffffff;
-    }
-    .nm-odm-desc {
-      margin-top: 14px;
+    @media (min-width: 680px) {
+      .nm-odm-card { border-radius: 24px; }
       font-size: 13.5px;
       line-height: 1.52;
       color: var(--nm-text);
