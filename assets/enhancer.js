@@ -15683,3 +15683,16 @@
     ensureAppUiStyle();
     if (document.documentElement) {
       document.documentElement.setAttribute('data-nm-ui', s);
+    }
+    ensureBackdropEl();
+  };
+
+  var initial = 'default';
+  try {
+    if (localStorage.getItem('nm_app_ui_style') === 'nothing') initial = 'nothing';
+  } catch (e) {}
+  window.__NM_APPLY_APP_UI__(initial);
+  if (!document.body) {
+    document.addEventListener('DOMContentLoaded', ensureBackdropEl, { once: true });
+  }
+})();
