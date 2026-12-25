@@ -6087,19 +6087,19 @@
       gap: 8px;
       padding-top: 2px;
     }
-      cursor: pointer;
+    #nm-offline-player .nm-op-jw-left,
+    #nm-offline-player .nm-op-jw-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
-    .nm-op-menu-tab.active {
-      border-color: #ff2430;
-      background: rgba(229, 9, 20, 0.18);
+    #nm-offline-player .nm-op-jw-btn {
+      min-width: 34px;
+      min-height: 34px;
+      border: none;
+      background: transparent;
       color: #ffffff;
-    }
-    .nm-op-menu-hdr {
-      padding: 8px 14px 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.92);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: inline-flex;
     }
     .nm-op-menu-list {
       padding: 6px 0;
