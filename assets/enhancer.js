@@ -13852,19 +13852,19 @@
         }
       }
     }, true);
-              </filter>
-            </defs>
-            <circle cx="50" cy="55" r="39" fill="url(#nmDockLeftGrad)" opacity="0.16" />
-            <path d="M18 32 C18 16, 26 12, 39 12 L39 98 C27 98, 18 93, 18 82 Z" fill="url(#nmDockLeftGrad)" />
-            <path d="M23 22 V92 M27 16 V95 M31 14 V96 M35 13 V97" stroke="#FF735C" stroke-width="0.9" stroke-opacity="0.35" />
-            <path d="M61 12 L82 12 C82 12, 82 68, 82 82 C82 93, 75 98, 61 98 Z" fill="url(#nmDockRightGrad)" />
-            <path d="M65 13 V96 M69 13 V96 M73 13 V94 M77 13 V89" stroke="#FF85D0" stroke-width="0.9" stroke-opacity="0.35" />
-            <path d="M61 12.8 L82 12.8" stroke="#C86BFF" stroke-width="1.6" stroke-linecap="round" />
-            <g filter="url(#nmDockDiagShadow)">
-              <path d="M21 19 C25 12, 33 12, 39 12 L79 89 C82 95, 75 98, 61 98 L21 19 Z" fill="url(#nmDockDiagGrad)" />
-              <path d="M26 16 L66 95" stroke="#FF8D7A" stroke-width="1.2" stroke-opacity="0.5" />
-              <path d="M30 14 L70 95" stroke="#FF6B57" stroke-width="1.1" stroke-opacity="0.45" />
-              <path d="M34 13 L74 93" stroke="#FFB2A6" stroke-width="1.3" stroke-opacity="0.55" />
+  }
+
+  function recordWatchHistory(videoId) {
+    try {
+      const modal = document.getElementById('exampleModalScrollable');
+      const postId = (modal && modal.getAttribute('data-post')) || String(videoId || '');
+      if (!postId) return;
+      const isSeries = modal && modal.getAttribute('data-type') === 't';
+      const title = (modal && modal.querySelector('.model-title')?.textContent?.trim()) || 'Title #' + postId;
+      let extra = '';
+      if (isSeries && videoId) {
+        const epRow = document.querySelector('[data-ep_id="' + videoId + '"]');
+        if (epRow) {
               <path d="M37 13 L77 90" stroke="#7A0308" stroke-width="1" stroke-opacity="0.4" />
             </g>
           </svg>
