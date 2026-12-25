@@ -446,3 +446,7 @@
     var bestScore = Infinity;
     for (var i = 0; i < list.length; i++) {
       var el = list[i];
+      if (el === curFocus) continue;
+      var r = el.getBoundingClientRect();
+      var ex = r.left + r.width / 2;
+      var ey = r.top + r.height / 2;
