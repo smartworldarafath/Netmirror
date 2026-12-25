@@ -11982,19 +11982,19 @@
     const betaWrap = document.getElementById('nm-beta-features-wrap');
     function syncBetaUI() {
       const on = localStorage.getItem('nm_beta_enabled') === '1';
-              ox, oy
-            );
-            ctx.closePath();
-
-            const grad = ctx.createLinearGradient(ox + Math.cos(a0) * r * 0.78, oy + Math.sin(a0) * r * 0.78, ox, oy);
-            if (i % 2 === 0) {
-              grad.addColorStop(0.0, '#f4fbff');
-              grad.addColorStop(0.24, '#92d8f2');
-              grad.addColorStop(0.58, '#0c435d');
-              grad.addColorStop(1.0, '#020b12');
-            } else {
-              grad.addColorStop(0.0, '#d8f3fc');
-              grad.addColorStop(0.20, '#44a9cf');
+      if (betaCb) betaCb.checked = on;
+      if (betaWrap) betaWrap.style.display = on ? '' : 'none';
+      if (betaStatus) {
+        betaStatus.textContent = on
+          ? 'On — Beta features section unlocked below'
+          : 'Off — Enable to access upcoming beta features';
+      }
+    }
+    function setBetaEnabled(on) {
+      localStorage.setItem('nm_beta_enabled', on ? '1' : '0');
+      syncBetaUI();
+    }
+    document.getElementById('nm-beta-toggle-row').addEventListener('click', function (e) {
               grad.addColorStop(0.52, '#072a3e');
               grad.addColorStop(1.0, '#01070d');
             }
