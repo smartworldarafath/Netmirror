@@ -14992,3 +14992,5 @@
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-ua,',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-hdsd {',
       '  font-family: var(--nt-dot-font) !important;',
+      '  text-transform: uppercase !important;',
+      '}',
