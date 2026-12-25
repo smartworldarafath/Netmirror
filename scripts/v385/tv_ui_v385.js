@@ -410,3 +410,7 @@
     var r = el.getBoundingClientRect();
     return r.width > 12 && r.height > 12;
   }
+
+  function getFocusable() {
+    var player = document.getElementById('player');
+    if (player && !player.classList.contains('hide')) {
