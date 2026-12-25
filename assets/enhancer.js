@@ -14907,3 +14907,5 @@
       '  border-radius: 12px !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.12) !important;',
       '  overflow: hidden !important;',
+      '}',
+      'html[data-nm-ui="nothing"] .ott-list .ott-act {',
