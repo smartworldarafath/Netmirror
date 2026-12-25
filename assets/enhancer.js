@@ -9917,19 +9917,19 @@
       };
 
       const updLoaderBtn = document.createElement('button');
-      card.style.transform = 'translate(0px, 0px) scale(1)';
-      card.style.opacity = '1';
-      setTimeout(function () { profileAnimLock = false; }, 430);
-    });
-  }
-
-  function closeProfilePopup() {
-    const pop = document.getElementById('nm-profile-pop');
-    const card = document.getElementById('nm-profile-card');
-    if (!pop || !pop.classList.contains('visible')) return;
-    if (profileAnimLock && !pop.classList.contains('open')) return;
-
-    profileAnimLock = true;
+      updLoaderBtn.type = 'button';
+      updLoaderBtn.id = 'nm-loader-updates';
+      updLoaderBtn.style.cssText = 'margin-top:12px;padding:7px 14px;border:1px solid rgba(255,255,255,0.18);border-radius:999px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.88);font-size:12px;font-weight:600;cursor:pointer;';
+      updLoaderBtn.textContent = 'Check App Updates';
+      updLoaderBtn.onclick = function () {
+        if (window.NetMirrorNative && typeof window.NetMirrorNative.openAppUpdates === 'function') {
+          window.NetMirrorNative.openAppUpdates();
+        } else {
+          createSettingsDOM();
+          openSubpage('nm-sub-updates');
+          fetchLatestGitHubRelease(true);
+        }
+      };
     const d = getAccountOriginDelta(card);
     pop.classList.remove('open');
     card.style.transition = 'transform 340ms cubic-bezier(0.4, 0, 0.2, 1), opacity 260ms ease';
