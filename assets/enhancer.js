@@ -14761,19 +14761,19 @@
         });
         return el._nmGlisseSprings;
       }
-      '}',
-      'html[data-nm-ui="default"] .tray-link, html[data-nm-ui="default"] .card, html:not([data-nm-ui]) .tray-link {',
-      '  border-radius: 12px !important;',
-      '  overflow: hidden !important;',
-      '}',
-      'html[data-nm-ui="default"] .ott-list .ott-act, html:not([data-nm-ui]) .ott-list .ott-act {',
-      '  border-radius: 16px !important;',
-      '  box-shadow: 0 0 14px rgba(229, 9, 20, 0.35) !important;',
-      '  border: 1px solid rgba(229, 9, 20, 0.28) !important;',
-      '  overflow: hidden !important;',
-      '}',
-      'html[data-nm-ui="default"] #nm-floating-dock, html:not([data-nm-ui]) #nm-floating-dock {',
-      '  height: 64px !important;',
+
+      function setPressTarget(springs, next, cfg) {
+        springs.forEach(function (sp, idx) {
+          sp.tune(cfg[0], cfg[1]);
+          sp.set(next[idx] || 0);
+        });
+      }
+
+      function trackPress(e) {
+        if (!activePress) return;
+        const { el, box, feel, springs } = activePress;
+        const gx = box.width > 0 ? ((e.clientX - box.left) / box.width) * 100 : 50;
+        const gy = box.height > 0 ? ((e.clientY - box.top) / box.height) * 100 : 50;
       '  border-radius: 9999px !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.22) !important;',
       '  background: rgba(32, 25, 27, 0.72) !important;',
