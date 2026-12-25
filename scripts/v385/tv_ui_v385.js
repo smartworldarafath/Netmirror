@@ -212,3 +212,7 @@
     '  background: rgba(255, 255, 255, 0.04) !important;',
     '  border: 1px solid rgba(255, 255, 255, 0.16) !important;',
     '}',
+
+    /* ---- 10-FOOT HORIZONTAL RAILS & TRUE 16:9 LANDSCAPE CARDS (~4.3 visible) ---- */
+    'body.nm-tv-10ft .tray-container {',
+    '  padding-left: var(--tv-overscan) !important;',
