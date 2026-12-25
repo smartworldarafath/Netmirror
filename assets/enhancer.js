@@ -6568,19 +6568,19 @@
       will-change: transform, opacity !important;
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.28),
-
-  function showToast(msg) {
-    if (window.NetMirrorNative && window.NetMirrorNative.showToast) {
-      window.NetMirrorNative.showToast(msg);
-      return;
+        0 20px 52px rgba(0, 0, 0, 0.62) !important;
     }
-    const el = ensureToast();
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(el._timer);
-    el._timer = setTimeout(function () {
-      el.classList.remove('show');
+    html.nm-theme-light .nm-sub-dropdown,
+    html.nm-theme-light #nm-season-sheet {
+      background: rgba(252, 252, 254, 0.78) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 18px 46px rgba(15, 23, 42, 0.20) !important;
+    }
+    /* Crisp Glisse SearchField crystal glass */
+    #search .search-box,
+    .nm-search-input {
     }, 2500);
   }
 
