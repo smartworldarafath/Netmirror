@@ -14917,3 +14917,5 @@
       /* Nothing Floating Dock (zero blur for locked 120fps) */
       'html[data-nm-ui="nothing"] #nm-floating-dock {',
       '  height: 64px !important;',
+      '  background: rgba(18, 18, 20, 0.94) !important;',
+      '  border: 1px solid rgba(255, 255, 255, 0.16) !important;',
