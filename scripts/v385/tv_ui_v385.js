@@ -323,3 +323,7 @@
     /* ---- D-PAD FOCUS RINGS (DEFAULT + NOTHING TV) ---- */
     'body.nm-tv-10ft .tray-link:focus, body.nm-tv-10ft .tray-link.nm-tv-focus,',
     'body.nm-tv-10ft .card:focus, body.nm-tv-10ft .card.nm-tv-focus {',
+    '  outline: 2px solid rgba(255, 255, 255, 0.94) !important;',
+    '  outline-offset: 2px !important;',
+    '  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.68) !important;',
+    '  transform: scale(1.04) !important;',
