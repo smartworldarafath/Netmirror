@@ -15109,3 +15109,5 @@
       '  border-left: 3px solid #d71921 !important;',
       '  color: #4ade80 !important;',
       '  background: rgba(255, 255, 255, 0.06) !important;',
+      '}',
+      'html[data-nm-ui="nothing"] #player .jw-settings-topbar-buttons .jw-icon[aria-expanded="true"] {',
