@@ -14737,3 +14737,5 @@
       '  border-radius: 9999px !important;',
       '  background: rgba(32, 25, 27, 0.78) !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.16) !important;',
+      '  padding: 6px 16px !important;',
+      '  font-weight: 600 !important;',
