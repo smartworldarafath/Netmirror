@@ -10268,19 +10268,19 @@
     };
   }
 
-        lastSys = getSystemIsDark();
-        return;
-      }
-      const curSys = getSystemIsDark();
-      if (curSys !== lastSys) {
-        lastSys = curSys;
-        syncAppearanceUI(true);
-      } else {
-        applyThemeClasses(false);
-      }
+  function compareSemver(a, b) {
+    const pa = parseSemver(a);
+    const pb = parseSemver(b);
+    const keys = ['major', 'minor', 'patch'];
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (pa[k] > pb[k]) return 1;
+      if (pa[k] < pb[k]) return -1;
     }
-
-    try {
+    if (pa.isPre !== pb.isPre) {
+      return pa.isPre ? -1 : 1; // stable > prerelease
+    }
+    if (pa.preRank !== pb.preRank) return pa.preRank > pb.preRank ? 1 : -1;
       if (window.matchMedia) {
         const mq = window.matchMedia('(prefers-color-scheme: dark)');
         if (mq && typeof mq.addEventListener === 'function') {
