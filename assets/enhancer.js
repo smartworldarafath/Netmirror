@@ -10956,19 +10956,19 @@
               <div class="nm-item-title">Follow system</div>
               <div class="nm-item-subtitle" id="nm-follow-sys-status">Follow your device Dark/Light theme</div>
             </div>
-    // Subpage 8C: Assistive (S-Button Control)
-    const assistiveSub = document.createElement('div');
-    assistiveSub.id = 'nm-sub-assistive';
-    assistiveSub.className = 'nm-subpage';
-    assistiveSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">Assistive</div>
+            <label class="nm-switch">
+              <input type="checkbox" id="nm-follow-sys-checkbox">
+              <span class="nm-slider"></span>
+            </label>
+          </div>
         </div>
-      </div>
-      <div class="nm-content">
-        <div class="nm-section-title">On-Screen Controls</div>
+
+        <div class="nm-section-title">OLED Display</div>
+        <div class="nm-card-group">
+          <div class="nm-item" id="nm-amoled-row">
+            <div class="nm-item-text">
+              <div class="nm-item-title">Amoled Dark</div>
+              <div class="nm-item-subtitle" id="nm-amoled-status">Switch on for pure black OLED theme</div>
         <div class="nm-card-group">
           <div class="nm-item" id="nm-sbutton-row" style="cursor:pointer;">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #06b6d4, #2563eb);">${ICONS.gear}</div>
