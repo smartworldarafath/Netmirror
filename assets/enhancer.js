@@ -14871,3 +14871,5 @@
       'html[data-nm-ui="nothing"] h2.tray-title::after {',
       '  content: " \u2022";',
       '  color: #d71921 !important;',
+      '  font-weight: 700 !important;',
+      '}',
