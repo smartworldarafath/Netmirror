@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 264
+    .line 269
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$2;->val$wv:Landroid/webkit/WebView;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$2;->val$js:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 3
 
-    .line 268
+    .line 273
     :try_start_0
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsStore$2;->val$wv:Landroid/webkit/WebView;
 
@@ -61,13 +61,13 @@
 
     goto :goto_0
 
-    .line 269
+    .line 274
     :catchall_0
     move-exception v0
 
     :goto_0
     nop
 
-    .line 270
+    .line 275
     return-void
 .end method
