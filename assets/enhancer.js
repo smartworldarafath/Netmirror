@@ -6879,19 +6879,19 @@
       for (let i = 0; i < streaks.length; i++) {
         const q = streaks[i];
         ctx.fillStyle = 'rgba(' + q.c + ',' + (k * q.a * (0.55 + 0.45 * Math.sin(t * q.sp + q.ph)) * 0.55) + ')';
-    dlBtn.style.display = options.showDownloadsBtn ? 'inline-block' : 'none';
-    msg.appendChild(h1);
-    msg.appendChild(p);
-    msg.appendChild(btn);
-    msg.appendChild(dlBtn);
-    root.appendChild(cv);
-    root.appendChild(msg);
-    document.body.appendChild(root);
-
-    dlBtn.onclick = function () {
-      unmountOfflineCanvasOverlay();
-    };
-
+        ctx.fillRect(q.x * W, 0, q.w * (1 + zu * 2), H);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    function clearFrame() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, W, H);
+    }
+    resize();
+    return {
     const eng = createNCanvasEngine(cv);
     if (!eng || typeof Image !== 'function') {
       msg.classList.add('show');
