@@ -14803,3 +14803,5 @@
       '  border-radius: 9999px !important; border: 1px solid transparent !important;',
       '  border-bottom: none !important; color: #a6a1a3 !important;',
       '  text-decoration: none !important; margin-right: 4px !important;',
+      '}',
+      'html[data-nm-ui="default"] #exampleModalScrollable #audio_lang .audio_lang_list a.active {',
