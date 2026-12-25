@@ -8931,19 +8931,19 @@
       const isExp = expandedIds.has(id);
       const isSel = selectedIds.has(id);
       card.classList.toggle('expanded', isExp);
-        el.classList.toggle('active', el.getAttribute('data-cat') === cat);
-      });
-      syncCapsulePill('#nm-dl-tabs', '.nm-capsule-opt', !dir);
-      renderDownloadsList(prev !== cat ? dir : 0);
+      card.classList.toggle('selected', isSel);
+      const chk = card.querySelector('.nm-dl-chk');
+      if (chk) chk.textContent = isSel ? '✓' : '';
+      const ctrls = card.querySelector('.nm-dl-card-ctrls');
+      if (ctrls) {
+        ctrls.style.display = selectionMode ? 'none' : 'flex';
+      }
     }
 
-    function deleteIds(ids) {
-      if (!ids || !ids.length) return;
-      const listEl = document.getElementById('nm-downloads-list');
-      if (listEl) {
-        ids.forEach(function (id) {
-          const card = listEl.querySelector('.nm-dl-card[data-dl-id="' + CSS.escape(id) + '"]');
-          if (card) card.classList.add('removing');
+    function updateCardInPlace(card, it) {
+      const st = computeItemStats(it);
+      syncCardControlsInPlace(card, it);
+      const subEl = card.querySelector('.nm-dl-card-sub');
         });
       }
       setTimeout(function () {
