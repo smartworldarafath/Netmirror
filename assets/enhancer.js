@@ -14722,19 +14722,19 @@
           if (!document.documentElement) return;
           document.documentElement.classList.remove('nm-ott-boot-ready');
           document.documentElement.classList.add('nm-ott-boot-enter');
-
-      /* ---- CLEAN TOP HEADER SCRIM (prevents scrolled row text collision behind N logo) ---- */
-      'html[data-nm-ui="default"] #header, html:not([data-nm-ui]) #header {',
-      '  background: linear-gradient(180deg, rgba(8, 6, 7, 0.92) 0%, rgba(8, 6, 7, 0.60) 70%, transparent 100%) !important;',
-      '}',
-      'html[data-nm-ui="nothing"] #header {',
-      '  background: linear-gradient(180deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.62) 72%, transparent 100%) !important;',
-      '}',
-
-      /* ---- NEW DEFAULT MOBILE UI (Hybrid One UI + Liquid Glass Crimson) ---- */
-      'html[data-nm-ui="default"] .app, html:not([data-nm-ui]) .app { background: transparent !important; }',
-      'html[data-nm-ui="default"] #header .cat-head .cat-row, html:not([data-nm-ui]) #header .cat-head .cat-row {',
-      '  border-radius: 9999px !important;',
+          setDockHidden(false);
+          try { sessionStorage.removeItem('nm_ott_entering'); } catch (e) {}
+          setTimeout(function () {
+            if (document.documentElement) document.documentElement.classList.remove('nm-ott-boot-enter');
+          }, 860);
+        });
+      });
+    }
+    if (!window.__NM_GLISSE_PRESS_HOOKED__) {
+      window.__NM_GLISSE_PRESS_HOOKED__ = true;
+      const GLISSE_SEL =
+        '.nm-top-icon-btn, .nm-sub-back, .nm-dl-chip, .nm-dl-hdr-btn, .nm-dl-icon-btn, .nm-upd-action-btn, ' +
+        '.nm-dl-start-btn, .cat-row, .search-container .searchIcon, #exampleModalScrollable .model-rating-box .btn-main, ' +
       '  background: rgba(32, 25, 27, 0.78) !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.16) !important;',
       '  padding: 6px 16px !important;',
