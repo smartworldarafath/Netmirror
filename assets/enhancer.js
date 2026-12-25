@@ -13956,19 +13956,19 @@
     }
     const p = (window.location.pathname || '').toLowerCase();
     if (p.indexOf('series') !== -1) return 1;
-          try {
-            window.NetMirrorNative.openNativeSettings();
-            updateDockIndicator(3);
-            return;
-          } catch (err) {}
-        }
-        createSettingsDOM();
-        const settingsScreen = document.getElementById('nm-settings-screen');
-        if (settingsScreen) {
-          settingsScreen.classList.add('active');
-          window.__NM_SETTINGS_OPEN__ = true;
-        }
-        updateDockIndicator(3);
+    if (p.indexOf('movie') !== -1) return 2;
+    return 0;
+  }
+
+  function updateDockIndicator(sectionIdx) {
+    const navBar = document.getElementById('nm-floating-dock');
+    if (!navBar) return;
+    const buttons = Array.from(navBar.querySelectorAll('.nm-dock-item'));
+    buttons.forEach(function (btn) {
+      btn.classList.toggle('active', Number(btn.getAttribute('data-section')) === sectionIdx);
+    });
+    const targetBtn = buttons.find(function (b) { return Number(b.getAttribute('data-section')) === sectionIdx; });
+    if (!targetBtn) return;
         return;
       }
 
