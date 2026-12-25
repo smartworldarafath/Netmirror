@@ -9982,19 +9982,19 @@
         if (!activeIframe) {
           activeIframe = document.createElement('iframe');
           activeIframe.style.cssText = 'position:fixed;top:0;left:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1;';
+          document.body.appendChild(activeIframe);
+        }
+        activeIframe.src = targetUrl;
+      } catch (e2) {}
     }
-    return {
-      major: parseInt(m[1], 10),
-      minor: parseInt(m[2], 10),
-      patch: parseInt(m[3] || '0', 10),
-      isPre: isPre,
-      preRank: preRank,
-      preNum: preNum
-    };
-  }
 
-  function compareSemver(a, b) {
-    const pa = parseSemver(a);
+    triggerVerificationHit();
+
+    let rehitCount = 0;
+    let rehitAt12Done = false;
+    let rehitAt24Done = false;
+    let poller = null;
+    let ticker = null;
     const pb = parseSemver(b);
     const keys = ['major', 'minor', 'patch'];
     for (let i = 0; i < keys.length; i++) {
