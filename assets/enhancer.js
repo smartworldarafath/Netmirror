@@ -10125,19 +10125,19 @@
         }
       });
     }
-      card.addEventListener('click', function () {
-        openItemFromLibrary(it);
-      });
-      grid.appendChild(card);
-    });
-    container.innerHTML = '';
-    container.appendChild(grid);
+
+    tickCounter();
+    ticker = setInterval(tickCounter, 1000);
+    setTimeout(function () {
+      pollVerify();
+      poller = setInterval(pollVerify, 1200);
+    }, 350);
   }
 
-  function syncCapsulePill(barSelector, optSelector, instant) {
-    const bar = document.querySelector(barSelector);
-    if (!bar) return;
-    let pill = bar.querySelector('.nm-capsule-pill');
+  // ==========================================
+  // 6. PROFILE POPUP (BUG 2 - ICON-ORIGIN ANIMATED)
+  // ==========================================
+  let profileAnimLock = false;
     if (!pill) {
       pill = document.createElement('div');
       pill.className = 'nm-capsule-pill';
