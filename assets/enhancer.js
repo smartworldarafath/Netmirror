@@ -14762,3 +14762,5 @@
       'html[data-nm-ui="default"] .spotlight span[style*="00"], html:not([data-nm-ui]) .spotlight .spotlight-title {',
       '  color: #f5f5f7 !important;',
       '}',
+      'html[data-nm-ui="default"] .tray-link, html[data-nm-ui="default"] .card, html:not([data-nm-ui]) .tray-link {',
+      '  border-radius: 12px !important;',
