@@ -9541,19 +9541,19 @@
           if (id === 'nm-floating-dock' || id.startsWith('nm-')) return false;
           if (/^(script|style|link)$/i.test(el.tagName)) return false;
           return true;
-      clearInterval(dotTimer);
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', onResize);
-    }
+        });
+        surfaceNodes.forEach(function (el) {
+          el.classList.add('nm-ott-surface', 'nm-ott-exit-down');
+        });
+        if (curtain) curtain.classList.add('show');
 
-    img.onload = function () {
-      if (!alive) return;
-      glow = eng.buildGlow(img);
-      const iw = img.naturalWidth, ih = img.naturalHeight;
-      sw = document.createElement('canvas');
-      sw.width = 420;
-      sw.height = Math.max(1, Math.round(420 * ih / iw));
-      sx = sw.getContext('2d');
+        try { sessionStorage.setItem('nm_ott_entering', String(Date.now())); } catch (e) {}
+        const fd = new URLSearchParams();
+        fd.set('ott', ott);
+        document.cookie = 'ott=' + encodeURIComponent(ott) + '; path=/; max-age=31536000';
+
+        await Promise.all([
+          new Promise(function (res) { setTimeout(res, 290); }),
       ready = true;
       t0 = performance.now();
       ci = -1;
