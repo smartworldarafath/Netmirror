@@ -9268,19 +9268,19 @@
       const movies = [];
       const series = [];
       completedItems.forEach(function (it) {
-          el.classList.add('nm-ott-surface', 'nm-ott-exit-down');
-        });
-        if (curtain) curtain.classList.add('show');
-
-        try { sessionStorage.setItem('nm_ott_entering', String(Date.now())); } catch (e) {}
-        const fd = new URLSearchParams();
-        fd.set('ott', ott);
-        document.cookie = 'ott=' + encodeURIComponent(ott) + '; path=/; max-age=31536000';
-
-        await Promise.all([
-          new Promise(function (res) { setTimeout(res, 290); }),
-          fetch('/mobile/setting.php', {
-            method: 'POST',
+        if (it.type === 'series') {
+          const key = String(it.postId || it.seriesTitle || it.id);
+          if (!seenSeries.has(key)) {
+            seenSeries.add(key);
+            const epCount = completedItems.filter(function (x) {
+              return x.type === 'series' && String(x.postId || x.seriesTitle || x.id) === key;
+            }).length;
+            series.push(Object.assign({}, it, { _epCount: epCount }));
+          }
+        } else {
+          movies.push(it);
+        }
+      });
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: fd.toString(),
             credentials: 'same-origin'
