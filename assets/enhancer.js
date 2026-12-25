@@ -13644,19 +13644,19 @@
       }, true);
     }
 
-      if (s === 'movies') return 2;
-      return 0;
-    }
-    const p = (window.location.pathname || '').toLowerCase();
-    if (p.indexOf('series') !== -1) return 1;
-    if (p.indexOf('movie') !== -1) return 2;
-    return 0;
-  }
+    if (window.__NM_SITE_HOOKED__) return;
+    window.__NM_SITE_HOOKED__ = true;
 
-  function updateDockIndicator(sectionIdx) {
-    const navBar = document.getElementById('nm-floating-dock');
-    if (!navBar) return;
-    const buttons = Array.from(navBar.querySelectorAll('.nm-dock-item'));
+    enhanceModalUI();
+    neutralizeLegacyRotation();
+    cleanupTelegramBanner();
+    setupOttSmoothSwitcher();
+    NMDownloads.startPolling();
+
+    // Wrap set_model_post & playerstart once available
+    function wrapSiteFns() {
+      neutralizeLegacyRotation();
+      if (typeof window.set_model_post === 'function' && !window.set_model_post._nmWrapped) {
     buttons.forEach(function (btn) {
       btn.classList.toggle('active', Number(btn.getAttribute('data-section')) === sectionIdx);
     });
