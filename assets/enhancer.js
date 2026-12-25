@@ -14788,3 +14788,5 @@
       '  color: #ffffff !important;',
       '  border: none !important;',
       '}',
+      'html[data-nm-ui="default"] #exampleModalScrollable .btn-close2 {',
+      '  width: 34px !important; height: 34px !important;',
