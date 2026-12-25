@@ -14644,19 +14644,19 @@
         }
       }, 500);
     });
-    if (!document.getElementById('nm-ui-backdrop')) {
-      var bg = document.createElement('div');
-      bg.id = 'nm-ui-backdrop';
-      bg.setAttribute('aria-hidden', 'true');
-      document.body.insertBefore(bg, document.body.firstChild);
-    }
+    window.__NM_DOCK_OBSERVER__.observe(document.body, { childList: true, subtree: true });
   }
 
-  function ensureAppUiStyle() {
-    if (document.getElementById('nm-app-ui-style')) return;
-    var st = document.createElement('style');
-    st.id = 'nm-app-ui-style';
-    st.textContent = [
+  function safeRun(fn) {
+    try {
+      if (typeof fn === 'function') fn();
+    } catch (e) {}
+  }
+
+  window.__NM_REASSERT__ = function () {
+    safeRun(mountStyleEl);
+    safeRun(function () { applyThemeClasses(false); });
+    safeRun(function () { applyBlurIntensity(getBlurIntensityPx()); });
       '@font-face {',
       '  font-family: "NdotNM";',
       '  src: url("/__nm__/ndot.ttf") format("truetype");',
