@@ -9671,19 +9671,19 @@
 
     const ctx = eng.ctx;
     const MSG = ['Loading', 'Loading server', 'Loading content', 'Loading NetMirror'];
+    const img = new Image();
+    let ready = false, glow = null, sw = null, sx = null;
+    let t0 = performance.now(), mode = 'load', finT = 0, pr0 = 0, ci = -1;
+    let curPr = 0, targetPr = 0.04, alive = true, rafId = 0, dotCount = 0;
 
-    // Strict single-flight guard per addhash so duplicate init()/load never spams userver or verify2.php
-    if (window.__NM_BYPASS_HASH__ === addhash) return;
-    window.__NM_BYPASS_HASH__ = addhash;
-    const bypassStartTs = Date.now();
+    const dotTimer = setInterval(function () {
+      if (!alive || !document.getElementById('nm-seamless-loader')) return;
+      dotCount = (dotCount + 1) % 4;
+      if (dt) dt.textContent = '.'.repeat(dotCount);
+    }, 400);
 
-    // Ensure addhash cookie matches DOM data-addhash in case WebView dropped or raced it
-    try {
-      const curAdd = getCookieVal('addhash');
-      if (!curAdd || curAdd !== addhash) {
-        document.cookie = 'addhash=' + encodeURIComponent(addhash) + '; path=/; max-age=600';
-      }
-    } catch (e) {}
+    function sweep(bs, cy, t) {
+      if (!sw || !sx) return;
 
     const cfg = resolveVerificationConfig();
     function buildVerifyUrl() {
