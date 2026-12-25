@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 1861
+    .line 1857
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$68;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$68;->val$sw:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
@@ -58,7 +58,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 1862
+    .line 1858
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$68;->val$sw:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
 
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$68;->val$sw:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
