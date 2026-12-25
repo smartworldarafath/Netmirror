@@ -11190,19 +11190,19 @@
         <div class="nm-sub-left">
           <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
           <div class="nm-sub-title">Screen Refresh Rate</div>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
-                <span>Setting</span>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
-    `;
-    document.body.appendChild(siDockSub);
-
-    // Subpage 8B-3: Liquid Glass (Glisse Material + Scope + Manual Controls + Live Preview)
-    const siLiquidSub = document.createElement('div');
-    siLiquidSub.id = 'nm-sub-si-liquid';
+      <div class="nm-content">
+        <div class="nm-section-title">Display Refresh Rate</div>
+        <div class="nm-card-group" id="nm-refresh-options">
+          <div class="nm-radio-item" data-rate="60">
+            <div class="nm-radio-circle"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">60Hz (Standard)</div>
+              <div class="nm-item-subtitle">Standard smooth 60 FPS, maximum battery efficiency</div>
+            </div>
+          </div>
+          <div class="nm-radio-item" data-rate="90">
     siLiquidSub.className = 'nm-subpage';
     siLiquidSub.innerHTML = `
       <div class="nm-sub-header">
