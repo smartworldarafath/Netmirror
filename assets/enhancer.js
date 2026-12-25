@@ -5295,19 +5295,19 @@
     }
     @media (min-width: 680px) {
       .nm-odm-card { border-radius: 24px; }
-      font-size: 13.5px;
-      line-height: 1.52;
-      color: var(--nm-text);
     }
-    .nm-odm-cast {
-      margin-top: 8px;
-      font-size: 12.5px;
-      color: var(--nm-subtext);
+    #nm-offline-detail-modal.active .nm-odm-card {
+      transform: translate3d(0, 0, 0) scale(1);
     }
-
-    #nm-offline-player {
-      position: fixed;
-      inset: 0;
+    .nm-odm-hero {
+      position: relative;
+      height: 230px;
+      background: #0d0d11;
+      overflow: hidden;
+    }
+    .nm-odm-hero img {
+      width: 100%;
+      height: 100%;
       z-index: 1000040;
       background: #000000;
       display: none;
