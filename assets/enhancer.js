@@ -10904,19 +10904,19 @@
             </div>
             <label class="nm-switch">
               <input type="checkbox" id="nm-dl-wifi-checkbox">
-    document.body.appendChild(advSub);
-
-    // Subpage 8A: Screen Refresh Rate
-    const hzSub = document.createElement('div');
-    hzSub.id = 'nm-sub-refresh-rate';
-    hzSub.className = 'nm-subpage';
-    hzSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">Screen Refresh Rate</div>
-        </div>
-      </div>
+              <span class="nm-slider"></span>
+            </label>
+          </div>
+          <div class="nm-item" id="nm-dl-data-row">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #10b981, #059669);">${ICONS.cellData}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Download with Mobile Data</div>
+              <div class="nm-item-subtitle" id="nm-dl-data-status">Enabled - Allow downloads over cellular data</div>
+            </div>
+            <label class="nm-switch">
+              <input type="checkbox" id="nm-dl-data-checkbox">
+              <span class="nm-slider"></span>
       <div class="nm-content">
         <div class="nm-section-title">Display Refresh Rate</div>
         <div class="nm-card-group" id="nm-refresh-options">
