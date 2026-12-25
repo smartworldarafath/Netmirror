@@ -6022,19 +6022,19 @@
     body.nm-op-landscape #nm-offline-player.active {
       inset: 0 !important;
       width: 100% !important;
-      cursor: pointer;
-      margin: 0;
+      height: 100% !important;
+      border-radius: 0 !important;
+      z-index: 1000040 !important;
     }
-    .nm-op-meta-green { color: #00b600; font-weight: 700; }
-    .nm-op-tap-left, .nm-op-tap-right {
-      position: absolute;
-      top: 40px;
-      bottom: 52px;
-      width: 32%;
-      z-index: 2;
+    #nm-offline-player .nm-op-overlay {
+      padding: 10px 12px 8px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.58) 0%, transparent 28%, transparent 66%, rgba(0,0,0,0.78) 100%);
     }
-    .nm-op-tap-left { left: 0; }
-    .nm-op-tap-right { right: 0; }
+    body.nm-op-portrait.nm-op-inline #nm-offline-player .nm-op-top-land > div {
+      display: none !important;
+    }
+    body.nm-op-portrait.nm-op-inline #nm-offline-player .nm-op-btn {
+      min-width: 44px;
     .nm-op-seek-pop {
       position: absolute;
       top: 50%;
