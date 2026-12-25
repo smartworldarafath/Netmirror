@@ -5853,19 +5853,19 @@
       backdrop-filter: blur(18px) saturate(165%);
       -webkit-backdrop-filter: blur(18px) saturate(165%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 22px rgba(0, 0, 0, 0.34);
-      border-radius: 14px;
-      background: var(--nm-card);
-      border: 1px solid var(--nm-border);
-      margin-bottom: 10px;
-      cursor: pointer;
+      color: #ffffff;
+      display: flex;
       align-items: center;
-      transition: transform 120ms ease;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
     }
-    .nm-odm-ep-card:active { transform: scale(0.98); }
-    .nm-odm-ep-thumb {
-      position: relative;
-      width: 120px;
-      height: 70px;
+    .nm-odm-back:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.22); }
+    .nm-odm-match {
+      color: #46d369;
+      font-weight: 800;
+      font-size: 13px;
+    }
       border-radius: 10px;
       overflow: hidden;
       flex-shrink: 0;
