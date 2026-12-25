@@ -224,3 +224,7 @@
     '  display: flex !important;',
     '  gap: 14px !important;',
     '  overflow-x: auto !important;',
+    '  padding: 6px 2px !important;',
+    '}',
+    'body.nm-tv-10ft .tray-title, body.nm-tv-10ft h2.tray-title {',
+    '  font-size: 19px !important; font-weight: 700 !important; color: #f3f4f6 !important;',
