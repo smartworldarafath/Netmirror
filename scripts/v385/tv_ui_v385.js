@@ -267,3 +267,7 @@
     'body.nm-tv-10ft #exampleModalScrollable {',
     '  background: rgba(4, 6, 9, 0.88) !important;',
     '  backdrop-filter: none !important;',
+    '  -webkit-backdrop-filter: none !important;',
+    '}',
+    'body.nm-tv-10ft #exampleModalScrollable .modal-dialog {',
+    '  max-width: 96vw !important;',
