@@ -359,3 +359,7 @@
   function buildTvTopBar() {
     if (!document.body || document.getElementById('nm-tv-topbar')) return;
     var bar = document.createElement('div');
+    bar.id = 'nm-tv-topbar';
+    bar.innerHTML = [
+      '<div class="nm-tv-left">',
+      '  <div class="nm-tv-brand"><span class="nm-tv-brand-n">N</span><span>NetMirror</span></div>',
