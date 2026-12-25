@@ -14267,19 +14267,19 @@
             window.NetMirrorNative.openNativeSettings();
             updateDockIndicator(3);
             return;
-          set: function (fn) {
-            if (typeof fn === 'function' && fn !== nmPress) {
-              window.__NM_SITE_PRESS__ = fn;
-            }
-          }
-        });
-      } else {
-        window.pressfromAPP = nmPress;
+          } catch (err) {}
+        }
+        createSettingsDOM();
+        const settingsScreen = document.getElementById('nm-settings-screen');
+        if (settingsScreen) {
+          settingsScreen.classList.add('active');
+          window.__NM_SETTINGS_OPEN__ = true;
+        }
+        updateDockIndicator(3);
+        return;
       }
-    } catch (e) {
-      try { window.pressfromAPP = nmPress; } catch (e2) {}
-    }
-  }
+
+      const onclickAttr = link.getAttribute('onclick') || '';
 
   function syncTopLeftBrandLogo() {
     try {
