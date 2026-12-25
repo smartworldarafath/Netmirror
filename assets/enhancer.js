@@ -9320,19 +9320,19 @@
             <button type="button" class="nm-off-cat" data-osec="series">TV Shows</button>
             <button type="button" class="nm-off-cat" data-osec="movies">Movies</button>
           </div>
-      if (saved && /^https?:/i.test(saved)) return saved;
-    } catch (e) {}
-    return 'https://net89.cc';
-  }
+        `;
+        root.innerHTML = '';
+        root.appendChild(hdr);
+        const mainEl = document.createElement('main');
+        mainEl.id = 'nm-off-main';
+        mainEl.className = 'nm-off-main';
+        root.appendChild(mainEl);
 
-  function getSavedOnlineHomeUrl() {
-    return getActiveOnlineOrigin() + '/mobile/home?app=1';
-  }
-
-  window.__NM_TRY_GO_ONLINE__ = function () {
-    if (window.NetMirrorNative && typeof window.NetMirrorNative.tryGoOnline === 'function') {
-      window.NetMirrorNative.tryGoOnline();
-    } else {
+        hdr.querySelector('#nm-off-search-btn').onclick = function () {
+          const sw = hdr.querySelector('#nm-off-search-wrap');
+          sw.classList.toggle('open');
+          if (sw.classList.contains('open')) hdr.querySelector('#nm-off-search-inp').focus();
+          else { offlineSearchQuery = ''; hdr.querySelector('#nm-off-search-inp').value = ''; renderOfflineAppShell(); }
       window.location.href = getSavedOnlineHomeUrl();
     }
   };
