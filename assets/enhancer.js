@@ -12268,19 +12268,19 @@
           baseGrad.addColorStop(1.0, '#01070d');
           ctx.fillStyle = baseGrad;
           ctx.fillRect(0, 0, w, h);
-      e.stopPropagation();
-      const dd = document.getElementById('nm-upd-dropdown');
-      const willOpen = !dd.classList.contains('open');
-      closeDropdowns();
-      if (willOpen) { dd.classList.add('open'); animateGlisseMenuEl(dd, true, false); }
-    });
-    document.getElementById('nm-upd-github-btn').addEventListener('click', function () {
-      closeDropdowns();
-      const url = 'https://github.com/smartworldarafath/Netmirror/releases';
-      if (window.NetMirrorNative && window.NetMirrorNative.downloadUpdate) {
-        window.NetMirrorNative.downloadUpdate(url);
-      } else {
-        window.open(url, '_blank');
+
+          const ox = w * 0.76;
+          const oy = h * 1.06;
+          const count = 24;
+          for (let i = 0; i < count; i++) {
+            const p = i / count;
+            const a0 = Math.PI * 0.86 + p * (Math.PI * 0.78);
+            const a1 = a0 + 0.082;
+            const r = 920;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            ctx.bezierCurveTo(
       }
     });
 
