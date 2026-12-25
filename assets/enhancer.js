@@ -7165,19 +7165,19 @@
           busy = false;
           btn.classList.remove('spin');
           if (ok) {
+            goOk();
+          } else {
+            btn.textContent = 'Try Again';
+            msg.classList.add('shake');
+            setTimeout(function () { msg.classList.remove('shake'); }, 500);
+          }
+        });
+      }, 900);
+    };
 
-    function findModalJob(postId) {
-      if (!postId) return null;
-      const list = fetchListNative();
-      const target = String(postId);
-      let best = null;
-      let bestRank = -1;
-      for (let i = 0; i < list.length; i++) {
-        const it = list[i];
-        if (String(it.postId || '') !== target) continue;
-        const st = it.status || '';
-        if (st === 'completed') continue;
-        let rank = 1;
+    offlineAnimCleanup = function () {
+      alive = false;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
         if (st === 'downloading') rank = 4;
         else if (st === 'paused') rank = 3;
         else if (st === 'queued' || st === 'pending' || st === 'waiting_network') rank = 2;
