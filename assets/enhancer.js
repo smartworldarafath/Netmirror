@@ -5451,19 +5451,19 @@
     }
     .nm-op-center {
       display: flex;
-      color: var(--nm-text);
-    }
-    .nm-off-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
-    }
-    .nm-off-actions {
-      display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 28px;
+    }
+    .nm-op-play {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(229, 9, 20, 0.92);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
     }
     .nm-off-iconbtn {
       min-width: 44px;
