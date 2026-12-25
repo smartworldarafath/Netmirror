@@ -13566,19 +13566,19 @@
         document.documentElement.style.setProperty('--nm-inline-left', Math.round(r.left) + 'px');
         document.documentElement.style.setProperty('--nm-inline-width', Math.round(r.width) + 'px');
         document.documentElement.style.setProperty('--nm-inline-height', Math.round(r.height) + 'px');
-        poster: 'https://imgcdn.kim/poster/h/' + postId + '.jpg',
-        vPoster: 'https://imgcdn.kim/nf/v/200/' + postId + '.jpg',
-        type: isSeries ? 'series' : 'movie',
-        ts: Date.now(),
-        extra: extra
-      });
-    } catch (e) {}
+      }
+    }
+    return isModalOpen;
   }
 
-  function attachPlayerQualityHook() {
-    setTimeout(function () {
-      try {
-        if (typeof window.jwplayer !== 'function') return;
+  function syncPlayerOrientationClasses() {
+    const playerEl = document.getElementById('player');
+    const isActive = playerEl && !playerEl.classList.contains('hide');
+    if (!isActive) {
+      document.body.classList.remove('nm-player-portrait', 'nm-player-landscape', 'nm-player-inline');
+      return;
+    }
+    const isLandscape = window.innerWidth > window.innerHeight;
         const pl = window.jwplayer('jw');
         if (!pl || typeof pl.on !== 'function') return;
 
