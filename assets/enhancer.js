@@ -9099,19 +9099,19 @@
           holdTimer = setTimeout(function () {
             longPressed = true;
             selectionMode = true;
+            selectedIds.add(it.id);
+            try { if (navigator.vibrate) navigator.vibrate(18); } catch (err) {}
+            renderDownloadsList(0);
+          }, 420);
+        });
+        function clearHold() { clearTimeout(holdTimer); }
+        card.addEventListener('pointerup', clearHold);
+        card.addEventListener('pointercancel', clearHold);
+        card.addEventListener('pointermove', clearHold);
+        card.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
-      const main = document.getElementById('nm-off-main');
-      if (!main) return;
-
-      const filterFn = function (it) {
-        if (!offlineSearchQuery) return true;
-        return ((it.seriesTitle || it.title || '') + ' ' + (it.audioLabel || '') + ' ' + (it.desc || '')).toLowerCase().indexOf(offlineSearchQuery) !== -1;
-      };
-
-      const fSeries = grouped.series.filter(filterFn);
-      const fMovies = grouped.movies.filter(filterFn);
-      const visiblePool = offlineSection === 'series' ? fSeries : (offlineSection === 'movies' ? fMovies : fMovies.concat(fSeries));
-
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('button')) return;
       if (!visiblePool.length) {
         if (!offlineSearchQuery && !completed.length) {
           mountOfflineCanvasOverlay({ showDownloadsBtn: false });
