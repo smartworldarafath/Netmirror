@@ -13086,19 +13086,19 @@
         }, 460);
       });
       dlBtn.addEventListener('pointermove', function (ev) {
-    }
-    if (!modal._nmHiddenHooked) {
-      modal._nmHiddenHooked = true;
-      modal.addEventListener('hidden.bs.modal', function () {
-        cleanupStaleModalState(false);
+        if (!holdTimer) return;
+        if (Math.abs((ev.clientX || 0) - sx) > 12 || Math.abs((ev.clientY || 0) - sy) > 12) clearHold();
       });
-    }
-
-    if (modal._nmEnhanced) return;
-    modal._nmEnhanced = true;
-
-    const modalPlayBtn = modal.querySelector('.model-btn-play');
-    if (modalPlayBtn && !modalPlayBtn._nmPlayHooked) {
+      dlBtn.addEventListener('pointerup', clearHold);
+      dlBtn.addEventListener('pointercancel', clearHold);
+      dlBtn.addEventListener('pointerleave', clearHold);
+      dlBtn.addEventListener('contextmenu', function (ev) {
+        const jid = dlBtn.dataset.nmJobId;
+        if (!jid) return;
+        ev.preventDefault();
+        dlBtn.dataset.nmLongPressFired = '1';
+        const j = NMDownloads.getItemById(jid) || { id: jid, status: dlBtn.dataset.nmJobStatus };
+        openDlHoldModal(j);
       modalPlayBtn._nmPlayHooked = true;
       modalPlayBtn.addEventListener('click', function (e) {
         const playerEl = document.getElementById('player');
