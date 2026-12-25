@@ -6555,19 +6555,19 @@
       );
       transition: opacity 220ms ease-in-out;
     }
-
-  // ==========================================
-  // 3. TOAST NOTIFICATION HELPER
-  // ==========================================
-  function ensureToast() {
-    let el = document.getElementById('nm-toast');
-    if (!el && document.body) {
-      el = document.createElement('div');
-      el.id = 'nm-toast';
-      document.body.appendChild(el);
+    .nm-glisse-press:not(#nm-lg-lens)[data-pressed]::after,
+    .nm-glisse-press:not(#nm-lg-lens):active::after {
+      opacity: 1;
+      transition-duration: 0s;
     }
-    return el;
-  }
+    /* Crisp lightweight Menus (.nm-sub-dropdown & #nm-season-sheet without laggy backdrop-filter blur) */
+    .nm-sub-dropdown,
+    #nm-season-sheet {
+      background: rgba(24, 28, 36, 0.96) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.24) !important;
+      will-change: transform, opacity !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
 
   function showToast(msg) {
     if (window.NetMirrorNative && window.NetMirrorNative.showToast) {
