@@ -10385,19 +10385,19 @@
       card.className = 'nm-grid-card';
       card.innerHTML = `
         <img src="${escapeHtml(it.vPoster || it.poster)}" alt="${escapeHtml(it.title)}" loading="lazy" onerror="this.src='${escapeHtml(it.poster)}'">
-          <div class="nm-item" id="nm-btn-advanced">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #7c3aed, #5b21b6);">${ICONS.bolt}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">Advanced</div>
-              <div class="nm-item-subtitle">Screen Refresh Rate, System Intensity &amp; Assistive</div>
-            </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
-        </div>
-
-        <div class="nm-section-title" data-sec="beta">Beta Testing</div>
-        <div class="nm-card-group" data-sec="beta">
+        <button type="button" class="nm-grid-remove" aria-label="Remove">✕</button>
+      `;
+      card.querySelector('.nm-grid-remove').addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (isSaved) {
+          NMLibrary.removeSaved(it.id);
+          showToast('Removed from Saved');
+          renderSavedGrid(window.__NM_SAVED_TAB__ || 'series');
+        } else {
+          NMLibrary.unlike(it.id);
+          showToast('Removed from Likes');
+          renderLikesGrid(window.__NM_LIKES_TAB__ || 'series');
+        }
           <div class="nm-item" id="nm-btn-beta-testing" data-keywords="beta testing experimental features">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #06b6d4, #0284c7);">${ICONS.beta}</div>
             <div class="nm-item-vsep"></div>
