@@ -5879,19 +5879,19 @@
       min-width: 68px;
       min-height: 44px;
       padding: 6px 8px;
-      inset: 0;
-      margin: auto;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.72);
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      color: #ffffff;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 4px 14px rgba(0, 0, 0, 0.18);
+      color: var(--nm-subtext);
+      font-size: 12px;
+      font-weight: 600;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-    }
-
     /* Cross-Load OTT Switch Choreography (100% Native OTT DOM Preserved) */
     html.nm-ott-boot-ready body > :not(#nm-floating-dock):not([id^="nm-"]):not(script):not(style):not(link) {
       opacity: 0 !important;
