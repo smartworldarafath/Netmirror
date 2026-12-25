@@ -14766,3 +14766,6 @@
       '  border-radius: 12px !important;',
       '  overflow: hidden !important;',
       '}',
+      'html[data-nm-ui="default"] .ott-list .ott-act, html:not([data-nm-ui]) .ott-list .ott-act {',
+      '  border-radius: 16px !important;',
+      '  box-shadow: 0 0 14px rgba(229, 9, 20, 0.35) !important;',
