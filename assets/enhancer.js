@@ -5464,19 +5464,19 @@
       color: #ffffff;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
-    .nm-off-iconbtn {
-      min-width: 44px;
-      min-height: 44px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.10);
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(0, 0, 0, 0.22);
-      color: var(--nm-text);
-      display: inline-flex;
+    .nm-op-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nm-op-seek-row {
+      display: flex;
       align-items: center;
+      gap: 10px;
+      font-size: 12px;
       justify-content: center;
       cursor: pointer;
       transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
