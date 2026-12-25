@@ -6775,19 +6775,19 @@
     if (dock) {
       dock.style.removeProperty('display');
       dock.classList.toggle('nm-dock-hidden', !!hidden);
-      const rg = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7);
-      rg.addColorStop(0, 'rgba(255,30,60,' + (0.55 * k) + ')');
-      rg.addColorStop(0.5, 'rgba(150,20,200,' + (0.25 * k) + ')');
-      rg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = rg;
-      ctx.fillRect(0, 0, W, H);
-      for (let i = 0; i < streaks.length; i++) {
-        const q = streaks[i];
-        ctx.fillStyle = 'rgba(' + q.c + ',' + (k * q.a * (0.55 + 0.45 * Math.sin(t * q.sp + q.ph)) * 0.55) + ')';
-        ctx.fillRect(q.x * W, 0, q.w * (1 + zu * 2), H);
-      }
-      ctx.globalCompositeOperation = 'source-over';
+    }
+    if (document.body) {
+      document.body.classList.toggle('nm-hide-dock', !!hidden);
+    }
+  }
+  window.__NM_SET_DOCK_HIDDEN__ = setDockHidden;
+
+  // ==========================================
+  // 4A. SHARED CANVAS N-LOGO ANIMATION ENGINE & OFFLINE SCREEN
+  // ==========================================
+  function createNCanvasEngine(cv) {
+    if (!cv || typeof cv.getContext !== 'function') return null;
+    const ctx = cv.getContext('2d');
     }
     function clearFrame() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
