@@ -3,7 +3,7 @@
 .source "NMSettingsController.java"
 
 # interfaces
-.implements Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch$OnToggleListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -20,22 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-.field final synthetic val$ctx:Landroid/content/Context;
-
-.field final synthetic val$logSub:Landroid/widget/TextView;
+.field final synthetic val$logSwitch:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
 
 
 # direct methods
-.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/widget/TextView;Landroid/content/Context;)V
+.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
-            0x1010,
             0x1010
         }
         names = {
-            null,
             null,
             null
         }
@@ -47,12 +43,10 @@
         }
     .end annotation
 
-    .line 1944
+    .line 2027
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$71;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$71;->val$logSub:Landroid/widget/TextView;
-
-    iput-object p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$71;->val$ctx:Landroid/content/Context;
+    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$71;->val$logSwitch:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -61,40 +55,23 @@
 
 
 # virtual methods
-.method public onToggle(Z)V
+.method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 1947
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$71;->val$logSub:Landroid/widget/TextView;
+    .line 2028
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$71;->val$logSwitch:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
 
-    if-eqz p1, :cond_0
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$71;->val$logSwitch:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;
 
-    .line 1948
-    const-string p1, "Beta mode \u2014 Log attachment is currently inactive"
+    invoke-virtual {v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;->isChecked()Z
 
-    goto :goto_0
+    move-result v0
 
-    .line 1949
-    :cond_0
-    const-string p1, "Off \u2022 Currently in Beta mode \u2014 log collection is inactive"
+    const/4 v1, 0x1
 
-    .line 1947
-    :goto_0
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    xor-int/2addr v0, v1
 
-    .line 1950
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$71;->val$ctx:Landroid/content/Context;
+    invoke-virtual {p1, v0, v1, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSwitch;->setChecked(ZZZ)V
 
-    const-string v0, "Diagnostic Log is in Beta mode and is not active yet."
-
-    const/4 v1, 0x0
-
-    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-
-    .line 1951
     return-void
 .end method
