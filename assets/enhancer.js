@@ -12125,19 +12125,19 @@
       syncLiquidGlassUI();
       openSubpage('nm-sub-si-liquid');
     });
-      NMLibrary.clearHistory();
-      renderHistoryList();
-      showToast('Watch history cleared');
-    });
 
-    // Likes & Saved capsule tabs (smooth sliding pill + directional grid slide)
-    document.querySelectorAll('#nm-likes-tabs .nm-capsule-opt').forEach(function (el) {
-      el.addEventListener('click', function () {
-        const target = el.getAttribute('data-cat');
-        const prev = window.__NM_LIKES_TAB__ || 'series';
-        if (target === prev) return;
-        renderLikesGrid(target, target === 'movie' ? 1 : -1);
-      });
+    const lgSliderDefs = [
+      { key: 'size', id: 'nm-lg-size', valId: 'nm-lg-val-size', min: 60, max: 240, dec: 0 },
+      { key: 'depth', id: 'nm-lg-depth', valId: 'nm-lg-val-depth', min: 0.00, max: 1.0, dec: 2 },
+      { key: 'bend', id: 'nm-lg-bend', valId: 'nm-lg-val-bend', min: 0, max: 4.0, dec: 2 },
+      { key: 'dispersion', id: 'nm-lg-dispersion', valId: 'nm-lg-val-dispersion', min: 0, max: 3.0, dec: 2 },
+      { key: 'zoom', id: 'nm-lg-zoom', valId: 'nm-lg-val-zoom', min: 0.8, max: 2.5, dec: 2 },
+      { key: 'frost', id: 'nm-lg-frost', valId: 'nm-lg-val-frost', min: 0, max: 20.0, dec: 1 }
+    ];
+
+    function syncLiquidGlassUI() {
+      const cfg = applyLiquidGlass();
+      const lgOn = !!cfg.enabled;
     });
     document.querySelectorAll('#nm-saved-tabs .nm-capsule-opt').forEach(function (el) {
       el.addEventListener('click', function () {
