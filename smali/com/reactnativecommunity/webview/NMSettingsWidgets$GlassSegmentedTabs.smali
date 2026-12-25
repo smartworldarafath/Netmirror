@@ -38,18 +38,18 @@
 .method public constructor <init>(Landroid/content/Context;[Ljava/lang/String;Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;)V
     .locals 6
 
-    .line 848
+    .line 988
     invoke-direct {p0, p1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 839
+    .line 979
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->activeIdx:I
 
-    .line 849
+    .line 989
     iput-object p3, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->pal:Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;
 
-    .line 850
+    .line 990
     iget v1, p3, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->pillFill:I
 
     iget v2, p3, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->pillStroke:I
@@ -62,24 +62,24 @@
 
     invoke-virtual {p0, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 851
+    .line 991
     const/high16 v1, 0x40800000    # 4.0f
 
     invoke-static {p1, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets;->dp(Landroid/content/Context;F)I
 
     move-result v1
 
-    .line 852
+    .line 992
     invoke-virtual {p0, v1, v1, v1, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->setPadding(IIII)V
 
-    .line 854
+    .line 994
     new-instance v1, Landroid/view/View;
 
     invoke-direct {v1, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
     iput-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->pill:Landroid/view/View;
 
-    .line 855
+    .line 995
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->pill:Landroid/view/View;
 
     const v2, 0x33ffffff
@@ -94,7 +94,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 856
+    .line 996
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->pill:Landroid/view/View;
 
     new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
@@ -105,65 +105,65 @@
 
     invoke-virtual {p0, v1, v2}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 858
+    .line 998
     new-instance v1, Landroid/widget/LinearLayout;
 
     invoke-direct {v1, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     iput-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->row:Landroid/widget/LinearLayout;
 
-    .line 859
+    .line 999
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->row:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 860
+    .line 1000
     array-length v1, p2
 
     new-array v1, v1, [Landroid/widget/TextView;
 
     iput-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->labels:[Landroid/widget/TextView;
 
-    .line 861
-    move v1, v0
+    .line 1001
+    const/4 v1, 0x0
 
     :goto_0
     array-length v2, p2
 
     if-ge v1, v2, :cond_1
 
-    .line 862
+    .line 1002
     nop
 
-    .line 863
+    .line 1003
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 864
+    .line 1004
     aget-object v4, p2, v1
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 865
+    .line 1005
     const/16 v4, 0x11
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 866
+    .line 1006
     const/high16 v4, 0x41600000    # 14.0f
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 867
+    .line 1007
     sget-object v4, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 868
+    .line 1008
     if-nez v1, :cond_0
 
-    move v4, v3
+    const/4 v4, -0x1
 
     goto :goto_1
 
@@ -173,36 +173,36 @@
     :goto_1
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 869
+    .line 1009
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v5, 0x3f800000    # 1.0f
 
     invoke-direct {v4, v0, v3, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 870
+    .line 1010
     iget-object v5, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->row:Landroid/widget/LinearLayout;
 
     invoke-virtual {v5, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 871
+    .line 1011
     iget-object v4, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->labels:[Landroid/widget/TextView;
 
     aput-object v2, v4, v1
 
-    .line 872
+    .line 1012
     new-instance v4, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs$1;
 
     invoke-direct {v4, p0, v1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs$1;-><init>(Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;I)V
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 861
+    .line 1001
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 879
+    .line 1019
     :cond_1
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->row:Landroid/widget/LinearLayout;
 
@@ -212,21 +212,21 @@
 
     invoke-virtual {p0, p1, p2}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 880
+    .line 1020
     return-void
 .end method
 
 .method private positionPill(Z)V
     .locals 3
 
-    .line 909
+    .line 1049
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->row:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getWidth()I
 
     move-result v0
 
-    .line 910
+    .line 1050
     if-lez v0, :cond_3
 
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->labels:[Landroid/widget/TextView;
@@ -237,7 +237,7 @@
 
     goto :goto_1
 
-    .line 911
+    .line 1051
     :cond_0
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->labels:[Landroid/widget/TextView;
 
@@ -245,7 +245,7 @@
 
     div-int/2addr v0, v1
 
-    .line 912
+    .line 1052
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->pill:Landroid/view/View;
 
     invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -254,31 +254,31 @@
 
     check-cast v1, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 913
+    .line 1053
     iget v2, v1, Landroid/widget/FrameLayout$LayoutParams;->width:I
 
     if-eq v2, v0, :cond_1
 
-    .line 914
+    .line 1054
     iput v0, v1, Landroid/widget/FrameLayout$LayoutParams;->width:I
 
-    .line 915
+    .line 1055
     iget-object v2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->pill:Landroid/view/View;
 
     invoke-virtual {v2, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 917
+    .line 1057
     :cond_1
     iget v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->activeIdx:I
 
-    mul-int/2addr v1, v0
+    mul-int v1, v1, v0
 
     int-to-float v0, v1
 
-    .line 918
+    .line 1058
     if-eqz p1, :cond_2
 
-    .line 919
+    .line 1059
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->pill:Landroid/view/View;
 
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
@@ -301,7 +301,7 @@
 
     invoke-direct {v0, v1}, Landroid/view/animation/DecelerateInterpolator;-><init>(F)V
 
-    .line 920
+    .line 1060
     invoke-virtual {p1, v0}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -310,17 +310,17 @@
 
     goto :goto_0
 
-    .line 922
+    .line 1062
     :cond_2
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->pill:Landroid/view/View;
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setTranslationX(F)V
 
-    .line 924
+    .line 1064
     :goto_0
     return-void
 
-    .line 910
+    .line 1050
     :cond_3
     :goto_1
     return-void
@@ -331,7 +331,7 @@
 .method public getSelectedIndex()I
     .locals 1
 
-    .line 887
+    .line 1027
     iget v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->activeIdx:I
 
     return v0
@@ -340,32 +340,32 @@
 .method protected onLayout(ZIIII)V
     .locals 0
 
-    .line 904
+    .line 1044
     invoke-super/range {p0 .. p5}, Landroid/widget/FrameLayout;->onLayout(ZIIII)V
 
-    .line 905
+    .line 1045
     const/4 p1, 0x0
 
     invoke-direct {p0, p1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->positionPill(Z)V
 
-    .line 906
+    .line 1046
     return-void
 .end method
 
 .method public setOnTabSelectListener(Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs$OnTabSelectListener;)V
     .locals 0
 
-    .line 883
+    .line 1023
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->listener:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs$OnTabSelectListener;
 
-    .line 884
+    .line 1024
     return-void
 .end method
 
 .method public setSelectedIndex(IZZ)V
     .locals 3
 
-    .line 891
+    .line 1031
     if-ltz p1, :cond_4
 
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->labels:[Landroid/widget/TextView;
@@ -376,11 +376,11 @@
 
     goto :goto_2
 
-    .line 892
+    .line 1032
     :cond_0
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->activeIdx:I
 
-    .line 893
+    .line 1033
     const/4 v0, 0x0
 
     :goto_0
@@ -390,7 +390,7 @@
 
     if-ge v0, v1, :cond_2
 
-    .line 894
+    .line 1034
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->labels:[Landroid/widget/TextView;
 
     aget-object v1, v1, v0
@@ -409,32 +409,32 @@
     :goto_1
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 893
+    .line 1033
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 896
+    .line 1036
     :cond_2
     invoke-direct {p0, p2}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->positionPill(Z)V
 
-    .line 897
+    .line 1037
     if-eqz p3, :cond_3
 
     iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->listener:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs$OnTabSelectListener;
 
     if-eqz p2, :cond_3
 
-    .line 898
+    .line 1038
     iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs;->listener:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs$OnTabSelectListener;
 
     invoke-interface {p2, p1}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassSegmentedTabs$OnTabSelectListener;->onSelect(I)V
 
-    .line 900
+    .line 1040
     :cond_3
     return-void
 
-    .line 891
+    .line 1031
     :cond_4
     :goto_2
     return-void
