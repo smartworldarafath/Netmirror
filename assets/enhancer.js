@@ -11281,19 +11281,19 @@
         <div class="nm-card-group">
           <div class="nm-item" id="nm-btn-si-blur">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #0ea5e9, #2563eb);">${ICONS.blur}</div>
-            <span class="nm-lg-preview-pill">Preview</span>
-            <div class="nm-lg-swatches" id="nm-lg-swatches">
-              <button type="button" class="nm-lg-swatch" data-wp="crimson" aria-label="Crimson swirl"></button>
-              <button type="button" class="nm-lg-swatch" data-wp="aurora" aria-label="Aurora waves"></button>
-              <button type="button" class="nm-lg-swatch" data-wp="ocean" aria-label="Ocean silk"></button>
-              <button type="button" class="nm-lg-swatch active" data-wp="ribbons" aria-label="Blue sculptural ribbons"></button>
-              <button type="button" class="nm-lg-swatch" data-wp="light" aria-label="Soft studio light"></button>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Transparent Blur</div>
+              <div class="nm-item-subtitle" id="nm-si-blur-sub">Blur intensity, transparency &amp; window preview</div>
             </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
-          <div class="nm-lg-preview-stage" id="nm-lg-preview-stage">
-            <img id="nm-lg-bg-img" alt="">
-            <div class="nm-lg-lens" id="nm-lg-lens"></div>
-          </div>
+          <div class="nm-item" id="nm-btn-si-dock">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #f43f5e, #be123c);">${ICONS.appearanceHub}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Home Floating Bar</div>
+              <div class="nm-item-subtitle" id="nm-si-dock-sub">Dock blur, transparency &amp; live dock preview</div>
         </div>
       </div>
     `;
