@@ -6217,19 +6217,19 @@
       cursor: pointer;
     }
     .nm-op-menu-opt.active {
-      transition: left 440ms cubic-bezier(0.16, 1, 0.3, 1), transform 440ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease !important;
-      will-change: left, transform, opacity !important;
+      border-left-color: #e50914;
+      background: rgba(255, 255, 255, 0.08);
+      color: #22c55e;
+      font-weight: 700;
     }
-    #search .search-box {
-      border-radius: 9999px !important;
-      background: rgba(255, 255, 255, 0.09) !important;
-      backdrop-filter: blur(22px) saturate(165%) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.20) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 10px 28px rgba(0, 0, 0, 0.34) !important;
-      padding: 4px 12px !important;
-      overflow: hidden !important;
-      transition: border-color 220ms ease, box-shadow 220ms ease !important;
+
+    /* ==========================================
+       14. GLISSE GLASS BUTTONS, SEARCH FIELD & 800ms 60FPS TRANSITIONS
+       ========================================== */
+    /* Top Home Search Icon (.search-container .searchIcon) - Uncropped icon & aligned with N logo */
+    .search-container .searchIcon {
+      width: 38px !important;
+      height: 38px !important;
     }
     html.nm-theme-light #search .search-box {
       background: rgba(255, 255, 255, 0.80) !important;
