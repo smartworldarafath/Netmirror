@@ -51,7 +51,7 @@
         }
     .end annotation
 
-    .line 2216
+    .line 2212
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$77;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$77;->val$dotDefault:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
@@ -70,7 +70,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 2219
+    .line 2215
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$77;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     invoke-static {p1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
@@ -89,7 +89,7 @@
 
     return-void
 
-    .line 2220
+    .line 2216
     :cond_0
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$77;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
@@ -99,21 +99,21 @@
 
     iput-object v0, p1, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->appUiStyle:Ljava/lang/String;
 
-    .line 2221
+    .line 2217
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$77;->val$dotDefault:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
 
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;->setRadioSelected(Z)V
 
-    .line 2222
+    .line 2218
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$77;->val$dotNothing:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
 
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;->setRadioSelected(Z)V
 
-    .line 2223
+    .line 2219
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$77;->val$ctx:Landroid/content/Context;
 
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$77;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
@@ -124,11 +124,11 @@
 
     invoke-static {p1, v1, v0}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
 
-    .line 2224
+    .line 2220
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$77;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     invoke-virtual {p1}, Lcom/reactnativecommunity/webview/NMSettingsController;->refreshAllTheme()V
 
-    .line 2225
+    .line 2221
     return-void
 .end method
