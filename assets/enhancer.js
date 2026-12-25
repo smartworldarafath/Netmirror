@@ -9138,19 +9138,19 @@
     function refreshDownloadsUI() {
       const sub = document.getElementById('nm-dl-settings-sub');
       const list = fetchListNative();
-        const ttl = it.seriesTitle || it.title || 'Untitled';
-        const epTag = (it.type === 'series' && it._epCount) ? ('<span class="nm-off-poster-badge">' + it._epCount + ' Ep</span>') : ('<span class="nm-off-poster-badge">' + escapeHtml(it.qualityLabel || 'HD') + '</span>');
-        return '<div class="nm-off-poster" data-off-id="' + escapeHtml(it.id) + '">' +
-          '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(ttl) + '" loading="lazy">' +
-          '<div class="nm-off-poster-ott">' + getOttIconSvg(it.ott) + '</div>' +
-          epTag +
-          '<div class="nm-off-poster-title">' + escapeHtml(ttl) + '</div>' +
-        '</div>';
+      if (sub) {
+        const doneCount = list.filter(function (i) { return i.status === 'completed'; }).length;
+        const activeCount = list.filter(function (i) { return i.status === 'downloading'; }).length;
+        if (activeCount > 0) sub.textContent = activeCount + ' downloading • ' + doneCount + ' offline';
+        else if (doneCount > 0) sub.textContent = doneCount + ' downloaded for offline play';
+        else sub.textContent = 'Offline movies & series';
       }
-
-      let sectionsHtml = '';
-      if (offlineSection === 'all') {
-        if (fSeries.length) {
+      const subpage = document.getElementById('nm-sub-downloads');
+      if (subpage && subpage.classList.contains('active')) {
+        renderDownloadsList(0);
+      }
+      if (typeof window.__NM_SYNC_DOWNLOAD_BTN__ === 'function') {
+        window.__NM_SYNC_DOWNLOAD_BTN__();
           sectionsHtml += '<div class="nm-off-sec-title"><span>Downloaded Series</span><span style="font-size:12.5px;color:var(--nm-subtext);">' + fSeries.length + '</span></div>' +
             '<div class="nm-off-carousel">' + fSeries.map(cardHtml).join('') + '</div>';
         }
