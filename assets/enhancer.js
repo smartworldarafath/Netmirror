@@ -8632,19 +8632,19 @@
         }
       }
       if (nextEpItem) {
-      const remBytes = Math.max(0, totalBytes - downBytes);
-      let pct = 0;
-      if (isDone) pct = 100;
-      else if (it.totalSegs > 0 && Number(it.completedSegs || 0) > 0 && Number(it.completedSegs || 0) < Number(it.totalSegs || 0)) {
-        const segPct = Math.round((Number(it.completedSegs || 0) * 100) / Number(it.totalSegs || 1));
-        const bytePct = totalBytes > 0 ? Math.round((downBytes * 100) / totalBytes) : segPct;
-        pct = Math.min(99, downBytes >= Number(it.estTotalBytes || 0) ? segPct : bytePct);
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.onclick = function () { openOfflinePlayer(nextEpItem); };
+      } else {
+        nextBtn.style.display = 'none';
       }
-      else if (totalBytes > 0) pct = Math.min(99, Math.round((downBytes * 100) / totalBytes));
-      else if (it.totalSegs > 0) pct = Math.min(99, Math.round((Number(it.completedSegs || 0) * 100) / Number(it.totalSegs || 1)));
-      const speedText = isDone
-        ? 'Offline Ready'
-        : (isWaitNet ? (it.errorMsg || 'Waiting for network') : (isPaused ? 'Paused' : (isErr ? (it.errorMsg || 'Failed') : (formatBytesHuman(it.speedBps || 0) + '/s'))));
+
+      const subTrackList = (Array.isArray(item.subTracks) && item.subTracks.length)
+        ? item.subTracks
+        : (item.hasSubtitle ? [{ label: item.subLabel || 'Subtitles', file: 'sub.vtt' }] : []);
+      let activeSubIdx = subTrackList.length ? 0 : -1;
+      let ccEnabled = subTrackList.length > 0;
+      parsedSubCues = [];
+
       const subLine = isDone
         ? ((it.qualityLabel || 'HD') + ' • ' + (it.audioLabel || 'Audio') + ' • ' + formatBytesHuman(downBytes))
         : (formatBytesHuman(downBytes) + (totalBytes > 0 ? ' / ' + formatBytesHuman(totalBytes) : '') + ' (' + pct + '%)');
