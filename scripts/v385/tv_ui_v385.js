@@ -208,3 +208,7 @@
     '  border: 1px solid rgba(255, 255, 255, 0.14) !important;',
     '}',
     'html[data-nm-ui="nothing"] body.nm-tv-10ft .ott-list .ott-act {',
+    '  box-shadow: none !important;',
+    '  background: rgba(255, 255, 255, 0.04) !important;',
+    '  border: 1px solid rgba(255, 255, 255, 0.16) !important;',
+    '}',
