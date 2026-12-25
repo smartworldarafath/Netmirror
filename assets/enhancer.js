@@ -6374,18 +6374,18 @@
       background-color: rgba(255, 255, 255, 0.76) !important;
       border-color: rgba(15, 23, 42, 0.12) !important;
     }
-    html.nm-theme-light .nm-top-icon-btn,
-    html.nm-theme-light .nm-sub-back,
-    html.nm-theme-light .nm-dl-chip,
-    html.nm-theme-light .nm-dl-hdr-btn,
-    html.nm-theme-light .nm-dl-icon-btn,
-    html.nm-theme-light .nm-upd-action-btn,
-    html.nm-theme-light .nm-dl-ep-select,
-    html.nm-theme-light .nm-off-iconbtn,
-    html.nm-theme-light .search-container .searchIcon,
-    html.nm-theme-light .cat-row,
-    html.nm-theme-light #exampleModalScrollable .model-rating-box .btn-main,
-    html.nm-theme-light #exampleModalScrollable .model-ep-box .season-box,
+    #exampleModalScrollable .model-ep-box .season-box:active {
+      transform: scale(0.95) !important;
+    }
+
+    /* Unified 60/90/120 FPS Movie/Series Modal Open & Close Across ALL OTT Platforms */
+    #exampleModalScrollable,
+    #exampleModalScrollable.fade {
+      transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+      will-change: opacity !important;
+      animation: none !important;
+    }
+    #exampleModalScrollable .modal-dialog,
     html.nm-theme-light .nm-odm-act-btn,
     html.nm-theme-light .nm-reset-btn {
       background-color: rgba(252, 252, 252, 0.56) !important;
