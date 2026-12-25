@@ -10034,19 +10034,19 @@
         try { document.cookie = 'addhash=; path=/; max-age=0'; } catch (e) {}
         let retryCount = 0;
         try { retryCount = parseInt(sessionStorage.getItem('nm_bypass_autoretry_count') || '0', 10) || 0; } catch (e) {}
+        if (retryCount < 2) {
+          try { sessionStorage.setItem('nm_bypass_autoretry_count', String(retryCount + 1)); } catch (e) {}
+          updateLoaderProgress('Refreshing verification session...', 10);
+          setTimeout(function () { window.location.reload(); }, 400);
+          return;
+        }
+        updateLoaderProgress('Verification timed out. Tap Retry Connection.');
+        const rb = document.getElementById('nm-loader-retry');
+        if (rb) rb.style.display = 'inline-block';
+      }
     }
-    if (typeof window.set_model_post === 'function') {
-      window.set_model_post(item.id);
-    } else {
-      const el = document.querySelector('.post-data[data-post="' + item.id + '"]');
-      if (el) el.click();
-    }
-  }
 
-  function renderHistoryList() {
-    const container = document.getElementById('nm-history-list');
-    if (!container) return;
-    const items = NMLibrary.getHistory();
+    function pollVerify() {
     if (!items.length) {
       container.innerHTML = `
         <div class="nm-empty-state">
