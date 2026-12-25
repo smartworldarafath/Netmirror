@@ -6814,19 +6814,19 @@
       W = window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 360;
       H = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 800;
       cv.width = Math.max(1, Math.round(W * dpr));
-      try { offlineAnimCleanup(); } catch (e) {}
-      offlineAnimCleanup = null;
+      cv.height = Math.max(1, Math.round(H * dpr));
     }
-    const existing = document.getElementById('nm-offline-anim-overlay');
-    if (existing) existing.remove();
-  }
-
-  function probeLiveOnline(cb) {
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      cb(false);
-      return;
-    }
-    if (typeof fetch !== 'function') {
+    function buildGlow(img) {
+      const iw = img.naturalWidth || 1, ih = img.naturalHeight || 1;
+      const g = document.createElement('canvas');
+      g.width = 40;
+      g.height = Math.max(1, Math.round(40 * ih / iw));
+      g.getContext('2d').drawImage(img, 0, 0, g.width, g.height);
+      const glow = document.createElement('canvas');
+      glow.width = 320;
+      glow.height = Math.max(1, Math.round(320 * ih / iw));
+      glow.getContext('2d').drawImage(g, 0, 0, glow.width, glow.height);
+      return glow;
       cb(true);
       return;
     }
