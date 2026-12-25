@@ -11021,19 +11021,19 @@
             </div>
             <label class="nm-switch">
               <input type="checkbox" id="nm-hd-checkbox" ${isHdOn ? 'checked' : ''}>
-          </div>
-          <div class="nm-item" id="nm-btn-si-liquid">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #38bdf8, #818cf8);">${ICONS.quality}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">Liquid Glass</div>
-              <div class="nm-item-subtitle" id="nm-si-lg-sub">Refraction, dispersion &amp; live optical preview</div>
-            </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
+              <span class="nm-slider"></span>
+            </label>
           </div>
         </div>
       </div>
     `;
+    document.body.appendChild(vqSub);
+
+    // Subpage 6: App Info (Matches photo_1_2026-11-28_22-13-15.jpg)
+    const infoSub = document.createElement('div');
+    infoSub.id = 'nm-sub-info';
+    infoSub.className = 'nm-subpage';
+    infoSub.innerHTML = `
     document.body.appendChild(intensitySub);
 
     // Subpage 8B-1: Transparent Blur (Full Screen)
