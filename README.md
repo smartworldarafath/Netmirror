@@ -1,4 +1,6 @@
-# NetMirror — Ad-Free, Privacy-Hardened Android APK (Redesigned UI)
+# NetMirror - Ad-Free, Privacy-Hardened App (Mobile, TV & Windows)
+
+> **Latest Beta (`v3.8.5-beta.1`):** Adds **Settings -> Advanced -> App UI** (`Default`, `Material UI` Under Dev, and `Nothing UI` with authentic dot-matrix font and drafting grid), **Beta Testing -> True Liquid Glass**, true 10-foot **Android TV** (API 21+) and **Windows Desktop (`x64` & `ARM64`)** UIs with 3-column Settings bento, GPU-promoted `#nm-ui-backdrop`, zero-blur Details modal fix, and cached native Settings rendering.
 
 <p align="center">
   <a href="https://github.com/smartworldarafath/Netmirror/releases"><img src="https://img.shields.io/github/downloads/smartworldarafath/Netmirror/total?style=for-the-badge&logo=github&color=0ea5e9&label=Downloads" alt="Total Downloads" /></a>
