@@ -12878,19 +12878,19 @@
   // ==========================================
   // 9. DETAILS MODAL REDESIGN, LIKES/SAVE, SLIDING TABS & SEASONS POPUP
   // ==========================================
-
-  let _activeSeasonSelect = null;
-  function ensureSeasonPopupDOM() {
-    let pop = document.getElementById('nm-season-popup');
-    if (pop) return pop;
-    pop = document.createElement('div');
-    pop.id = 'nm-season-popup';
-    pop.innerHTML =
-      '<div id="nm-season-backdrop"></div>' +
-      '<div id="nm-season-sheet" role="dialog" aria-modal="true" aria-label="Select Season">' +
-        '<div class="nm-season-topbar">' +
-          '<span class="nm-season-top-title">Select Season</span>' +
-          '<button type="button" class="nm-season-close" aria-label="Close">' +
+  function getModalCurrentItem() {
+    const modal = document.getElementById('exampleModalScrollable');
+    if (!modal) return null;
+    const id = modal.getAttribute('data-post') || '';
+    if (!id) return null;
+    const title = (modal.querySelector('.model-title')?.textContent || '').trim() || 'Untitled';
+    const dataType = modal.getAttribute('data-type') || '';
+    const type = dataType === 't' ? 'series' : 'movie';
+    return {
+      id: id,
+      title: title,
+      poster: 'https://imgcdn.kim/poster/h/' + id + '.jpg',
+      vPoster: 'https://imgcdn.kim/nf/v/200/' + id + '.jpg',
             '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
           '</button>' +
         '</div>' +
