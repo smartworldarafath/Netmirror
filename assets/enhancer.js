@@ -11008,19 +11008,19 @@
             <img class="nm-vq-compare-img" src="${NM_QUALITY_COMPARE_URI}" alt="480p vs 720p vs 1080p Visual Quality Comparison" />
             <div class="nm-vq-compare-cap">Resolution Comparison: 480p (Low) • 720p (Medium) • 1080p (High)</div>
           </div>
-              <div class="nm-item-title">Transparent Blur</div>
-              <div class="nm-item-subtitle" id="nm-si-blur-sub">Blur intensity, transparency &amp; window preview</div>
-            </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
-          <div class="nm-item" id="nm-btn-si-dock">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #f43f5e, #be123c);">${ICONS.appearanceHub}</div>
+        </div>
+
+        <div class="nm-section-title">Streaming Quality</div>
+        <div class="nm-card-group">
+          <div class="nm-item" id="nm-1080p-row">
+            <div class="nm-item-icon sq" style="background: linear-gradient(135deg, #e50914, #ff3b4e); font-weight:800; font-size:14px; letter-spacing:0.3px;">HD</div>
             <div class="nm-item-vsep"></div>
             <div class="nm-item-text">
-              <div class="nm-item-title">Home Floating Bar</div>
-              <div class="nm-item-subtitle" id="nm-si-dock-sub">Dock blur, transparency &amp; live dock preview</div>
+              <div class="nm-item-title">1080p Full HD Streaming</div>
+              <div class="nm-item-subtitle" id="nm-hd-status">${isHdOn ? 'High-bitrate 1080p active' : 'Standard definition streaming'}</div>
             </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
+            <label class="nm-switch">
+              <input type="checkbox" id="nm-hd-checkbox" ${isHdOn ? 'checked' : ''}>
           </div>
           <div class="nm-item" id="nm-btn-si-liquid">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #38bdf8, #818cf8);">${ICONS.quality}</div>
