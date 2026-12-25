@@ -196,3 +196,7 @@
 
     /* ---- OTT SWITCHER RAIL (84x84 SQUIRCLES) ---- */
     'body.nm-tv-10ft .ott-list {',
+    '  padding-left: var(--tv-overscan) !important;',
+    '  padding-right: var(--tv-overscan) !important;',
+    '  margin-bottom: 24px !important;',
+    '}',
