@@ -8268,19 +8268,19 @@
             <div class="nm-odm-actions">
               <button type="button" class="nm-odm-act-btn" id="nm-odm-save-btn">${ICONS.bookmark}<span>Save</span></button>
               <button type="button" class="nm-odm-act-btn" id="nm-odm-like-btn">${ICONS.heart}<span>Like</span></button>
-          document.documentElement.style.setProperty('--nm-op-left', Math.round(r.left) + 'px');
-          document.documentElement.style.setProperty('--nm-op-width', Math.round(r.width) + 'px');
-          document.documentElement.style.setProperty('--nm-op-height', Math.round(r.height) + 'px');
-        }
-      }
-      document.body.classList.toggle('nm-op-landscape', isLand);
-      document.body.classList.toggle('nm-op-portrait', !isLand);
-      document.body.classList.toggle('nm-op-inline', isInline);
-    }
-    window.__NM_SYNC_OFFLINE_PLAYER_BOUNDS__ = syncOfflinePlayerBounds;
-
-    function fmtTime(s) {
-      s = Math.max(0, Math.floor(Number(s || 0)));
+              <button type="button" class="nm-odm-act-btn" id="nm-odm-share-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Share</span></button>
+            </div>
+            <div class="nm-odm-desc" id="nm-odm-desc"></div>
+            <div class="nm-odm-cast" id="nm-odm-cast"></div>
+            <div id="nm-odm-tabs-wrap"></div>
+            <div id="nm-odm-panel"></div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(el);
+      el.addEventListener('click', function (e) {
+        if (e.target === el) closeOfflineDetails();
+      });
       const h = Math.floor(s / 3600);
       const m = Math.floor((s % 3600) / 60);
       const sec = s % 60;
