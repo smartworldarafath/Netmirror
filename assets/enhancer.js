@@ -9450,19 +9450,19 @@
             '<div class="nm-off-spot-btns">' +
               '<button type="button" class="nm-off-play-pill" id="nm-off-hero-play">' + ICONS.play + '<span>Play</span></button>' +
               '<button type="button" class="nm-off-info-pill" id="nm-off-hero-info"><span>Details</span>' + ICONS.chevRight + '</button>' +
-      const m = eng.getMetrics();
-      const W = m.W, H = m.H;
-      const bw = Math.min(W * 0.52, 280), bx = (W - bw) / 2, by = H * 0.65, h = 4;
-      const fw = Math.max(h, bw * Math.max(0, Math.min(1, pr)));
-      ctx.save();
-      ctx.globalAlpha = al;
-      ctx.fillStyle = 'rgba(255,255,255,.1)';
-      rr(bx, by, bw, h);
-      ctx.fill();
-      const g = ctx.createLinearGradient(bx, 0, bx + bw, 0);
-      g.addColorStop(0, '#ff1a2e');
-      g.addColorStop(0.6, '#ff2a6a');
-      g.addColorStop(1, '#8a2be2');
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        sectionsHtml;
+
+      main.querySelector('#nm-off-hero-play').onclick = function () {
+        openOfflinePlayer(hero);
+      };
+      main.querySelector('#nm-off-hero-info').onclick = function () {
+        openOfflineDetails(hero);
+      };
+      main.querySelectorAll('.nm-off-poster').forEach(function (card) {
+        card.onclick = function () {
       ctx.shadowColor = 'rgba(255,30,60,.9)';
       ctx.shadowBlur = 12;
       ctx.fillStyle = g;
