@@ -12969,19 +12969,19 @@
         '<div class="nm-dl-hold-sub" id="nm-dl-hold-sub">Choose whether to continue or cancel this download.</div>' +
         '<div class="nm-dl-hold-btns">' +
           '<button type="button" class="nm-dl-hold-btn cancel" id="nm-dl-hold-cancel">Cancel Download</button>' +
-          labelSpan.textContent = playBtn.dataset.origLabel;
-        } else {
-          const cur = labelSpan.textContent.trim();
-          if (cur && cur !== 'Pause') playBtn.dataset.origLabel = cur;
-        }
-      }
-      const dynIcon = playBtn.querySelector('.nm-playbtn-dyn-icon');
-      if (dynIcon) dynIcon.style.display = 'none';
-      if (origImg) origImg.style.display = '';
-      return;
-    }
-
-    if (labelSpan) {
+          '<button type="button" class="nm-dl-hold-btn" id="nm-dl-hold-continue">Continue</button>' +
+        '</div>' +
+      '</div>';
+    holdModal.addEventListener('click', function (e) {
+      if (e.target === holdModal) closeDlHoldModal();
+    });
+    const contBtn = holdModal.querySelector('#nm-dl-hold-continue');
+    const canBtn = holdModal.querySelector('#nm-dl-hold-cancel');
+    if (contBtn) contBtn.addEventListener('click', closeDlHoldModal);
+    if (canBtn) {
+      canBtn.addEventListener('click', function () {
+        const jid = _activeHoldJobId;
+        closeDlHoldModal();
       const curTxt = labelSpan.textContent.trim();
       if (curTxt && curTxt !== 'Pause') {
         playBtn.dataset.origLabel = curTxt;
