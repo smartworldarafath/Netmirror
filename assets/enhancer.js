@@ -8645,19 +8645,19 @@
       let ccEnabled = subTrackList.length > 0;
       parsedSubCues = [];
 
-      const subLine = isDone
-        ? ((it.qualityLabel || 'HD') + ' • ' + (it.audioLabel || 'Audio') + ' • ' + formatBytesHuman(downBytes))
-        : (formatBytesHuman(downBytes) + (totalBytes > 0 ? ' / ' + formatBytesHuman(totalBytes) : '') + ' (' + pct + '%)');
-      return { isActive, isPaused, isWaitNet, isErr, isDone, totalBytes, downBytes, remBytes, pct, speedText, subLine };
-    }
-
-    function syncCardControlsInPlace(card, it) {
-      const id = it.id;
-      const isExp = expandedIds.has(id);
-      const isSel = selectedIds.has(id);
-      card.classList.toggle('expanded', isExp);
-      card.classList.toggle('selected', isSel);
-      const chk = card.querySelector('.nm-dl-chk');
+      function loadOfflineSubTrack(idx) {
+        if (idx < 0 || idx >= subTrackList.length) {
+          ccEnabled = false;
+          parsedSubCues = [];
+          ccBtn.style.color = '#ffffff';
+          subBox.style.display = 'none';
+          return;
+        }
+        activeSubIdx = idx;
+        ccEnabled = true;
+        ccBtn.style.color = '#e50914';
+        const tr = subTrackList[idx];
+        const fileName = tr && tr.file ? tr.file : 'sub.vtt';
       if (chk) chk.textContent = isSel ? '✓' : '';
       const ctrls = card.querySelector('.nm-dl-card-ctrls');
       if (ctrls) {
