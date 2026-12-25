@@ -9164,19 +9164,19 @@
       if (typeof window.__NM_SYNC_DOWNLOAD_BTN__ === 'function') {
         window.__NM_SYNC_DOWNLOAD_BTN__();
       }
-      main.innerHTML =
-        '<div class="nm-off-spot" id="nm-off-hero">' +
-          '<img src="' + escapeHtml(heroPoster) + '" alt="' + escapeHtml(heroTitle) + '">' +
-          '<div class="nm-off-spot-grad"></div>' +
-          '<div class="nm-off-spot-info">' +
-            '<div style="display:inline-flex;align-items:center;gap:6px;"><span style="color:#e50914;font-weight:900;font-size:15px;">N</span><span style="font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--nm-subtext);">' + heroType + '</span></div>' +
-            '<div class="nm-off-spot-title">' + escapeHtml(heroTitle) + '</div>' +
-            '<div class="nm-off-spot-tags">' + escapeHtml(heroMeta) + '</div>' +
-            '<div class="nm-off-spot-btns">' +
-              '<button type="button" class="nm-off-play-pill" id="nm-off-hero-play">' + ICONS.play + '<span>Play</span></button>' +
-              '<button type="button" class="nm-off-info-pill" id="nm-off-hero-info"><span>Details</span>' + ICONS.chevRight + '</button>' +
-            '</div>' +
-          '</div>' +
+    }
+
+    function scheduleDlPoll(list) {
+      if (pollTimer) { clearTimeout(pollTimer); pollTimer = 0; }
+      if (document.hidden) return;
+      const dlSub = document.getElementById('nm-sub-downloads');
+      const dlOpen = !!(dlSub && dlSub.classList.contains('active'));
+      const curList = Array.isArray(list) ? list : fetchListNative();
+      const hasActive = curList.some(function (i) {
+        return i.status === 'downloading' || i.status === 'queued' || i.status === 'pending';
+      });
+      if (dlOpen || hasActive) {
+        pollTimer = setTimeout(function () {
         '</div>' +
         sectionsHtml;
 
