@@ -8152,19 +8152,19 @@
                     seriesTitle: isSeries ? ctx.title : '',
                     season: epObj ? String(epObj.s || '') : '',
                     epNum: epObj ? String(epObj.ep || '') : '',
-      renderOdmTabs(0);
-      modal.classList.add('active');
-      requestAnimationFrame(function () {
-        syncCapsulePill('#nm-odm-tabs-wrap .nm-odm-tabs', '.nm-odm-tab', true);
-      });
-    }
-
-    function closeOfflineDetails() {
-      closeOfflinePlayer();
-      const m = document.getElementById('nm-offline-detail-modal');
-      if (m) m.classList.remove('active');
-    }
-
+                    epTitle: epObj ? String(epObj.t || '') : '',
+                    year: ctx.year,
+                    runtime: (epObj && epObj.time) ? epObj.time : ctx.runtime,
+                    match: ctx.match,
+                    ua: ctx.ua,
+                    desc: (epObj && epObj.ep_desc) ? epObj.ep_desc : ctx.desc,
+                    cast: ctx.cast,
+                    poster: (posterEl.currentSrc && posterEl.currentSrc.startsWith('http') && posterEl.complete && posterEl.naturalWidth > 0) ? posterEl.currentSrc : (livePoster || ottPoster),
+                    vPoster: ottPoster,
+                    ott: ott,
+                    qualityLabel: useQ.label,
+                    audioLabel: audioLabelCombined,
+                    subLabel: subLabelCombined,
     let activeHls = null;
     let overlayTimer = null;
     let parsedSubCues = [];
