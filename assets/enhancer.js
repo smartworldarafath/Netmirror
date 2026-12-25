@@ -12216,19 +12216,19 @@
 
     const lgEnableRow = document.getElementById('nm-lg-enable-row');
     if (lgEnableRow) {
-    const hdStatus = document.getElementById('nm-hd-status');
-    function toggleHdQuality() {
-      fetch('/mobile/setting.php', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-          'X-Requested-With': 'XMLHttpRequest'
-        },
-        body: 'hd=hd',
-        credentials: 'include'
-      })
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
+      lgEnableRow.addEventListener('click', function (e) {
+        if (e.target.closest('.nm-switch')) return;
+        const cur = getLgConfig();
+        saveAndApplyLg({ enabled: !cur.enabled });
+      });
+    }
+    if (liquidCb) {
+      liquidCb.addEventListener('change', function () {
+        saveAndApplyLg({ enabled: !!liquidCb.checked });
+      });
+    }
+
+    const lgScopeEntire = document.getElementById('nm-lg-scope-entire');
         const isHd = (data && data.hd === 'on');
         hdCheckbox.checked = isHd;
         hdStatus.textContent = isHd ? 'High-bitrate 1080p active' : 'Standard definition streaming';
