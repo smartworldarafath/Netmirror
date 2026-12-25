@@ -121,3 +121,7 @@
     /* ---- HIDE MOBILE CHROME ON TV ---- */
     'body.nm-tv-10ft #nm-floating-dock,',
     'body.nm-tv-10ft .bottom-navigation-container,',
+    'body.nm-tv-10ft .header,',
+    'body.nm-tv-10ft #header {',
+    '  display: none !important;',
+    '  visibility: hidden !important;',
