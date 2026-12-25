@@ -14890,19 +14890,19 @@
         if (sw && sw._nmSwSuppressClickUntil && Date.now() < sw._nmSwSuppressClickUntil) {
           e.preventDefault();
           e.stopPropagation();
-      '}',
-      'html[data-nm-ui="nothing"] .spotlight .btn-play.btn-mylist {',
-      '  height: 46px !important;',
-      '  border-radius: 9999px !important;',
-      '  background: #1c1c1f !important;',
-      '  color: #ffffff !important;',
-      '  border: 1px solid rgba(255, 255, 255, 0.22) !important;',
-      '}',
-      'html[data-nm-ui="nothing"] .spotlight .spotlight-img,',
-      'html[data-nm-ui="nothing"] .spotlight .box-shadow-img {',
-      '  border-radius: 16px !important;',
-      '  border: 1px solid rgba(255, 255, 255, 0.14) !important;',
-      '}',
+        }
+      }, true);
+    }
+  }
+
+  installBackHandler();
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
       'html[data-nm-ui="nothing"] .tray-link, html[data-nm-ui="nothing"] .card {',
       '  border-radius: 12px !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.12) !important;',
