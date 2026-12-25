@@ -15075,3 +15075,5 @@
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-ep-box .season-box {',
       '  border-radius: 9999px !important; background: #161619 !important;',
+      '  border: 1px solid rgba(255, 255, 255, 0.18) !important;',
+      '  font-family: var(--nt-dot-font) !important; text-transform: uppercase !important; font-size: 13px !important;',
