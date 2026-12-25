@@ -12774,19 +12774,19 @@
           }
         });
       });
-          const j = NMDownloads.getItemById(jid) || { id: jid, status: dlBtn.dataset.nmJobStatus };
-          openDlHoldModal(j);
-        }, 460);
+    }
+
+    function highlightRefreshRate(rate) {
+      document.querySelectorAll('#nm-refresh-options .nm-radio-item').forEach(function (el) {
+        el.classList.toggle('selected', el.getAttribute('data-rate') === String(rate));
       });
-      dlBtn.addEventListener('pointermove', function (ev) {
-        if (!holdTimer) return;
-        if (Math.abs((ev.clientX || 0) - sx) > 12 || Math.abs((ev.clientY || 0) - sy) > 12) clearHold();
-      });
-      dlBtn.addEventListener('pointerup', clearHold);
-      dlBtn.addEventListener('pointercancel', clearHold);
-      dlBtn.addEventListener('pointerleave', clearHold);
-      dlBtn.addEventListener('contextmenu', function (ev) {
-        const jid = dlBtn.dataset.nmJobId;
+    }
+
+    // Close open dropdowns when tapping outside
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.nm-sub-menu-wrap')) {
+        closeDropdowns();
+      }
         if (!jid) return;
         ev.preventDefault();
         dlBtn.dataset.nmLongPressFired = '1';
