@@ -14813,19 +14813,19 @@
         delete el.dataset.pressed;
         setPressTarget(springs, [1, 1, 0, 0], feel.release);
       }
-      '  border-radius: 9999px !important;',
-      '  border: none !important;',
-      '}',
-      'html[data-nm-ui="default"] #exampleModalScrollable .model-btn-download {',
-      '  height: 46px !important;',
-      '  background: rgba(255, 255, 255, 0.10) !important;',
-      '  border: 1px solid rgba(255, 255, 255, 0.14) !important;',
-      '  border-radius: 9999px !important;',
-      '}',
-      'html[data-nm-ui="default"] #exampleModalScrollable .model-rating-box .btn-main {',
-      '  border-radius: 14px !important;',
-      '  background: rgba(32, 25, 27, 0.78) !important;',
-      '  border: 1px solid rgba(255, 255, 255, 0.12) !important;',
+
+      document.addEventListener('pointerdown', function (e) {
+        if (!e.isPrimary || e.button !== 0 || activePress) return;
+        const btn = e.target && e.target.closest && e.target.closest(GLISSE_SEL);
+        if (!btn || btn.disabled) return;
+        const r = btn.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return;
+        btn.classList.add('nm-glisse-press');
+        btn.dataset.pressed = '';
+        activePress = {
+          el: btn,
+          id: e.pointerId,
+          x: e.clientX,
       '  min-height: 60px !important;',
       '}',
       'html[data-nm-ui="default"] #exampleModalScrollable .nm-modal-tab-pill { background: #e50914 !important; }',
