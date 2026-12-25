@@ -11398,19 +11398,19 @@
       <div class="nm-content">
         <div class="nm-si-lock-banner" id="nm-si-dock-lock-msg">Home Floating Bar blur &amp; transparency is Off while Liquid Glass is active. Turn off Liquid Glass to customize.</div>
         <div class="nm-section-title">Dock Glass &amp; Transparency</div>
-    }
+        <div class="nm-card-group" id="nm-si-dock-card" style="padding:18px 16px;">
+          <div class="nm-intensity-head">
+            <div>
+              <div class="nm-item-title" style="margin-bottom:2px;">Floating Bar Blur</div>
+              <div class="nm-item-subtitle">Adjust backdrop blur behind the home navigation dock</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+              <span class="nm-blur-badge" id="nm-dock-blur-val-badge">22px</span>
+              <button type="button" class="nm-reset-btn" id="nm-dock-blur-reset-btn">Reset</button>
+            </div>
+          </div>
 
-    window.__NM_CLOSE_SUBPAGE__ = function () {
-      closeDropdowns();
-      if (subpageStack.length > 0) {
-        const topId = subpageStack.pop();
-        const topEl = document.getElementById(topId);
-        if (topEl) topEl.classList.remove('active');
-      } else {
-        document.querySelectorAll('.nm-subpage.active').forEach(function (el) { el.classList.remove('active'); });
-      }
-      window.__NM_SETTINGS_SUBPAGE_OPEN__ = subpageStack.length > 0;
-    };
+          <input type="range" class="nm-range-input" id="nm-dock-blur-slider" min="0" max="40" step="1" value="${getDockBlurIntensityPx()}">
 
     window.__NM_CLOSE_SETTINGS__ = function () {
       closeDropdowns();
