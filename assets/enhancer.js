@@ -5529,19 +5529,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: #ffffff;
-      color: #111827;
-      border-color: #ffffff;
     }
-    html.nm-theme-light .nm-off-cat.active {
-      background: #111827;
-      color: #ffffff;
-      border-color: #111827;
+    .nm-off-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
-    .nm-off-search-wrap {
-      display: block;
-      max-height: 0;
-      opacity: 0;
+    .nm-off-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--nm-card-glass);
       overflow: hidden;
       margin-top: 0;
       transform: translate3d(0, -6px, 0) scale(0.98);
