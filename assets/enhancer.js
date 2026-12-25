@@ -14854,3 +14854,5 @@
       'html[data-nm-ui="nothing"] .tray-title, html[data-nm-ui="nothing"] .section-title,',
       'html[data-nm-ui="nothing"] .nm-dock-label, html[data-nm-ui="nothing"] .model-title,',
       'html[data-nm-ui="nothing"] .model-btn-play, html[data-nm-ui="nothing"] .model-btn-download,',
+      'html[data-nm-ui="nothing"] .spotlight .btn-play, html[data-nm-ui="nothing"] #header .cat-head .cat-row,',
+      'html[data-nm-ui="nothing"] .jw-time-time, html[data-nm-ui="nothing"] .ott-list > h2,',
