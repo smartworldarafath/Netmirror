@@ -14862,3 +14862,5 @@
       '  letter-spacing: 0.06em !important;',
       '}',
       'html[data-nm-ui="nothing"] h2.tray-title {',
+      '  background: transparent !important;',
+      '  border: none !important;',
