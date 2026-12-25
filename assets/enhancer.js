@@ -11852,19 +11852,19 @@
     document.getElementById('nm-dl-hdr-delall').addEventListener('click', function () { NMDownloads.deleteAll(); });
     document.getElementById('nm-dl-sel-all').addEventListener('click', function () { NMDownloads.toggleSelectAll(); });
     document.getElementById('nm-dl-del-sel').addEventListener('click', function () { NMDownloads.deleteSelected(); });
-      const blurLockMsg = document.getElementById('nm-si-blur-lock-msg');
-      const dockLockMsg = document.getElementById('nm-si-dock-lock-msg');
-      if (blurRow) blurRow.classList.toggle('nm-si-row-off', lgOn);
-      if (dockRow) dockRow.classList.toggle('nm-si-row-off', lgOn);
-      if (blurCard) blurCard.classList.toggle('nm-si-controls-off', lgOn);
-      if (dockCard) dockCard.classList.toggle('nm-si-controls-off', lgOn);
-      if (blurLockMsg) blurLockMsg.classList.toggle('show', lgOn);
-      if (dockLockMsg) dockLockMsg.classList.toggle('show', lgOn);
-      const blurSub = document.getElementById('nm-si-blur-sub');
-      if (blurSub) blurSub.textContent = lgOn ? 'Off • Disabled while Liquid Glass is On' : ('Blur ' + getBlurIntensityPx() + 'px • Transparency ' + getTransparencyPct() + '%');
-      const dockSub = document.getElementById('nm-si-dock-sub');
-      if (dockSub) dockSub.textContent = lgOn ? 'Off • Disabled while Liquid Glass is On' : ('Blur ' + getDockBlurIntensityPx() + 'px • Transparency ' + getDockTransparencyPct() + '%');
-
+    document.getElementById('nm-dl-sel-cancel').addEventListener('click', function () { NMDownloads.cancelSelection(); });
+    NMDownloads.refresh();
+    document.getElementById('nm-btn-appearance-hub').addEventListener('click', function () {
+      syncVideoQualityUI();
+      openSubpage('nm-sub-appearance-hub');
+    });
+    document.getElementById('nm-btn-history').addEventListener('click', function () {
+      renderHistoryList();
+      openSubpage('nm-sub-history');
+    });
+    document.getElementById('nm-btn-likes').addEventListener('click', function () {
+      renderLikesGrid(window.__NM_LIKES_TAB__ || 'series', 0);
+      openSubpage('nm-sub-likes');
       lgSliderDefs.forEach(function (d) {
         const inp = document.getElementById(d.id);
         const valEl = document.getElementById(d.valId);
