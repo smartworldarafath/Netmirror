@@ -14845,3 +14845,5 @@
       '  --nt-border: rgba(255, 255, 255, 0.14);',
       '  --nt-dot-font: "NdotNM", "Ndot 55", ui-monospace, SFMono-Regular, Menlo, monospace;',
       '}',
+      'html[data-nm-ui="nothing"] .app,',
+      'html[data-nm-ui="nothing"] .tray-container,',
