@@ -9009,19 +9009,19 @@
       listEl.innerHTML = '';
       items.forEach(function (it, idx) {
         const st = computeItemStats(it);
-    function renderOfflineAppShell(sectionOverride) {
-      if (!document.body || !document.body.hasAttribute('data-nm-offline')) return;
-      if (sectionOverride) offlineSection = sectionOverride;
-      const root = document.getElementById('nm-offline-app') || document.querySelector('.app');
-      if (!root) return;
-
-      const base = getServerBase();
-      const all = fetchListNative();
-      const completed = all.filter(function (i) { return i.status === 'completed'; });
-      const grouped = groupSeriesUnique(completed);
-
-      let hdr = document.getElementById('nm-off-header');
-      if (!hdr) {
+        const isActive = st.isActive;
+        const isPaused = st.isPaused;
+        const isWaitNet = st.isWaitNet;
+        const isErr = st.isErr;
+        const isDone = st.isDone;
+        const isExp = expandedIds.has(it.id);
+        const isSel = selectedIds.has(it.id);
+        const totalBytes = st.totalBytes;
+        const downBytes = st.downBytes;
+        const remBytes = st.remBytes;
+        const pct = st.pct;
+        const speedText = st.speedText;
+        const subLine = st.subLine;
         hdr = document.createElement('header');
         hdr.id = 'nm-off-header';
         hdr.className = 'nm-off-header';
