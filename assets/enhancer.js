@@ -14718,3 +14718,5 @@
       '#exampleModalScrollable.show .casting,',
       '#exampleModalScrollable.show #audio_lang {',
       '  visibility: visible !important;',
+      '  opacity: 1 !important;',
+      '}',
