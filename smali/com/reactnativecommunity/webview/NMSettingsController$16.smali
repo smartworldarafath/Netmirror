@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 784
+    .line 818
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$16;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$16;->val$ctx:Landroid/content/Context;
@@ -64,7 +64,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
-    .line 785
+    .line 819
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$16;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$16;->val$ctx:Landroid/content/Context;
