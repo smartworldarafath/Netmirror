@@ -6749,19 +6749,19 @@
     if (!b || b <= 0) return '0 MB';
     if (b >= 1024 * 1024 * 1024) return (b / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
     return (b / (1024 * 1024)).toFixed(1) + ' MB';
-      ctx.scale(bs, bs);
-      ctx.translate(-iw / 2, -ih / 2);
-      if (glow) {
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.globalAlpha = cl(gl) * a;
-        ctx.drawImage(glow, -iw * 0.12, -ih * 0.12, iw * 1.24, ih * 1.24);
-      }
-      ctx.globalCompositeOperation = 'lighten';
-      ctx.globalAlpha = a;
-      part(img, 0, 0, L + 2, ih * p[0]);
-      part(img, L - 2, 0, R - L + 4, ih * p[1]);
-      part(img, R - 2, ih * (1 - p[2]), iw - R + 2, ih * p[2] + 1);
-      if (gh && gh > 0) {
+  }
+
+  function formatEtaHuman(sec) {
+    const s = Math.max(0, Math.round(Number(sec || 0)));
+    if (s <= 0) return 'Calculating...';
+    if (s < 60) return s + 's left';
+    const m = Math.floor(s / 60);
+    const rs = s % 60;
+    if (m < 60) return m + 'm ' + (rs < 10 ? '0' : '') + rs + 's left';
+    const h = Math.floor(m / 60);
+    return h + 'h ' + (m % 60) + 'm left';
+  }
+
         ctx.globalCompositeOperation = 'lighter';
         ctx.globalAlpha = a * 0.4;
         ctx.drawImage(img, gh, 0);
