@@ -13164,19 +13164,19 @@
     });
     if (!tabs.length) {
       pill.style.opacity = '0';
-            showToast(res.liked ? 'Added to Likes' : 'Removed from Likes');
-          }
-        } else if (clicked === 2) {
-          e.preventDefault();
-          e.stopPropagation();
-          const item = getModalCurrentItem();
-          const shareOrigin = getActiveOnlineOrigin();
-          const shareMsg = item
-            ? 'Watch "' + item.title + '" on NetMirror: ' + shareOrigin + '/mobile/home'
-            : 'Watch on NetMirror: ' + shareOrigin + '/mobile/home';
-          if (window.NetMirrorNative && window.NetMirrorNative.shareText) {
-            window.NetMirrorNative.shareText(shareMsg);
-          } else {
+      return;
+    }
+    const active = tabs.find(function (el) {
+      return el.classList.contains('active') || el.classList.contains('selected');
+    }) || tabs[0];
+    const left = active.offsetLeft;
+    const width = active.offsetWidth;
+    if (width <= 0) return;
+    if (instant) {
+      pill.style.transition = 'none';
+      pill.style.width = width + 'px';
+      pill.style.transform = 'translateX(' + left + 'px)';
+      pill.style.opacity = '1';
             copyToClipboard(shareMsg, 'Share link copied');
           }
         } else if (clicked === 3) {
