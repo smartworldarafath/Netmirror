@@ -7217,19 +7217,19 @@
       const br = getBridge();
       if (br && typeof br.getMediaDownloads === 'function') {
         try {
-        const ln = lines[i].trim();
-        if (!ln) continue;
-        if (ln.startsWith('#EXT-X-KEY:')) {
-          const attrs = parseAttrList(ln.slice(11));
-          if (!keyUrl && attrs.URI) {
-            keyUrl = resolveUrl(attrs.URI, baseUrl);
-            keyMethod = attrs.METHOD || 'AES-128';
-            keyIv = attrs.IV || '';
+          const raw = br.getMediaDownloads();
+          const parsed = JSON.parse(raw || '[]');
+          const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
+          if (arr) {
+            cachedList = arr;
+            return cachedList;
           }
-        } else if (ln.startsWith('#EXT-X-MAP:')) {
-          const attrs = parseAttrList(ln.slice(11));
-          if (attrs.URI) initUri = resolveUrl(attrs.URI, baseUrl);
-        } else if (ln.startsWith('#EXTINF:')) {
+        } catch (e) {}
+      }
+      return cachedList;
+    }
+
+    function getServerBase() {
           const num = parseFloat(ln.slice(8).split(',')[0]);
           if (isFinite(num) && num > 0) {
             nextDur = num;
