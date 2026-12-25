@@ -176,3 +176,7 @@
     '}',
     'body.nm-tv-10ft .spotlight .btn-play {',
     '  min-width: 156px !important;',
+    '  height: 46px !important;',
+    '  border-radius: 999px !important;',
+    '  background: #ffffff !important;',
+    '  color: #06080b !important;',
