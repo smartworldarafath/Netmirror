@@ -66,7 +66,7 @@
         }
     .end annotation
 
-    .line 975
+    .line 976
     move-object v0, p0
 
     move-object v1, p1
@@ -155,7 +155,7 @@
 .method public run()V
     .locals 27
 
-    .line 979
+    .line 980
     move-object/from16 v1, p0
 
     :goto_0
@@ -188,7 +188,7 @@
 
     if-nez v0, :cond_6
 
-    .line 980
+    .line 981
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$6;->val$queue:Ljava/util/concurrent/ConcurrentLinkedQueue;
 
     invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentLinkedQueue;->poll()Ljava/lang/Object;
@@ -197,12 +197,12 @@
 
     check-cast v0, Lcom/reactnativecommunity/webview/NMDownloadManager$SegTask;
 
-    .line 981
+    .line 982
     if-nez v0, :cond_0
 
     goto/16 :goto_3
 
-    .line 982
+    .line 983
     :cond_0
     iget v2, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$6;->val$totalSegs:I
 
@@ -214,7 +214,7 @@
 
     sub-int/2addr v2, v3
 
-    .line 983
+    .line 984
     const/16 v3, 0x12
 
     if-gt v2, v3, :cond_1
@@ -226,7 +226,7 @@
     :cond_1
     const/16 v25, 0x0
 
-    .line 984
+    .line 985
     :goto_1
     iget-object v6, v0, Lcom/reactnativecommunity/webview/NMDownloadManager$SegTask;->url:Ljava/lang/String;
 
@@ -290,7 +290,7 @@
 
     move-result v0
 
-    .line 991
+    .line 992
     iget-object v2, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$6;->val$ctrl:Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;
 
     iget-object v2, v2, Lcom/reactnativecommunity/webview/NMDownloadManager$JobControl;->paused:Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -315,11 +315,11 @@
 
     goto :goto_2
 
-    .line 995
+    .line 996
     :cond_2
     if-nez v0, :cond_4
 
-    .line 996
+    .line 997
     move-object/from16 v0, v26
 
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMDownloadManager$SegTask;->partFile:Ljava/io/File;
@@ -334,7 +334,7 @@
 
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
-    .line 997
+    .line 998
     :cond_3
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$6;->val$anyFailed:Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -348,7 +348,7 @@
 
     if-eqz v0, :cond_6
 
-    .line 998
+    .line 999
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$6;->val$failReason:[Ljava/lang/String;
 
     const-string v2, "Network interrupted while streaming"
@@ -357,15 +357,15 @@
 
     goto :goto_3
 
-    .line 1002
+    .line 1003
     :cond_4
     goto/16 :goto_0
 
-    .line 991
+    .line 992
     :cond_5
     move-object/from16 v0, v26
 
-    .line 992
+    .line 993
     :goto_2
     iget-object v2, v0, Lcom/reactnativecommunity/webview/NMDownloadManager$SegTask;->partFile:Ljava/io/File;
 
@@ -381,20 +381,20 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1004
+    .line 1005
     :cond_6
     :goto_3
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$6;->val$latch:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 
-    .line 1005
+    .line 1006
     nop
 
-    .line 1006
+    .line 1007
     return-void
 
-    .line 1004
+    .line 1005
     :catchall_0
     move-exception v0
 
@@ -402,6 +402,6 @@
 
     invoke-virtual {v2}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 
-    .line 1005
+    .line 1006
     throw v0
 .end method
