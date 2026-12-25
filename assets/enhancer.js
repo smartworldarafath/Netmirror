@@ -14983,3 +14983,5 @@
       '  font-size: 25px !important;',
       '  text-transform: uppercase !important;',
       '  letter-spacing: 0.05em !important;',
+      '  color: #ffffff !important;',
+      '}',
