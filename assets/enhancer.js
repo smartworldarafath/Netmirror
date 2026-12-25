@@ -5438,19 +5438,19 @@
       gap: 12px;
     }
     .nm-op-btn {
-      align-items: center;
-      gap: 10px;
-    }
-    .nm-off-badge {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(18,18,22,0.68);
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--nm-card-glass);
-      border: 1px solid var(--nm-border);
-      font-size: 12px;
-      font-weight: 700;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .nm-op-center {
+      display: flex;
       color: var(--nm-text);
     }
     .nm-off-dot {
