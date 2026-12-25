@@ -14176,19 +14176,19 @@
             </g>
           </svg>
         </div>
-    }
+      </div>
 
-    // 2. Settings sub-screen open? (History, Likes, Saved, Appearance, Quality, Info, Updates, Advanced)
-    if (window.__NM_SETTINGS_SUBPAGE_OPEN__ || document.querySelector('.nm-subpage.active')) {
-      if (typeof window.__NM_CLOSE_SUBPAGE__ === 'function') {
-        window.__NM_CLOSE_SUBPAGE__();
-      }
-      return true;
-    }
-
-    // 3. Settings main screen open?
-    const settingsScreen = document.getElementById('nm-settings-screen');
-    if (window.__NM_SETTINGS_OPEN__ || (settingsScreen && settingsScreen.classList.contains('active'))) {
+      <button type="button" data-section="2" class="nm-dock-item" aria-label="Movies">
+        <div class="nm-dock-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="10.5" width="17" height="10" rx="2" />
+            <path d="M3.8 8.2L19.5 4.5a1.2 1.2 0 0 1 1.4.9l.5 2.1-17.2 3.8-.4-2a1.1 1.1 0 0 1 0-1.1z" />
+            <path d="M8.5 7.1l1.8 2.3" />
+            <path d="M14.2 5.8l1.8 2.3" />
+            <polygon points="10.3,13.5 10.3,17.5 14.3,15.5" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <span class="nm-dock-label">Movies</span>
       if (typeof window.__NM_CLOSE_SETTINGS__ === 'function') {
         window.__NM_CLOSE_SETTINGS__();
       }
