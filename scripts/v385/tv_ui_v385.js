@@ -117,3 +117,7 @@
     '#nm-tv-topbar .nm-tv-icon-btn.nm-tv-avatar {',
     '  background: #e50914; border-color: rgba(255, 255, 255, 0.24); border-radius: 10px;',
     '}',
+
+    /* ---- HIDE MOBILE CHROME ON TV ---- */
+    'body.nm-tv-10ft #nm-floating-dock,',
+    'body.nm-tv-10ft .bottom-navigation-container,',
