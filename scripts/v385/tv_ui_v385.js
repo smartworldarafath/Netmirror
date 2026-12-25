@@ -394,3 +394,7 @@
       } else if (target === 'series') {
         location.href = '/mobile/series';
       } else if (target === 'movies') {
+        location.href = '/mobile/movies';
+      } else {
+        location.href = '/mobile/home?app=1';
+      }
