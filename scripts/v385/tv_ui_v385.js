@@ -438,3 +438,7 @@
   function findNext(dir) {
     var list = getFocusable();
     if (!list.length) return null;
+    if (!curFocus || !document.contains(curFocus) || !isVisible(curFocus)) return list[0];
+    var cr = curFocus.getBoundingClientRect();
+    var cx = cr.left + cr.width / 2;
+    var cy = cr.top + cr.height / 2;
