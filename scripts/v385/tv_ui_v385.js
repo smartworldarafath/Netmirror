@@ -319,3 +319,7 @@
     'body.nm-tv-10ft #exampleModalScrollable .model-btn-download {',
     '  max-width: 360px !important; height: 50px !important; border-radius: 999px !important;',
     '}',
+
+    /* ---- D-PAD FOCUS RINGS (DEFAULT + NOTHING TV) ---- */
+    'body.nm-tv-10ft .tray-link:focus, body.nm-tv-10ft .tray-link.nm-tv-focus,',
+    'body.nm-tv-10ft .card:focus, body.nm-tv-10ft .card.nm-tv-focus {',
