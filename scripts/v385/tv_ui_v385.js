@@ -168,3 +168,7 @@
     'body.nm-tv-10ft .spotlight .spotlight-btn,',
     'body.nm-tv-10ft .spotlight .spotlight-info {',
     '  position: relative !important;',
+    '  z-index: 2 !important;',
+    '  max-width: 520px !important;',
+    '  text-align: left !important;',
+    '  justify-content: flex-start !important;',
