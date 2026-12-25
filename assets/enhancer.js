@@ -4594,6 +4594,7 @@
       max-height: 86vh;
       overflow-y: auto;
       scrollbar-width: none;
+      background: var(--nm-surface);
       color: var(--nm-text);
       border: 1px solid var(--nm-border);
       border-radius: 24px;
@@ -4605,8 +4606,7 @@
       transition: transform 860ms cubic-bezier(0.16, 1, 0.3, 1), opacity 720ms cubic-bezier(0.16, 1, 0.3, 1);
       box-sizing: border-box;
     }
-    #nm-dl-modal.active .nm-dl-sheet {
-      transform: translate3d(0, 0, 0) scale(1);
+    .nm-dl-sheet::-webkit-scrollbar,
     }
     @keyframes nmChipPop {
       0% { transform: scale(0.90); }
