@@ -13306,19 +13306,19 @@
     }
     if (origImg) origImg.style.display = 'none';
     if (dynIcon) dynIcon.style.display = 'inline-flex';
-              } else {
-                if (typeof br.pauseMediaDownload === 'function') br.pauseMediaDownload(activeJobId);
-              }
-            } catch (err) {}
-          }
-          setTimeout(function () {
-            NMDownloads.refresh();
-            if (typeof window.__NM_SYNC_DOWNLOAD_BTN__ === 'function') window.__NM_SYNC_DOWNLOAD_BTN__();
-          }, 90);
-          return;
-        }
 
-        const modal = document.getElementById('exampleModalScrollable');
+    let st = forceState;
+    if (!st && typeof window.jwplayer === 'function') {
+      try {
+        const pl = window.jwplayer('jw');
+        if (pl && typeof pl.getState === 'function') st = pl.getState();
+      } catch (err) {}
+    }
+    if (!st) st = 'playing';
+
+    if (st === 'playing' || st === 'buffering') {
+      if (dynIcon) {
+        dynIcon.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.3"/><rect x="14" y="4" width="4" height="16" rx="1.3"/></svg>';
         const postId = (modal && modal.getAttribute('data-post')) ||
           dlBtn.getAttribute('data-post') ||
           dlBtn.getAttribute('data-id') ||
