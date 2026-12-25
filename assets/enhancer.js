@@ -13449,19 +13449,19 @@
       modal.addEventListener('click', function (e) {
         const box = modal.querySelector('.model-rating-box');
         if (!box || !box.contains(e.target)) return;
-          const lbl = playBtn && playBtn.querySelector('.btn-main-play');
-          if (playBtn && lbl && lbl.textContent.trim() !== 'Pause') {
-            playBtn.dataset.origLabel = lbl.textContent.trim() || 'Play';
-          }
-          recordWatchHistory(videoId);
-          neutralizeLegacyRotation();
-          if (window.NetMirrorNative && typeof window.NetMirrorNative.enterVideoPlayer === 'function') {
-            try { window.NetMirrorNative.enterVideoPlayer(); } catch (err) {}
-          }
-          const res = origPlay.apply(this, arguments);
-          applyBlurIntensity(getBlurIntensityPx());
-          applyTransparencyIntensity(getTransparencyPct());
-          syncModalPlayButtonState('playing');
+        const btns = getModalRatingButtons(modal);
+        const clicked = btns.findIndex(function (b) { return b === e.target || b.contains(e.target); });
+        if (clicked === -1) return;
+
+        if (clicked === 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          const item = getModalCurrentItem();
+          if (item) {
+            const res = NMLibrary.toggleSaved(item);
+            syncModalMyListState('save');
+            showToast(res.saved ? 'Saved' : 'Removed from Saved');
           setTimeout(syncPlayerOrientationClasses, 60);
           setTimeout(syncPlayerOrientationClasses, 350);
           setTimeout(syncPlayerOrientationClasses, 800);
