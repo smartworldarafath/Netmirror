@@ -8100,19 +8100,19 @@
                       useAudios = [stObj.audios[defIdx >= 0 ? defIdx : 0]].filter(Boolean);
                     }
                     useSubs = stObj.subtitles.filter(function (s, si) {
-      };
+                      return si > 0 && s.file && prefSLabels.indexOf(String(s.label || '').toLowerCase()) !== -1;
+                    });
+                  }
 
-      const tabsWrap = modal.querySelector('#nm-odm-tabs-wrap');
-      const panelEl = modal.querySelector('#nm-odm-panel');
-      let odmTab = (item.type === 'series' && eps.length) ? 'episodes' : 'details';
-
-      function renderOdmTabs(dir) {
-        const hasEps = item.type === 'series' && eps.length > 0;
-        tabsWrap.innerHTML = '<div class="nm-odm-tabs">' +
-          (hasEps ? '<div class="nm-odm-tab' + (odmTab === 'episodes' ? ' active' : '') + '" data-ot="episodes">Episodes</div>' : '') +
-          '<div class="nm-odm-tab' + (odmTab === 'details' ? ' active' : '') + '" data-ot="details">More Details</div>' +
-          '</div>';
-        syncCapsulePill('#nm-odm-tabs-wrap .nm-odm-tabs', '.nm-odm-tab', !dir);
+                  const audioTracksPayload = [];
+                  for (let ai = 0; ai < useAudios.length; ai++) {
+                    const aObj = useAudios[ai];
+                    if (aObj && aObj.uri) {
+                      if (!aObj.parsed) {
+                        const ar = await fetch(aObj.uri, { mode: 'cors', credentials: 'omit' });
+                        aObj.parsed = parseM3u8Segments(await ar.text(), aObj.uri);
+                      }
+                      if (aObj.parsed && aObj.parsed.segs.length) {
         tabsWrap.querySelectorAll('.nm-odm-tab').forEach(function (t) {
           t.addEventListener('click', function () {
             const next = t.getAttribute('data-ot');
