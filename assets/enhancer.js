@@ -5581,19 +5581,19 @@
     }
     .nm-off-iconbtn:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.18); }
     .nm-off-onlinebtn {
-    }
-    .nm-off-spot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
-      display: block;
-    }
-    .nm-off-spot-grad {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(12,12,16,0.12) 0%, rgba(12,12,16,0.48) 52%, rgba(12,12,16,0.96) 96%);
-    }
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 4px 14px rgba(0, 0, 0, 0.22);
+      color: var(--nm-text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
     html.nm-theme-light .nm-off-spot-grad {
       background: linear-gradient(180deg, rgba(244,245,247,0.08) 0%, rgba(244,245,247,0.72) 55%, rgba(244,245,247,0.98) 98%);
     }
