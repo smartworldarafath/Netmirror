@@ -351,3 +351,7 @@
   (document.head || document.documentElement).appendChild(tvStyle);
 
   function activateTvClass() {
+    if (document.body) document.body.classList.add('nm-tv-10ft');
+  }
+  activateTvClass();
+  if (!document.body) document.addEventListener('DOMContentLoaded', activateTvClass);
