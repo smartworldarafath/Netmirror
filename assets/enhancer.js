@@ -4711,19 +4711,19 @@
       justify-content: space-between;
     }
     .nm-dl-label-opt {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--nm-muted);
+    }
+    .nm-dl-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
     .nm-dl-chip {
       min-height: 36px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.09);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(0, 0, 0, 0.18);
-      color: var(--nm-text);
-      font-size: 13.5px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
