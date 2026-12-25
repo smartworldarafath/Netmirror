@@ -14215,19 +14215,19 @@
           window.__NM_LAST_ROUTE_IDX__ = getRouteSectionIndex();
           if (window.NetMirrorNative && typeof window.NetMirrorNative.openNativeSettings === 'function') {
             try {
-      const bottomNav = document.querySelector('.bottom-navigation-container');
-      if (bottomNav) {
-        bottomNav.style.removeProperty('display');
-      }
-      setDockHidden(false);
-      requestAnimationFrame(function () {
-        updateDockIndicator(window.__NM_SETTINGS_OPEN__ ? 3 : getRouteSectionIndex());
-      });
-      return true;
-    }
-
-    // 5. Details modal open?
-    if ((window.$ && $('#exampleModalScrollable').hasClass('show')) || document.querySelector('#exampleModalScrollable.show')) {
+              window.NetMirrorNative.openNativeSettings();
+              updateDockIndicator(3);
+              return;
+            } catch (err) {}
+          }
+          createSettingsDOM();
+          const settingsScreen = document.getElementById('nm-settings-screen');
+          if (settingsScreen) {
+            settingsScreen.classList.add('active');
+            window.__NM_SETTINGS_OPEN__ = true;
+          }
+          updateDockIndicator(3);
+          return;
       const closeBtn = document.querySelector('.btn-close2');
       if (closeBtn) closeBtn.click();
       return true;
