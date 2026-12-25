@@ -63,7 +63,7 @@
         }
     .end annotation
 
-    .line 1652
+    .line 1648
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$54;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$54;->val$vSize:Landroid/widget/TextView;
@@ -88,7 +88,7 @@
 .method public run()V
     .locals 7
 
-    .line 1654
+    .line 1650
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$54;->val$vSize:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$54;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
@@ -105,7 +105,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1655
+    .line 1651
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$54;->val$vDepth:Landroid/widget/TextView;
 
     sget-object v1, Ljava/util/Locale;->US:Ljava/util/Locale;
@@ -138,7 +138,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1656
+    .line 1652
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$54;->val$vBend:Landroid/widget/TextView;
 
     sget-object v1, Ljava/util/Locale;->US:Ljava/util/Locale;
@@ -165,7 +165,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1657
+    .line 1653
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$54;->val$vDisp:Landroid/widget/TextView;
 
     sget-object v1, Ljava/util/Locale;->US:Ljava/util/Locale;
@@ -192,7 +192,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1658
+    .line 1654
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$54;->val$vZoom:Landroid/widget/TextView;
 
     sget-object v1, Ljava/util/Locale;->US:Ljava/util/Locale;
@@ -219,7 +219,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1659
+    .line 1655
     iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$54;->val$vFrost:Landroid/widget/TextView;
 
     sget-object v1, Ljava/util/Locale;->US:Ljava/util/Locale;
@@ -248,6 +248,6 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1660
+    .line 1656
     return-void
 .end method
