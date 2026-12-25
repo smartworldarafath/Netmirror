@@ -12307,19 +12307,19 @@
             }
             ctx.fillStyle = grad;
             ctx.shadowColor = 'rgba(0, 0, 0, 0.62)';
+            ctx.shadowBlur = 20;
+            ctx.shadowOffsetX = -7;
+            ctx.shadowOffsetY = 4;
+            ctx.fill();
 
-      const nowTs = Date.now();
-      localStorage.setItem('nm_last_update_check', String(nowTs));
-      const installedVerStr = (NM_CHANNEL && NM_CHANNEL.toLowerCase() !== 'stable') ? (NM_VERSION + '-' + NM_CHANNEL.replace(/\s+/g, '.')) : NM_VERSION;
-
-      function processRelease(release) {
-        if (!release || (!release.tag_name && !release.name)) {
-          renderUpdateError('Unable to check updates (Offline or unavailable).');
-          return;
-        }
-        const latestTag = release.tag_name || release.name;
-        const cmp = compareSemver(latestTag, installedVerStr);
-        if (cmp <= 0) {
+            ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.45)' : 'rgba(186,230,253,0.28)';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+            ctx.restore();
+          }
+        } else if (kind === 'crimson') {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, '#450a0a');
           resultGroup.innerHTML = `
             <div class="nm-item" style="cursor:default;">
               <div class="nm-upd-circle ok">${ICONS.check}</div>
