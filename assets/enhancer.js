@@ -14849,3 +14849,5 @@
       'html[data-nm-ui="nothing"] .tray-container,',
       'html[data-nm-ui="nothing"] .ott-list {',
       '  background: transparent !important;',
+      '}',
+      'html[data-nm-ui="nothing"] h1, html[data-nm-ui="nothing"] h2, html[data-nm-ui="nothing"] h3,',
