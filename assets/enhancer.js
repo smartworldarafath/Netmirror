@@ -6295,19 +6295,19 @@
       padding: 5px 15px !important;
       line-height: 1.25 !important;
       display: inline-flex !important;
-      will-change: transform !important;
-      backface-visibility: hidden !important;
-      -webkit-backface-visibility: hidden !important;
-      animation: none !important;
+      align-items: center !important;
+      justify-content: center !important;
+      transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1), background-color 200ms ease !important;
     }
-    #exampleModalScrollable.show .modal-dialog {
-      transform: translate3d(0, 0, 0) scale(1) !important;
+    html.nm-theme-light .cat-row {
+      background: rgba(255, 255, 255, 0.76) !important;
+      color: #111827 !important;
+      border: 1px solid rgba(15, 23, 42, 0.13) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 6px 16px rgba(15, 23, 42, 0.08) !important;
     }
-
-    /* Authentic 0kzh/glisse Crystal-Clear Field Glass + Specular Radial Glow (--lg-x / --lg-y) */
-    .nm-off-iconbtn,
-    #exampleModalScrollable .model-rating-box .btn-main,
-    .nm-odm-act-btn,
+    .cat-row:active {
+      transform: none !important;
+    }
     .cat-row {
       position: relative;
     }
