@@ -8022,19 +8022,19 @@
           bodyEl.querySelectorAll('[data-q]').forEach(function (btn) {
             btn.addEventListener('click', function () {
               selQIdx = Number(btn.getAttribute('data-q'));
-
-      const parts = [];
-      parts.push('<span class="nm-odm-match">' + escapeHtml(item.match || 'Offline Ready') + '</span>');
-      if (item.year) parts.push('<span>' + escapeHtml(item.year) + '</span>');
-      if (item.ua) parts.push('<span class="nm-odm-badge">' + escapeHtml(item.ua) + '</span>');
-      if (item.runtime) parts.push('<span>' + escapeHtml(item.runtime) + '</span>');
-      parts.push('<span class="nm-odm-badge">' + escapeHtml(item.qualityLabel || 'HD') + '</span>');
-      parts.push('<span class="nm-odm-badge">' + escapeHtml(item.audioLabel || 'Audio') + '</span>');
-      modal.querySelector('#nm-odm-specs').innerHTML = parts.join('');
-      modal.querySelector('#nm-odm-desc').textContent = item.desc || 'Saved locally for offline playback.';
-      modal.querySelector('#nm-odm-cast').textContent = item.cast ? ('Cast: ' + item.cast) : '';
-
-      const libItem = {
+              updateSelectionChipsVisuals(btn);
+            });
+          });
+          bodyEl.querySelectorAll('[data-a]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const ai = Number(btn.getAttribute('data-a'));
+              if (selAIdxs.has(ai)) {
+                if (selAIdxs.size <= 1) {
+                  showToast('At least 1 audio track must remain selected');
+                  return;
+                }
+                selAIdxs.delete(ai);
+              } else {
         id: String(item.postId || item.id),
         title: item.seriesTitle || item.title || 'Video',
         poster: posterImg.src,
