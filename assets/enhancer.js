@@ -10515,19 +10515,19 @@
         darkSub.textContent = 'Managed by system (' + (st.dark ? 'Dark' : 'Light') + ')';
       } else if (st.dark) {
         darkSub.textContent = st.effectiveAmoled ? 'Enabled (AMOLED active)' : 'Grey dark mode enabled';
-      <div class="nm-content">
-        <div id="nm-history-list"></div>
-      </div>
-    `;
-    document.body.appendChild(histSub);
-
-    // Subpage 2: Likes
-    const likesSub = document.createElement('div');
-    likesSub.id = 'nm-sub-likes';
-    likesSub.className = 'nm-subpage';
-    likesSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
+      } else {
+        darkSub.textContent = 'Light mode active';
+      }
+    }
+    if (followSub) {
+      followSub.textContent = st.followSystem
+        ? 'Matching device theme (' + (st.systemDark ? 'Dark' : 'Light') + ')'
+        : 'Follow your device Dark/Light theme';
+    }
+    if (amoledSub) {
+      if (st.effectiveAmoled) {
+        amoledSub.textContent = 'Pure #000000 OLED black active';
+      } else if (st.amoled && !st.dark) {
           <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
           <div class="nm-sub-title">Likes</div>
         </div>
