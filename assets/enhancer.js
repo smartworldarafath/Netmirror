@@ -7243,19 +7243,19 @@
       return '';
     }
 
-        durs.unshift(0.1);
-      }
-      return { segs: segs, durs: durs, totalDur: totalDur, keyUrl: keyUrl, keyMethod: keyMethod, keyIv: keyIv };
+    function isMovieDownloaded(postId) {
+      if (!postId) return false;
+      const list = fetchListNative();
+      return list.some(function (it) {
+        return String(it.postId || '') === String(postId) && it.type === 'movie' && it.status === 'completed';
+      });
     }
 
-    async function probeSegLength(url) {
-      try {
-        const res = await fetch(url, { method: 'HEAD', mode: 'cors', credentials: 'omit' });
-        const cl = Number(res.headers.get('content-length') || 0);
-        if (cl > 0) return cl;
-      } catch (e) {}
-      try {
-        const res = await fetch(url, { headers: { Range: 'bytes=0-0' }, mode: 'cors', credentials: 'omit' });
+    function isItemDownloaded(postId, epId) {
+      const list = fetchListNative();
+      return list.some(function (it) {
+        if (String(it.postId || '') !== String(postId)) return false;
+        if (epId && String(it.epId || '') !== String(epId)) return false;
         const cr = res.headers.get('content-range') || '';
         const m = cr.match(/\/(\d+)/);
         if (m) return Number(m[1]);
