@@ -14711,3 +14711,5 @@
       '#exampleModalScrollable.show .modal-body-d > *,',
       '#exampleModalScrollable.show .model-title,',
       '#exampleModalScrollable.show .model-info,',
+      '#exampleModalScrollable.show .model-btn,',
+      '#exampleModalScrollable.show .model-btn-play,',
