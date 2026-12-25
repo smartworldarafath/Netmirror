@@ -339,3 +339,7 @@
     '}',
     'html[data-nm-ui="nothing"] body.nm-tv-10ft *:focus,',
     'html[data-nm-ui="nothing"] body.nm-tv-10ft .nm-tv-focus {',
+    '  outline: 1.5px solid #ffffff !important;',
+    '  outline-offset: 2px !important;',
+    '  box-shadow: 0 0 18px rgba(255, 255, 255, 0.24) !important;',
+    '}',
