@@ -8178,19 +8178,19 @@
                     audioKeyUrl: firstA ? firstA.keyUrl : '',
                     audioKeyMethod: firstA ? firstA.keyMethod : '',
                     audioKeyIv: firstA ? firstA.keyIv : '',
-      }
-      blocks.forEach(function (b) {
-        const lines = b.split('\n');
-        const tsIdx = lines.findIndex(function (l) { return l.indexOf('-->') !== -1; });
-        if (tsIdx === -1) return;
-        const times = lines[tsIdx].split('-->');
-        const st = toSec(times[0]);
-        const en = toSec((times[1] || '').split(' ')[0]);
-        const txt = lines.slice(tsIdx + 1).join('\n').replace(/<[^>]+>/g, '').trim();
-        if (txt && isFinite(st) && isFinite(en)) cues.push({ start: st, end: en, text: txt });
-      });
-      return cues;
-    }
+                    audioLang: primaryAudio.lang || 'hin',
+                    estBytes: totalEstBytes,
+                    vttText: subTracksPayload[0] ? subTracksPayload[0].vttText : '',
+                    subTracks: subTracksPayload,
+                    uaHeader: navigator.userAgent,
+                    cookies: document.cookie || '',
+                    referer: window.location.origin + '/'
+                  };
+
+                  const res = br.startMediaDownload(JSON.stringify(spec));
+                  const resStr = String(res || '');
+                  if (resStr.startsWith('ERR:')) {
+                    throw new Error(resStr);
 
     function ensureOfflinePlayerDOM() {
       let el = document.getElementById('nm-offline-player');
