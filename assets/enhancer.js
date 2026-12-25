@@ -12255,19 +12255,19 @@
       function renderWallpaperDataUrl(kind) {
         const w = 720;
         const h = 440;
-      closeDropdowns();
-      if (willOpen) { dd.classList.add('open'); animateGlisseMenuEl(dd, true, false); }
-    });
-    document.getElementById('nm-info-copy-all').addEventListener('click', function () {
-      closeDropdowns();
-      copyToClipboard(
-        'NetMirror v' + NM_VERSION + ' (Build ' + NM_BUILD + ' - ' + NM_CHANNEL + ')\nPackage: app.netmirror.nmv2\nTarget SDK: Android 15 (API 35)\nDeveloper: smartworldarafath',
-        'App details copied'
-      );
-    });
+        const cv = document.createElement('canvas');
+        cv.width = w;
+        cv.height = h;
+        const ctx = cv.getContext('2d');
+        if (!ctx) return '';
 
-    // App Updates Menu & GitHub Checker
-    document.getElementById('nm-upd-menu-btn').addEventListener('click', function (e) {
+        if (kind === 'ribbons') {
+          const baseGrad = ctx.createLinearGradient(0, 0, w, h);
+          baseGrad.addColorStop(0.0, '#092435');
+          baseGrad.addColorStop(0.55, '#03121c');
+          baseGrad.addColorStop(1.0, '#01070d');
+          ctx.fillStyle = baseGrad;
+          ctx.fillRect(0, 0, w, h);
       e.stopPropagation();
       const dd = document.getElementById('nm-upd-dropdown');
       const willOpen = !dd.classList.contains('open');
