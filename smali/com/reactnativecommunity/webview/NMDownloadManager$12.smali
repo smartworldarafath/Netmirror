@@ -45,7 +45,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 4
+    .locals 6
 
     .line 1818
     :try_start_0
@@ -127,24 +127,24 @@
 
     move-result-object v1
 
-    const-class v3, Landroid/app/Activity;
+    new-array v4, v2, [Ljava/lang/Class;
 
-    filled-new-array {v3}, [Ljava/lang/Class;
+    const-class v5, Landroid/app/Activity;
 
-    move-result-object v3
+    aput-object v5, v4, v3
 
     .line 1833
-    invoke-virtual {v1, v3}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+    invoke-virtual {v1, v4}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
 
     move-result-object v1
 
-    iget-object v3, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$12;->val$act:Landroid/app/Activity;
+    iget-object v4, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$12;->val$act:Landroid/app/Activity;
 
-    filled-new-array {v3}, [Ljava/lang/Object;
+    new-array v5, v2, [Ljava/lang/Object;
 
-    move-result-object v3
+    aput-object v4, v5, v3
 
-    invoke-virtual {v1, v3}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v1, v5}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
