@@ -347,3 +347,7 @@
     /* ---- TV PLAYER HUD ---- */
     'body.nm-tv-10ft #player { inset: 0 !important; width: 100vw !important; height: 100vh !important; border-radius: 0 !important; }',
     'body.nm-tv-10ft #player .jw-settings-menu { width: 42% !important; max-width: 440px !important; }'
+  ].join('\n');
+  (document.head || document.documentElement).appendChild(tvStyle);
+
+  function activateTvClass() {
