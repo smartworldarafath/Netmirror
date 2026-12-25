@@ -12359,19 +12359,19 @@
             ctx.moveTo(0, h * 0.2 + i * 28);
             ctx.bezierCurveTo(w * 0.3, h * 0.1 + i * 26, w * 0.65, h * 0.42 + i * 26, w, h * 0.18 + i * 24);
             ctx.strokeStyle = i % 2 ? 'rgba(186, 230, 253, 0.42)' : 'rgba(14, 165, 233, 0.32)';
-          if (window.NetMirrorNative && window.NetMirrorNative.downloadUpdate) {
-            window.NetMirrorNative.downloadUpdate(downloadUrl);
-          } else {
-            window.open(downloadUrl, '_blank');
+            ctx.lineWidth = 14;
+            ctx.stroke();
           }
-        });
-      }
-
-      if (forceFresh !== true) {
-        try {
-          const cachedRaw = localStorage.getItem('nm_cached_gh_release');
-          if (cachedRaw) {
-            const cached = JSON.parse(cachedRaw);
+        } else {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, '#f1f5f9');
+          g.addColorStop(0.5, '#cbd5e1');
+          g.addColorStop(1, '#e2e8f0');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.10)';
+          ctx.lineWidth = 2;
+          for (let x = 20; x < w; x += 28) {
             if (cached && cached.ts && (nowTs - cached.ts) < 180000 && cached.data && cached.data.tag_name) {
               processRelease(cached.data);
               return;
