@@ -12449,19 +12449,19 @@
     document.querySelectorAll('#nm-saved-tabs .nm-capsule-opt').forEach(function (el) {
       el.addEventListener('click', function () {
         const target = el.getAttribute('data-cat');
-        item.addEventListener('click', function () {
-          const target = item.getAttribute('data-rate');
-          const intRate = parseInt(target, 10);
-          if (window.NetMirrorNative && window.NetMirrorNative.setRefreshRate) {
-            const success = window.NetMirrorNative.setRefreshRate(intRate);
-            if (success) {
-              try { localStorage.setItem('nm_pref_hz', target); } catch (e) {}
-              highlightRefreshRate(target);
-              const advSub = document.getElementById('nm-adv-hz-sub');
-              if (advSub) advSub.textContent = target === '0' ? 'Active: Dynamic / Variable (VRR)' : 'Active: ' + target + 'Hz display mode';
-            }
-          } else {
-            try { localStorage.setItem('nm_pref_hz', target); } catch (e) {}
+        const prev = window.__NM_SAVED_TAB__ || 'series';
+        if (target === prev) return;
+        renderSavedGrid(target, target === 'movie' ? 1 : -1);
+      });
+    });
+
+    // Appearance switches (fixed: no double-toggle when tapping .nm-switch capsule slider)
+    const darkCb = document.getElementById('nm-dark-checkbox');
+    const followCb = document.getElementById('nm-follow-sys-checkbox');
+    const amoledCb = document.getElementById('nm-amoled-checkbox');
+
+    function setThemePreferences(opts) {
+      if (typeof opts.followSystem === 'boolean') {
             highlightRefreshRate(target);
             showToast('Refresh rate set to ' + (intRate === 0 ? 'VRR (Dynamic)' : target + 'Hz'));
           }
