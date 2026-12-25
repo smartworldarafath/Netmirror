@@ -8762,19 +8762,19 @@
         clearTimeout(overlayTimer);
         overlayTimer = setTimeout(function () {
           if (!vid.paused && !menuEl.classList.contains('open')) overlay.classList.add('idle');
-            '</div>';
-        }
-
-        const drawerHtml = isActive ? (
-          '<div class="nm-dl-drawer"><div class="nm-dl-drawer-inner"><div class="nm-dl-drawer-grid">' +
-            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Downloaded</span><span class="nm-dl-kv-v">' + escapeHtml(formatBytesHuman(downBytes)) + '</span></div>' +
-            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Remaining</span><span class="nm-dl-kv-v">' + escapeHtml(totalBytes > 0 ? formatBytesHuman(remBytes) : 'Estimating...') + '</span></div>' +
-            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Speed &amp; ETA</span><span class="nm-dl-kv-v">' + escapeHtml(isWaitNet ? (it.errorMsg || 'Waiting for network') : (isPaused ? 'Paused' : (isErr ? 'Error' : (formatBytesHuman(it.speedBps || 0) + '/s • ' + formatEtaHuman(it.etaSec))))) + '</span></div>' +
-            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Quality</span><span class="nm-dl-kv-v">' + escapeHtml(it.qualityLabel || 'HD') + '</span></div>' +
-            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Language</span><span class="nm-dl-kv-v">' + escapeHtml(it.audioLabel || 'Original') + '</span></div>' +
-            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Platform</span><span class="nm-dl-kv-v"><span class="nm-ott-ico">' + getOttIconSvg(it.ott) + '</span></span></div>' +
-          '</div></div></div>'
-        ) : '';
+        }, 3200);
+      }
+      function toggleOverlay() {
+        if (menuEl.classList.contains('open')) { menuEl.classList.remove('open'); return; }
+        if (overlay.classList.contains('idle')) bumpOverlay();
+        else overlay.classList.add('idle');
+      }
+      function flashSeekPop(side) {
+        const p = el.querySelector(side === 'l' ? '#nm-op-pop-l' : '#nm-op-pop-r');
+        if (!p) return;
+        p.classList.add('show');
+        clearTimeout(p._t);
+        p._t = setTimeout(function () { p.classList.remove('show'); }, 480);
 
         const statCls = it.status === 'downloading' ? 'nm-dl-speed-badge' : (isWaitNet ? 'nm-dl-wait-badge' : '');
         card.innerHTML =
