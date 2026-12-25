@@ -9606,19 +9606,19 @@
 
   window.__NM_TRY_GO_ONLINE__ = function () {
     if (window.NetMirrorNative && typeof window.NetMirrorNative.tryGoOnline === 'function') {
+      window.NetMirrorNative.tryGoOnline();
+    } else {
+      window.location.href = getSavedOnlineHomeUrl();
+    }
+  };
 
-      const cv = document.createElement('canvas');
-      cv.id = 'nm-loader-canvas';
-
-      const ui = document.createElement('div');
-      ui.id = 'nm-loader-ui';
-
-      const t1 = document.createElement('div');
-      t1.id = 'nm-loader-t1';
-      const tw = document.createElement('span');
-      tw.id = 'nm-loader-tw';
-      tw.textContent = 'Loading';
-      const dt = document.createElement('span');
+  function resolveVerificationConfig() {
+    const rawHost = ((window.location && window.location.hostname) || '').replace(/^(www|m)\./i, '');
+    const baseDomain = (rawHost && !/^(127\.0\.0\.1|localhost)$/i.test(rawHost))
+      ? rawHost
+      : getActiveOnlineOrigin().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+    let vsite = 'userver';
+    let qury = 'ffr455';
       dt.id = 'nm-loader-dt';
       t1.appendChild(tw);
       t1.appendChild(dt);
