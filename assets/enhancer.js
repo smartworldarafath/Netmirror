@@ -14732,3 +14732,6 @@
       '}',
 
       /* ---- NEW DEFAULT MOBILE UI (Hybrid One UI + Liquid Glass Crimson) ---- */
+      'html[data-nm-ui="default"] .app, html:not([data-nm-ui]) .app { background: transparent !important; }',
+      'html[data-nm-ui="default"] #header .cat-head .cat-row, html:not([data-nm-ui]) #header .cat-head .cat-row {',
+      '  border-radius: 9999px !important;',
