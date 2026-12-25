@@ -13865,19 +13865,19 @@
       if (isSeries && videoId) {
         const epRow = document.querySelector('[data-ep_id="' + videoId + '"]');
         if (epRow) {
-              <path d="M37 13 L77 90" stroke="#7A0308" stroke-width="1" stroke-opacity="0.4" />
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      <button type="button" data-section="2" class="nm-dock-item" aria-label="Movies">
-        <div class="nm-dock-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3.5" y="10.5" width="17" height="10" rx="2" />
-            <path d="M3.8 8.2L19.5 4.5a1.2 1.2 0 0 1 1.4.9l.5 2.1-17.2 3.8-.4-2a1.1 1.1 0 0 1 0-1.1z" />
-            <path d="M8.5 7.1l1.8 2.3" />
-            <path d="M14.2 5.8l1.8 2.3" />
+          const epNum = epRow.getAttribute('data-ep_num') || '';
+          const epTitle = epRow.querySelector('.ep-title')?.textContent?.trim() || '';
+          extra = [epNum, epTitle].filter(Boolean).join(' • ');
+        }
+      }
+      NMLibrary.addHistory({
+        id: postId,
+        title: title,
+        poster: 'https://imgcdn.kim/poster/h/' + postId + '.jpg',
+        vPoster: 'https://imgcdn.kim/nf/v/200/' + postId + '.jpg',
+        type: isSeries ? 'series' : 'movie',
+        ts: Date.now(),
+        extra: extra
             <polygon points="10.3,13.5 10.3,17.5 14.3,15.5" fill="currentColor" stroke="none" />
           </svg>
         </div>
