@@ -10008,19 +10008,19 @@
 
     function stopBypassTimers() {
       stopped = true;
-  }
+      if (poller) { clearInterval(poller); poller = null; }
+      if (ticker) { clearInterval(ticker); ticker = null; }
+    }
 
-  function formatLastChecked(ts) {
-    if (!ts) return 'Never checked';
-    const d = new Date(ts);
-    const now = new Date();
-    const isToday = d.toDateString() === now.toDateString();
-    const timeStr = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    return (isToday ? 'Today, ' : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ', ') + timeStr;
-  }
-
-  function formatDayHeading(ts) {
-    const d = new Date(ts);
+    function tickCounter() {
+      if (stopped) return;
+      const elapsedSec = Math.max(0, Math.floor((Date.now() - bypassStartTs) / 1000));
+      const pct = Math.min(96, Math.max(4, Math.round((elapsedSec / 36) * 100)));
+      if (elapsedSec >= 1) {
+        updateLoaderProgress('Activating session (' + elapsedSec + 's)...', pct);
+      }
+      if (elapsedSec >= 8 && !rehitAt12Done && rehitCount < 6) {
+        rehitAt12Done = true;
     const now = new Date();
     const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const dayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
