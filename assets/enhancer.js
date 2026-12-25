@@ -14773,3 +14773,5 @@
       '  overflow: hidden !important;',
       '}',
       'html[data-nm-ui="default"] #nm-floating-dock, html:not([data-nm-ui]) #nm-floating-dock {',
+      '  height: 64px !important;',
+      '  border-radius: 9999px !important;',
