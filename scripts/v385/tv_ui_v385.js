@@ -315,3 +315,7 @@
     'body.nm-tv-10ft #exampleModalScrollable .model-btn-play {',
     '  max-width: 360px !important; height: 50px !important; border-radius: 999px !important;',
     '  background: #ffffff !important; color: #06080b !important;',
+    '}',
+    'body.nm-tv-10ft #exampleModalScrollable .model-btn-download {',
+    '  max-width: 360px !important; height: 50px !important; border-radius: 999px !important;',
+    '}',
