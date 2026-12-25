@@ -10800,19 +10800,19 @@
     const likesSub = document.createElement('div');
     likesSub.id = 'nm-sub-likes';
     likesSub.className = 'nm-subpage';
-        </div>
-      </div>
-    `;
-    document.body.appendChild(infoSub);
-
-    // Subpage 7: App Updates (Matches 1795877180756.jpg)
-    const updatesSub = document.createElement('div');
-    updatesSub.id = 'nm-sub-updates';
-    updatesSub.className = 'nm-subpage';
-    updatesSub.innerHTML = `
+    likesSub.innerHTML = `
       <div class="nm-sub-header">
         <div class="nm-sub-left">
           <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Likes</div>
+        </div>
+      </div>
+      <div class="nm-content">
+        <div class="nm-capsule-bar" id="nm-likes-tabs">
+          <div class="nm-capsule-opt active" data-cat="series">Series</div>
+          <div class="nm-capsule-opt" data-cat="movie">Movies</div>
+        </div>
+        <div class="nm-tab-stage"><div id="nm-likes-grid"></div></div>
           <div class="nm-sub-title">App Updates</div>
         </div>
         <div class="nm-sub-menu-wrap">
