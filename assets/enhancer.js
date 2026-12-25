@@ -14998,3 +14998,5 @@
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-ua,',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-hdsd {',
       '  border: 1px solid rgba(255, 255, 255, 0.24) !important;',
+      '  border-radius: 6px !important;',
+      '  padding: 2px 8px !important;',
