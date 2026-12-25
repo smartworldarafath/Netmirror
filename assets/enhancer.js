@@ -14955,19 +14955,19 @@
       var bg = document.createElement('div');
       bg.id = 'nm-ui-backdrop';
       bg.setAttribute('aria-hidden', 'true');
-      '}',
-      'html[data-nm-ui="nothing"] #exampleModalScrollable .modal-header,',
-      'html[data-nm-ui="nothing"] #exampleModalScrollable .modal-img {',
-      '  border-radius: 16px !important;',
-      '  overflow: hidden !important;',
-      '}',
-      'html[data-nm-ui="nothing"] #exampleModalScrollable .btn-play-trailer {',
-      '  border: 2px dotted rgba(255, 255, 255, 0.90) !important;',
-      '  background-color: rgba(0, 0, 0, 0.48) !important;',
-      '}',
-      'html[data-nm-ui="nothing"] #exampleModalScrollable .nm-modal-back,',
-      'html[data-nm-ui="nothing"] #exampleModalScrollable .btn-close2 {',
-      '  width: 36px !important; height: 36px !important;',
+      document.body.insertBefore(bg, document.body.firstChild);
+    }
+  }
+
+  function ensureAppUiStyle() {
+    if (document.getElementById('nm-app-ui-style')) return;
+    var st = document.createElement('style');
+    st.id = 'nm-app-ui-style';
+    st.textContent = [
+      '@font-face {',
+      '  font-family: "NdotNM";',
+      '  src: url("/__nm__/ndot.ttf") format("truetype");',
+      '  font-display: swap;',
       '  border-radius: 9999px !important;',
       '  background-color: rgba(24, 24, 27, 0.88) !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.24) !important;',
