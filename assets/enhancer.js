@@ -14839,19 +14839,19 @@
       window.addEventListener('pointerup', releasePress, { passive: true });
       window.addEventListener('pointercancel', releasePress, { passive: true });
     }
-      '  --nt-green: #4ade80;',
-      '  --nt-surface: #121214;',
-      '  --nt-surface-2: #1c1c1f;',
-      '  --nt-border: rgba(255, 255, 255, 0.14);',
-      '  --nt-dot-font: "NdotNM", "Ndot 55", ui-monospace, SFMono-Regular, Menlo, monospace;',
-      '}',
-      'html[data-nm-ui="nothing"] .app,',
-      'html[data-nm-ui="nothing"] .tray-container,',
-      'html[data-nm-ui="nothing"] .ott-list {',
-      '  background: transparent !important;',
-      '}',
-      'html[data-nm-ui="nothing"] h1, html[data-nm-ui="nothing"] h2, html[data-nm-ui="nothing"] h3,',
-      'html[data-nm-ui="nothing"] .tray-title, html[data-nm-ui="nothing"] .section-title,',
+    if (!window.__NM_GLISSE_SWITCH_DRAG__) {
+      window.__NM_GLISSE_SWITCH_DRAG__ = true;
+      let swDrag = null;
+      document.addEventListener('pointerdown', function (e) {
+        if (!e.isPrimary || e.button !== 0 || swDrag) return;
+        const sw = e.target && e.target.closest && e.target.closest('label.nm-switch');
+        if (!sw) return;
+        const cb = sw.querySelector('input[type="checkbox"]');
+        if (!cb || cb.disabled) return;
+        try { sw.setPointerCapture(e.pointerId); } catch (err) {}
+        const startVal = cb.checked ? 1 : 0;
+        swDrag = { sw: sw, cb: cb, id: e.pointerId, startX: e.clientX, startVal: startVal, pos: startVal, moved: false };
+        sw.style.setProperty('--nm-sw-pos', String(startVal));
       'html[data-nm-ui="nothing"] .nm-dock-label, html[data-nm-ui="nothing"] .model-title,',
       'html[data-nm-ui="nothing"] .model-btn-play, html[data-nm-ui="nothing"] .model-btn-download,',
       'html[data-nm-ui="nothing"] .spotlight .btn-play, html[data-nm-ui="nothing"] #header .cat-head .cat-row,',
