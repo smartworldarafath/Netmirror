@@ -12385,18 +12385,18 @@
       if (swatchWrap) {
         swatchWrap.addEventListener('click', function (e) {
           const sw = e.target.closest('.nm-lg-swatch');
-            if (parsed && parsed.ok && parsed.tag_name) {
-              try { localStorage.setItem('nm_cached_gh_release', JSON.stringify({ ts: Date.now(), data: parsed })); } catch (e) {}
-              processRelease(parsed);
-              return;
-            }
-          } catch (e) {}
-          fallbackJsFetch();
-        }, 30);
-        return;
+          if (!sw) return;
+          const kind = sw.getAttribute('data-wp') || 'ribbons';
+          swatchWrap.querySelectorAll('.nm-lg-swatch').forEach(function (el) {
+            el.classList.toggle('active', el === sw);
+          });
+          bgImg.src = renderWallpaperDataUrl(kind);
+        });
       }
 
-      function fallbackJsFetch() {
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
         fetch('https://api.github.com/repos/smartworldarafath/Netmirror/releases?per_page=15&_t=' + nowTs)
           .then(function (r) {
             if (!r.ok) throw new Error('http_' + r.status);
