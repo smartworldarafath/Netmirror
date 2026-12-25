@@ -14462,19 +14462,19 @@
     if (dlModal && dlModal.classList.contains('active')) {
       NMDownloads.closeDlModal();
       return true;
-      function trackPress(e) {
-        if (!activePress) return;
-        const { el, box, feel, springs } = activePress;
-        const gx = box.width > 0 ? ((e.clientX - box.left) / box.width) * 100 : 50;
-        const gy = box.height > 0 ? ((e.clientY - box.top) / box.height) * 100 : 50;
-        el.style.setProperty('--lg-x', gx.toFixed(1) + '%');
-        el.style.setProperty('--lg-y', gy.toFixed(1) + '%');
+    }
 
-        const w = Math.max(24, box.width);
-        const h = Math.max(24, box.height);
-        const base = 1 + feel.grow / Math.max(w, h);
-        const aspect = w / h;
-        const dx = (e.clientX - activePress.x) / aspect;
+    // -1. Offline Details Modal open?
+    const odm = document.getElementById('nm-offline-detail-modal');
+    if (odm && odm.classList.contains('active')) {
+      NMDownloads.closeOfflineDetails();
+      return true;
+    }
+
+    // 0. Seasons popup open?
+    const seasonPop = document.getElementById('nm-season-popup');
+    if (seasonPop && (seasonPop.classList.contains('open') || seasonPop.classList.contains('visible'))) {
+      closeSeasonPopup();
         const dy = e.clientY - activePress.y;
         const len = Math.hypot(dx, dy);
         if (!len) {
