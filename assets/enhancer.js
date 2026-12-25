@@ -5308,19 +5308,19 @@
     .nm-odm-hero img {
       width: 100%;
       height: 100%;
-      z-index: 1000040;
-      background: #000000;
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      color: #ffffff;
+      object-fit: cover;
+      display: block;
     }
-    #nm-offline-player.active {
-      display: flex;
+    .nm-odm-hero-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18,18,22,0.12) 0%, rgba(18,18,22,0.72) 72%, var(--nm-bg) 100%);
     }
-    #nm-op-video {
-      width: 100%;
-      height: 100%;
+    .nm-odm-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      min-width: 34px;
       background: #000000;
       object-fit: contain;
     }
