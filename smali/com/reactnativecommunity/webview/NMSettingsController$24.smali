@@ -95,7 +95,7 @@
         }
     .end annotation
 
-    .line 856
+    .line 924
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$24;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$24;->val$hLib:Landroid/widget/TextView;
@@ -136,21 +136,21 @@
 .method public afterTextChanged(Landroid/text/Editable;)V
     .locals 0
 
-    .line 864
+    .line 932
     return-void
 .end method
 
 .method public beforeTextChanged(Ljava/lang/CharSequence;III)V
     .locals 0
 
-    .line 857
+    .line 925
     return-void
 .end method
 
 .method public onTextChanged(Ljava/lang/CharSequence;III)V
     .locals 6
 
-    .line 859
+    .line 927
     if-eqz p1, :cond_0
 
     invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
@@ -172,7 +172,7 @@
     :cond_0
     const-string p1, ""
 
-    .line 860
+    .line 928
     :goto_0
     iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$24;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
@@ -204,7 +204,7 @@
 
     invoke-static {p2, p3, p4, v1, p1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1500(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/view/View;Landroid/widget/LinearLayout;[Landroid/view/View;Ljava/lang/String;)V
 
-    .line 861
+    .line 929
     iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$24;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iget-object p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$24;->val$hGen:Landroid/widget/TextView;
@@ -233,7 +233,7 @@
 
     invoke-static {p2, p3, p4, v1, p1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1500(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/view/View;Landroid/widget/LinearLayout;[Landroid/view/View;Ljava/lang/String;)V
 
-    .line 862
+    .line 930
     iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$24;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iget-object p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$24;->val$hBeta:Landroid/widget/TextView;
@@ -248,6 +248,6 @@
 
     invoke-static {p2, p3, p4, v0, p1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1500(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/view/View;Landroid/widget/LinearLayout;[Landroid/view/View;Ljava/lang/String;)V
 
-    .line 863
+    .line 931
     return-void
 .end method
