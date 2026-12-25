@@ -13826,19 +13826,19 @@
       if (!btn) return;
       const pid = getSpotlightPostId();
       const saved = pid ? NMLibrary.isSaved(pid) : false;
-      </button>
+      const lbl = btn.querySelector('.btn, span');
+      if (lbl) lbl.textContent = saved ? 'Saved' : 'Save';
+      btn.classList.toggle('nm-spot-saved', saved);
+    }
+    window.__NM_SYNC_SPOTLIGHT__ = syncSpotlightSaveBtn;
+    syncSpotlightSaveBtn();
 
-      <div class="nm-dock-center">
-        <div class="nm-dock-center-halo"></div>
-        <div class="nm-dock-n-wrap">
-          <svg viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="nmDockLeftGrad" x1="18" y1="12" x2="38" y2="98" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FF3B1F" />
-                <stop offset="50%" stop-color="#E61414" />
-                <stop offset="100%" stop-color="#9A050A" />
-              </linearGradient>
-              <linearGradient id="nmDockRightGrad" x1="72" y1="10" x2="76" y2="96" gradientUnits="userSpaceOnUse">
+    document.addEventListener('click', function (e) {
+      const spotMyList = e.target.closest('.spotlight .btn-mylist');
+      if (spotMyList) {
+        const pid = getSpotlightPostId();
+        if (pid) {
+          const titleImg = document.querySelector('.spotlight .img-title');
                 <stop offset="0%" stop-color="#9319E8" />
                 <stop offset="28%" stop-color="#D91686" />
                 <stop offset="65%" stop-color="#FF1E38" />
