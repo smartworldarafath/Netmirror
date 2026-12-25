@@ -11774,19 +11774,19 @@
       openSubpage('nm-sub-downloads');
       requestAnimationFrame(function () { syncCapsulePill('#nm-dl-tabs', '.nm-capsule-opt', true); });
       NMDownloads.refresh();
+    });
+    document.querySelectorAll('#nm-dl-tabs .nm-capsule-opt').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const target = el.getAttribute('data-cat');
+        NMDownloads.setTab(target, target === 'series' ? 1 : -1);
       });
-    }
-    if (dockBlurSlider) {
-      dockBlurSlider.addEventListener('input', function () {
-        const px = parseInt(dockBlurSlider.value, 10);
-        const applied = applyDockBlurIntensity(px);
-        localStorage.setItem('nm_dock_blur_px', String(applied));
-        if (dockBlurBadge) dockBlurBadge.textContent = applied + 'px';
-      });
-    }
-    if (dockBlurResetBtn) {
-      dockBlurResetBtn.addEventListener('click', function () {
-        localStorage.setItem('nm_dock_blur_px', String(DEFAULT_DOCK_BLUR_PX));
+    });
+    // Horizontal swipe gesture between Movies and Series tabs inside Downloads
+    (function setupDlSwipeGesture() {
+      const area = document.getElementById('nm-dl-content');
+      if (!area) return;
+      let startX = 0;
+      let startY = 0;
         syncIntensityUI();
         showToast('Floating bar blur reset to default (' + DEFAULT_DOCK_BLUR_PX + 'px)');
       });
