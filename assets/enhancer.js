@@ -15064,3 +15064,5 @@
       '  letter-spacing: 0.05em !important;',
       '  color: #d4d4d8 !important;',
       '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-morethis .model-row {',
+      '  background: #141417 !important;',
