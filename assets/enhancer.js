@@ -7645,19 +7645,19 @@
             probeBatch.push({ key: 'v_' + qi, segs: q.parsed.segs, durs: q.parsed.durs, totalDur: q.parsed.totalDur, isMp4: false });
           }
         });
-          bodyEl.innerHTML = epSectionHtml + '<div class="nm-dl-state-box"><div class="nm-dl-spin"></div>Calculating stream sizes...</div>';
-          bindEpSelects();
-          try {
-            streamState = await loadEpisodeOptionsAndStreams(ctx, selectedEp ? String(selectedEp.id) : postId);
-            selQIdx = 0;
-            const defA = streamState.audios.findIndex(function (a) { return a.isDefault; });
-            selAIdxs = new Set([defA >= 0 ? defA : 0]);
-            selSIdxs = new Set([0]);
-            renderForm();
-          } catch (err) {
-            bodyEl.innerHTML = epSectionHtml +
-              '<div class="nm-dl-state-box" style="color:#f87171;">' + escapeHtml(err.message || 'Could not load download options.') +
-              '<br><button type="button" class="nm-dl-hdr-btn" id="nm-dl-retry-btn" style="margin-top:12px;">Retry</button></div>';
+        audios.forEach(function (a, ai) {
+          if (a.parsed && a.parsed.segs.length) {
+            probeBatch.push({ key: 'a_' + ai, segs: a.parsed.segs, durs: a.parsed.durs, totalDur: a.parsed.totalDur, isMp4: false });
+          }
+        });
+
+        const nativeSizes = probeBatch.length ? probeSizesWithNativeBatch(probeBatch) : null;
+        for (let qi = 0; qi < qualities.length; qi++) {
+          const q = qualities[qi];
+          if (!q.parsed || !q.parsed.segs.length) continue;
+          const nVal = nativeSizes ? Number(nativeSizes['v_' + qi] || 0) : 0;
+          q.videoBytes = nVal > 0 ? nVal : await estimatePlaylistBytes(q.parsed.segs, q.bandwidth, q.parsed.totalDur, q.parsed.durs);
+        }
             bindEpSelects();
             const rbtn = bodyEl.querySelector('#nm-dl-retry-btn');
             if (rbtn) rbtn.addEventListener('click', refreshStreamsAndRender);
