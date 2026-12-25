@@ -5061,19 +5061,19 @@
       align-items: center;
       gap: 12px;
     }
-      gap: 4px;
-      align-items: center;
-      flex-shrink: 0;
-    }
-    .nm-dl-icon-btn {
-      min-width: 36px;
-      min-height: 36px;
+    .nm-dl-chk {
+      width: 0;
+      height: 22px;
+      margin-right: -12px;
+      opacity: 0;
+      transform: scale(0.5);
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.10);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 12px rgba(0, 0, 0, 0.22);
+      border: 2px solid var(--nm-subtext);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
       color: var(--nm-text);
       display: inline-flex;
       align-items: center;
