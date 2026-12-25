@@ -5633,19 +5633,19 @@
       border-color: #111827;
     }
     .nm-off-search-wrap {
-      background: #ffffff;
-      color: #000000;
-      font-size: 15px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      cursor: pointer;
+      display: block;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-top: 0;
+      transform: translate3d(0, -6px, 0) scale(0.98);
+      pointer-events: none;
+      transition: max-height 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1), margin-top 260ms ease;
     }
-    html.nm-theme-light .nm-off-play-pill {
-      background: #111827;
-      color: #ffffff;
+    .nm-off-search-wrap.open {
+      max-height: 64px;
+      opacity: 1;
+      margin-top: 10px;
     }
     .nm-off-info-pill {
       flex: 1;
