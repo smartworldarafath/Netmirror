@@ -13930,19 +13930,19 @@
 
           applied = true;
           pl.setCurrentQuality(pick.idx);
+        }
 
-    requestAnimationFrame(function () {
-      updateDockIndicator(window.__NM_SETTINGS_OPEN__ ? 3 : getRouteSectionIndex());
-    });
+        pl.on('levels', applyPreferredQuality);
+        pl.on('firstFrame', applyPreferredQuality);
+        pl.on('play', function () { syncModalPlayButtonState('playing'); });
+        pl.on('buffer', function () { syncModalPlayButtonState('buffering'); });
+        pl.on('pause', function () { syncModalPlayButtonState('paused'); });
+        pl.on('complete', function () { syncModalPlayButtonState('paused'); });
+        pl.on('remove', function () { syncModalPlayButtonState('closed'); });
+        applyPreferredQuality();
+      } catch (e) {}
+    }, 350);
   }
-
-  function setupBottomNav() {
-    if (window.__NM_NAV_HOOKED__) return;
-    window.__NM_NAV_HOOKED__ = true;
-
-    window.addEventListener('resize', function () {
-      const idx = window.__NM_SETTINGS_OPEN__ ? 3 : (typeof window.__NM_DOCK_SECTION__ === 'number' ? window.__NM_DOCK_SECTION__ : getRouteSectionIndex());
-      updateDockIndicator(idx);
     });
 
     document.addEventListener('click', function (e) {
