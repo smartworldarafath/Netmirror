@@ -14686,3 +14686,5 @@
       '    radial-gradient(circle at 50% 94%, rgba(138, 12, 22, 0.24) 0%, transparent 52%) !important;',
       '}',
       'html[data-nm-ui="nothing"] #nm-ui-backdrop {',
+      '  background-color: #000000 !important;',
+      '  background-image:',
