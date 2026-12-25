@@ -12761,19 +12761,19 @@
           const intRate = parseInt(target, 10);
           if (window.NetMirrorNative && window.NetMirrorNative.setRefreshRate) {
             const success = window.NetMirrorNative.setRefreshRate(intRate);
-      const clearHold = function () {
-        if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
-      };
-      dlBtn.addEventListener('pointerdown', function (ev) {
-        dlBtn.dataset.nmLongPressFired = '0';
-        const jid = dlBtn.dataset.nmJobId;
-        if (!jid) return;
-        sx = ev.clientX || 0;
-        sy = ev.clientY || 0;
-        clearHold();
-        holdTimer = setTimeout(function () {
-          holdTimer = 0;
-          dlBtn.dataset.nmLongPressFired = '1';
+            if (success) {
+              try { localStorage.setItem('nm_pref_hz', target); } catch (e) {}
+              highlightRefreshRate(target);
+              const advSub = document.getElementById('nm-adv-hz-sub');
+              if (advSub) advSub.textContent = target === '0' ? 'Active: Dynamic / Variable (VRR)' : 'Active: ' + target + 'Hz display mode';
+            }
+          } else {
+            try { localStorage.setItem('nm_pref_hz', target); } catch (e) {}
+            highlightRefreshRate(target);
+            showToast('Refresh rate set to ' + (intRate === 0 ? 'VRR (Dynamic)' : target + 'Hz'));
+          }
+        });
+      });
           const j = NMDownloads.getItemById(jid) || { id: jid, status: dlBtn.dataset.nmJobStatus };
           openDlHoldModal(j);
         }, 460);
