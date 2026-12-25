@@ -11177,19 +11177,19 @@
             <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
         </div>
-                    <linearGradient id="nmPrevDiagGrad" x1="25" y1="12" x2="78" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF381C"/><stop offset="45%" stop-color="#FF1E1E"/><stop offset="85%" stop-color="#E60B19"/><stop offset="100%" stop-color="#FF3B1F"/></linearGradient>
-                  </defs>
-                  <circle cx="50" cy="55" r="39" fill="url(#nmPrevLeftGrad)" opacity="0.16" />
-                  <path d="M18 32 C18 16, 26 12, 39 12 L39 98 C27 98, 18 93, 18 82 Z" fill="url(#nmPrevLeftGrad)" />
-                  <path d="M61 12 L82 12 C82 12, 82 68, 82 82 C82 93, 75 98, 61 98 Z" fill="url(#nmPrevRightGrad)" />
-                  <path d="M21 19 C25 12, 33 12, 39 12 L79 89 C82 95, 75 98, 61 98 L21 19 Z" fill="url(#nmPrevDiagGrad)" />
-                </svg>
-              </div>
-              <div class="nm-dp-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="10.5" width="17" height="10" rx="2" /><path d="M3.8 8.2L19.5 4.5a1.2 1.2 0 0 1 1.4.9l.5 2.1-17.2 3.8-.4-2a1.1 1.1 0 0 1 0-1.1z" /><polygon points="10.3,13.5 10.3,17.5 14.3,15.5" fill="currentColor" stroke="none" /></svg>
-                <span>Movies</span>
-              </div>
-              <div class="nm-dp-item">
+      </div>
+    `;
+    document.body.appendChild(advSub);
+
+    // Subpage 8A: Screen Refresh Rate
+    const hzSub = document.createElement('div');
+    hzSub.id = 'nm-sub-refresh-rate';
+    hzSub.className = 'nm-subpage';
+    hzSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Screen Refresh Rate</div>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
                 <span>Setting</span>
               </div>
