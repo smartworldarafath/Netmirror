@@ -6009,19 +6009,19 @@
       position: fixed !important;
       top: var(--nm-op-top, 40px) !important;
       left: var(--nm-op-left, 10px) !important;
-      padding: 0 4px;
+      right: auto !important;
+      bottom: auto !important;
+      width: var(--nm-op-width, calc(100vw - 20px)) !important;
+      height: var(--nm-op-height, 232px) !important;
+      border-radius: 18px !important;
+      overflow: hidden !important;
+      z-index: 1000040 !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+      transition: top 260ms cubic-bezier(0.22, 1, 0.36, 1), left 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1), height 260ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
-    #nm-offline-player .nm-op-jw-time {
-      font-size: 11px;
-      font-weight: 600;
-      color: rgba(255,255,255,0.92);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    #nm-offline-player .nm-op-range {
-      width: 100%;
-      height: 3px;
-      accent-color: #e50914;
+    body.nm-op-landscape #nm-offline-player.active {
+      inset: 0 !important;
+      width: 100% !important;
       cursor: pointer;
       margin: 0;
     }
