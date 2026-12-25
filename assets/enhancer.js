@@ -13073,19 +13073,19 @@
       };
       dlBtn.addEventListener('pointerdown', function (ev) {
         dlBtn.dataset.nmLongPressFired = '0';
-            window.__NM_MODAL_SWEEP_TIMER__ = 0;
-          }
-          cleanupStaleModalState(false);
-        } else if (!isShown && modal._nmWasShown) {
-          if (window.__NM_MODAL_SWEEP_TIMER__) clearTimeout(window.__NM_MODAL_SWEEP_TIMER__);
-          window.__NM_MODAL_SWEEP_TIMER__ = setTimeout(function () {
-            window.__NM_MODAL_SWEEP_TIMER__ = 0;
-            cleanupStaleModalState(false);
-          }, 420);
-        }
-        modal._nmWasShown = isShown;
+        const jid = dlBtn.dataset.nmJobId;
+        if (!jid) return;
+        sx = ev.clientX || 0;
+        sy = ev.clientY || 0;
+        clearHold();
+        holdTimer = setTimeout(function () {
+          holdTimer = 0;
+          dlBtn.dataset.nmLongPressFired = '1';
+          const j = NMDownloads.getItemById(jid) || { id: jid, status: dlBtn.dataset.nmJobStatus };
+          openDlHoldModal(j);
+        }, 460);
       });
-      modal._nmClassObs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+      dlBtn.addEventListener('pointermove', function (ev) {
     }
     if (!modal._nmHiddenHooked) {
       modal._nmHiddenHooked = true;
