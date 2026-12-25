@@ -22,46 +22,22 @@
 
 .field final synthetic val$ctx:Landroid/content/Context;
 
-.field final synthetic val$pushPreviewOnly:Ljava/lang/Runnable;
+.field final synthetic val$radAll:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
 
-.field final synthetic val$slBend:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-.field final synthetic val$slDepth:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-.field final synthetic val$slDisp:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-.field final synthetic val$slFrost:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-.field final synthetic val$slSize:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-.field final synthetic val$slZoom:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-.field final synthetic val$updateLabels:Ljava/lang/Runnable;
+.field final synthetic val$radSel:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
 
 
 # direct methods
-.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;Ljava/lang/Runnable;Ljava/lang/Runnable;Landroid/content/Context;)V
+.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;Landroid/content/Context;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
             0x1010,
             0x1010,
-            0x1010,
-            0x1010,
-            0x1010,
-            0x1010,
-            0x1010,
-            0x1010,
             0x1010
         }
         names = {
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
             null,
             null,
             null,
@@ -75,26 +51,14 @@
         }
     .end annotation
 
-    .line 1720
+    .line 1795
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$slSize:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
+    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$radAll:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
 
-    iput-object p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$slDepth:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
+    iput-object p3, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$radSel:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
 
-    iput-object p4, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$slBend:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-    iput-object p5, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$slDisp:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-    iput-object p6, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$slZoom:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-    iput-object p7, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$slFrost:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-    iput-object p8, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$updateLabels:Ljava/lang/Runnable;
-
-    iput-object p9, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$pushPreviewOnly:Ljava/lang/Runnable;
-
-    iput-object p10, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$ctx:Landroid/content/Context;
+    iput-object p4, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -106,131 +70,42 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 1723
+    .line 1798
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     invoke-static {p1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
 
     move-result-object p1
 
-    invoke-static {p1}, Lcom/reactnativecommunity/webview/NMSettingsStore;->resetLgDefaults(Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;)V
+    const-string v0, "selected"
 
-    .line 1724
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$slSize:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
+    iput-object v0, p1, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgScope:Ljava/lang/String;
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
+    .line 1799
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$radAll:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
 
-    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
+    const/4 v0, 0x0
 
-    move-result-object v0
+    invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;->setRadioSelected(Z)V
 
-    iget v0, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgSize:I
+    .line 1800
+    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$radSel:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;
 
-    int-to-float v0, v0
+    const/4 v0, 0x1
 
-    invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->setValue(F)V
+    invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassRadioDot;->setRadioSelected(Z)V
 
-    .line 1725
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$slDepth:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
-
-    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
-
-    move-result-object v0
-
-    iget v0, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgDepth:F
-
-    invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->setValue(F)V
-
-    .line 1726
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$slBend:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
-
-    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
-
-    move-result-object v0
-
-    iget v0, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgBend:F
-
-    invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->setValue(F)V
-
-    .line 1727
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$slDisp:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
-
-    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
-
-    move-result-object v0
-
-    iget v0, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgDisp:F
-
-    invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->setValue(F)V
-
-    .line 1728
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$slZoom:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
-
-    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
-
-    move-result-object v0
-
-    iget v0, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgZoom:F
-
-    invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->setValue(F)V
-
-    .line 1729
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$slFrost:Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;
-
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
-
-    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
-
-    move-result-object v0
-
-    iget v0, v0, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->lgFrost:F
-
-    invoke-virtual {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$GlassIosSlider;->setValue(F)V
-
-    .line 1730
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$updateLabels:Ljava/lang/Runnable;
-
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
-
-    .line 1731
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$pushPreviewOnly:Ljava/lang/Runnable;
-
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
-
-    .line 1732
+    .line 1801
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$ctx:Landroid/content/Context;
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
+    iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-    invoke-static {v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
+    invoke-static {v1}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$1600(Lcom/reactnativecommunity/webview/NMSettingsController;)Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;
 
-    move-result-object v0
+    move-result-object v1
 
-    const/4 v1, 0x1
+    invoke-static {p1, v1, v0}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
 
-    invoke-static {p1, v0, v1}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
-
-    .line 1733
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$64;->val$ctx:Landroid/content/Context;
-
-    const-string v0, "Liquid Glass reset to v3.7.5 defaults"
-
-    const/4 v1, 0x0
-
-    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-
-    .line 1734
+    .line 1802
     return-void
 .end method
