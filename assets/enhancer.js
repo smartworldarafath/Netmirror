@@ -10099,19 +10099,19 @@
           setTimeout(function () {
             window.location.replace(window.location.pathname + window.location.search);
           }, navDelay);
-      `;
-      return;
-    }
-
-    const grid = document.createElement('div');
-    grid.className = 'nm-poster-grid';
-    list.forEach(function (it) {
-      const card = document.createElement('div');
-      card.className = 'nm-grid-card';
-      card.innerHTML = `
-        <img src="${escapeHtml(it.vPoster || it.poster)}" alt="${escapeHtml(it.title)}" loading="lazy" onerror="this.src='${escapeHtml(it.poster)}'">
-        <button type="button" class="nm-grid-remove" aria-label="Remove">✕</button>
-      `;
+          return;
+        }
+        if (txt && /too many requests|stop abuse|rate limit/i.test(txt)) {
+          stopBypassTimers();
+          updateLoaderProgress('Server busy. Please wait 1-2 minutes and tap Retry.');
+          const rb = document.getElementById('nm-loader-retry');
+          if (rb) rb.style.display = 'inline-block';
+          return;
+        }
+        if (res && res.c !== 'y' && rehitCount < 6) {
+          rehitCount++;
+          triggerVerificationHit();
+        }
       card.querySelector('.nm-grid-remove').addEventListener('click', function (e) {
         e.stopPropagation();
         if (isSaved) {
