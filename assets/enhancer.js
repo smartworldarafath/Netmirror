@@ -13475,19 +13475,19 @@
           }
         } else if (clicked === 2) {
           e.preventDefault();
-    setTimeout(wrapSiteFns, 2500);
-
-    // Bubble-phase delegated click handler so .post-data cards replaced via SPA navigation keep opening the Details Modal
-    document.addEventListener('click', function (e) {
-      if (e.target.closest('.recent-delete')) return;
-      let postEl = e.target.closest('.post-data');
-      if (!postEl) {
-        const infoBtn = e.target.closest('.recent-info');
-        if (infoBtn) {
-          const row = infoBtn.closest('.recentwatch');
-          postEl = row ? row.querySelector('.post-data') : null;
-        }
-      }
+          e.stopPropagation();
+          const item = getModalCurrentItem();
+          const shareOrigin = getActiveOnlineOrigin();
+          const shareMsg = item
+            ? 'Watch "' + item.title + '" on NetMirror: ' + shareOrigin + '/mobile/home'
+            : 'Watch on NetMirror: ' + shareOrigin + '/mobile/home';
+          if (window.NetMirrorNative && window.NetMirrorNative.shareText) {
+            window.NetMirrorNative.shareText(shareMsg);
+          } else {
+            copyToClipboard(shareMsg, 'Share link copied');
+          }
+        } else if (clicked === 3) {
+          e.preventDefault();
       if (!postEl) return;
       const postId = postEl.getAttribute('data-post');
       if (!postId || typeof window.set_model_post !== 'function') return;
