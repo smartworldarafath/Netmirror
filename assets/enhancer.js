@@ -10541,19 +10541,19 @@
 
     let lastSys = getSystemIsDark();
     function checkSysChange() {
-
-    // Subpage 3: Saved
-    const savedSub = document.createElement('div');
-    savedSub.id = 'nm-sub-saved';
-    savedSub.className = 'nm-subpage';
-    savedSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">Saved</div>
-        </div>
-      </div>
-      <div class="nm-content">
+      const follow = localStorage.getItem('nm_theme_follow_system') === '1';
+      if (!follow) {
+        lastSys = getSystemIsDark();
+        return;
+      }
+      const curSys = getSystemIsDark();
+      if (curSys !== lastSys) {
+        lastSys = curSys;
+        syncAppearanceUI(true);
+      } else {
+        applyThemeClasses(false);
+      }
+    }
         <div class="nm-capsule-bar" id="nm-saved-tabs">
           <div class="nm-capsule-opt active" data-cat="series">Series</div>
           <div class="nm-capsule-opt" data-cat="movie">Movies</div>
