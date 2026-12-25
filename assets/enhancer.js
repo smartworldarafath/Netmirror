@@ -15004,3 +15004,6 @@
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable #audio_lang .audio_lang_list a {',
       '  display: inline-flex !important;',
+      '  align-items: center !important;',
+      '  height: 32px !important;',
+      '  padding: 0 14px !important;',
