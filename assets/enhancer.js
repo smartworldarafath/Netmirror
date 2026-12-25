@@ -13579,19 +13579,19 @@
       return;
     }
     const isLandscape = window.innerWidth > window.innerHeight;
-        const pl = window.jwplayer('jw');
-        if (!pl || typeof pl.on !== 'function') return;
+    const isModalOpen = syncPlayerInlineBounds();
+    document.body.classList.toggle('nm-player-landscape', isLandscape);
+    document.body.classList.toggle('nm-player-portrait', !isLandscape);
+    document.body.classList.toggle('nm-player-inline', !isLandscape && isModalOpen);
+    playerEl.classList.remove('rotate');
+    playerEl.querySelectorAll('.rotate').forEach(function (el) { el.classList.remove('rotate'); });
+    if (typeof window.jwplayer === 'function') {
+      try { window.jwplayer().resize('100%', '100%'); } catch (e) {}
+    }
+  }
 
-        let applied = false;
-        let userManual = false;
-
-        // Detect manual quality selection
-        const menu = document.getElementById('jw-jw-settings-menu');
-        if (menu && !menu._nmQualBound) {
-          menu._nmQualBound = true;
-          menu.addEventListener('click', function (ev) {
-            if (ev.target.closest('#jw-jw-settings-submenu-quality .jw-settings-content-item')) {
-              userManual = true;
+  function setupSiteIntegrations() {
+    if (!window.__NM_DL_CLICK_HOOKED__) {
             }
           }, true);
         }
