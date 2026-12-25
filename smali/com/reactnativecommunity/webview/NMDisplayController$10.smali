@@ -41,7 +41,7 @@
 
 # virtual methods
 .method public onGlobalLayout()V
-    .locals 6
+    .locals 7
 
     .line 775
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -57,9 +57,9 @@
 
     const-wide/16 v4, 0x190
 
-    cmp-long v2, v2, v4
+    cmp-long v6, v2, v4
 
-    if-gez v2, :cond_0
+    if-gez v6, :cond_0
 
     return-void
 
