@@ -7996,19 +7996,19 @@
             const sz = tot > 0 ? '<span class="nm-dl-chip-size">' + escapeHtml(formatBytesHuman(tot)) + '</span>' : '';
             return '<button type="button" class="nm-dl-chip' + (i === selQIdx ? ' selected' : '') + '" data-q="' + i + '">' +
               '<span>' + escapeHtml(q.label) + '</span>' + sz + '</button>';
-            <div class="nm-odm-cast" id="nm-odm-cast"></div>
-            <div id="nm-odm-tabs-wrap"></div>
-            <div id="nm-odm-panel"></div>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(el);
-      el.addEventListener('click', function (e) {
-        if (e.target === el) closeOfflineDetails();
-      });
-      el.querySelector('#nm-odm-close').addEventListener('click', closeOfflineDetails);
-      el.querySelector('#nm-odm-back').addEventListener('click', closeOfflineDetails);
-      return el;
+          }).join('');
+
+          const aHtml = streamState.audios.map(function (a, i) {
+            return '<button type="button" class="nm-dl-chip' + (selAIdxs.has(i) ? ' selected' : '') + '" data-a="' + i + '">' +
+              escapeHtml(a.label) + '</button>';
+          }).join('');
+
+          const sHtml = streamState.subtitles.map(function (s, i) {
+            return '<button type="button" class="nm-dl-chip' + (selSIdxs.has(i) ? ' selected' : '') + '" data-s="' + i + '">' +
+              escapeHtml(s.label) + '</button>';
+          }).join('');
+
+          const totEst = computeTotalBytes(selQIdx);
     }
 
     function openOfflineDetails(item) {
