@@ -299,3 +299,7 @@
     '  padding: 20px 36px 40px 36px !important;',
     '}',
     'body.nm-tv-10ft #exampleModalScrollable .nm-modal-back {',
+    '  top: 20px !important; left: 24px !important; width: auto !important; height: 40px !important; padding: 0 18px !important;',
+    '  border-radius: 999px !important; background: rgba(255, 255, 255, 0.12) !important;',
+    '  border: 1px solid rgba(255, 255, 255, 0.22) !important; color: #ffffff !important;',
+    '}',
