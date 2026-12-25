@@ -8620,18 +8620,18 @@
       playBtn.innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
       vid.playbackRate = 1.0;
 
-    function computeRenderSig(items) {
-      return activeTab + '|' + items.map(function (it) { return it.id + ':' + it.status; }).join(';');
-    }
-
-    function computeItemStats(it) {
-      const isActive = it.status === 'downloading' || it.status === 'paused' || it.status === 'error';
-      const isPaused = it.status === 'paused';
-      const isWaitNet = isPaused && !!it.waitingNetwork;
-      const isErr = it.status === 'error';
-      const isDone = it.status === 'completed';
-      const totalBytes = Math.max(Number(it.estTotalBytes || 0), Number(it.downloadedBytes || 0));
-      const downBytes = Number(it.downloadedBytes || 0);
+      // Check Next Episode in Series
+      let nextEpItem = null;
+      if (item.type === 'series' && item.postId) {
+        const eps = fetchListNative().filter(function (x) {
+          return x.status === 'completed' && String(x.postId || '') === String(item.postId);
+        });
+        const curIdx = eps.findIndex(function (x) { return x.id === item.id; });
+        if (curIdx !== -1 && curIdx + 1 < eps.length) {
+          nextEpItem = eps[curIdx + 1];
+        }
+      }
+      if (nextEpItem) {
       const remBytes = Math.max(0, totalBytes - downBytes);
       let pct = 0;
       if (isDone) pct = 100;
