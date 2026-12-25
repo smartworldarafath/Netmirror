@@ -6269,19 +6269,19 @@
       height: 40px !important;
       min-width: 40px !important;
       min-height: 40px !important;
-      background-color: rgba(255, 255, 255, 0.10) !important;
-      backdrop-filter: blur(16px) saturate(160%) !important;
-      -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.18) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 14px rgba(0, 0, 0, 0.20) !important;
-      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease !important;
+      object-fit: cover !important;
+      border-radius: 11px !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+      background: transparent !important;
+      display: block !important;
     }
-    html.nm-theme-light #exampleModalScrollable .model-ep-box .season-box {
-      background-color: rgba(255, 255, 255, 0.76) !important;
-      border-color: rgba(15, 23, 42, 0.12) !important;
-    }
-    #exampleModalScrollable .model-ep-box .season-box:active {
-      transform: scale(0.95) !important;
+    .nm-off-brand img.nm-app-brand-img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: block;
     }
 
     /* Unified 60/90/120 FPS Movie/Series Modal Open & Close Across ALL OTT Platforms */
