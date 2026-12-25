@@ -85,3 +85,7 @@
     '#nm-tv-topbar .nm-tv-brand-n {',
     '  color: #e50914; font-size: 28px; font-weight: 900; line-height: 1;',
     '}',
+    'html[data-nm-ui="nothing"] #nm-tv-topbar .nm-tv-brand {',
+    '  font-family: var(--tv-dot-font); text-transform: uppercase; letter-spacing: 0.06em;',
+    '}',
+    'html[data-nm-ui="nothing"] #nm-tv-topbar .nm-tv-brand::after {',
