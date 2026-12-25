@@ -9528,19 +9528,19 @@
       try {
         if (!curtain && document.body) {
           curtain = document.createElement('div');
-          ctx.fillStyle = 'rgba(0,0,0,' + o + ')';
-          ctx.fillRect(0, 0, W, H);
+          curtain.id = 'nm-ott-curtain';
+          document.body.appendChild(curtain);
+          void curtain.offsetWidth;
         }
-        if (u > 2.1) mode = 'done';
-      }
-    }
+        try { document.querySelectorAll('.ott-close, .modal-backdrop').forEach(function (b) { if (b.classList.contains('ott-close')) b.click(); }); } catch (e) {}
+        setDockHidden(true);
 
-    function onResize() { eng.resize(); }
-    window.addEventListener('resize', onResize);
-
-    function stop() {
-      if (!alive) return;
-      alive = false;
+        const surfaceNodes = Array.from(document.body ? document.body.children : []).filter(function (el) {
+          if (!el || el.nodeType !== 1) return false;
+          const id = el.id || '';
+          if (id === 'nm-floating-dock' || id.startsWith('nm-')) return false;
+          if (/^(script|style|link)$/i.test(el.tagName)) return false;
+          return true;
       clearInterval(dotTimer);
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', onResize);
