@@ -14254,19 +14254,19 @@
 
     document.addEventListener('click', function (e) {
       const link = e.target.closest('.bottom-navigation-container a.nav-link');
-  }
+      if (!link) return;
 
-  function installBackHandler() {
-    try {
-      if (typeof window.pressfromAPP === 'function' && window.pressfromAPP !== nmPress) {
-        window.__NM_SITE_PRESS__ = window.pressfromAPP;
-      }
-      const desc = Object.getOwnPropertyDescriptor(window, 'pressfromAPP');
-      if (!desc || desc.configurable) {
-        Object.defineProperty(window, 'pressfromAPP', {
-          configurable: true,
-          enumerable: true,
-          get: function () { return nmPress; },
+      if (link.classList.contains('setting-btn') || link.textContent.trim().toLowerCase().includes('setting')) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+
+        window.__NM_LAST_ROUTE_IDX__ = getRouteSectionIndex();
+        if (window.NetMirrorNative && typeof window.NetMirrorNative.openNativeSettings === 'function') {
+          try {
+            window.NetMirrorNative.openNativeSettings();
+            updateDockIndicator(3);
+            return;
           set: function (fn) {
             if (typeof fn === 'function' && fn !== nmPress) {
               window.__NM_SITE_PRESS__ = fn;
