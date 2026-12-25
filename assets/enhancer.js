@@ -9645,19 +9645,19 @@
         break;
       }
     } catch (e) {}
-      updLoaderBtn.textContent = 'Check App Updates';
-      updLoaderBtn.onclick = function () {
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.openAppUpdates === 'function') {
-          window.NetMirrorNative.openAppUpdates();
-        } else {
-          createSettingsDOM();
-          openSubpage('nm-sub-updates');
-          fetchLatestGitHubRelease(true);
-        }
-      };
 
-      ui.appendChild(t1);
-      ui.appendChild(lbl);
+    return { vsite: vsite, qury: qury, msite: msite, verifyUrl: verifyUrl };
+  }
+
+  let loaderAnimControl = null;
+
+  function startLoaderCanvasAnimation(loaderEl) {
+    if (loaderAnimControl && typeof loaderAnimControl.stop === 'function') {
+      loaderAnimControl.stop();
+    }
+    const cv = document.getElementById('nm-loader-canvas');
+    const t1 = document.getElementById('nm-loader-t1');
+    const tw = document.getElementById('nm-loader-tw');
       ui.appendChild(note);
       ui.appendChild(retryBtn);
       ui.appendChild(updLoaderBtn);
