@@ -7152,19 +7152,19 @@
       probeLiveOnline(function (ok) { if (ok) goOk(); });
     }
     window.addEventListener('resize', onResize);
-      return list.some(function (it) {
-        return String(it.postId || '') === String(postId) && it.type === 'movie' && it.status === 'completed';
-      });
-    }
+    window.addEventListener('online', onOnlineEvt);
+    document.addEventListener('visibilitychange', onVisChange);
 
-    function isItemDownloaded(postId, epId) {
-      const list = fetchListNative();
-      return list.some(function (it) {
-        if (String(it.postId || '') !== String(postId)) return false;
-        if (epId && String(it.epId || '') !== String(epId)) return false;
-        return it.status === 'completed';
-      });
-    }
+    btn.onclick = function () {
+      if (busy) return;
+      busy = true;
+      btn.classList.add('spin');
+      btn.textContent = 'Connecting\u2026';
+      setTimeout(function () {
+        probeLiveOnline(function (ok) {
+          busy = false;
+          btn.classList.remove('spin');
+          if (ok) {
 
     function findModalJob(postId) {
       if (!postId) return null;
