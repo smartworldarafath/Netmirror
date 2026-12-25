@@ -5685,19 +5685,19 @@
     }
     .nm-off-spot-grad {
       position: absolute;
-    .nm-off-poster {
-      position: relative;
-      width: 122px;
-      flex-shrink: 0;
-      cursor: pointer;
-      transition: transform 140ms ease;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12,12,16,0.12) 0%, rgba(12,12,16,0.48) 52%, rgba(12,12,16,0.96) 96%);
     }
-    .nm-off-poster:active { transform: scale(0.96); }
-    .nm-off-poster img {
-      width: 122px;
-      height: 176px;
-      object-fit: cover;
-      border-radius: 12px;
+    html.nm-theme-light .nm-off-spot-grad {
+      background: linear-gradient(180deg, rgba(244,245,247,0.08) 0%, rgba(244,245,247,0.72) 55%, rgba(244,245,247,0.98) 98%);
+    }
+    .nm-off-spot-info {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      flex-direction: column;
       display: block;
       background: var(--nm-surface-2);
       border: 1px solid var(--nm-border);
