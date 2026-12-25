@@ -12242,19 +12242,19 @@
       lgScopeSel.addEventListener('click', function () {
         saveAndApplyLg({ scope: 'selected' });
       });
-    hdCheckbox.addEventListener('change', function (e) {
-      e.stopPropagation();
-      toggleHdQuality();
-    });
+    }
 
-    // App Info Copy & Menu
-    document.getElementById('nm-copy-pkg-row').addEventListener('click', function () {
-      copyToClipboard('app.netmirror.nmv2', 'Package name copied');
-    });
-    document.getElementById('nm-info-menu-btn').addEventListener('click', function (e) {
-      e.stopPropagation();
-      const dd = document.getElementById('nm-info-dropdown');
-      const willOpen = !dd.classList.contains('open');
+    // High-resolution procedural wallpaper generator matching https://glisse.kelvinzhang.com/ & Screenshot 2026-12-01 144149.png
+    (function setupLgPreviewAndSwatches() {
+      const stage = document.getElementById('nm-lg-preview-stage');
+      const lens = document.getElementById('nm-lg-lens');
+      const bgImg = document.getElementById('nm-lg-bg-img');
+      const swatchWrap = document.getElementById('nm-lg-swatches');
+      if (!stage || !lens || !bgImg) return;
+
+      function renderWallpaperDataUrl(kind) {
+        const w = 720;
+        const h = 440;
       closeDropdowns();
       if (willOpen) { dd.classList.add('open'); animateGlisseMenuEl(dd, true, false); }
     });
