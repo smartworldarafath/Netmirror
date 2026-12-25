@@ -12151,19 +12151,19 @@
       }
       const hubSub = document.getElementById('nm-si-lg-sub');
       if (hubSub) {
-    const amoledCb = document.getElementById('nm-amoled-checkbox');
-
-    function setThemePreferences(opts) {
-      if (typeof opts.followSystem === 'boolean') {
-        localStorage.setItem('nm_theme_follow_system', opts.followSystem ? '1' : '0');
+        hubSub.textContent = lgOn
+          ? ('Selected elements • Size ' + cfg.size + ' • Depth ' + cfg.depth.toFixed(2))
+          : 'Off (Tap to enable & customize)';
       }
-      if (typeof opts.dark === 'boolean') {
-        localStorage.setItem('nm_theme_dark', opts.dark ? '1' : '0');
-        if (!opts.dark && typeof opts.amoled !== 'boolean') {
-          localStorage.setItem('nm_theme_amoled', '0');
-        }
-      }
-      if (typeof opts.amoled === 'boolean') {
+      const blurRow = document.getElementById('nm-btn-si-blur');
+      const dockRow = document.getElementById('nm-btn-si-dock');
+      const blurCard = document.getElementById('nm-si-blur-card');
+      const dockCard = document.getElementById('nm-si-dock-card');
+      const blurLockMsg = document.getElementById('nm-si-blur-lock-msg');
+      const dockLockMsg = document.getElementById('nm-si-dock-lock-msg');
+      if (blurRow) blurRow.classList.toggle('nm-si-row-off', lgOn);
+      if (dockRow) dockRow.classList.toggle('nm-si-row-off', lgOn);
+      if (blurCard) blurCard.classList.toggle('nm-si-controls-off', lgOn);
         localStorage.setItem('nm_theme_amoled', opts.amoled ? '1' : '0');
         if (opts.amoled && localStorage.getItem('nm_theme_follow_system') !== '1') {
           localStorage.setItem('nm_theme_dark', '1');
