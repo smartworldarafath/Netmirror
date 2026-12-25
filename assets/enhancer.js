@@ -12748,19 +12748,19 @@
           savedRate = String(window.NetMirrorNative.getPreferredRefreshRate());
         } else {
           savedRate = localStorage.getItem('nm_pref_hz') || '90';
-    } else {
-      dlBtn.dataset.nmJobId = '';
-      dlBtn.dataset.nmJobStatus = '';
-      dlBtn.classList.remove('nm-dl-state-pause', 'nm-dl-state-resume');
-      if (lblEl.textContent !== 'Download') {
-        lblEl.textContent = 'Download';
+        }
+      } catch (e) {
+        savedRate = '90';
       }
-    }
-
-    if (!dlBtn._nmHoldHooked) {
-      dlBtn._nmHoldHooked = true;
-      let holdTimer = 0;
-      let sx = 0, sy = 0;
+      highlightRefreshRate(savedRate);
+      document.querySelectorAll('#nm-refresh-options .nm-radio-item').forEach(function (item) {
+        if (item._nmBound) return;
+        item._nmBound = true;
+        item.addEventListener('click', function () {
+          const target = item.getAttribute('data-rate');
+          const intRate = parseInt(target, 10);
+          if (window.NetMirrorNative && window.NetMirrorNative.setRefreshRate) {
+            const success = window.NetMirrorNative.setRefreshRate(intRate);
       const clearHold = function () {
         if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
       };
