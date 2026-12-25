@@ -9307,19 +9307,19 @@
               <div class="nm-off-badge"><span class="nm-off-dot"></span><span>Offline Mode</span></div>
             </div>
             <div class="nm-off-actions">
-
-  // ==========================================
-  // 5. STARTUP AD BYPASS & HANDSHAKE (FUTURE-PROOF)
-  // ==========================================
-  function getActiveOnlineOrigin() {
-    try {
-      const origin = window.location && window.location.origin;
-      const host = window.location && window.location.hostname;
-      if (origin && /^https?:/i.test(origin) && host && !/^(127\.0\.0\.1|localhost)$/i.test(host)) {
-        try { localStorage.setItem('nm_last_origin', origin); } catch (e) {}
-        return origin;
-      }
-      const saved = localStorage.getItem('nm_last_origin');
+              <button type="button" class="nm-off-iconbtn" id="nm-off-search-btn" aria-label="Search downloads">${ICONS.search}</button>
+              <button type="button" class="nm-off-iconbtn" id="nm-off-update-btn" aria-label="App Updates" title="App Updates">${ICONS.updates}</button>
+              <button type="button" class="nm-off-onlinebtn" id="nm-off-online-btn">${ICONS.updates}<span>Online</span></button>
+            </div>
+          </div>
+          <div class="nm-off-search-wrap" id="nm-off-search-wrap">
+            <input type="search" class="nm-search-input" id="nm-off-search-inp" placeholder="Search downloaded movies &amp; series...">
+          </div>
+          <div class="nm-off-cats" id="nm-off-cats">
+            <button type="button" class="nm-off-cat active" data-osec="all">Home</button>
+            <button type="button" class="nm-off-cat" data-osec="series">TV Shows</button>
+            <button type="button" class="nm-off-cat" data-osec="movies">Movies</button>
+          </div>
       if (saved && /^https?:/i.test(saved)) return saved;
     } catch (e) {}
     return 'https://net89.cc';
