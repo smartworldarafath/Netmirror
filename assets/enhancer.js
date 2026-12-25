@@ -14942,19 +14942,19 @@
 // 12. v3.8.5 APP UI ENGINE (NEW DEFAULT + NOTHING UI - PIXEL PARITY & ZERO LAG)
 // ==========================================
 (function initAppUiEngine() {
-      '}',
-      'html[data-nm-ui="nothing"] #nm-dock-ambient,',
-      'html[data-nm-ui="nothing"] #nm-dock-bar,',
-      'html[data-nm-ui="nothing"] #nm-dock-top-ref { display: none !important; opacity: 0 !important; }',
+  var GRID_SVG = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">' +
+    '<path d="M0 0.5H56M0.5 0V56" stroke="rgba(255,255,255,0.065)" stroke-dasharray="3 4" fill="none"/>' +
+    '<path d="M0 3.5V0M0 0H3.5M56 3.5V0M56 0H52.5M0 52.5V56M0 56H3.5M56 52.5V56M56 56H52.5" stroke="rgba(255,255,255,0.16)" stroke-width="1" fill="none"/>' +
+    '</svg>'
+  );
 
-      /* Nothing Details Modal (matched to 1797928664137.jpg & 1797932520550.jpg) */
-      'html[data-nm-ui="nothing"] #exampleModalScrollable .modal-content {',
-      '  background-color: #000000 !important;',
-      '  background-image:',
-      '    radial-gradient(circle at 82% 8%, rgba(215, 25, 33, 0.15) 0%, transparent 45%),',
-      '    url("' + GRID_SVG + '") !important;',
-      '  background-size: 100% 100%, 56px 56px !important;',
-      '  border-top: 1px dotted rgba(255, 255, 255, 0.22) !important;',
+  function ensureBackdropEl() {
+    if (!document.body) return;
+    if (!document.getElementById('nm-ui-backdrop')) {
+      var bg = document.createElement('div');
+      bg.id = 'nm-ui-backdrop';
+      bg.setAttribute('aria-hidden', 'true');
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .modal-header,',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .modal-img {',
