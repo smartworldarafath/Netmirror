@@ -4829,18 +4829,18 @@
       margin-top: 8px;
       padding-right: 2px;
     }
-    @keyframes nm-dl-rotate { to { transform: rotate(360deg); } }
-
-    /* ==========================================
-       12. SETTINGS -> DOWNLOADS SUBPAGE (#nm-sub-downloads)
-       ========================================== */
-    #nm-sub-downloads .nm-sub-title {
-      font-size: clamp(19px, 5vw, 24px);
-    }
-    .nm-dl-hdr-actions {
+    .nm-dl-ep-item {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 12.5px;
+      font-weight: 600;
       flex-shrink: 0;
     }
     #nm-dl-menu-btn {
