@@ -13943,19 +13943,19 @@
       } catch (e) {}
     }, 350);
   }
-    });
 
-    document.addEventListener('click', function (e) {
-      const link = e.target.closest('.bottom-navigation-container a.nav-link');
-      if (!link) return;
-
-      if (link.classList.contains('setting-btn') || link.textContent.trim().toLowerCase().includes('setting')) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
-
-        window.__NM_LAST_ROUTE_IDX__ = getRouteSectionIndex();
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.openNativeSettings === 'function') {
+  // ==========================================
+  // 10. FLOATING DOCK NAVIGATION & PLAYER VIEWPORT SYNC
+  // ==========================================
+  function getRouteSectionIndex() {
+    if (document.body && document.body.hasAttribute('data-nm-offline')) {
+      const s = NMDownloads.getOfflineSection ? NMDownloads.getOfflineSection() : 'all';
+      if (s === 'series') return 1;
+      if (s === 'movies') return 2;
+      return 0;
+    }
+    const p = (window.location.pathname || '').toLowerCase();
+    if (p.indexOf('series') !== -1) return 1;
           try {
             window.NetMirrorNative.openNativeSettings();
             updateDockIndicator(3);
