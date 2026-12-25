@@ -5321,19 +5321,19 @@
       top: 20px;
       right: 20px;
       min-width: 34px;
-      background: #000000;
-      object-fit: contain;
-    }
-    .nm-op-overlay {
-      position: absolute;
-      inset: 0;
+      min-height: 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 22px rgba(0, 0, 0, 0.34);
+      color: #ffffff;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 18px 18px 22px;
-      background: linear-gradient(180deg, rgba(0,0,0,0.72) 0%, transparent 28%, transparent 70%, rgba(0,0,0,0.82) 100%);
-      transition: opacity 220ms ease;
-    }
+      align-items: center;
+      justify-content: center;
     .nm-op-overlay.idle {
       opacity: 0;
       pointer-events: none;
