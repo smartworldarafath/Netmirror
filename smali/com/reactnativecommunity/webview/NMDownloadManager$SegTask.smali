@@ -28,21 +28,21 @@
 .method constructor <init>(Ljava/lang/String;Ljava/io/File;Ljava/io/File;Z)V
     .locals 0
 
-    .line 1068
+    .line 1069
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1069
+    .line 1070
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$SegTask;->url:Ljava/lang/String;
 
-    .line 1070
+    .line 1071
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$SegTask;->partFile:Ljava/io/File;
 
-    .line 1071
+    .line 1072
     iput-object p3, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$SegTask;->finalFile:Ljava/io/File;
 
-    .line 1072
+    .line 1073
     iput-boolean p4, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$SegTask;->isVideo:Z
 
-    .line 1073
+    .line 1074
     return-void
 .end method
