@@ -8087,19 +8087,19 @@
                 async function buildAndStartOne(epObj, stObj, idxNum, totalNum) {
                   let useQ = qObj;
                   let useAudios = pickedAudios;
-        }
-      };
-      window.__NM_SYNC_OFFLINE_WATCH_BTN__('closed');
-
-      watchBtn.onclick = function () {
-        const pl = document.getElementById('nm-offline-player');
-        const vid = document.getElementById('nm-op-video');
-        if (pl && pl.classList.contains('active') && vid) {
-          if (vid.paused) vid.play().catch(function () {});
-          else vid.pause();
-          return;
-        }
-        openOfflinePlayer(item.epId ? item : firstEp);
+                  let useSubs = pickedSubs;
+                  if (stObj && stObj !== streamState) {
+                    const mq = stObj.qualities.find(function (x) { return String(x.label) === prefQLabel; }) || stObj.qualities[0];
+                    if (!mq) throw new Error('No quality available');
+                    useQ = mq;
+                    useAudios = stObj.audios.filter(function (a) {
+                      return prefALabels.indexOf(String(a.label || '').toLowerCase()) !== -1;
+                    });
+                    if (!useAudios.length) {
+                      const defIdx = stObj.audios.findIndex(function (a) { return a.isDefault; });
+                      useAudios = [stObj.audios[defIdx >= 0 ? defIdx : 0]].filter(Boolean);
+                    }
+                    useSubs = stObj.subtitles.filter(function (s, si) {
       };
 
       const tabsWrap = modal.querySelector('#nm-odm-tabs-wrap');
