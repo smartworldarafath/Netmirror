@@ -11242,19 +11242,19 @@
           <div class="nm-sub-title">Assistive</div>
         </div>
       </div>
-          </div>
-        </div>
-
-        <div class="nm-section-title" style="display:flex;align-items:center;justify-content:space-between;">
-          <span>Manual Controls</span>
-          <button type="button" class="nm-reset-btn" id="nm-lg-reset-btn">Reset Defaults</button>
-        </div>
-        <div class="nm-card-group" style="padding:18px 16px;">
-          <div class="nm-lg-manual-grid">
-            <div class="nm-lg-ctrl">
-              <div class="nm-lg-ctrl-top"><span>Size</span><span class="nm-lg-ctrl-val" id="nm-lg-val-size">150</span></div>
-              <input type="range" class="nm-lg-slider" id="nm-lg-size" min="60" max="240" step="1" value="150">
+      <div class="nm-content">
+        <div class="nm-section-title">On-Screen Controls</div>
+        <div class="nm-card-group">
+          <div class="nm-item" id="nm-sbutton-row" style="cursor:pointer;">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #06b6d4, #2563eb);">${ICONS.gear}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">S-Button</div>
+              <div class="nm-item-subtitle" id="nm-sbutton-status">Off — Floating settings icon is hidden</div>
             </div>
+            <label class="nm-switch">
+              <input type="checkbox" id="nm-sbutton-toggle">
+              <span class="nm-slider"></span>
             <div class="nm-lg-ctrl">
               <div class="nm-lg-ctrl-top"><span>Depth</span><span class="nm-lg-ctrl-val" id="nm-lg-val-depth">0.21</span></div>
               <input type="range" class="nm-lg-slider" id="nm-lg-depth" min="0.05" max="1.00" step="0.01" value="0.21">
