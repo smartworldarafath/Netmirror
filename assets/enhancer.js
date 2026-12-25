@@ -7502,19 +7502,19 @@
             variantDefs.push(v);
           } else if ((v.bandwidth || 0) > (variantDefs[existingIdx].bandwidth || 0)) {
             variantDefs[existingIdx] = v;
-        }
-      } else {
-        const fallbackLabel = formatAudioLabel((ctx.langList && ctx.langList[0]) || '', ctx.dLang || '', '', 0);
-        audios.push({ label: fallbackLabel, lang: ctx.dLang || 'hin', uri: '', bytes: 0, muxed: true });
-        const mp4Specs = sources.map(function (s, idx) {
-          return { key: 'm_' + idx, isMp4: true, mp4Url: resolveUrl(s.file, window.location.origin) };
-        });
-        const nativeSizes = probeSizesWithNativeBatch(mp4Specs);
-        qualities = await Promise.all(sources.map(async function (s, idx) {
-          const u = resolveUrl(s.file, window.location.origin);
-          const nSz = nativeSizes ? Number(nativeSizes['m_' + idx] || 0) : 0;
-          const sz = nSz > 0 ? nSz : await probeSegLength(u);
-          return { label: s.label || ('Quality ' + (idx + 1)), uri: u, parsed: null, videoBytes: sz, isMp4: true };
+          }
+        };
+
+        const parseMasterList = async function (mUrl) {
+          const mRes = await fetch(mUrl, { mode: 'cors', credentials: 'omit' });
+          const mText = await mRes.text();
+          const mLines = mText.split(/\r?\n/);
+          for (let i = 0; i < mLines.length; i++) {
+            const ln = mLines[i].trim();
+            if (ln.startsWith('#EXT-X-MEDIA:') && ln.indexOf('TYPE=AUDIO') !== -1) {
+              const attrs = parseAttrList(ln.slice(13));
+              const fallbackLang = (ctx.langList && ctx.langList[audios.length]) || ctx.dLang || '';
+              const label = formatAudioLabel(attrs.NAME, attrs.LANGUAGE, fallbackLang, audios.length);
         }));
       }
 
