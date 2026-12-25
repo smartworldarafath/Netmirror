@@ -9281,19 +9281,19 @@
           movies.push(it);
         }
       });
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: fd.toString(),
-            credentials: 'same-origin'
-          }).catch(function () {})
-        ]);
+      return { movies: movies, series: series };
+    }
 
-        window.location.href = '/mobile/home?app=1';
-      } catch (err) {
-        if (curtain) curtain.classList.remove('show');
-        try { sessionStorage.removeItem('nm_ott_entering'); } catch (e) {}
-        setDockHidden(false);
-        window.location.href = '/mobile/home?app=1';
-      }
+    function renderOfflineAppShell(sectionOverride) {
+      if (!document.body || !document.body.hasAttribute('data-nm-offline')) return;
+      if (sectionOverride) offlineSection = sectionOverride;
+      const root = document.getElementById('nm-offline-app') || document.querySelector('.app');
+      if (!root) return;
+
+      const base = getServerBase();
+      const all = fetchListNative();
+      const completed = all.filter(function (i) { return i.status === 'completed'; });
+      const grouped = groupSeriesUnique(completed);
     }
 
     document.addEventListener('click', function (e) {
