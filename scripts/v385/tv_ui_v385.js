@@ -255,3 +255,7 @@
     'html[data-nm-ui="default"] body.nm-tv-10ft .recent-badge, html[data-nm-ui="default"] body.nm-tv-10ft .badge {',
     '  background: #e50914 !important; color: #ffffff !important; border-radius: 999px !important; font-size: 11px !important; font-weight: 600 !important;',
     '}',
+    'html[data-nm-ui="nothing"] body.nm-tv-10ft .recent-badge, html[data-nm-ui="nothing"] body.nm-tv-10ft .badge {',
+    '  background: #ffffff !important; color: #06080b !important; border-radius: 999px !important;',
+    '  font-family: var(--tv-dot-font) !important; text-transform: uppercase !important; font-size: 10.5px !important;',
+    '}',
