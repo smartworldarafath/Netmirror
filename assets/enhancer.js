@@ -7775,19 +7775,19 @@
           return episodes[0] && String(s.s) === String(episodes[0].s || '').replace(/\D/g, '');
         }));
         if (curSeasonIdx === -1) curSeasonIdx = 0;
-            const sz = tot > 0 ? '<span class="nm-dl-chip-size">' + escapeHtml(formatBytesHuman(tot)) + '</span>' : '';
-            return '<button type="button" class="nm-dl-chip' + (i === selQIdx ? ' selected' : '') + '" data-q="' + i + '">' +
-              '<span>' + escapeHtml(q.label) + '</span>' + sz + '</button>';
-          }).join('');
 
-          const aHtml = streamState.audios.map(function (a, i) {
-            return '<button type="button" class="nm-dl-chip' + (selAIdxs.has(i) ? ' selected' : '') + '" data-a="' + i + '">' +
-              escapeHtml(a.label) + '</button>';
-          }).join('');
+        let selectedEp = null;
+        let selectedEpIds = new Set();
+        if (isSeries && episodes.length) {
+          selectedEp = (opts.epId && episodes.find(function (e) { return String(e.id) === String(opts.epId); })) || episodes[0];
+          selectedEpIds.add(String(selectedEp.id));
+        }
 
-          const sHtml = streamState.subtitles.map(function (s, i) {
-            return '<button type="button" class="nm-dl-chip' + (selSIdxs.has(i) ? ' selected' : '') + '" data-s="' + i + '">' +
-              escapeHtml(s.label) + '</button>';
+        const langList = Array.isArray(post.lang) ? post.lang.map(function (l) { return l.l || l; }).filter(Boolean) : [];
+        const ctx = {
+          postId: postId,
+          epId: selectedEp ? String(selectedEp.id) : postId,
+          title: post.title || fallbackTitle,
           }).join('');
 
           const totEst = computeTotalBytes(selQIdx);
