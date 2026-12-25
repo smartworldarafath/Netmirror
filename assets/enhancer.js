@@ -7970,19 +7970,19 @@
           if (animBtn) {
             animBtn.classList.remove('nm-chip-pop');
             void animBtn.offsetWidth;
-    }
-
-    function ensureOfflineDetailDOM() {
-      let el = document.getElementById('nm-offline-detail-modal');
-      if (el || !document.body) return el;
-      el = document.createElement('div');
-      el.id = 'nm-offline-detail-modal';
-      el.innerHTML = `
-        <div class="nm-odm-card" role="dialog" aria-modal="true" aria-label="Details">
-          <div class="nm-odm-hero">
-            <img id="nm-odm-poster" src="" alt="">
-            <div class="nm-odm-hero-grad"></div>
-            <button type="button" class="nm-odm-back" id="nm-odm-back" aria-label="Back">${ICONS.chevLeft}</button>
+            animBtn.classList.add('nm-chip-pop');
+          }
+          bodyEl.querySelectorAll('[data-q]').forEach(function (btn) {
+            const qi = Number(btn.getAttribute('data-q'));
+            btn.classList.toggle('selected', qi === selQIdx);
+            const szEl = btn.querySelector('.nm-dl-chip-size');
+            if (szEl) {
+              const tot = computeTotalBytes(qi);
+              szEl.textContent = tot > 0 ? formatBytesHuman(tot) : '';
+            }
+          });
+          bodyEl.querySelectorAll('[data-a]').forEach(function (btn) {
+            btn.classList.toggle('selected', selAIdxs.has(Number(btn.getAttribute('data-a'))));
             <button type="button" class="nm-odm-close" id="nm-odm-close" aria-label="Close details">${ICONS.close}</button>
           </div>
           <div class="nm-odm-body">
