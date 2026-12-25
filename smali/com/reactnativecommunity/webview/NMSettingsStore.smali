@@ -12,11 +12,11 @@
 
 
 # static fields
-.field public static final APP_BUILD:I = 0x181
+.field public static final APP_BUILD:I = 0x182
 
-.field public static final APP_CHANNEL:Ljava/lang/String; = "Beta 1"
+.field public static final APP_CHANNEL:Ljava/lang/String; = "Beta 2"
 
-.field public static final APP_VERSION:Ljava/lang/String; = "3.8.5"
+.field public static final APP_VERSION:Ljava/lang/String; = "3.8.6"
 
 .field public static final DEF_BLUR_PX:I = 0xc
 
