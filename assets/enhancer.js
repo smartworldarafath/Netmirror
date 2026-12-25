@@ -6061,19 +6061,19 @@
       filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7));
       transition: transform 120ms ease;
     }
-      -webkit-backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
-      border-left: 1px solid rgba(255, 255, 255, 0.14);
-      z-index: 12;
-      display: flex;
-      flex-direction: column;
-      transform: translate3d(104%, 0, 0);
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .nm-op-menu.open { transform: translate3d(0, 0, 0); }
-    .nm-op-menu-tabs {
-      display: flex;
-      align-items: center;
-      padding: 8px 10px;
+    #nm-offline-player .nm-op-jw-icon:active { transform: scale(0.9); }
+    #nm-offline-player .nm-op-jw-next {
+      position: absolute;
+      right: 6px;
+      bottom: 4px;
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.78);
+      color: #0b0b0e;
+      font-size: 12px;
+      font-weight: 700;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       gap: 6px;
     }
