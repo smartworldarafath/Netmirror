@@ -14779,3 +14779,5 @@
       '  background: rgba(32, 25, 27, 0.72) !important;',
       '}',
       /* Default Details Modal */
+      'html[data-nm-ui="default"] #exampleModalScrollable .modal-content {',
+      '  background: linear-gradient(180deg, rgba(24, 15, 18, 0.99) 0%, #080607 42%) !important;',
