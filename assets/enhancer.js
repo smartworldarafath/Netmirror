@@ -15053,3 +15053,5 @@
       'html[data-nm-ui="nothing"] #exampleModalScrollable .casting {',
       '  font-size: 12px !important; color: #9ca3af !important; text-transform: uppercase !important;',
       '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .model-rating-box .btn-main {',
+      '  border: 1px solid rgba(255, 255, 255, 0.14) !important;',
