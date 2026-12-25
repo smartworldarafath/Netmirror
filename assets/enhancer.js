@@ -8775,19 +8775,19 @@
         p.classList.add('show');
         clearTimeout(p._t);
         p._t = setTimeout(function () { p.classList.remove('show'); }, 480);
+      }
 
-        const statCls = it.status === 'downloading' ? 'nm-dl-speed-badge' : (isWaitNet ? 'nm-dl-wait-badge' : '');
-        card.innerHTML =
-          '<div class="nm-dl-card-main">' +
-            '<div class="nm-dl-chk">' + (isSel ? '✓' : '') + '</div>' +
-            '<img class="nm-dl-card-thumb" src="' + escapeHtml(thumbSrc) + '" alt="" onerror="this.src=\'' + escapeHtml(it.poster || '') + '\'">' +
-            '<div class="nm-dl-card-body">' +
-              '<div class="nm-dl-card-title">' + escapeHtml(it.title || 'Untitled') + '</div>' +
-              '<div class="nm-dl-card-sub">' + escapeHtml(subLine) + '</div>' +
-              (isActive ? '<div class="nm-dl-progress-track"><div class="nm-dl-progress-bar" style="width:' + pct + '%;"></div></div>' : '') +
-              '<div class="nm-dl-card-stats">' +
-                '<span class="' + statCls + '">' + escapeHtml(speedText) + '</span>' +
-                (it.status === 'downloading' ? '<span>' + escapeHtml(formatEtaHuman(it.etaSec)) + '</span>' : '') +
+      let lastTapL = 0;
+      el.querySelector('#nm-op-tap-l').onclick = function () {
+        const now = Date.now();
+        if (now - lastTapL < 320) {
+          vid.currentTime = Math.max(0, vid.currentTime - 10);
+          flashSeekPop('l');
+          lastTapL = 0;
+        } else { lastTapL = now; toggleOverlay(); }
+      };
+      let lastTapR = 0;
+      el.querySelector('#nm-op-tap-r').onclick = function () {
               '</div>' +
             '</div>' +
             ctrlsHtml +
