@@ -14929,19 +14929,19 @@
     if (document.visibilityState === 'visible') {
       if (typeof window.__NM_REASSERT__ === 'function') {
         window.__NM_REASSERT__();
-      '  margin: 7px 2px !important;',
-      '  box-shadow: none !important;',
-      '}',
-      'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active svg,',
-      'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active span,',
-      'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active .nm-dock-icon,',
-      'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active .nm-dock-label {',
-      '  color: #000000 !important;',
-      '  fill: #000000 !important;',
-      '  font-size: 10px !important;',
-      '  text-shadow: none !important;',
-      '  filter: none !important;',
-      '  box-shadow: none !important;',
+      }
+    } else if (__nmSpringRaf) {
+      cancelAnimationFrame(__nmSpringRaf);
+      __nmSpringRaf = 0;
+    }
+  });
+})();
+
+
+// ==========================================
+// 12. v3.8.5 APP UI ENGINE (NEW DEFAULT + NOTHING UI - PIXEL PARITY & ZERO LAG)
+// ==========================================
+(function initAppUiEngine() {
       '}',
       'html[data-nm-ui="nothing"] #nm-dock-ambient,',
       'html[data-nm-ui="nothing"] #nm-dock-bar,',
