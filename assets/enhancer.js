@@ -5724,19 +5724,19 @@
     }
     .nm-off-play-pill {
       flex: 1;
-      color: var(--nm-text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      min-height: 44px;
+      border: none;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #000000;
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
     }
-    .nm-off-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 12px;
-      padding: 0 16px 24px;
-    }
-    .nm-off-grid .nm-off-poster, .nm-off-grid .nm-off-poster img {
-      width: 100%;
     }
     .nm-off-grid .nm-off-poster img {
       aspect-ratio: 2 / 3;
