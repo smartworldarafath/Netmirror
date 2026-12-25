@@ -11515,19 +11515,19 @@
             <div class="nm-radio-circle"></div>
             <div class="nm-item-text">
               <div class="nm-item-title">Selected Elements</div>
-            NMDownloads.setTab('series', 1);
-          } else if (dx > 0 && curCat === 'series') {
-            NMDownloads.setTab('movie', -1);
-          }
-        }
-      }, { passive: true });
-    })();
+              <div class="nm-item-subtitle">Transparent Blur, Home Floating Bar &amp; Glass controls</div>
+            </div>
+          </div>
+        </div>
 
-    // Top-right 3-dot overflow menu & full-screen Download Settings page
-    document.getElementById('nm-dl-menu-btn').addEventListener('click', function (e) {
-      e.stopPropagation();
-      const dd = document.getElementById('nm-dl-dropdown');
-      const willOpen = !dd.classList.contains('open');
+        <div class="nm-section-title" style="display:flex;align-items:center;justify-content:space-between;">
+          <span>Manual Controls</span>
+          <button type="button" class="nm-reset-btn" id="nm-lg-reset-btn">Reset Defaults</button>
+        </div>
+        <div class="nm-card-group" style="padding:18px 16px;">
+          <div class="nm-lg-manual-grid">
+            <div class="nm-lg-ctrl">
+              <div class="nm-lg-ctrl-top"><span>Size</span><span class="nm-lg-ctrl-val" id="nm-lg-val-size">150</span></div>
       closeDropdowns();
       if (willOpen) {
         dd.classList.add('open');
