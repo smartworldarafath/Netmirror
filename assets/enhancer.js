@@ -11203,19 +11203,19 @@
             </div>
           </div>
           <div class="nm-radio-item" data-rate="90">
-    siLiquidSub.className = 'nm-subpage';
-    siLiquidSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">Liquid Glass</div>
-        </div>
-      </div>
-      <div class="nm-content">
-        <div class="nm-section-title">Material</div>
-        <div class="nm-card-group">
-          <div class="nm-item" id="nm-lg-enable-row">
+            <div class="nm-radio-circle"></div>
             <div class="nm-item-text">
+              <div class="nm-item-title">90Hz (Balanced)</div>
+              <div class="nm-item-subtitle">Enhanced fluid scrolling with balanced battery consumption</div>
+            </div>
+          </div>
+          <div class="nm-radio-item" data-rate="120">
+            <div class="nm-radio-circle"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">120Hz (Ultra Smooth 120 FPS)</div>
+              <div class="nm-item-subtitle">Peak fluid animations on high refresh rate displays</div>
+            </div>
+          </div>
               <div class="nm-item-title">Liquid Glass</div>
               <div class="nm-item-subtitle" id="nm-lg-enable-status">Enabled - Glisse optical refraction active</div>
             </div>
