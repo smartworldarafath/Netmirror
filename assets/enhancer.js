@@ -7567,19 +7567,19 @@
 
         // If max variant < 1080p, probe server HD toggle + desktop playlist endpoint once
         let maxH = variantDefs.reduce(function (mx, v) { return Math.max(mx, v.height || 0); }, 0);
-      const modal = ensureDlModalDOM();
-      if (!modal) return;
-      const postId = String(opts.postId || '');
-      if (!postId) return;
-
-      const bodyEl = modal.querySelector('#nm-dl-m-body');
-      const titleEl = modal.querySelector('#nm-dl-m-title');
-      const subEl = modal.querySelector('#nm-dl-m-sub');
-      const posterEl = modal.querySelector('#nm-dl-m-poster');
-
-      const siteModal = document.getElementById('exampleModalScrollable');
-      const fallbackTitle = opts.title || (siteModal && siteModal.querySelector('.model-title') ? siteModal.querySelector('.model-title').textContent.trim() : 'Download');
-      const ott = (getCookieVal('ott') || 'nf').toLowerCase();
+        if (maxH < 1080) {
+          try {
+            if (getCookieVal('hd') !== 'on') {
+              await fetch('/mobile/setting.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest' },
+                body: 'hd=hd',
+                credentials: 'include'
+              });
+              const retryRes = await fetch(playUrl, { credentials: 'same-origin' });
+              const retryData = await retryRes.json();
+              const retryEntry = Array.isArray(retryData) ? retryData[0] : retryData;
+              const retrySrcs = (retryEntry && Array.isArray(retryEntry.sources)) ? retryEntry.sources : [];
       titleEl.textContent = fallbackTitle;
       subEl.innerHTML = '<span class="nm-ott-ico">' + getOttIconSvg(ott) + '</span><span>Fetching available formats...</span>';
       const modalImg = siteModal && siteModal.querySelector('img[src*="imgcdn"], .modal-header img, .video-wrapper img, img');
