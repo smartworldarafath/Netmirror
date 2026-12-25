@@ -8256,18 +8256,18 @@
         <div class="nm-odm-card" role="dialog" aria-modal="true" aria-label="Details">
           <div class="nm-odm-hero">
             <img id="nm-odm-poster" src="" alt="">
-      if (!el || !el.classList.contains('active')) {
-        if (document.body) document.body.classList.remove('nm-op-portrait', 'nm-op-landscape', 'nm-op-inline');
-        return;
-      }
-      const isLand = window.innerWidth > window.innerHeight;
-      const odm = document.getElementById('nm-offline-detail-modal');
-      const hero = odm && odm.classList.contains('active') ? odm.querySelector('.nm-odm-hero') : null;
-      const isInline = !isLand && !!hero;
-      if (isInline && document.documentElement) {
-        const r = hero.getBoundingClientRect();
-        if (r.width > 80 && r.height > 60) {
-          document.documentElement.style.setProperty('--nm-op-top', Math.round(r.top) + 'px');
+            <div class="nm-odm-hero-grad"></div>
+            <button type="button" class="nm-odm-back" id="nm-odm-back" aria-label="Back">${ICONS.chevLeft}</button>
+            <button type="button" class="nm-odm-close" id="nm-odm-close" aria-label="Close details">${ICONS.close}</button>
+          </div>
+          <div class="nm-odm-body">
+            <div id="nm-odm-badge"></div>
+            <div class="nm-odm-title" id="nm-odm-title"></div>
+            <div class="nm-odm-specs" id="nm-odm-specs"></div>
+            <button type="button" class="nm-odm-watch-btn" id="nm-odm-watch">${ICONS.play}<span>Watch</span></button>
+            <div class="nm-odm-actions">
+              <button type="button" class="nm-odm-act-btn" id="nm-odm-save-btn">${ICONS.bookmark}<span>Save</span></button>
+              <button type="button" class="nm-odm-act-btn" id="nm-odm-like-btn">${ICONS.heart}<span>Like</span></button>
           document.documentElement.style.setProperty('--nm-op-left', Math.round(r.left) + 'px');
           document.documentElement.style.setProperty('--nm-op-width', Math.round(r.width) + 'px');
           document.documentElement.style.setProperty('--nm-op-height', Math.round(r.height) + 'px');
