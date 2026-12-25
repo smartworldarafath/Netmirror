@@ -9151,19 +9151,19 @@
       }
       if (typeof window.__NM_SYNC_DOWNLOAD_BTN__ === 'function') {
         window.__NM_SYNC_DOWNLOAD_BTN__();
-          sectionsHtml += '<div class="nm-off-sec-title"><span>Downloaded Series</span><span style="font-size:12.5px;color:var(--nm-subtext);">' + fSeries.length + '</span></div>' +
-            '<div class="nm-off-carousel">' + fSeries.map(cardHtml).join('') + '</div>';
-        }
-        if (fMovies.length) {
-          sectionsHtml += '<div class="nm-off-sec-title"><span>Downloaded Movies</span><span style="font-size:12.5px;color:var(--nm-subtext);">' + fMovies.length + '</span></div>' +
-            '<div class="nm-off-carousel">' + fMovies.map(cardHtml).join('') + '</div>';
-        }
-      } else {
-        const heading = offlineSection === 'series' ? 'Downloaded Series' : 'Downloaded Movies';
-        sectionsHtml += '<div class="nm-off-sec-title"><span>' + heading + '</span><span style="font-size:12.5px;color:var(--nm-subtext);">' + visiblePool.length + '</span></div>' +
-          '<div class="nm-off-grid">' + visiblePool.map(cardHtml).join('') + '</div>';
       }
-
+      if (document.body && document.body.hasAttribute('data-nm-offline')) {
+        // Re-render only if count changed to preserve scroll position
+        const doneCount = list.filter(function (i) { return i.status === 'completed'; }).length;
+        if (window.__NM_OFF_LAST_DONE__ !== doneCount) {
+          window.__NM_OFF_LAST_DONE__ = doneCount;
+          renderOfflineAppShell();
+        }
+      }
+      scheduleDlPoll(list);
+      if (typeof window.__NM_SYNC_DOWNLOAD_BTN__ === 'function') {
+        window.__NM_SYNC_DOWNLOAD_BTN__();
+      }
       main.innerHTML =
         '<div class="nm-off-spot" id="nm-off-hero">' +
           '<img src="' + escapeHtml(heroPoster) + '" alt="' + escapeHtml(heroTitle) + '">' +
