@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 1228
+    .line 1230
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$tr:Lorg/json/JSONObject;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$results:Ljava/util/concurrent/ConcurrentHashMap;
@@ -55,7 +55,7 @@
 .method public run()V
     .locals 24
 
-    .line 1232
+    .line 1234
     move-object/from16 v1, p0
 
     const-wide/16 v2, 0x0
@@ -77,7 +77,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 1233
+    .line 1235
     :try_start_1
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$tr:Lorg/json/JSONObject;
 
@@ -91,7 +91,7 @@
 
     move-result-wide v4
 
-    .line 1234
+    .line 1236
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$results:Ljava/util/concurrent/ConcurrentHashMap;
 
     iget-object v6, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$key:Ljava/lang/String;
@@ -108,15 +108,15 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 1271
+    .line 1273
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$latch:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 
-    .line 1235
+    .line 1237
     return-void
 
-    .line 1237
+    .line 1239
     :cond_0
     :try_start_2
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$tr:Lorg/json/JSONObject;
@@ -127,7 +127,7 @@
 
     move-result-object v0
 
-    .line 1238
+    .line 1240
     iget-object v6, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$tr:Lorg/json/JSONObject;
 
     const-string v7, "durs"
@@ -136,7 +136,7 @@
 
     move-result-object v6
 
-    .line 1239
+    .line 1241
     iget-object v7, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$tr:Lorg/json/JSONObject;
 
     const-string v8, "totalDur"
@@ -147,7 +147,7 @@
 
     move-result-wide v7
 
-    .line 1240
+    .line 1242
     if-eqz v0, :cond_b
 
     invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
@@ -158,13 +158,13 @@
 
     goto/16 :goto_5
 
-    .line 1244
+    .line 1246
     :cond_1
     invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
 
     move-result v11
 
-    .line 1245
+    .line 1247
     const/4 v12, 0x4
 
     const/4 v13, 0x1
@@ -198,17 +198,17 @@
 
     move-result-object v12
 
-    .line 1246
+    .line 1248
     :goto_0
     nop
 
-    .line 1247
-    nop
-
-    .line 1248
-    nop
-
     .line 1249
+    nop
+
+    .line 1250
+    nop
+
+    .line 1251
     array-length v5, v12
 
     move-wide v15, v9
@@ -224,7 +224,7 @@
 
     aget v2, v12, v13
 
-    .line 1250
+    .line 1252
     if-ltz v2, :cond_7
 
     if-lt v2, v11, :cond_3
@@ -233,7 +233,7 @@
 
     goto :goto_4
 
-    .line 1251
+    .line 1253
     :cond_3
     invoke-virtual {v0, v2, v4}, Lorg/json/JSONArray;->optString(ILjava/lang/String;)Ljava/lang/String;
 
@@ -243,17 +243,17 @@
 
     move-result-wide v19
 
-    .line 1252
+    .line 1254
     const-wide/16 v17, 0x0
 
     cmp-long v3, v19, v17
 
     if-lez v3, :cond_6
 
-    .line 1253
+    .line 1255
     add-long v9, v9, v19
 
-    .line 1254
+    .line 1256
     move-object/from16 v19, v4
 
     if-eqz v6, :cond_4
@@ -277,7 +277,7 @@
 
     move-wide/from16 v20, v3
 
-    .line 1255
+    .line 1257
     :goto_2
     const-wide v22, 0x3fb999999999999aL    # 0.1
 
@@ -290,26 +290,26 @@
     :cond_5
     move-wide/from16 v3, v20
 
-    .line 1256
+    .line 1258
     :goto_3
     add-double/2addr v15, v3
 
-    .line 1257
+    .line 1259
     add-int/lit8 v14, v14, 0x1
 
     goto :goto_4
 
-    .line 1252
+    .line 1254
     :cond_6
     move-object/from16 v19, v4
 
     goto :goto_4
 
-    .line 1250
+    .line 1252
     :cond_7
     move-object/from16 v19, v4
 
-    .line 1249
+    .line 1251
     :goto_4
     add-int/lit8 v13, v13, 0x1
 
@@ -319,7 +319,7 @@
 
     goto :goto_1
 
-    .line 1260
+    .line 1262
     :cond_8
     if-lez v14, :cond_9
 
@@ -333,7 +333,7 @@
 
     if-lez v0, :cond_9
 
-    .line 1261
+    .line 1263
     long-to-double v2, v9
 
     div-double/2addr v2, v15
@@ -344,7 +344,7 @@
 
     move-result-wide v2
 
-    .line 1262
+    .line 1264
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$results:Ljava/util/concurrent/ConcurrentHashMap;
 
     iget-object v4, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$key:Ljava/lang/String;
@@ -361,13 +361,13 @@
 
     invoke-virtual {v0, v4, v2}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1263
+    .line 1265
     goto :goto_6
 
     :cond_9
     if-lez v14, :cond_a
 
-    .line 1264
+    .line 1266
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$results:Ljava/util/concurrent/ConcurrentHashMap;
 
     iget-object v2, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$key:Ljava/lang/String;
@@ -388,7 +388,7 @@
 
     goto :goto_6
 
-    .line 1266
+    .line 1268
     :cond_a
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$results:Ljava/util/concurrent/ConcurrentHashMap;
 
@@ -404,7 +404,7 @@
 
     goto :goto_6
 
-    .line 1241
+    .line 1243
     :cond_b
     :goto_5
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$results:Ljava/util/concurrent/ConcurrentHashMap;
@@ -421,19 +421,19 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    .line 1271
+    .line 1273
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$latch:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 
-    .line 1242
+    .line 1244
     return-void
 
-    .line 1268
+    .line 1270
     :catchall_0
     move-exception v0
 
-    .line 1269
+    .line 1271
     :try_start_3
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$results:Ljava/util/concurrent/ConcurrentHashMap;
 
@@ -449,19 +449,19 @@
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_1
 
-    .line 1271
+    .line 1273
     :goto_6
     iget-object v0, v1, Lcom/reactnativecommunity/webview/NMDownloadManager$7;->val$latch:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 
-    .line 1272
+    .line 1274
     nop
 
-    .line 1273
+    .line 1275
     return-void
 
-    .line 1271
+    .line 1273
     :catchall_1
     move-exception v0
 
@@ -469,6 +469,6 @@
 
     invoke-virtual {v2}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 
-    .line 1272
+    .line 1274
     throw v0
 .end method
