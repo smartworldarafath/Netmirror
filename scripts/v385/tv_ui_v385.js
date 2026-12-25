@@ -426,3 +426,7 @@
   var curFocus = null;
   function setTvFocus(el) {
     if (curFocus && curFocus.classList) curFocus.classList.remove('nm-tv-focus');
+    curFocus = el;
+    if (el) {
+      el.classList.add('nm-tv-focus');
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
