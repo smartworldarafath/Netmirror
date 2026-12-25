@@ -89,7 +89,7 @@
     .line 125
     const/4 v4, 0x0
 
-    move v5, v4
+    const/4 v5, 0x0
 
     :goto_0
     invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
@@ -116,9 +116,9 @@
 
     add-long/2addr v7, v9
 
-    cmp-long v7, v7, v1
+    cmp-long v9, v7, v1
 
-    if-ltz v7, :cond_0
+    if-ltz v9, :cond_0
 
     .line 128
     invoke-interface {v3, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
