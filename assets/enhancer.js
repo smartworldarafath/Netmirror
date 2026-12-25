@@ -14639,3 +14639,5 @@
     '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">' +
     '<path d="M0 0.5H56M0.5 0V56" stroke="rgba(255,255,255,0.065)" stroke-dasharray="3 4" fill="none"/>' +
     '<path d="M0 3.5V0M0 0H3.5M56 3.5V0M56 0H52.5M0 52.5V56M0 56H3.5M56 52.5V56M56 56H52.5" stroke="rgba(255,255,255,0.16)" stroke-width="1" fill="none"/>' +
+    '</svg>'
+  );
