@@ -11917,19 +11917,19 @@
       } catch (e) {
         return false;
       }
-        saveAndApplyLg({ enabled: !!liquidCb.checked });
-      });
     }
 
-    const lgScopeEntire = document.getElementById('nm-lg-scope-entire');
-    if (lgScopeEntire) {
-      lgScopeEntire.addEventListener('click', function () {
-        lgScopeEntire.classList.remove('nm-shake');
-        void lgScopeEntire.offsetWidth;
-        lgScopeEntire.classList.add('nm-shake');
-        showToast('Entire System Liquid Glass is under development');
-      });
+    function syncAssistiveUI() {
+      const enabled = readAssistiveEnabled();
+      try { localStorage.setItem('nm_assistive_sbutton', enabled ? '1' : '0'); } catch (e) {}
+      const advSubLbl = document.getElementById('nm-adv-assistive-sub');
+      if (advSubLbl) advSubLbl.textContent = enabled ? 'Floating S-Button: On' : 'Floating S-Button: Off';
+      const stLbl = document.getElementById('nm-sbutton-status');
+      if (stLbl) stLbl.textContent = enabled ? 'On — Floating settings icon visible on screen' : 'Off — Floating settings icon is hidden';
+      const toggle = document.getElementById('nm-sbutton-toggle');
+      if (toggle) toggle.checked = enabled;
     }
+
     const lgScopeSel = document.getElementById('nm-lg-scope-selected');
     if (lgScopeSel) {
       lgScopeSel.addEventListener('click', function () {
