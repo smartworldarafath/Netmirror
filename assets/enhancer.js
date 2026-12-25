@@ -14059,19 +14059,19 @@
       const newTray = doc.querySelector('.tray-container') || doc.querySelector('#main') || doc.querySelector('.content');
 
       if (newTray && mainContainer) {
-            try { window.jwplayer().resize('100%', '100%'); } catch (err) {}
-          }
-        }, 90);
-        setTimeout(function () {
-          syncPlayerOrientationClasses();
-          syncJwSettingsTabIndicator(true);
-          if (typeof window.jwplayer === 'function') {
-            try { window.jwplayer().resize('100%', '100%'); } catch (err) {}
-          }
-        }, 280);
-        return;
-      }
-
+        mainContainer.innerHTML = newTray.innerHTML;
+        window.history.pushState(null, '', targetUrl);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        syncTopLeftBrandLogo();
+        if (window.lazyLazy && typeof window.lazyLazy.update === 'function') {
+          try { window.lazyLazy.update(); } catch (err) {}
+        }
+        requestAnimationFrame(function () {
+          mainContainer.style.transition = 'opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1)';
+          mainContainer.style.opacity = '1';
+          mainContainer.style.transform = 'translate3d(0, 0, 0)';
+          setTimeout(function () {
+            mainContainer.style.transform = '';
       if (e.target.closest('.model-btn-play2, .btn-play2, .playerstart, .model-btn-play, .ep-img')) {
         const pEl = document.getElementById('player');
         const alreadyActive = pEl && !pEl.classList.contains('hide');
