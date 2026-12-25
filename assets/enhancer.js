@@ -13605,19 +13605,19 @@
           return;
         }
 
-            if (lbl === 'auto' || lbl === '') continue;
-            const h = Number(levels[i].height) || parseInt(lbl, 10) || 0;
-            const br = Number(levels[i].bitrate) || 0;
-            candidates.push({ idx: i, score: h * 100000 + br });
+        const activeJobId = dlBtn.dataset ? dlBtn.dataset.nmJobId : '';
+        if (activeJobId && !dlBtn.classList.contains('downloadStart')) {
+          const st = dlBtn.dataset.nmJobStatus || '';
+          const br = window.NetMirrorNative;
+          if (br) {
+            try {
+              if (st === 'paused' || st === 'error' || st === 'waiting_network') {
+                if (typeof br.resumeMediaDownload === 'function') br.resumeMediaDownload(activeJobId);
+              } else {
+                if (typeof br.pauseMediaDownload === 'function') br.pauseMediaDownload(activeJobId);
+              }
+            } catch (err) {}
           }
-          if (!candidates.length) return;
-
-          candidates.sort(function (a, b) { return a.score - b.score; });
-          const pref = getPreferredQuality();
-          let pick = candidates[candidates.length - 1]; // high
-          if (pref === 'low') {
-            pick = candidates[0];
-          } else if (pref === 'medium') {
             pick = candidates[Math.floor((candidates.length - 1) / 2)];
           }
 
