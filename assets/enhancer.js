@@ -8723,19 +8723,19 @@
               }
               renderOpMenu();
             };
-          const card = listEl.querySelector('.nm-dl-card[data-dl-id="' + CSS.escape(it.id) + '"]');
-          if (card) updateCardInPlace(card, it);
-        });
-        return;
-      }
-      lastRenderSig = sig;
-
-      const base = getServerBase();
-      listEl.innerHTML = '';
-      items.forEach(function (it, idx) {
-        const st = computeItemStats(it);
-        const isActive = st.isActive;
-        const isPaused = st.isPaused;
+          });
+        } else {
+          menuHdr.textContent = 'Audio Track';
+          const hlsTracks = (activeHls && Array.isArray(activeHls.audioTracks) && activeHls.audioTracks.length) ? activeHls.audioTracks : null;
+          if (hlsTracks && hlsTracks.length > 1) {
+            const curAudioIdx = typeof activeHls.audioTrack === 'number' ? activeHls.audioTrack : 0;
+            menuList.innerHTML = hlsTracks.map(function (at, idx) {
+              const on = idx === curAudioIdx;
+              const nm = at.name || at.lang || ('Audio ' + (idx + 1));
+              return '<button type="button" class="nm-op-menu-opt' + (on ? ' active' : '') + '" data-aidx="' + idx + '"><span>' + (on ? '▶ ' : '') + escapeHtml(nm) + '</span></button>';
+            }).join('');
+            menuList.querySelectorAll('[data-aidx]').forEach(function (b) {
+              b.onclick = function () {
         const isWaitNet = st.isWaitNet;
         const isErr = st.isErr;
         const isDone = st.isDone;
