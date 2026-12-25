@@ -5152,19 +5152,19 @@
     html.nm-theme-light .nm-dl-wait-badge {
       color: #b45309;
     }
-      justify-content: center;
-      border-radius: 6px;
+    .nm-dl-card-ctrls {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+      flex-shrink: 0;
     }
-
-    /* ==========================================
-       13. OFFLINE DETAILS MODAL & PLAYER
-       ========================================== */
-    #nm-offline-detail-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 1000015;
-      background: rgba(0, 0, 0, 0.74);
-      backdrop-filter: blur(12px);
+    .nm-dl-icon-btn {
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.10);
       -webkit-backdrop-filter: blur(12px);
       display: flex;
       align-items: flex-end;
