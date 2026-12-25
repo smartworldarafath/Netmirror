@@ -14866,3 +14866,5 @@
       '  border: none !important;',
       '  box-shadow: none !important;',
       '  padding: 0 !important;',
+      '  -webkit-text-stroke: 0 !important;',
+      '}',
