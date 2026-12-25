@@ -5230,19 +5230,19 @@
       font-weight: 600;
       color: var(--nm-muted);
       text-transform: uppercase;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.13);
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 22px rgba(0, 0, 0, 0.34);
-      color: #ffffff;
+      letter-spacing: 0.4px;
+    }
+    .nm-dl-kv-v {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--nm-text);
+      font-variant-numeric: tabular-nums;
       display: flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease;
+      gap: 6px;
     }
+    .nm-ott-ico {
+      width: 24px;
     .nm-odm-close:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.22); }
     .nm-odm-body {
       padding: 4px 18px 26px;
