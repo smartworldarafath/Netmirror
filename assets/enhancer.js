@@ -14021,19 +14021,19 @@
   function navigateSectionSpa(targetUrl, sectionIdx) {
     if (document.body && document.body.hasAttribute('data-nm-offline')) {
       const targetSec = sectionIdx === 1 ? 'series' : (sectionIdx === 2 ? 'movies' : 'all');
-    }
-  }
-
-  function setupPlayerNavSync() {
-    if (window.__NM_PLAYERN_HOOKED__) return;
-    window.__NM_PLAYERN_HOOKED__ = true;
-
-    document.addEventListener('click', function (e) {
-      if (e.target.closest('#player .jw-settings-topbar-buttons .jw-icon:not(.jw-settings-close)')) {
-        requestAnimationFrame(function () {
-          setTimeout(function () { syncJwSettingsTabIndicator(false); }, 16);
-        });
+      const mainEl = document.getElementById('nm-off-main');
+      if (mainEl) {
+        mainEl.classList.add('fade');
+        setTimeout(function () {
+          NMDownloads.renderOfflineAppShell(targetSec);
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          requestAnimationFrame(function () { mainEl.classList.remove('fade'); });
+        }, 160);
+      } else {
+        NMDownloads.renderOfflineAppShell(targetSec);
       }
+      return;
+    }
       if (e.target.closest('#player .jw-icon-settings, #player .jw-icon-cc, #player [aria-label="Audio Menu"]')) {
         requestAnimationFrame(function () {
           setTimeout(function () { syncJwSettingsTabIndicator(true); }, 24);
