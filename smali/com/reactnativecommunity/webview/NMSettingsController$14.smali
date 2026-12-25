@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 777
+    .line 771
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$14;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$14;->val$searchInput:Landroid/widget/EditText;
@@ -64,7 +64,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
-    .line 780
+    .line 774
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$14;->val$searchInput:Landroid/widget/EditText;
 
     invoke-virtual {p1}, Landroid/widget/EditText;->getVisibility()I
@@ -77,7 +77,7 @@
 
     if-nez p1, :cond_0
 
-    .line 781
+    .line 775
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$14;->val$searchInput:Landroid/widget/EditText;
 
     invoke-virtual {p1}, Landroid/widget/EditText;->animate()Landroid/view/ViewPropertyAnimator;
@@ -110,14 +110,14 @@
 
     invoke-direct {v0, p0}, Lcom/reactnativecommunity/webview/NMSettingsController$14$1;-><init>(Lcom/reactnativecommunity/webview/NMSettingsController$14;)V
 
-    .line 782
+    .line 776
     invoke-virtual {p1, v0}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 783
+    .line 777
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$14;->val$searchInput:Landroid/widget/EditText;
 
     const-string v0, ""
@@ -126,7 +126,7 @@
 
     goto :goto_0
 
-    .line 785
+    .line 779
     :cond_0
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$14;->val$searchInput:Landroid/widget/EditText;
 
@@ -134,12 +134,12 @@
 
     invoke-virtual {p1, v2}, Landroid/widget/EditText;->setVisibility(I)V
 
-    .line 786
+    .line 780
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$14;->val$searchInput:Landroid/widget/EditText;
 
     invoke-virtual {p1, v1}, Landroid/widget/EditText;->setAlpha(F)V
 
-    .line 787
+    .line 781
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$14;->val$searchInput:Landroid/widget/EditText;
 
     iget-object v2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$14;->val$ctx:Landroid/content/Context;
@@ -152,7 +152,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setTranslationY(F)V
 
-    .line 788
+    .line 782
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$14;->val$searchInput:Landroid/widget/EditText;
 
     invoke-virtual {p1}, Landroid/widget/EditText;->animate()Landroid/view/ViewPropertyAnimator;
@@ -187,12 +187,12 @@
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 789
+    .line 783
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$14;->val$searchInput:Landroid/widget/EditText;
 
     invoke-virtual {p1}, Landroid/widget/EditText;->requestFocus()Z
 
-    .line 791
+    .line 785
     :goto_0
     return-void
 .end method
