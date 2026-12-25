@@ -9061,19 +9061,19 @@
               '<div class="nm-dl-card-sub">' + escapeHtml(subLine) + '</div>' +
               (isActive ? '<div class="nm-dl-progress-track"><div class="nm-dl-progress-bar" style="width:' + pct + '%;"></div></div>' : '') +
               '<div class="nm-dl-card-stats">' +
-          renderOfflineAppShell();
-        };
-        const offUpdBtn = hdr.querySelector('#nm-off-update-btn');
-        if (offUpdBtn) {
-          offUpdBtn.onclick = function () {
-            if (window.NetMirrorNative && typeof window.NetMirrorNative.openAppUpdates === 'function') {
-              window.NetMirrorNative.openAppUpdates();
-            } else {
-              createSettingsDOM();
-              openSubpage('nm-sub-updates');
-              fetchLatestGitHubRelease(true);
-            }
-          };
+                '<span class="' + statCls + '">' + escapeHtml(speedText) + '</span>' +
+                (it.status === 'downloading' ? '<span>' + escapeHtml(formatEtaHuman(it.etaSec)) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+            ctrlsHtml +
+          '</div>' +
+          drawerHtml;
+
+        const toggleBtn = card.querySelector('.nm-dl-toggle-btn');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const br = getBridge();
         }
         hdr.querySelector('#nm-off-online-btn').onclick = function () {
           if (typeof navigator !== 'undefined' && navigator.onLine === false) {
