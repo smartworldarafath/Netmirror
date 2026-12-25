@@ -4893,19 +4893,19 @@
       color: #ffffff;
       font-size: 15px;
       font-weight: 700;
-    .nm-dl-select-bar-inner {
-      overflow: hidden;
-      min-height: 0;
-    }
-    .nm-dl-select-bar-box {
+      cursor: pointer;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 8px;
-      padding: 10px 14px;
-      border-radius: 16px;
-      background: var(--nm-surface-2);
-      border: 1px solid var(--nm-border);
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 26px rgba(229, 9, 20, 0.38);
+      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), opacity 140ms ease, background-color 180ms ease;
+    }
+    .nm-dl-start-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
     .nm-dl-select-bar.active {
       grid-template-rows: 1fr;
