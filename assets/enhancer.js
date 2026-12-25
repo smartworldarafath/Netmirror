@@ -7684,19 +7684,19 @@
 
       const subtitles = [{ label: 'None (Skip Subtitles)', file: '', none: true }];
       tracks.forEach(function (t) {
-            if (!sel || sel._nmGlisseMenuHooked) return;
-            sel._nmGlisseMenuHooked = true;
-            function interceptDlMenu(ev) {
-              if (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'ArrowDown') return;
-              ev.preventDefault();
-              ev.stopPropagation();
-              if (typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
-              try { sel.blur(); } catch (err) {}
-              if (ev.type === 'click' || ev.type === 'keydown') {
-                openSeasonPopup(sel, menuTitle);
-              }
-            }
-            sel.addEventListener('mousedown', interceptDlMenu, true);
+        if (t && t.file && (!t.kind || t.kind === 'captions' || /\.(srt|vtt)(\?|$)/i.test(t.file))) {
+          const lbl = String(t.label || 'Subtitle').trim();
+          const fUrl = resolveUrl(t.file, window.location.origin);
+          if (!subtitles.some(function (x) { return !x.none && x.label.toLowerCase() === lbl.toLowerCase(); })) {
+            subtitles.push({ label: lbl, file: fUrl });
+          }
+        }
+      });
+
+      return { qualities: qualities, audios: audios, subtitles: subtitles };
+    }
+
+    function ensureDlModalDOM() {
             sel.addEventListener('click', interceptDlMenu, true);
             sel.addEventListener('keydown', interceptDlMenu, true);
           }
