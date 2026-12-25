@@ -4945,18 +4945,18 @@
     }
     .nm-dl-hdr-btn {
       height: 34px;
-    }
-    .nm-dl-card.anim-in {
-      animation: nm-dl-card-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .nm-dl-card:active {
-      transform: scale(0.978);
-    }
-    .nm-dl-card.removing {
-      opacity: 0;
-      transform: translate3d(42px, 0, 0) scale(0.94);
-      pointer-events: none;
-    }
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 14px rgba(0, 0, 0, 0.20);
+      color: var(--nm-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
     .nm-dl-card.selected {
       border-color: #e50914;
       background: rgba(229, 9, 20, 0.12);
