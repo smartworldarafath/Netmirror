@@ -6152,19 +6152,19 @@
       top: 0;
       right: 0;
       bottom: 0;
+      width: min(64%, 340px);
+      background: rgba(24, 24, 28, var(--nm-glass-alpha, 0.62));
+      backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
+      -webkit-backdrop-filter: blur(var(--nm-blur-px, 22px)) saturate(140%);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      transform: translate3d(104%, 0, 0);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .search-container .searchIcon .search-icon {
-      width: 22px !important;
-      height: 22px !important;
-      background-size: 20px 20px !important;
-      background-position: center center !important;
-      display: block !important;
-    }
-    html.nm-theme-light .search-container .searchIcon {
-      background: rgba(255, 255, 255, 0.74) !important;
-      border-color: rgba(15, 23, 42, 0.12) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 6px 16px rgba(15, 23, 42, 0.10) !important;
-    }
+    .nm-op-menu.open { transform: translate3d(0, 0, 0); }
+    .nm-op-menu-tabs {
     .search-container .searchIcon:active {
       transform: none !important;
     }
