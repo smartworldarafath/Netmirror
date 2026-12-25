@@ -11943,19 +11943,19 @@
     });
     document.getElementById('nm-btn-sys-intensity').addEventListener('click', function () {
       syncIntensityUI();
-      if (!stage || !lens || !bgImg) return;
-
-      function renderWallpaperDataUrl(kind) {
-        const w = 720;
-        const h = 440;
-        const cv = document.createElement('canvas');
-        cv.width = w;
-        cv.height = h;
-        const ctx = cv.getContext('2d');
-        if (!ctx) return '';
-
-        if (kind === 'ribbons') {
-          const baseGrad = ctx.createLinearGradient(0, 0, w, h);
+      if (typeof syncLiquidGlassUI === 'function') syncLiquidGlassUI();
+      openSubpage('nm-sub-system-intensity');
+    });
+    document.getElementById('nm-btn-assistive').addEventListener('click', function () {
+      syncAssistiveUI();
+      openSubpage('nm-sub-assistive');
+    });
+    const sButtonToggle = document.getElementById('nm-sbutton-toggle');
+    const sButtonRow = document.getElementById('nm-sbutton-row');
+    if (sButtonRow && sButtonToggle) {
+      sButtonRow.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('.nm-switch')) return;
+        sButtonToggle.checked = !sButtonToggle.checked;
           baseGrad.addColorStop(0.0, '#092435');
           baseGrad.addColorStop(0.55, '#03121c');
           baseGrad.addColorStop(1.0, '#01070d');
