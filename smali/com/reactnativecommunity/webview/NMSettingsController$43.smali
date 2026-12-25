@@ -20,33 +20,21 @@
 # instance fields
 .field final synthetic this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
-.field final synthetic val$ctx:Landroid/content/Context;
-
 
 # direct methods
-.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/content/Context;)V
+.method constructor <init>(Lcom/reactnativecommunity/webview/NMSettingsController;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
-            0x8010,
-            0x1010
+            0x8010
         }
         names = {
-            null,
             null
         }
     .end annotation
 
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
-
-    .line 1299
+    .line 1357
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$43;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
-
-    iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$43;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -56,24 +44,8 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 3
+    .locals 0
 
-    .line 1300
-    iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$43;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
-
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NMSettingsController$43;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
-
-    iget-object v1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$43;->val$ctx:Landroid/content/Context;
-
-    const/4 v2, 0x0
-
-    invoke-static {v0, v1, v2}, Lcom/reactnativecommunity/webview/NMSettingsController;->access$2300(Lcom/reactnativecommunity/webview/NMSettingsController;Landroid/content/Context;Z)Landroid/view/View;
-
-    move-result-object v0
-
-    const-string v1, "si_blur"
-
-    invoke-virtual {p1, v1, v0}, Lcom/reactnativecommunity/webview/NMSettingsController;->pushPage(Ljava/lang/String;Landroid/view/View;)V
-
+    .line 1358
     return-void
 .end method
