@@ -13800,19 +13800,19 @@
       if (!postId || typeof window.set_model_post !== 'function') return;
       const last = window.__NM_LAST_MODAL_POST__;
       if (last && last.id === String(postId) && (Date.now() - last.ts) < 900) return;
-    dock.setAttribute('aria-label', 'Primary Navigation');
-    dock.innerHTML = `
-      <div id="nm-dock-ambient" class="nm-dock-follower"></div>
-      <div id="nm-dock-top-ref" class="nm-dock-follower"></div>
-      <div id="nm-dock-bar" class="nm-dock-follower"></div>
+      const modal = document.getElementById('exampleModalScrollable');
+      if (!modal || !modal.classList.contains('show') || modal.getAttribute('data-post') !== postId) {
+        window.set_model_post(postId);
+      }
+    });
 
-      <button type="button" data-section="0" class="nm-dock-item" aria-label="Home">
-        <div class="nm-dock-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4.5 10.2L12 3.5l7.5 6.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4.5 19v-8.8z" />
-            <path d="M9.8 20.5v-5.3a1.2 1.2 0 0 1 1.2-1.2h2a1.2 1.2 0 0 1 1.2 1.2v5.3" />
-          </svg>
-        </div>
+    // Capture & normalize spotlight Save (My List) button
+    function getSpotlightPostId() {
+      const btn = document.querySelector('.spotlight .btn-mylist');
+      if (btn && btn.getAttribute('data-post')) return btn.getAttribute('data-post');
+      const playEl = document.querySelector('.spotlight .btn-play[data-post], .spotlight [data-post]');
+      if (playEl && playEl.getAttribute('data-post')) return playEl.getAttribute('data-post');
+      const poster = document.querySelector('.spotlight .header-poster');
         <span class="nm-dock-label">Home</span>
       </button>
 
