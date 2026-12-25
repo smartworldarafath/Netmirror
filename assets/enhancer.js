@@ -7230,19 +7230,19 @@
     }
 
     function getServerBase() {
-          const num = parseFloat(ln.slice(8).split(',')[0]);
-          if (isFinite(num) && num > 0) {
-            nextDur = num;
-            totalDur += num;
-          }
-        } else if (!ln.startsWith('#')) {
-          segs.push(resolveUrl(ln, baseUrl));
-          durs.push(nextDur);
-          nextDur = 6.0;
-        }
+      const br = getBridge();
+      if (br && typeof br.getLocalServerUrl === 'function') {
+        try {
+          const u = br.getLocalServerUrl();
+          if (u) return u;
+        } catch (e) {}
       }
-      if (initUri) {
-        segs.unshift(initUri);
+      if (window.location.origin && window.location.origin.indexOf('http://127.0.0.1:') === 0) {
+        return window.location.origin;
+      }
+      return '';
+    }
+
         durs.unshift(0.1);
       }
       return { segs: segs, durs: durs, totalDur: totalDur, keyUrl: keyUrl, keyMethod: keyMethod, keyIv: keyIv };
