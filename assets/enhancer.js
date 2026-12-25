@@ -7840,19 +7840,19 @@
             const rt = e.time ? '<span class="nm-dl-ep-meta">' + escapeHtml(String(e.time)) + '</span>' : '';
             return '<button type="button" class="nm-dl-ep-item' + (isSel ? ' selected' : '') + '" data-epid="' + escapeHtml(eid) + '">' +
               '<span class="nm-dl-ep-chk">&#10003;</span>' +
-            startBtn.addEventListener('click', async function () {
-              const qObj = streamState.qualities[selQIdx];
-              if (!qObj) return;
+              '<span class="nm-dl-ep-name">' + escapeHtml(label) + '</span>' + rt +
+              '</button>';
+          }).join('');
+          return '<div class="nm-dl-ep-hdr">' +
+            '<div class="nm-dl-label" style="margin:0;">Episodes (<span id="nm-dl-ep-cnt">' + selectedEpIds.size + '</span>/' + episodes.length + ')</div>' +
+            '<button type="button" class="nm-dl-all-btn' + (allSelected ? ' all-on' : '') + '" id="nm-dl-select-all-season">' +
+              (allSelected ? 'Reset to 1 EP' : ('Select All Season (' + episodes.length + ' EP)')) +
+            '</button></div>' +
+            (seasons.length ? '<select class="nm-dl-ep-select" id="nm-dl-season-sel" style="width:100%;">' + sOpts + '</select>' : '') +
+            '<div class="nm-dl-ep-list" id="nm-dl-ep-list">' + itemsHtml + '</div>';
+        }
 
-              const pickedAudios = Array.from(selAIdxs).sort().map(function (i) { return streamState.audios[i]; }).filter(Boolean);
-              if (!pickedAudios.length && streamState.audios[0]) pickedAudios.push(streamState.audios[0]);
-              const pickedSubs = Array.from(selSIdxs).filter(function (i) { return i > 0; }).sort()
-                .map(function (i) { return streamState.subtitles[i]; }).filter(function (s) { return s && s.file; });
-
-              startBtn.disabled = true;
-              startBtn.classList.add('nm-starting');
-              startBtn.innerHTML = '<div class="nm-dl-spin" style="width:18px;height:18px;margin:0;border-width:2px;"></div><span>Preparing download...</span>';
-
+        function updateEpCountAndCta() {
               try {
                 const audioTracksPayload = [];
                 for (let ai = 0; ai < pickedAudios.length; ai++) {
