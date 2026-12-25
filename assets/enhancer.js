@@ -5646,19 +5646,19 @@
       max-height: 64px;
       opacity: 1;
       margin-top: 10px;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
     }
-    .nm-off-info-pill {
-      flex: 1;
-      min-height: 44px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 10px;
-      background: rgba(45, 45, 52, 0.78);
-      backdrop-filter: blur(12px);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
+    .nm-off-main {
+      padding-top: 104px;
+      padding-bottom: 112px;
+      min-height: 100vh;
+      box-sizing: border-box;
+      transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nm-off-main.fade {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
       justify-content: center;
       gap: 7px;
       cursor: pointer;
