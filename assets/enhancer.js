@@ -15002,3 +15002,5 @@
       '  padding: 2px 8px !important;',
       '  background: rgba(255, 255, 255, 0.04) !important;',
       '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable #audio_lang .audio_lang_list a {',
+      '  display: inline-flex !important;',
