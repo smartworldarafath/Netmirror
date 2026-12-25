@@ -7515,19 +7515,19 @@
               const attrs = parseAttrList(ln.slice(13));
               const fallbackLang = (ctx.langList && ctx.langList[audios.length]) || ctx.dLang || '';
               const label = formatAudioLabel(attrs.NAME, attrs.LANGUAGE, fallbackLang, audios.length);
-        }));
-      }
-
-      qualities = qualities.filter(function (q) { return (q.parsed && q.parsed.segs.length) || q.isMp4; });
-      if (!qualities.length) throw new Error('No playable segments found in stream.');
-
-      const subtitles = [{ label: 'None (Skip Subtitles)', file: '', none: true }];
-      tracks.forEach(function (t) {
-        if (t && t.file && (!t.kind || t.kind === 'captions' || /\.(srt|vtt)(\?|$)/i.test(t.file))) {
-          const lbl = String(t.label || 'Subtitle').trim();
-          const fUrl = resolveUrl(t.file, window.location.origin);
-          if (!subtitles.some(function (x) { return !x.none && x.label.toLowerCase() === lbl.toLowerCase(); })) {
-            subtitles.push({ label: lbl, file: fUrl });
+              const rawLang = (attrs.LANGUAGE && attrs.LANGUAGE !== 'und' && attrs.LANGUAGE !== 'unknown') ? attrs.LANGUAGE : (fallbackLang || 'hin');
+              const uri = attrs.URI ? resolveUrl(attrs.URI, mUrl) : '';
+              if (uri && !audios.some(function (a) { return a.uri === uri; })) {
+                audios.push({ label: label, lang: rawLang, uri: uri, isDefault: attrs.DEFAULT === 'YES', bytes: 0 });
+              }
+            }
+          }
+          let foundInf = 0;
+          for (let i = 0; i < mLines.length; i++) {
+            const ln = mLines[i].trim();
+            if (ln.startsWith('#EXT-X-STREAM-INF:')) {
+              foundInf++;
+              const attrs = parseAttrList(ln.slice(18));
           }
         }
       });
