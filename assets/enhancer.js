@@ -10710,19 +10710,19 @@
             </div>
             <div class="nm-chevron">${ICONS.chevRight}</div>
           </div>
-    vqSub.id = 'nm-sub-quality';
-    vqSub.className = 'nm-subpage';
-    vqSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">Video Quality</div>
-        </div>
-      </div>
-      <div class="nm-content">
-        <div class="nm-section-title">Playback Preference</div>
-        <div class="nm-card-group" style="padding:18px 16px;">
-          <div class="nm-item-title" style="margin-bottom:4px;">Select Video Quality</div>
+
+          <div class="nm-item" id="nm-btn-likes">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #ec4899, #e11d48);">${ICONS.likes}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">Likes</div>
+              <div class="nm-item-subtitle">Liked movies &amp; series (Coming soon)</div>
+            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
+          </div>
+
+          <div class="nm-item" id="nm-btn-saved">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">${ICONS.saved}</div>
           <div class="nm-item-subtitle" style="margin-bottom:14px;">Automatically selects preferred stream quality when available</div>
           <div class="nm-capsule-bar" id="nm-vq-tabs" style="margin-bottom:0;">
             <div class="nm-capsule-opt" data-q="low">Low</div>
