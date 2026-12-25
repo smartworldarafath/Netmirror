@@ -7580,19 +7580,19 @@
               const retryData = await retryRes.json();
               const retryEntry = Array.isArray(retryData) ? retryData[0] : retryData;
               const retrySrcs = (retryEntry && Array.isArray(retryEntry.sources)) ? retryEntry.sources : [];
-      titleEl.textContent = fallbackTitle;
-      subEl.innerHTML = '<span class="nm-ott-ico">' + getOttIconSvg(ott) + '</span><span>Fetching available formats...</span>';
-      const modalImg = siteModal && siteModal.querySelector('img[src*="imgcdn"], .modal-header img, .video-wrapper img, img');
-      const livePoster = (modalImg && modalImg.src && modalImg.src.startsWith('http')) ? modalImg.src : '';
-      const ottPoster = (ott === 'pv')
-        ? ('https://imgcdn.kim/pv/341/' + postId + '.jpg')
-        : ((ott === 'dp' || ott === 'hs')
-          ? ('https://imgcdn.kim/hs/v/166/' + postId + '.jpg')
-          : ('https://imgcdn.kim/poster/v/' + postId + '.jpg'));
-      const fallbackPoster = livePoster || ('https://imgcdn.kim/poster/341/' + postId + '.jpg');
-      posterEl.removeAttribute('data-fb1');
-      posterEl.removeAttribute('data-fb2');
-      posterEl.src = ottPoster;
+              for (let ri = 0; ri < retrySrcs.length; ri++) {
+                if (String(retrySrcs[ri].file || '').indexOf('.m3u8') !== -1) {
+                  try { await parseMasterList(resolveUrl(retrySrcs[ri].file, window.location.origin)); } catch (e) {}
+                }
+              }
+            }
+          } catch (e) {}
+          maxH = variantDefs.reduce(function (mx, v) { return Math.max(mx, v.height || 0); }, 0);
+          if (maxH < 1080) {
+            try {
+              const deskBase = ep.playBase.replace('/mobile/', '/');
+              if (deskBase !== ep.playBase) {
+                const dUrl = deskBase + '?id=' + encodeURIComponent(targetId) + '&t=' + encodeURIComponent(ctx.title || '') + '&tm=' + Math.floor(Date.now() / 1000) + '&hd=1';
       posterEl.onerror = function () {
         if (!posterEl.dataset.fb1) { posterEl.dataset.fb1 = '1'; posterEl.src = fallbackPoster; }
         else if (!posterEl.dataset.fb2) { posterEl.dataset.fb2 = '1'; posterEl.src = 'https://imgcdn.kim/poster/h/' + postId + '.jpg'; }
