@@ -14898,3 +14898,5 @@
       '  color: #ffffff !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.22) !important;',
       '}',
+      'html[data-nm-ui="nothing"] .spotlight .spotlight-img,',
+      'html[data-nm-ui="nothing"] .spotlight .box-shadow-img {',
