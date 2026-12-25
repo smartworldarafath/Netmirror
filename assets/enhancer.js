@@ -14877,19 +14877,19 @@
         if (st.moved) {
           st.sw._nmSwSuppressClickUntil = Date.now() + 360;
           const nextChecked = st.pos >= 0.5;
-      '  background: rgba(20, 20, 22, 0.92) !important;',
-      '  border: 1px solid rgba(255, 255, 255, 0.16) !important;',
-      '  color: #ffffff !important;',
-      '  font-size: 12px !important;',
-      '  backdrop-filter: none !important;',
-      '  -webkit-backdrop-filter: none !important;',
-      '}',
-      'html[data-nm-ui="nothing"] .spotlight .btn-play {',
-      '  height: 46px !important;',
-      '  border-radius: 9999px !important;',
-      '  background: #ffffff !important;',
-      '  color: #000000 !important;',
-      '  border: none !important;',
+          if (nextChecked !== st.cb.checked) {
+            st.cb.checked = nextChecked;
+            st.cb.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        }
+      }
+      window.addEventListener('pointerup', endSwitchDrag, { passive: true });
+      window.addEventListener('pointercancel', endSwitchDrag, { passive: true });
+      document.addEventListener('click', function (e) {
+        const sw = e.target && e.target.closest && e.target.closest('label.nm-switch');
+        if (sw && sw._nmSwSuppressClickUntil && Date.now() < sw._nmSwSuppressClickUntil) {
+          e.preventDefault();
+          e.stopPropagation();
       '}',
       'html[data-nm-ui="nothing"] .spotlight .btn-play.btn-mylist {',
       '  height: 46px !important;',
