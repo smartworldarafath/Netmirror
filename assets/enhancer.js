@@ -10671,19 +10671,19 @@
           </div>
         </div>
 
-            <label class="nm-switch">
-              <input type="checkbox" id="nm-dark-checkbox">
-              <span class="nm-slider"></span>
-            </label>
-          </div>
-          <div class="nm-item" id="nm-follow-sys-row">
+        <div class="nm-section-title" data-sec="beta">Beta Testing</div>
+        <div class="nm-card-group" data-sec="beta">
+          <div class="nm-item" id="nm-btn-beta-testing" data-keywords="beta testing experimental features">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #06b6d4, #0284c7);">${ICONS.beta}</div>
+            <div class="nm-item-vsep"></div>
             <div class="nm-item-text">
-              <div class="nm-item-title">Follow system</div>
-              <div class="nm-item-subtitle" id="nm-follow-sys-status">Follow your device Dark/Light theme</div>
+              <div class="nm-item-title">Beta Testing</div>
+              <div class="nm-item-subtitle">Experimental beta features &amp; early previews</div>
             </div>
-            <label class="nm-switch">
-              <input type="checkbox" id="nm-follow-sys-checkbox">
-              <span class="nm-slider"></span>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
+          </div>
+        </div>
+      </div>
             </label>
           </div>
         </div>
