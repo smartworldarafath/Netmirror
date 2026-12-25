@@ -12644,19 +12644,19 @@
 
         const releaseName = release.name || latestTag;
         let apkAsset = null;
-      wrap.innerHTML = svgMarkup;
-      rawIcon.parentNode.replaceChild(wrap, rawIcon);
-    }
-  }
+        if (release.assets && release.assets.length > 0) {
+          apkAsset = release.assets.find(function (a) { return a.name && a.name.toLowerCase().endsWith('.apk'); }) || release.assets[0];
+        }
+        const downloadUrl = apkAsset ? apkAsset.browser_download_url : release.html_url;
+        const assetSizeText = (apkAsset && apkAsset.size) ? ' (' + (apkAsset.size / (1024 * 1024)).toFixed(1) + ' MB)' : '';
 
-  let _activeHoldJobId = '';
-
-  function ensureDlHoldModal() {
-    let holdModal = document.getElementById('nm-dl-hold-modal');
-    if (holdModal) return holdModal;
-    holdModal = document.createElement('div');
-    holdModal.id = 'nm-dl-hold-modal';
-    holdModal.innerHTML =
+        resultGroup.innerHTML = `
+          <div class="nm-item" style="flex-direction:column; align-items:flex-start; cursor:default;">
+            <div style="display:flex; justify-content:space-between; width:100%; align-items:center; gap:8px;">
+              <div class="nm-item-title" style="color:#e50914;">${escapeHtml(releaseName)}</div>
+              <span class="nm-pill-badge">${escapeHtml(latestTag)}</span>
+            </div>
+            <div id="nm-upd-notes" class="nm-item-subtitle" style="margin-top:8px; max-height:130px; overflow-y:auto; white-space:pre-line; width:100%;"></div>
       '<div class="nm-dl-hold-card">' +
         '<div class="nm-dl-hold-title" id="nm-dl-hold-title">Active Download</div>' +
         '<div class="nm-dl-hold-sub" id="nm-dl-hold-sub">Choose whether to continue or cancel this download.</div>' +
