@@ -105,3 +105,7 @@
     '  font-family: var(--tv-dot-font); text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px;',
     '}',
     'html[data-nm-ui="nothing"] #nm-tv-topbar .nm-tv-nav-btn.active {',
+    '  background: #ffffff; color: #06080b; box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);',
+    '}',
+    '#nm-tv-topbar .nm-tv-right { display: flex; align-items: center; gap: 12px; }',
+    '#nm-tv-topbar .nm-tv-icon-btn {',
