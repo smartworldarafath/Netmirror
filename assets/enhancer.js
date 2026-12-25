@@ -11800,19 +11800,19 @@
         const dx = e.changedTouches[0].clientX - startX;
         const dy = e.changedTouches[0].clientY - startY;
         if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.45) {
-      dockTransResetBtn.addEventListener('click', function () {
-        localStorage.setItem('nm_dock_transparency_pct', String(DEFAULT_DOCK_TRANSPARENCY_PCT));
-        syncIntensityUI();
-        showToast('Floating bar transparency reset to default (' + DEFAULT_DOCK_TRANSPARENCY_PCT + '%)');
-      });
-    }
-    document.getElementById('nm-btn-si-blur').addEventListener('click', function () {
-      syncIntensityUI();
-      openSubpage('nm-sub-si-blur');
-    });
-    document.getElementById('nm-btn-si-dock').addEventListener('click', function () {
-      syncIntensityUI();
-      openSubpage('nm-sub-si-dock');
+          const activeOpt = document.querySelector('#nm-dl-tabs .nm-capsule-opt.active');
+          const curCat = activeOpt ? activeOpt.getAttribute('data-cat') : 'movie';
+          if (dx < 0 && curCat === 'movie') {
+            NMDownloads.setTab('series', 1);
+          } else if (dx > 0 && curCat === 'series') {
+            NMDownloads.setTab('movie', -1);
+          }
+        }
+      }, { passive: true });
+    })();
+
+    // Top-right 3-dot overflow menu & full-screen Download Settings page
+    document.getElementById('nm-dl-menu-btn').addEventListener('click', function (e) {
     });
     document.getElementById('nm-btn-si-liquid').addEventListener('click', function () {
       syncLiquidGlassUI();
