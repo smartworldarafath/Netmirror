@@ -14832,3 +14832,5 @@
       'html[data-nm-ui="default"] #exampleModalScrollable .model-table {',
       '  background: rgba(32, 25, 27, 0.72) !important;',
       '  border: 1px solid rgba(255, 255, 255, 0.10) !important;',
+      '  border-radius: 16px !important;',
+      '  overflow: hidden !important;',
