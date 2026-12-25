@@ -12034,19 +12034,19 @@
     const dockBlurBadge = document.getElementById('nm-dock-blur-val-badge');
     const dockBlurResetBtn = document.getElementById('nm-dock-blur-reset-btn');
     const dockTransSlider = document.getElementById('nm-dock-trans-slider');
-            const rad = ctx.createRadialGradient(w * (0.2 + i * 0.12), h * 0.45, 20, w * (0.2 + i * 0.12), h * 0.45, 260);
-            rad.addColorStop(0, i % 2 ? 'rgba(74, 222, 128, 0.50)' : 'rgba(56, 189, 248, 0.45)');
-            rad.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = rad;
-            ctx.fillRect(0, 0, w, h);
-          }
-        } else if (kind === 'ocean') {
-          const g = ctx.createLinearGradient(0, 0, 0, h);
-          g.addColorStop(0, '#082f49');
-          g.addColorStop(0.55, '#0284c7');
-          g.addColorStop(1, '#090d16');
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, w, h);
+    const dockTransBadge = document.getElementById('nm-dock-trans-val-badge');
+    const dockTransResetBtn = document.getElementById('nm-dock-trans-reset-btn');
+    const liquidCb = document.getElementById('nm-liquid-glass-checkbox');
+    function syncIntensityUI() {
+      const px = applyBlurIntensity();
+      const pct = applyTransparencyIntensity();
+      const dpx = applyDockBlurIntensity();
+      const dpct = applyDockTransparencyIntensity();
+      if (blurSlider) blurSlider.value = String(px);
+      if (blurBadge) blurBadge.textContent = px + 'px';
+      if (transSlider) transSlider.value = String(pct);
+      if (transBadge) transBadge.textContent = pct + '%';
+      if (dockBlurSlider) dockBlurSlider.value = String(dpx);
           for (let i = 0; i < 12; i++) {
             ctx.beginPath();
             ctx.moveTo(0, h * 0.2 + i * 28);
