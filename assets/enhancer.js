@@ -14688,3 +14688,5 @@
       'html[data-nm-ui="nothing"] #nm-ui-backdrop {',
       '  background-color: #000000 !important;',
       '  background-image:',
+      '    radial-gradient(circle at 82% 8%, rgba(215, 25, 33, 0.16) 0%, transparent 44%),',
+      '    url("' + GRID_SVG + '") !important;',
