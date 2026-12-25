@@ -148,3 +148,7 @@
     '  object-position: center 22% !important;',
     '  border-radius: 20px !important;',
     '  border: none !important;',
+    '}',
+    'body.nm-tv-10ft .spotlight::after {',
+    '  content: "";',
+    '  position: absolute;',
