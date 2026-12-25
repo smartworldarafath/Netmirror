@@ -5425,19 +5425,19 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 18px 18px 22px;
-      -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(0,0,0,0.72) 0%, transparent 28%, transparent 70%, rgba(0,0,0,0.82) 100%);
+      transition: opacity 220ms ease;
     }
-    html.nm-theme-light .nm-off-header {
-      background: linear-gradient(180deg, rgba(244, 245, 247, 0.95) 0%, rgba(244, 245, 247, 0.78) 70%, transparent 100%);
+    .nm-op-overlay.idle {
+      opacity: 0;
+      pointer-events: none;
     }
-    .nm-off-toprow {
+    .nm-op-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
-    .nm-off-brand {
-      display: inline-flex;
+    .nm-op-btn {
       align-items: center;
       gap: 10px;
     }
