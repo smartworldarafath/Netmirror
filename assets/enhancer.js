@@ -14692,3 +14692,5 @@
       '    url("' + GRID_SVG + '") !important;',
       '  background-size: 100% 100%, 56px 56px !important;',
       '}',
+
+      /* ---- FIX BREAKING BAD / SKIA TILE CORRUPTION: ZERO backdrop-filter INSIDE DETAILS MODAL ---- */
