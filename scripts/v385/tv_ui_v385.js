@@ -69,3 +69,7 @@
     '  -webkit-backdrop-filter: none !important;',
     '}',
     'html[data-nm-ui="nothing"] #nm-tv-topbar {',
+    '  background: linear-gradient(180deg, rgba(6, 8, 11, 0.96) 0%, rgba(6, 8, 11, 0.64) 72%, transparent 100%);',
+    '}',
+    'body.nm-player-active #nm-tv-topbar,',
+    'body.nm-modal-open #nm-tv-topbar,',
