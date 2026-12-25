@@ -12657,19 +12657,19 @@
               <span class="nm-pill-badge">${escapeHtml(latestTag)}</span>
             </div>
             <div id="nm-upd-notes" class="nm-item-subtitle" style="margin-top:8px; max-height:130px; overflow-y:auto; white-space:pre-line; width:100%;"></div>
-      '<div class="nm-dl-hold-card">' +
-        '<div class="nm-dl-hold-title" id="nm-dl-hold-title">Active Download</div>' +
-        '<div class="nm-dl-hold-sub" id="nm-dl-hold-sub">Choose whether to continue or cancel this download.</div>' +
-        '<div class="nm-dl-hold-btns">' +
-          '<button type="button" class="nm-dl-hold-btn cancel" id="nm-dl-hold-cancel">Cancel Download</button>' +
-          '<button type="button" class="nm-dl-hold-btn" id="nm-dl-hold-continue">Continue</button>' +
-        '</div>' +
-      '</div>';
-    holdModal.addEventListener('click', function (e) {
-      if (e.target === holdModal) closeDlHoldModal();
-    });
-    const contBtn = holdModal.querySelector('#nm-dl-hold-continue');
-    const canBtn = holdModal.querySelector('#nm-dl-hold-cancel');
+            <div style="margin-top:14px; width:100%;">
+              <button type="button" id="nm-download-update-btn" style="width:100%; padding:12px; background:#10b981; color:#fff; border:none; border-radius:999px; font-weight:700; cursor:pointer;">
+                Download &amp; Install Update${escapeHtml(assetSizeText)}
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById('nm-upd-notes').textContent = release.body || 'New release available on GitHub.';
+        document.getElementById('nm-download-update-btn').addEventListener('click', function () {
+          if (window.NetMirrorNative && window.NetMirrorNative.downloadUpdate) {
+            window.NetMirrorNative.downloadUpdate(downloadUrl);
+          } else {
+            window.open(downloadUrl, '_blank');
     if (contBtn) contBtn.addEventListener('click', closeDlHoldModal);
     if (canBtn) {
       canBtn.addEventListener('click', function () {
