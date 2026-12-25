@@ -9203,19 +9203,19 @@
 
     function setTab(cat, dir) {
       if (cat !== 'movie' && cat !== 'series') cat = 'movie';
-      getOfflineSection: function () { return offlineSection; },
-      refresh: refreshDownloadsUI,
-      setTab: setTab,
-      isMovieDownloaded: isMovieDownloaded,
-      isItemDownloaded: isItemDownloaded,
-      findModalJob: findModalJob,
-      getItemById: function (id) {
-        return fetchListNative().find(function (x) { return String(x.id || '') === String(id || ''); }) || null;
-      },
-      deleteSelected: function () { deleteIds(Array.from(selectedIds)); },
-      deleteAll: deleteAllInTab,
-      toggleSelectAll: toggleSelectAll,
-      cancelSelection: cancelSelection,
+      const prev = activeTab;
+      activeTab = cat;
+      document.querySelectorAll('#nm-dl-tabs .nm-capsule-opt').forEach(function (el) {
+        el.classList.toggle('active', el.getAttribute('data-cat') === cat);
+      });
+      syncCapsulePill('#nm-dl-tabs', '.nm-capsule-opt', !dir);
+      renderDownloadsList(prev !== cat ? dir : 0);
+    }
+
+    function deleteIds(ids) {
+      if (!ids || !ids.length) return;
+      const listEl = document.getElementById('nm-downloads-list');
+      if (listEl) {
       startPolling: startPolling
     };
   })();
