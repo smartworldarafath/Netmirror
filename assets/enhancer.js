@@ -15115,3 +15115,5 @@
       '  border-radius: 10px !important;',
       '}',
       'html[data-nm-ui="nothing"] .badge, html[data-nm-ui="nothing"] .recent-badge {',
+      '  background: #d71921 !important;',
+      '  color: #ffffff !important;',
