@@ -14667,3 +14667,5 @@
       '#nm-ui-backdrop {',
       '  position: fixed !important;',
       '  inset: 0 !important;',
+      '  z-index: -1 !important;',
+      '  pointer-events: none !important;',
