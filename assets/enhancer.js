@@ -9801,19 +9801,19 @@
         eng.drawN(img, glow, b, cy, fo, 0.8 * fo, [1, 1, 1], 0);
         bar(pr, f, 1 - eng.seg(u, 0, 0.3));
         eng.drawStreaks(eng.seg(u, 0.2, 0.9) * (1 - eng.seg(u, 1.3, 2.0)), zu, u);
-        return r.text();
-      })
-      .then(function (txt) {
-        inFlight = false;
-        if (stopped) return;
-        let res = null;
-        try { res = JSON.parse(txt); } catch (e) {}
-        if (res && res.statusup === 'All Done') {
-          stopBypassTimers();
-          try { sessionStorage.removeItem('nm_bypass_autoretry_count'); } catch (e) {}
-          updateLoaderProgress('Loading catalog...', 100);
-          getActiveOnlineOrigin();
-          if (window.NetMirrorNative && typeof window.NetMirrorNative.flushCookies === 'function') {
+        const o = eng.seg(u, 1.4, 2.0);
+        if (o > 0) {
+          ctx.fillStyle = 'rgba(0,0,0,' + o + ')';
+          ctx.fillRect(0, 0, W, H);
+        }
+        if (u > 2.1) mode = 'done';
+      }
+    }
+
+    function onResize() { eng.resize(); }
+    window.addEventListener('resize', onResize);
+
+    function stop() {
             try { window.NetMirrorNative.flushCookies(); } catch (e) {}
           }
           let navDelay = 80;
