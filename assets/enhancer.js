@@ -8191,19 +8191,19 @@
                   const resStr = String(res || '');
                   if (resStr.startsWith('ERR:')) {
                     throw new Error(resStr);
+                  }
+                  return resStr;
+                }
 
-    function ensureOfflinePlayerDOM() {
-      let el = document.getElementById('nm-offline-player');
-      if (el || !document.body) return el;
-      el = document.createElement('div');
-      el.id = 'nm-offline-player';
-      el.innerHTML = `
-        <video id="nm-op-video" playsinline webkit-playsinline></video>
-        <div class="nm-op-tap-left" id="nm-op-tap-l"></div>
-        <div class="nm-op-tap-right" id="nm-op-tap-r"></div>
-        <div class="nm-op-seek-pop left" id="nm-op-pop-l">-10s</div>
-        <div class="nm-op-seek-pop right" id="nm-op-pop-r">+10s</div>
-        <div class="nm-op-subbox" id="nm-op-subbox"></div>
+                if (targetEps.length <= 1) {
+                  const resStr = await buildAndStartOne(targetEps[0], streamState, 1, 1);
+                  setTimeout(function () {
+                    closeDlModal();
+                    if (resStr.startsWith('WAIT:')) {
+                      showToast(resStr.slice(5) || 'Waiting for allowed network');
+                    } else {
+                      showToast('Download started - Tap Pause to manage');
+                    }
         <div class="nm-op-overlay" id="nm-op-overlay">
           <div class="nm-op-top nm-op-top-land">
             <button type="button" class="nm-op-btn" id="nm-op-back" aria-label="Close player">${ICONS.chevLeft}</button>
