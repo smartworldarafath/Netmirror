@@ -7035,19 +7035,19 @@
         const x1 = cx - r * 0.85, y1 = cy - r * 0.7, x2 = x1 + r * 1.7 * sp, y2 = y1 + r * 1.5 * sp;
         ctx.strokeStyle = '#000';
         ctx.lineWidth = r * 0.36;
-          mode = 'done';
-          completeReconnect();
-        }
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.strokeStyle = '#ff2a3c';
+        ctx.shadowColor = '#ff2a3c';
+        ctx.shadowBlur = 14;
+        ctx.lineWidth = r * 0.15;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
       }
-    }
-
-    function onResize() {
-      eng.resize();
-      if (alive && ready && !rafId && !document.hidden) {
-        rafId = requestAnimationFrame(loop);
-      }
-    }
-    function onVisChange() {
       if (document.hidden) {
         if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       } else if (alive && ready && !rafId && mode !== 'done') {
