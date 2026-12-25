@@ -390,3 +390,7 @@
       } else if (target === 'search') {
         var sBtn = document.querySelector('.btn-search, .search-btn, [data-bs-target="#search"], .nav-search');
         if (sBtn) sBtn.click();
+        else location.href = '/mobile/search';
+      } else if (target === 'series') {
+        location.href = '/mobile/series';
+      } else if (target === 'movies') {
