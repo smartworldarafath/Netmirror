@@ -10852,19 +10852,19 @@
           <button type="button" class="nm-dl-hdr-btn" id="nm-dl-hdr-select">Select</button>
           <button type="button" class="nm-dl-hdr-btn danger" id="nm-dl-hdr-delall">Delete All</button>
           <div class="nm-sub-menu-wrap">
-    // Subpage 8: Advanced Hub (Screen Refresh Rate & System Intensity)
-    const advSub = document.createElement('div');
-    advSub.id = 'nm-sub-advanced';
-    advSub.className = 'nm-subpage';
-    advSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">Advanced</div>
+            <button type="button" class="nm-top-icon-btn" id="nm-dl-menu-btn" aria-label="Downloads options">${ICONS.dots}</button>
+            <div class="nm-sub-dropdown" id="nm-dl-dropdown">
+              <div class="nm-sub-dropdown-item" id="nm-dl-open-settings">${ICONS.gear}<span>Settings</span></div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="nm-content">
-        <div class="nm-section-title">Display</div>
+      <div class="nm-content" id="nm-dl-content">
+        <div class="nm-capsule-bar" id="nm-dl-tabs" role="tablist">
+          <div class="nm-capsule-opt active" data-cat="movie" role="tab" tabindex="0">Movies</div>
+          <div class="nm-capsule-opt" data-cat="series" role="tab" tabindex="0">Series</div>
+        </div>
+        <div class="nm-dl-select-bar" id="nm-dl-select-bar">
         <div class="nm-card-group">
           <div class="nm-item" id="nm-btn-screen-hz">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #7c3aed, #5b21b6);">${ICONS.bolt}</div>
