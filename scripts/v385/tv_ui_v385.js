@@ -295,3 +295,7 @@
     '}',
     'body.nm-tv-10ft #exampleModalScrollable .modal-img { border-radius: 0 !important; object-fit: cover !important; }',
     'body.nm-tv-10ft #exampleModalScrollable .modal-body-d {',
+    '  max-width: 640px !important;',
+    '  padding: 20px 36px 40px 36px !important;',
+    '}',
+    'body.nm-tv-10ft #exampleModalScrollable .nm-modal-back {',
