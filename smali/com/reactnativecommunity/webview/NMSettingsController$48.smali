@@ -55,7 +55,7 @@
         }
     .end annotation
 
-    .line 1464
+    .line 1459
     iput-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$48;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
     iput-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$48;->val$blurVal:Landroid/widget/TextView;
@@ -76,12 +76,12 @@
 .method public onChanged(FZZ)V
     .locals 2
 
-    .line 1467
+    .line 1462
     invoke-static {p1}, Ljava/lang/Math;->round(F)I
 
     move-result p1
 
-    .line 1468
+    .line 1463
     iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$48;->val$blurVal:Landroid/widget/TextView;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -104,7 +104,7 @@
 
     invoke-virtual {p2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1469
+    .line 1464
     iget-boolean p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$48;->val$isDock:Z
 
     if-eqz p2, :cond_0
@@ -119,7 +119,7 @@
 
     goto :goto_0
 
-    .line 1470
+    .line 1465
     :cond_0
     iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$48;->this$0:Lcom/reactnativecommunity/webview/NMSettingsController;
 
@@ -129,7 +129,7 @@
 
     iput p1, p2, Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;->blurPx:I
 
-    .line 1471
+    .line 1466
     :goto_0
     iget-object p2, p0, Lcom/reactnativecommunity/webview/NMSettingsController$48;->val$preview:Lcom/reactnativecommunity/webview/NMSettingsWidgets$BlurPreviewView;
 
@@ -159,7 +159,7 @@
     :goto_1
     invoke-virtual {p2, p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$BlurPreviewView;->setParams(II)V
 
-    .line 1472
+    .line 1467
     if-eqz p3, :cond_2
 
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsController$48;->val$ctx:Landroid/content/Context;
@@ -174,7 +174,7 @@
 
     invoke-static {p1, p2, p3}, Lcom/reactnativecommunity/webview/NMSettingsStore;->save(Landroid/content/Context;Lcom/reactnativecommunity/webview/NMSettingsStore$UiState;Z)V
 
-    .line 1473
+    .line 1468
     :cond_2
     return-void
 .end method
