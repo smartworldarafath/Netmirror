@@ -84,7 +84,7 @@
 
     const v1, 0x3f933333    # 1.15f
 
-    mul-float/2addr v1, p1
+    mul-float v1, v1, p1
 
     const/high16 v2, 0x3f800000    # 1.0f
 
@@ -109,7 +109,7 @@
 
     sub-float/2addr v2, p1
 
-    mul-float/2addr v1, v2
+    mul-float v1, v1, v2
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setTranslationY(F)V
 
