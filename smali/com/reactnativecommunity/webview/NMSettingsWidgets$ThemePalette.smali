@@ -15,6 +15,8 @@
 
 
 # instance fields
+.field public final accentColor:I
+
 .field public final cardFill:I
 
 .field public final cardStroke:I
@@ -26,6 +28,8 @@
 .field public final isAmoled:Z
 
 .field public final isLight:Z
+
+.field public final isNothing:Z
 
 .field public final pillFill:I
 
@@ -42,159 +46,287 @@
 .method public constructor <init>(ZZ)V
     .locals 1
 
-    .line 63
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 64
-    iput-boolean p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->isLight:Z
-
-    .line 65
-    iput-boolean p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->isAmoled:Z
-
     .line 66
-    if-eqz p1, :cond_0
+    const/4 v0, 0x0
+
+    invoke-direct {p0, p1, p2, v0}, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;-><init>(ZZZ)V
 
     .line 67
+    return-void
+.end method
+
+.method public constructor <init>(ZZZ)V
+    .locals 6
+
+    .line 69
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 70
+    iput-boolean p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->isLight:Z
+
+    .line 71
+    iput-boolean p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->isAmoled:Z
+
+    .line 72
+    iput-boolean p3, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->isNothing:Z
+
+    .line 73
+    const v0, 0x28ffffff
+
+    const v1, 0x24ffffff
+
+    const/4 v2, -0x1
+
+    const v3, -0x8e8e86
+
+    const v4, -0x28e6df
+
+    if-eqz p3, :cond_0
+
+    if-nez p1, :cond_0
+
+    .line 74
+    iput v4, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->accentColor:I
+
+    .line 75
+    iput v2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textPrimary:I
+
+    .line 76
+    const p1, -0x635c51
+
+    iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textSecondary:I
+
+    .line 77
+    iput v3, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textMuted:I
+
+    .line 78
+    const p1, -0x33ededec    # -3.8291536E7f
+
+    iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->cardFill:I
+
+    .line 79
+    iput v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->cardStroke:I
+
+    .line 80
+    const p1, 0x26ffffff
+
+    iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->dividerColor:I
+
+    .line 81
+    const p1, -0x26e3e3e1
+
+    iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->pillFill:I
+
+    .line 82
+    iput v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->pillStroke:I
+
+    .line 83
+    const p1, -0xaededec
+
+    iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->dropdownFill:I
+
+    goto/16 :goto_0
+
+    .line 84
+    :cond_0
+    const v5, -0xa000001
+
+    if-eqz p3, :cond_1
+
+    .line 85
+    iput v4, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->accentColor:I
+
+    .line 86
+    const p1, -0xeeeeef
+
+    iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textPrimary:I
+
+    .line 87
+    const p1, -0xadada5
+
+    iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textSecondary:I
+
+    .line 88
+    iput v3, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textMuted:I
+
+    .line 89
+    iput v5, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->cardFill:I
+
+    .line 90
+    const/high16 p1, 0x1f000000
+
+    iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->cardStroke:I
+
+    .line 91
+    const/high16 p1, 0x1a000000
+
+    iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->dividerColor:I
+
+    .line 92
+    const p1, -0x1b1b19
+
+    iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->pillFill:I
+
+    .line 93
+    const/high16 p1, 0x24000000
+
+    iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->pillStroke:I
+
+    .line 94
+    iput v2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->dropdownFill:I
+
+    goto/16 :goto_0
+
+    .line 95
+    :cond_1
+    const p3, -0x1af6ec
+
+    if-eqz p1, :cond_2
+
+    .line 96
+    iput p3, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->accentColor:I
+
+    .line 97
     const p1, -0xf0e8d6
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textPrimary:I
 
-    .line 68
+    .line 98
     const p1, -0xada79a
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textSecondary:I
 
-    .line 69
+    .line 99
     const p1, -0x847c6e
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textMuted:I
 
-    .line 70
+    .line 100
     const p1, -0x22020101
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->cardFill:I
 
-    .line 71
+    .line 101
     const p1, 0x220f172a
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->cardStroke:I
 
-    .line 72
+    .line 102
     const p1, 0x160f172a
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->dividerColor:I
 
-    .line 73
+    .line 103
     const p1, -0x2319140e
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->pillFill:I
 
-    .line 74
+    .line 104
     const p1, 0x260f172a
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->pillStroke:I
 
-    .line 75
-    const p1, -0xa000001
-
-    iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->dropdownFill:I
+    .line 105
+    iput v5, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->dropdownFill:I
 
     goto :goto_0
 
-    .line 76
-    :cond_0
-    const p1, 0x28ffffff
+    .line 106
+    :cond_2
+    const p1, 0x18ffffff
 
-    const v0, -0xa0806
+    const v2, -0xa0806
 
-    if-eqz p2, :cond_1
+    if-eqz p2, :cond_3
 
-    .line 77
-    iput v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textPrimary:I
+    .line 107
+    iput p3, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->accentColor:I
 
-    .line 78
+    .line 108
+    iput v2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textPrimary:I
+
+    .line 109
     const p2, -0x61594e
 
     iput p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textSecondary:I
 
-    .line 79
+    .line 110
     const p2, -0x8f877c
 
     iput p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textMuted:I
 
-    .line 80
+    .line 111
     const p2, -0x33eeece9    # -3.8030428E7f
 
     iput p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->cardFill:I
 
-    .line 81
-    iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->cardStroke:I
+    .line 112
+    iput v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->cardStroke:I
 
-    .line 82
-    const p1, 0x18ffffff
-
+    .line 113
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->dividerColor:I
 
-    .line 83
+    .line 114
     const p1, -0x33e7e4de    # -3.987367E7f
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->pillFill:I
 
-    .line 84
+    .line 115
     const p1, 0x3affffff
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->pillStroke:I
 
-    .line 85
+    .line 116
     const p1, -0x11e7e4de
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->dropdownFill:I
 
     goto :goto_0
 
-    .line 87
-    :cond_1
-    iput v0, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textPrimary:I
+    .line 118
+    :cond_3
+    iput p3, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->accentColor:I
 
-    .line 88
+    .line 119
+    iput v2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textPrimary:I
+
+    .line 120
     const p2, -0x5a5247
 
     iput p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textSecondary:I
 
-    .line 89
+    .line 121
     const p2, -0x847c70
 
     iput p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->textMuted:I
 
-    .line 90
-    const p2, -0x42e2ddd7
+    .line 122
+    const p2, -0x33e1e8e6    # -4.144241E7f
 
     iput p2, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->cardFill:I
 
-    .line 91
-    iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->cardStroke:I
+    .line 123
+    iput v1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->cardStroke:I
 
-    .line 92
-    const p1, 0x19ffffff
-
+    .line 124
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->dividerColor:I
 
-    .line 93
-    const p1, -0x47ded9d2
+    .line 125
+    const p1, -0x37dbe3e1
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->pillFill:I
 
-    .line 94
-    const p1, 0x36ffffff
+    .line 126
+    const p1, 0x33ffffff
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->pillStroke:I
 
-    .line 95
-    const p1, -0x14ddd9d0
+    .line 127
+    const p1, -0xfdfe6e4
 
     iput p1, p0, Lcom/reactnativecommunity/webview/NMSettingsWidgets$ThemePalette;->dropdownFill:I
 
-    .line 97
+    .line 129
     :goto_0
     return-void
 .end method
