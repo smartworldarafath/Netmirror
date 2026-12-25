@@ -13670,19 +13670,19 @@
           }
           if (sid) window.__NM_LAST_MODAL_POST__ = { id: sid, ts: now };
           enhanceModalUI();
-    const topReflectionFollower = document.getElementById('nm-dock-top-ref');
-
-    if (barFollower) {
-      const barWidth = Math.min(34, btnRect.width * 0.46);
-      barFollower.style.width = barWidth + 'px';
-      barFollower.style.transform = 'translate3d(' + (centerX - (barWidth / 2)) + 'px, 0, 0)';
-    }
-    if (ambientFollower) {
-      const glowWidth = btnRect.width * 1.15;
-      ambientFollower.style.width = glowWidth + 'px';
-      ambientFollower.style.transform = 'translate3d(' + (centerX - (glowWidth / 2)) + 'px, 0, 0)';
-    }
-    if (topReflectionFollower) {
+          const modal = document.getElementById('exampleModalScrollable');
+          if (modal) {
+            modal.classList.remove('nm-modal-anim-out', 'nm-modal-anim-in');
+            modal.classList.add('fade');
+            try {
+              const bs = window.bootstrap && window.bootstrap.Modal && window.bootstrap.Modal.getInstance(modal);
+              if (bs) bs._isTransitioning = false;
+            } catch (e) {}
+            if (!modal.classList.contains('show')) {
+              cleanupStaleModalState(false);
+            }
+          }
+          if (document.body) document.body.classList.add('nm-modal-open');
       const topWidth = btnRect.width * 0.65;
       topReflectionFollower.style.width = topWidth + 'px';
       topReflectionFollower.style.transform = 'translate3d(' + (centerX - (topWidth / 2)) + 'px, 0, 0)';
