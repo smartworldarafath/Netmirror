@@ -14034,18 +14034,18 @@
       }
       return;
     }
-      if (e.target.closest('#player .jw-icon-settings, #player .jw-icon-cc, #player [aria-label="Audio Menu"]')) {
-        requestAnimationFrame(function () {
-          setTimeout(function () { syncJwSettingsTabIndicator(true); }, 24);
-        });
-      }
+    const currentIdx = getRouteSectionIndex();
+    if (sectionIdx === currentIdx && window.scrollY > 40) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
 
-      // Intercept JW Player bottom-right Expand/Compress icon for smooth Portrait <-> Landscape toggle
-      if (e.target.closest('#player .jw-icon-fullscreen')) {
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-        const box = document.querySelector('#player .player-box');
+    const mainContainer = document.querySelector('.tray-container') ||
+                          document.querySelector('#main') ||
+                          document.querySelector('.content') ||
+                          document.body;
+
+    mainContainer.style.transition = 'opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1)';
         if (box) {
           box.classList.remove('nm-rot-anim');
           void box.offsetWidth;
