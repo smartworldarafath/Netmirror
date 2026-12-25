@@ -5555,19 +5555,19 @@
       box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
     }
     .nm-off-actions {
-    .nm-off-main {
-      padding-top: 104px;
-      padding-bottom: 112px;
-      min-height: 100vh;
-      box-sizing: border-box;
-      transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .nm-off-main.fade {
-      opacity: 0;
-      transform: translate3d(0, 8px, 0);
-    }
-    .nm-off-spot {
-      position: relative;
+    .nm-off-iconbtn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(0, 0, 0, 0.22);
       margin: 6px 14px 20px;
       height: 410px;
       border-radius: 20px;
