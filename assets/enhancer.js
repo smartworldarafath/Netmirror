@@ -15138,3 +15138,5 @@
   try {
     if (localStorage.getItem('nm_app_ui_style') === 'nothing') initial = 'nothing';
   } catch (e) {}
+  window.__NM_APPLY_APP_UI__(initial);
+  if (!document.body) {
