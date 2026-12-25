@@ -6347,19 +6347,19 @@
     #nm-offline-player #nm-op-back {
       min-width: 36px !important;
       min-height: 36px !important;
-      will-change: scale, translate;
+      border-radius: 50% !important;
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      backdrop-filter: blur(18px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.20) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 16px rgba(0, 0, 0, 0.28) !important;
+      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1) !important;
     }
-    /* Deep Thermal Optimization: zero GPU backdrop-filter composition inside hidden overlays */
-    #nm-settings-screen:not(.active), #nm-settings-screen:not(.active) *,
-    .nm-subpage:not(.active), .nm-subpage:not(.active) *,
-    .nm-sub-dropdown:not(.open), .nm-sub-dropdown:not(.open) *,
-    #exampleModalScrollable:not(.show), #exampleModalScrollable:not(.show) *,
-    #nm-dl-modal:not(.open), #nm-dl-modal:not(.open) *,
-    #nm-offline-detail-modal:not(.open), #nm-offline-detail-modal:not(.open) *,
-    #nm-season-backdrop:not(.open), #nm-season-backdrop:not(.open) *,
-    #nm-profile-modal:not(.open), #nm-profile-modal:not(.open) * {
-      -webkit-backdrop-filter: none !important;
-      backdrop-filter: none !important;
+    #search .btn-search-close:active,
+    #player .btn-payer-back:active,
+    #nm-offline-player #nm-op-back:active {
+      transform: none !important;
+    }
     }
     html.nm-liquid-glass .nm-top-icon-btn,
     html.nm-liquid-glass .nm-sub-back,
