@@ -14228,19 +14228,19 @@
           }
           updateDockIndicator(3);
           return;
-      const closeBtn = document.querySelector('.btn-close2');
-      if (closeBtn) closeBtn.click();
-      return true;
-    }
+        }
+        window.__NM_LAST_ROUTE_IDX__ = sec;
+        if (window.__NM_SETTINGS_OPEN__ && typeof window.__NM_CLOSE_SETTINGS__ === 'function') {
+          window.__NM_CLOSE_SETTINGS__();
+        }
+        updateDockIndicator(sec);
+        navigateSectionSpa(getLegacyNavUrl(sec), sec);
+      });
+    });
 
-    // 6. Search overlay open?
-    const searchEl = document.getElementById('search');
-    if (searchEl && getComputedStyle(searchEl).display !== 'none' && getComputedStyle(searchEl).left === '0px') {
-      const sClose = document.querySelector('.btn-search-close');
-      if (sClose) sClose.click();
-      return true;
-    }
-
+    requestAnimationFrame(function () {
+      updateDockIndicator(window.__NM_SETTINGS_OPEN__ ? 3 : getRouteSectionIndex());
+    });
     // 7. Normal browser history back?
     const isHome = window.location.pathname.includes('/mobile/home') || window.location.pathname === '/';
     if (window.history.length > 1 && !isHome) {
