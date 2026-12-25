@@ -6866,19 +6866,19 @@
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
     }
-    msg.id = 'nm-off-anim-msg';
-    const h1 = document.createElement('h1');
-    h1.textContent = 'No Internet Connection';
-    const p = document.createElement('p');
-    p.textContent = 'Check your Wi-Fi or mobile data and try again.';
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'nm-off-anim-btn';
-    btn.textContent = 'Try Again';
-    const dlBtn = document.createElement('button');
-    dlBtn.type = 'button';
-    dlBtn.id = 'nm-off-anim-dl';
-    dlBtn.textContent = 'View Downloads';
+    function drawStreaks(k, zu, t) {
+      if (k <= 0) return;
+      ctx.globalCompositeOperation = 'lighter';
+      const rg = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7);
+      rg.addColorStop(0, 'rgba(255,30,60,' + (0.55 * k) + ')');
+      rg.addColorStop(0.5, 'rgba(150,20,200,' + (0.25 * k) + ')');
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, W, H);
+      for (let i = 0; i < streaks.length; i++) {
+        const q = streaks[i];
+        ctx.fillStyle = 'rgba(' + q.c + ',' + (k * q.a * (0.55 + 0.45 * Math.sin(t * q.sp + q.ph)) * 0.55) + ')';
     dlBtn.style.display = options.showDownloadsBtn ? 'inline-block' : 'none';
     msg.appendChild(h1);
     msg.appendChild(p);
