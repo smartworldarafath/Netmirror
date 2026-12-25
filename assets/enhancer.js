@@ -9035,19 +9035,19 @@
           ctrlsHtml = '<div class="nm-dl-card-ctrls" style="display:' + (selectionMode ? 'none' : 'flex') + ';">' +
             '<button type="button" class="nm-dl-icon-btn nm-dl-toggle-btn" aria-label="' + ((isPaused || isErr) ? 'Resume' : 'Pause') + '">' +
               ((isPaused || isErr) ? ICONS.play : ICONS.pause) +
-            </div>
-          </div>
-          <div class="nm-off-search-wrap" id="nm-off-search-wrap">
-            <input type="search" class="nm-search-input" id="nm-off-search-inp" placeholder="Search downloaded movies &amp; series...">
-          </div>
-          <div class="nm-off-cats" id="nm-off-cats">
-            <button type="button" class="nm-off-cat active" data-osec="all">Home</button>
-            <button type="button" class="nm-off-cat" data-osec="series">TV Shows</button>
-            <button type="button" class="nm-off-cat" data-osec="movies">Movies</button>
-          </div>
-        `;
-        root.innerHTML = '';
-        root.appendChild(hdr);
+            '</button>' +
+            '<button type="button" class="nm-dl-icon-btn nm-dl-expand-btn" aria-label="Show download details">' + ICONS.chevDown + '</button>' +
+            '</div>';
+        }
+
+        const drawerHtml = isActive ? (
+          '<div class="nm-dl-drawer"><div class="nm-dl-drawer-inner"><div class="nm-dl-drawer-grid">' +
+            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Downloaded</span><span class="nm-dl-kv-v">' + escapeHtml(formatBytesHuman(downBytes)) + '</span></div>' +
+            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Remaining</span><span class="nm-dl-kv-v">' + escapeHtml(totalBytes > 0 ? formatBytesHuman(remBytes) : 'Estimating...') + '</span></div>' +
+            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Speed &amp; ETA</span><span class="nm-dl-kv-v">' + escapeHtml(isWaitNet ? (it.errorMsg || 'Waiting for network') : (isPaused ? 'Paused' : (isErr ? 'Error' : (formatBytesHuman(it.speedBps || 0) + '/s • ' + formatEtaHuman(it.etaSec))))) + '</span></div>' +
+            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Quality</span><span class="nm-dl-kv-v">' + escapeHtml(it.qualityLabel || 'HD') + '</span></div>' +
+            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Language</span><span class="nm-dl-kv-v">' + escapeHtml(it.audioLabel || 'Original') + '</span></div>' +
+            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Platform</span><span class="nm-dl-kv-v"><span class="nm-ott-ico">' + getOttIconSvg(it.ott) + '</span></span></div>' +
         const mainEl = document.createElement('main');
         mainEl.id = 'nm-off-main';
         mainEl.className = 'nm-off-main';
