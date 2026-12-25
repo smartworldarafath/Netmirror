@@ -5672,19 +5672,19 @@
     }
     @media (min-width: 720px) and (orientation: landscape) {
       .nm-off-spot {
-      color: var(--nm-text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+        margin: 8px 28px 24px;
+        height: 440px;
+      }
     }
-    .nm-off-carousel {
-      display: flex;
-      gap: 11px;
-      padding: 0 16px 22px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+    .nm-off-spot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
     }
-    .nm-off-carousel::-webkit-scrollbar { display: none; }
+    .nm-off-spot-grad {
+      position: absolute;
     .nm-off-poster {
       position: relative;
       width: 122px;
