@@ -9853,19 +9853,19 @@
     };
     return loaderAnimControl;
   }
-    setTimeout(function () {
-      pollVerify();
-      poller = setInterval(pollVerify, 2000);
-    }, 600);
-  }
 
-  // ==========================================
-  // 6. PROFILE POPUP (BUG 2 - ICON-ORIGIN ANIMATED)
-  // ==========================================
-  let profileAnimLock = false;
-
-  function createProfilePopupDOM() {
-    if (!document.body || document.getElementById('nm-profile-pop')) return;
+  function checkAndBypassAd() {
+    const hasCatalog = !!document.querySelector('.tray-container, .bottom-navigation-container');
+    if (hasCatalog) {
+      getActiveOnlineOrigin();
+      if (document.documentElement) document.documentElement.classList.remove('nm-loader-active');
+      if (loaderAnimControl && typeof loaderAnimControl.stop === 'function') {
+        loaderAnimControl.stop();
+        loaderAnimControl = null;
+      }
+      const staleLoader = document.getElementById('nm-seamless-loader');
+      if (staleLoader) staleLoader.remove();
+      try { sessionStorage.removeItem('nm_bypass_autoretry'); } catch (e) {}
     const pop = document.createElement('div');
     pop.id = 'nm-profile-pop';
     pop.innerHTML = `
