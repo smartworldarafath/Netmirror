@@ -11528,19 +11528,19 @@
           <div class="nm-lg-manual-grid">
             <div class="nm-lg-ctrl">
               <div class="nm-lg-ctrl-top"><span>Size</span><span class="nm-lg-ctrl-val" id="nm-lg-val-size">150</span></div>
-      closeDropdowns();
-      if (willOpen) {
-        dd.classList.add('open');
-        animateGlisseMenuEl(dd, true, false);
-      }
-    });
-    document.getElementById('nm-dl-open-settings').addEventListener('click', function (e) {
-      e.stopPropagation();
-      closeDropdowns();
-      syncDlNetworkSettingsUI();
-      openSubpage('nm-sub-dl-settings');
-    });
-    document.getElementById('nm-dl-wifi-row').addEventListener('click', function (e) {
+              <input type="range" class="nm-lg-slider" id="nm-lg-size" min="60" max="240" step="1" value="150">
+            </div>
+            <div class="nm-lg-ctrl">
+              <div class="nm-lg-ctrl-top"><span>Depth</span><span class="nm-lg-ctrl-val" id="nm-lg-val-depth">0.21</span></div>
+              <input type="range" class="nm-lg-slider" id="nm-lg-depth" min="0.05" max="1.00" step="0.01" value="0.21">
+            </div>
+            <div class="nm-lg-ctrl">
+              <div class="nm-lg-ctrl-top"><span>Bend</span><span class="nm-lg-ctrl-val" id="nm-lg-val-bend">0.88</span></div>
+              <input type="range" class="nm-lg-slider" id="nm-lg-bend" min="0" max="3.00" step="0.01" value="0.88">
+            </div>
+            <div class="nm-lg-ctrl">
+              <div class="nm-lg-ctrl-top"><span>Dispersion</span><span class="nm-lg-ctrl-val" id="nm-lg-val-dispersion">0.00</span></div>
+              <input type="range" class="nm-lg-slider" id="nm-lg-dispersion" min="0" max="3.00" step="0.01" value="0.00">
       if (e.target.closest('label.nm-switch')) return;
       const cur = readDlNetworkPrefs();
       saveDlNetworkPrefs(!cur.allowWifi, cur.allowCellular);
