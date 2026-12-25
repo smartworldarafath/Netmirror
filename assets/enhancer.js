@@ -5360,19 +5360,19 @@
     .nm-odm-badge {
       padding: 2px 8px;
       border-radius: 6px;
+      background: var(--nm-pill-bg);
+      border: 1px solid var(--nm-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--nm-text);
     }
-    .nm-op-play {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
+    .nm-odm-watch-btn {
+      margin-top: 16px;
+      width: 100%;
+      min-height: 48px;
       border: none;
-      background: rgba(229, 9, 20, 0.92);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
+      border-radius: 999px;
+      background: #ffffff;
     .nm-op-bottom {
       display: flex;
       flex-direction: column;
