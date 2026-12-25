@@ -10489,19 +10489,19 @@
       animateTabStage('nm-saved-grid', animateDir);
     }
   }
-              <div class="nm-item-subtitle" id="nm-vq-main-sub">Default playback: High</div>
-            </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(appHubSub);
 
-    // Subpage 1: History
-    const histSub = document.createElement('div');
-    histSub.id = 'nm-sub-history';
-    histSub.className = 'nm-subpage';
+  function syncAppearanceUI(animate) {
+    const st = applyThemeClasses(animate === true);
+    const darkRow = document.getElementById('nm-dark-row');
+    const darkCb = document.getElementById('nm-dark-checkbox');
+    const followCb = document.getElementById('nm-follow-sys-checkbox');
+    const amoledCb = document.getElementById('nm-amoled-checkbox');
+    const darkSub = document.getElementById('nm-dark-status');
+    const followSub = document.getElementById('nm-follow-sys-status');
+    const amoledSub = document.getElementById('nm-amoled-status');
+
+    if (darkCb) {
+      darkCb.checked = st.dark;
     histSub.innerHTML = `
       <div class="nm-sub-header">
         <div class="nm-sub-left">
