@@ -200,3 +200,7 @@
     '  padding-right: var(--tv-overscan) !important;',
     '  margin-bottom: 24px !important;',
     '}',
+    'body.nm-tv-10ft .ott-list .ott-act {',
+    '  width: 84px !important; height: 84px !important;',
+    '  min-width: 84px !important; min-height: 84px !important;',
+    '  border-radius: 18px !important;',
