@@ -14748,19 +14748,19 @@
         const vals = [1, 1, 0, 0];
         const noTrans = el.id === 'nm-lg-lens' || el.classList.contains('nm-modal-back') || el.classList.contains('btn-close2') || el.classList.contains('nm-odm-back') || el.classList.contains('nm-odm-close');
         function paint() {
-      '  border: none !important;',
-      '  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;',
-      '}',
-      'html[data-nm-ui="default"] .spotlight .btn-play.btn-mylist, html:not([data-nm-ui]) .spotlight .btn-play.btn-mylist {',
-      '  height: 46px !important;',
-      '  border-radius: 9999px !important;',
-      '  background: rgba(32, 25, 27, 0.78) !important;',
-      '  color: #ffffff !important;',
-      '  border: 1px solid rgba(255, 255, 255, 0.20) !important;',
-      '}',
-      'html[data-nm-ui="default"] .spotlight .spotlight-title, html[data-nm-ui="default"] .spotlight h3,',
-      'html[data-nm-ui="default"] .spotlight span[style*="00"], html:not([data-nm-ui]) .spotlight .spotlight-title {',
-      '  color: #f5f5f7 !important;',
+          el.style.scale = vals[0].toFixed(4) + ' ' + vals[1].toFixed(4);
+          if (!noTrans) {
+            el.style.translate = vals[2].toFixed(2) + 'px ' + vals[3].toFixed(2) + 'px';
+          }
+        }
+        el._nmGlisseSprings = vals.map(function (initV, idx) {
+          return createGlisseSpring(initV, 230, 23.7, function (nv) {
+            vals[idx] = nv;
+            paint();
+          });
+        });
+        return el._nmGlisseSprings;
+      }
       '}',
       'html[data-nm-ui="default"] .tray-link, html[data-nm-ui="default"] .card, html:not([data-nm-ui]) .tray-link {',
       '  border-radius: 12px !important;',
