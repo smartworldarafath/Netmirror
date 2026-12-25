@@ -10411,19 +10411,19 @@
 
   function syncCapsulePill(barSelector, optSelector, instant) {
     const bar = document.querySelector(barSelector);
-
-    // Hub Subpage A: History & Library
-    const libHubSub = document.createElement('div');
-    libHubSub.id = 'nm-sub-library';
-    libHubSub.className = 'nm-subpage';
-    libHubSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">History &amp; Library</div>
-        </div>
-      </div>
-      <div class="nm-content">
+    if (!bar) return;
+    let pill = bar.querySelector('.nm-capsule-pill');
+    if (!pill) {
+      pill = document.createElement('div');
+      pill.className = 'nm-capsule-pill';
+      bar.insertBefore(pill, bar.firstChild);
+    }
+    bar.classList.add('nm-has-pill');
+    const active = bar.querySelector((optSelector || '.nm-capsule-opt') + '.active');
+    if (!active || active.offsetWidth <= 0) {
+      pill.style.opacity = '0';
+      return;
+    }
         <div class="nm-section-title">Your Activity</div>
         <div class="nm-card-group">
           <div class="nm-item" id="nm-btn-history">
