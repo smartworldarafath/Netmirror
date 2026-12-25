@@ -10606,19 +10606,19 @@
       </div>
       <div class="nm-content" id="nm-settings-content">
         <div class="nm-section-title" data-sec="library">Library &amp; Personalization</div>
-    // Subpage 3C: Download Settings (Wi-Fi & Mobile Data Policy)
-    const dlSettingsSub = document.createElement('div');
-    dlSettingsSub.id = 'nm-sub-dl-settings';
-    dlSettingsSub.className = 'nm-subpage';
-    dlSettingsSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">Download Settings</div>
-        </div>
-      </div>
-      <div class="nm-content">
-        <div class="nm-section-title">Network</div>
+        <div class="nm-card-group" data-sec="library">
+          <div class="nm-item" id="nm-btn-library-hub" data-keywords="history likes saved library watch my list">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #f97316, #ef4444);">${ICONS.libraryHub}</div>
+            <div class="nm-item-vsep"></div>
+            <div class="nm-item-text">
+              <div class="nm-item-title">History &amp; Library</div>
+              <div class="nm-item-subtitle">History, Likes &amp; Saved</div>
+            </div>
+            <div class="nm-chevron">${ICONS.chevRight}</div>
+          </div>
+
+          <div class="nm-item" id="nm-btn-downloads" data-keywords="downloads offline movies series paused saved storage">
+            <div class="nm-item-icon" style="background: linear-gradient(135deg, #10b981, #059669);">${ICONS.download}</div>
         <div class="nm-card-group">
           <div class="nm-item" id="nm-dl-wifi-row">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">${ICONS.wifi}</div>
