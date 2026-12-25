@@ -4593,7 +4593,7 @@
       max-width: 480px;
       max-height: 86vh;
       overflow-y: auto;
-      background: var(--nm-surface);
+      scrollbar-width: none;
       color: var(--nm-text);
       border: 1px solid var(--nm-border);
       border-radius: 24px;
