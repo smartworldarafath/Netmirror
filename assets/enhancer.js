@@ -6139,19 +6139,19 @@
       color: #ffffff;
       font-size: 14px;
       font-weight: 700;
-      margin-top: -2px !important;
-      vertical-align: middle !important;
-      border-radius: 50% !important;
-      background: rgba(255, 255, 255, 0.12) !important;
-      backdrop-filter: blur(18px) saturate(165%) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.20) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 6px 18px rgba(0, 0, 0, 0.28) !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      cursor: pointer !important;
-      transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1), background-color 200ms ease !important;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 5;
+    }
+    .nm-op-seek-pop.left { left: 16%; }
+    .nm-op-seek-pop.right { right: 16%; }
+    .nm-op-seek-pop.show { opacity: 1; transform: translateY(-50%) scale(1.06); }
+    .nm-op-menu {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
     }
     .search-container .searchIcon .search-icon {
       width: 22px !important;
