@@ -5126,19 +5126,19 @@
     .nm-dl-progress-bar {
       height: 100%;
       background: linear-gradient(90deg, #e50914, #ff4b55);
-    .nm-dl-kv {
+      border-radius: 999px;
+      transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nm-dl-card-stats {
+      margin-top: 6px;
       display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .nm-dl-kv-k {
-      font-size: 11px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--nm-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .nm-dl-kv-v {
+      color: var(--nm-subtext);
+      font-variant-numeric: tabular-nums;
+      gap: 6px;
       font-size: 13px;
       font-weight: 600;
       color: var(--nm-text);
