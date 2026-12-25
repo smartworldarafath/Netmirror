@@ -8944,19 +8944,19 @@
       const st = computeItemStats(it);
       syncCardControlsInPlace(card, it);
       const subEl = card.querySelector('.nm-dl-card-sub');
-        });
+      if (subEl) subEl.textContent = st.subLine;
+      const barEl = card.querySelector('.nm-dl-progress-bar');
+      if (barEl) barEl.style.width = st.pct + '%';
+      const statsEl = card.querySelector('.nm-dl-card-stats');
+      if (statsEl) {
+        const cls = it.status === 'downloading' ? 'nm-dl-speed-badge' : (st.isWaitNet ? 'nm-dl-wait-badge' : '');
+        statsEl.innerHTML = '<span class="' + cls + '">' + escapeHtml(st.speedText) + '</span>' +
+          (it.status === 'downloading' ? '<span>' + escapeHtml(formatEtaHuman(it.etaSec)) + '</span>' : '');
       }
-      setTimeout(function () {
-        const br = getBridge();
-        if (br && typeof br.deleteMediaDownloads === 'function') {
-          br.deleteMediaDownloads(JSON.stringify(ids));
-        }
-        ids.forEach(function (id) { selectedIds.delete(id); expandedIds.delete(id); });
-        selectionMode = false;
-        refreshDownloadsUI();
-        showToast('Deleted from Downloads');
-      }, 210);
-    }
+      const kvs = card.querySelectorAll('.nm-dl-drawer .nm-dl-kv-v');
+      if (kvs && kvs.length >= 3) {
+        kvs[0].textContent = formatBytesHuman(st.downBytes);
+        kvs[1].textContent = st.totalBytes > 0 ? formatBytesHuman(st.remBytes) : 'Estimating...';
 
     function deleteAllInTab() {
       const ids = fetchListNative().filter(function (it) {
