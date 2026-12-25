@@ -14635,3 +14635,5 @@
 // 12. v3.8.5 APP UI ENGINE (NEW DEFAULT + NOTHING UI - PIXEL PARITY & ZERO LAG)
 // ==========================================
 (function initAppUiEngine() {
+  var GRID_SVG = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">' +
