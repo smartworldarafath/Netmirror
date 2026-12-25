@@ -14953,3 +14953,6 @@
       '  background-image:',
       '    radial-gradient(circle at 82% 8%, rgba(215, 25, 33, 0.15) 0%, transparent 45%),',
       '    url("' + GRID_SVG + '") !important;',
+      '  background-size: 100% 100%, 56px 56px !important;',
+      '  border-top: 1px dotted rgba(255, 255, 255, 0.22) !important;',
+      '}',
