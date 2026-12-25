@@ -14713,3 +14713,5 @@
       '#exampleModalScrollable.show .model-info,',
       '#exampleModalScrollable.show .model-btn,',
       '#exampleModalScrollable.show .model-btn-play,',
+      '#exampleModalScrollable.show .model-btn-download,',
+      '#exampleModalScrollable.show .model-description,',
