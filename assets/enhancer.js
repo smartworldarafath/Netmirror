@@ -12177,19 +12177,19 @@
         const valEl = document.getElementById(d.valId);
         const v = Number(cfg[d.key]);
         if (inp) {
-    });
-    darkCb.addEventListener('change', function (e) {
-      e.stopPropagation();
-      if (darkCb.disabled) return;
-      setThemePreferences({ dark: darkCb.checked, amoled: darkCb.checked ? amoledCb.checked : false });
-    });
+          inp.value = d.dec ? v.toFixed(d.dec) : String(Math.round(v));
+          const pct = Math.max(0, Math.min(100, ((v - d.min) / (d.max - d.min)) * 100));
+          inp.style.setProperty('--nm-sl-pct', pct.toFixed(1) + '%');
+        }
+        if (valEl) valEl.textContent = d.dec ? v.toFixed(d.dec) : String(Math.round(v));
+      });
+      if (typeof window.__NM_SYNC_GLISSE_SLIDERS__ === 'function') window.__NM_SYNC_GLISSE_SLIDERS__();
+    }
 
-    document.getElementById('nm-follow-sys-row').addEventListener('click', function (e) {
-      if (e.target.closest('.nm-switch')) return;
-      setThemePreferences({ followSystem: !followCb.checked });
-    });
-    followCb.addEventListener('change', function (e) {
-      e.stopPropagation();
+    function saveAndApplyLg(patch) {
+      const next = Object.assign({}, getLgConfig(), patch, { scope: 'selected' });
+      try { localStorage.setItem('nm_lg_config', JSON.stringify(next)); } catch (e) {}
+      applyLiquidGlass(next);
       setThemePreferences({ followSystem: followCb.checked });
     });
 
