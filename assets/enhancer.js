@@ -10554,19 +10554,19 @@
         applyThemeClasses(false);
       }
     }
-        <div class="nm-capsule-bar" id="nm-saved-tabs">
-          <div class="nm-capsule-opt active" data-cat="series">Series</div>
-          <div class="nm-capsule-opt" data-cat="movie">Movies</div>
-        </div>
-        <div class="nm-tab-stage"><div id="nm-saved-grid"></div></div>
-      </div>
-    `;
-    document.body.appendChild(savedSub);
 
-    // Subpage 3B: Downloads
-    const downloadsSub = document.createElement('div');
-    downloadsSub.id = 'nm-sub-downloads';
-    downloadsSub.className = 'nm-subpage';
+    try {
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mq && typeof mq.addEventListener === 'function') {
+          mq.addEventListener('change', checkSysChange);
+        } else if (mq && typeof mq.addListener === 'function') {
+          mq.addListener(checkSysChange);
+        }
+      }
+    } catch (e) {}
+
+    window.addEventListener('focus', checkSysChange);
     downloadsSub.innerHTML = `
       <div class="nm-sub-header">
         <div class="nm-sub-left">
