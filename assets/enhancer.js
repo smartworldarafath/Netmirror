@@ -14856,3 +14856,5 @@
       'html[data-nm-ui="nothing"] .model-btn-play, html[data-nm-ui="nothing"] .model-btn-download,',
       'html[data-nm-ui="nothing"] .spotlight .btn-play, html[data-nm-ui="nothing"] #header .cat-head .cat-row,',
       'html[data-nm-ui="nothing"] .jw-time-time, html[data-nm-ui="nothing"] .ott-list > h2,',
+      'html[data-nm-ui="nothing"] .ott-list > div:first-child {',
+      '  font-family: var(--nt-dot-font) !important;',
