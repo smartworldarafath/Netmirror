@@ -8126,19 +8126,19 @@
                     }
                   }
 
-            const epLbl = (epItem.epNum || ('E' + (idx + 1))) + (epItem.epTitle ? ' • ' + epItem.epTitle : '');
-            return '<div class="nm-odm-ep-card" data-odm-ep="' + escapeHtml(epItem.id) + '">' +
-              '<div class="nm-odm-ep-thumb"><img src="' + escapeHtml(tImg) + '" alt=""><div class="nm-odm-ep-play">' + ICONS.play + '</div></div>' +
-              '<div style="flex:1;min-width:0;">' +
-                '<div style="font-size:14px;font-weight:700;color:var(--nm-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(epLbl) + '</div>' +
-                '<div style="font-size:12px;color:var(--nm-subtext);margin-top:3px;">' + escapeHtml((epItem.runtime || 'Episode') + ' • ' + (epItem.qualityLabel || 'HD') + ' • ' + formatBytesHuman(epItem.downloadedBytes)) + '</div>' +
-                (epItem.desc ? '<div style="font-size:12px;color:var(--nm-muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + escapeHtml(epItem.desc) + '</div>' : '') +
-              '</div>' +
-            '</div>';
-          }).join('');
-          panelEl.querySelectorAll('[data-odm-ep]').forEach(function (card) {
-            card.addEventListener('click', function () {
-              const target = eps.find(function (x) { return x.id === card.getAttribute('data-odm-ep'); });
+                  const subTracksPayload = [];
+                  await Promise.all(useSubs.map(async function (sObj) {
+                    try {
+                      const sr = await fetch(sObj.file, { mode: 'cors', credentials: 'omit' });
+                      const txt = convertSrtToVtt(await sr.text());
+                      if (txt) subTracksPayload.push({ label: sObj.label, lang: '', vttText: txt });
+                    } catch (e) {}
+                  }));
+
+                  const primaryAudio = useAudios[0] || {};
+                  const audioLabelCombined = useAudios.map(function (a) { return a.label; }).join(', ') || 'Original Audio';
+                  const subLabelCombined = subTracksPayload.map(function (s) { return s.label; }).join(', ');
+                  const totalEstBytes = useQ.isMp4 ? (useQ.videoBytes || 0) : ((useQ.videoBytes || 0) + useAudios.reduce(function (sum, a) { return sum + (a && a.bytes > 0 ? a.bytes : 0); }, 0));
               if (target) openOfflinePlayer(target);
             });
           });
