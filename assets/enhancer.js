@@ -8009,19 +8009,19 @@
           }).join('');
 
           const totEst = computeTotalBytes(selQIdx);
-    }
+          const estStr = totEst > 0 ? ' (' + formatBytesHuman(totEst) + ')' : '';
 
-    function openOfflineDetails(item) {
-      const modal = ensureOfflineDetailDOM();
-      if (!modal || !item) return;
-      const base = getServerBase();
-      const posterImg = modal.querySelector('#nm-odm-poster');
-      posterImg.src = base ? (base + '/dl/' + encodeURIComponent(item.id) + '/poster.jpg') : (item.poster || '');
-      posterImg.onerror = function () { if (item.poster && posterImg.src !== item.poster) posterImg.src = item.poster; };
+          bodyEl.innerHTML = buildEpHtml() +
+            '<div class="nm-dl-label">Quality</div><div class="nm-dl-chips">' + qHtml + '</div>' +
+            '<div class="nm-dl-label">Audio <span class="nm-dl-label-opt">Multi-select (Min 1)</span></div><div class="nm-dl-chips">' + aHtml + '</div>' +
+            '<div class="nm-dl-label">Subtitles <span class="nm-dl-label-opt">Multi-select</span></div><div class="nm-dl-chips">' + sHtml + '</div>' +
+            '<button type="button" class="nm-dl-start-btn" id="nm-dl-start-btn">' + ICONS.download + '<span>Start Download' + estStr + '</span></button>';
 
-      const typeLbl = item.type === 'series' ? 'SERIES' : 'FILM';
-      modal.querySelector('#nm-odm-badge').innerHTML = '<div class="nm-type-badge" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;"><span style="color:#e50914;font-weight:900;font-size:15px;">N</span><span style="font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--nm-subtext);">' + typeLbl + '</span></div>';
-      modal.querySelector('#nm-odm-title').textContent = item.seriesTitle || item.title || 'Downloaded Video';
+          bindEpSelects();
+
+          bodyEl.querySelectorAll('[data-q]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              selQIdx = Number(btn.getAttribute('data-q'));
 
       const parts = [];
       parts.push('<span class="nm-odm-match">' + escapeHtml(item.match || 'Offline Ready') + '</span>');
