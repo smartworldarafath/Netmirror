@@ -14900,3 +14900,5 @@
       '}',
       'html[data-nm-ui="nothing"] .spotlight .spotlight-img,',
       'html[data-nm-ui="nothing"] .spotlight .box-shadow-img {',
+      '  border-radius: 16px !important;',
+      '  border: 1px solid rgba(255, 255, 255, 0.14) !important;',
