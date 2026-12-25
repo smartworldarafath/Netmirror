@@ -14864,3 +14864,5 @@
       'html[data-nm-ui="nothing"] h2.tray-title {',
       '  background: transparent !important;',
       '  border: none !important;',
+      '  box-shadow: none !important;',
+      '  padding: 0 !important;',
