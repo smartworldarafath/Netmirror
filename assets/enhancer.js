@@ -8515,19 +8515,19 @@
           </div>
         </div>
         <div class="nm-op-menu" id="nm-op-menu">
-          vid.currentTime = Math.min(vid.duration || vid.currentTime + 10, vid.currentTime + 10);
-          flashSeekPop('r');
-          lastTapR = 0;
-        } else { lastTapR = now; toggleOverlay(); }
-      };
-      el.onclick = function (e) { if (e.target === vid || e.target === overlay) toggleOverlay(); };
-
-      el.querySelector('#nm-op-back').onclick = closeOfflinePlayer;
-      el.querySelector('#nm-op-fs').onclick = function () {
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.toggleVideoOrientation === 'function') {
-          try { window.NetMirrorNative.toggleVideoOrientation(); } catch (e) {}
-        }
-        setTimeout(syncOfflinePlayerBounds, 90);
+          <div class="nm-op-menu-tabs">
+            <button type="button" class="nm-op-menu-tab active" data-omtab="subs" aria-label="Subtitles">${ICONS.subtitles}</button>
+            <button type="button" class="nm-op-menu-tab" data-omtab="speed" aria-label="Playback Speed">${ICONS.speed}</button>
+            <button type="button" class="nm-op-menu-tab" data-omtab="audio" aria-label="Audio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></button>
+            <button type="button" class="nm-op-jw-btn" id="nm-op-menu-close" style="margin-left:auto;">${ICONS.close}</button>
+          </div>
+          <div class="nm-op-menu-hdr" id="nm-op-menu-hdr">Subtitle Settings</div>
+          <div class="nm-op-menu-list" id="nm-op-menu-list"></div>
+        </div>
+      `;
+      document.body.appendChild(el);
+      return el;
+    }
         setTimeout(syncOfflinePlayerBounds, 280);
         bumpOverlay();
       };
