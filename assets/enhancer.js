@@ -9943,19 +9943,19 @@
         startLoaderCanvasAnimation(loader);
       } catch (e) {}
     }
-      card.style.transform = 'translate(0px, 0px) scale(1)';
-      card.style.opacity = '0';
-      profileAnimLock = false;
-    }
-    card.addEventListener('transitionend', cleanup, { once: true });
-    setTimeout(cleanup, 380);
-  }
 
-  function setupProfileClickHook() {
-    if (window.__NM_PROFILE_HOOKED__) return;
-    window.__NM_PROFILE_HOOKED__ = true;
-    document.addEventListener('click', function (e) {
-      const acc = e.target.closest('.account');
+    const addhash = document.body.getAttribute('data-addhash');
+    if (!addhash) return;
+
+    // Strict single-flight guard per addhash so duplicate init()/load never spams userver or verify2.php
+    if (window.__NM_BYPASS_HASH__ === addhash) return;
+    window.__NM_BYPASS_HASH__ = addhash;
+    const bypassStartTs = Date.now();
+
+    // Ensure addhash cookie matches DOM data-addhash in case WebView dropped or raced it
+    try {
+      const curAdd = getCookieVal('addhash');
+      if (!curAdd || curAdd !== addhash) {
       if (!acc) return;
       e.preventDefault();
       e.stopPropagation();
