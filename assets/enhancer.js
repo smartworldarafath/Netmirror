@@ -7944,19 +7944,19 @@
                   return;
                 }
                 selectedEpIds.delete(eid);
-                  throw new Error(resStr);
-                }
-                setTimeout(function () {
-                  closeDlModal();
-                  if (resStr.startsWith('WAIT:')) {
-                    showToast(resStr.slice(5) || 'Waiting for allowed network');
-                  } else {
-                    showToast('Download started - Tap Pause to manage');
-                  }
-                  refreshDownloadsUI();
-                }, 260);
-              } catch (err) {
-                startBtn.disabled = false;
+              } else {
+                selectedEpIds.add(eid);
+              }
+              row.classList.toggle('selected', selectedEpIds.has(eid));
+              row.classList.remove('nm-chip-pop'); void row.offsetWidth; row.classList.add('nm-chip-pop');
+              updateEpCountAndCta();
+            });
+          });
+        }
+
+        function computeTotalBytes(qIdx) {
+          const q = streamState.qualities[qIdx];
+          if (!q) return 0;
                 startBtn.classList.remove('nm-starting');
                 startBtn.innerHTML = ICONS.download + '<span>Start Download</span>';
                 showToast('Download failed: ' + (err.message || 'Error'));
