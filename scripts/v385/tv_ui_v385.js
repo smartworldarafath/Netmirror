@@ -236,3 +236,7 @@
     '  font-family: var(--tv-dot-font) !important; text-transform: uppercase !important; letter-spacing: 0.06em !important;',
     '}',
     'html[data-nm-ui="nothing"] body.nm-tv-10ft h2.tray-title::after {',
+    '  content: " \\2022"; color: #e11d24 !important; font-weight: 700 !important;',
+    '}',
+    'body.nm-tv-10ft .tray-link, body.nm-tv-10ft .card, body.nm-tv-10ft .tray-item {',
+    '  flex: 0 0 auto !important;',
