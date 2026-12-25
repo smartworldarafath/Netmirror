@@ -15017,3 +15017,5 @@
       '  font-size: 12px !important;',
       '  letter-spacing: 0.04em !important;',
       '  margin-right: 6px !important;',
+      '  text-decoration: none !important;',
+      '}',
