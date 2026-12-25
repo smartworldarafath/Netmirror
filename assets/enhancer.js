@@ -9476,19 +9476,19 @@
       openOfflineDetails: openOfflineDetails,
       closeOfflineDetails: closeOfflineDetails,
       openOfflinePlayer: openOfflinePlayer,
-      ctx.fillStyle = hg;
-      ctx.fillRect(bx, by, fw, h);
-      ctx.restore();
-    }
-
-    function loop(now) {
-      if (!alive || !document.getElementById('nm-seamless-loader')) {
-        stop();
-        return;
-      }
-      rafId = requestAnimationFrame(loop);
-      eng.clearFrame();
-      if (!ready || mode === 'done') return;
+      closeOfflinePlayer: closeOfflinePlayer,
+      renderOfflineAppShell: renderOfflineAppShell,
+      getOfflineSection: function () { return offlineSection; },
+      refresh: refreshDownloadsUI,
+      setTab: setTab,
+      isMovieDownloaded: isMovieDownloaded,
+      isItemDownloaded: isItemDownloaded,
+      findModalJob: findModalJob,
+      getItemById: function (id) {
+        return fetchListNative().find(function (x) { return String(x.id || '') === String(id || ''); }) || null;
+      },
+      deleteSelected: function () { deleteIds(Array.from(selectedIds)); },
+      deleteAll: deleteAllInTab,
       const m = eng.getMetrics();
       const W = m.W, H = m.H;
       const iw = img.naturalWidth, ih = img.naturalHeight;
