@@ -502,3 +502,7 @@
       return;
     }
     if (!typing && (k === 'Escape' || k === 'Backspace')) {
+      var m = document.getElementById('exampleModalScrollable');
+      if (m && m.classList.contains('show')) {
+        var mb = m.querySelector('.nm-modal-back, .btn-close2');
+        if (mb) { e.preventDefault(); mb.click(); return; }
