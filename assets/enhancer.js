@@ -14947,3 +14947,5 @@
       'html[data-nm-ui="nothing"] #nm-dock-bar,',
       'html[data-nm-ui="nothing"] #nm-dock-top-ref { display: none !important; opacity: 0 !important; }',
 
+      /* Nothing Details Modal (matched to 1797928664137.jpg & 1797932520550.jpg) */
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .modal-content {',
