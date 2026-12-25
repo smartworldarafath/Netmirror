@@ -15089,3 +15089,6 @@
       '}',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-table td,',
       'html[data-nm-ui="nothing"] #exampleModalScrollable .model-table th {',
+      '  border-bottom: 1px dotted rgba(255, 255, 255, 0.16) !important;',
+      '}',
+      /* Nothing Search Input */
