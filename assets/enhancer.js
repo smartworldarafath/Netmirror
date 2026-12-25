@@ -10307,19 +10307,19 @@
 
   function openItemFromLibrary(item) {
     if (!item || !item.id) return;
+    if (typeof window.__NM_CLOSE_SETTINGS__ === 'function') {
+      window.__NM_CLOSE_SETTINGS__();
+    }
+    if (typeof window.set_model_post === 'function') {
+      window.set_model_post(item.id);
+    } else {
+      const el = document.querySelector('.post-data[data-post="' + item.id + '"]');
+      if (el) el.click();
+    }
   }
 
-  function createSettingsDOM() {
-    if (!document.body || document.getElementById('nm-settings-screen')) return;
-
-    const isHdOn = document.cookie.indexOf('hd=on') !== -1;
-    const apkSize = (window.NetMirrorNative && window.NetMirrorNative.getApkSizeMb)
-      ? window.NetMirrorNative.getApkSizeMb()
-      : '';
-    const sizeText = apkSize ? ' • ' + apkSize : '';
-
-    // Main Settings Screen (Matches photo_1_2026-11-28_22-13-26.jpg + requested section order)
-    const settingsDiv = document.createElement('div');
+  function renderHistoryList() {
+    const container = document.getElementById('nm-history-list');
     settingsDiv.id = 'nm-settings-screen';
     settingsDiv.innerHTML = `
       <div class="nm-settings-topbar">
