@@ -12112,19 +12112,19 @@
         syncIntensityUI();
         showToast('Floating bar transparency reset to default (' + DEFAULT_DOCK_TRANSPARENCY_PCT + '%)');
       });
-    syncIntensityUI();
-    syncLiquidGlassUI();
-
-    // History clear dropdown
-    document.getElementById('nm-hist-menu-btn').addEventListener('click', function (e) {
-      e.stopPropagation();
-      const dd = document.getElementById('nm-hist-dropdown');
-      const willOpen = !dd.classList.contains('open');
-      closeDropdowns();
-      if (willOpen) { dd.classList.add('open'); animateGlisseMenuEl(dd, true, false); }
+    }
+    document.getElementById('nm-btn-si-blur').addEventListener('click', function () {
+      syncIntensityUI();
+      openSubpage('nm-sub-si-blur');
     });
-    document.getElementById('nm-hist-clear-btn').addEventListener('click', function () {
-      closeDropdowns();
+    document.getElementById('nm-btn-si-dock').addEventListener('click', function () {
+      syncIntensityUI();
+      openSubpage('nm-sub-si-dock');
+    });
+    document.getElementById('nm-btn-si-liquid').addEventListener('click', function () {
+      syncLiquidGlassUI();
+      openSubpage('nm-sub-si-liquid');
+    });
       NMLibrary.clearHistory();
       renderHistoryList();
       showToast('Watch history cleared');
