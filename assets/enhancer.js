@@ -10463,19 +10463,19 @@
       'No Liked ' + (tab === 'series' ? 'Series' : 'Movies') + ' Yet',
       'Tap "Like" inside any movie or series to add it here.',
       false
-    appHubSub.className = 'nm-subpage';
-    appHubSub.innerHTML = `
-      <div class="nm-sub-header">
-        <div class="nm-sub-left">
-          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
-          <div class="nm-sub-title">Appearance &amp; Playback</div>
-        </div>
-      </div>
-      <div class="nm-content">
-        <div class="nm-section-title">Display &amp; Media</div>
-        <div class="nm-card-group">
-          <div class="nm-item" id="nm-btn-appearance">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">${ICONS.appearance}</div>
+    );
+    if (animateDir && prevTab !== tab) {
+      animateTabStage('nm-likes-grid', animateDir);
+    }
+  }
+
+  function renderSavedGrid(cat, animateDir) {
+    const prevTab = window.__NM_SAVED_TAB__ || 'series';
+    window.__NM_SAVED_TAB__ = cat || 'series';
+    const tab = window.__NM_SAVED_TAB__;
+    document.querySelectorAll('#nm-saved-tabs .nm-capsule-opt').forEach(function (el) {
+      el.classList.toggle('active', el.getAttribute('data-cat') === tab);
+    });
             <div class="nm-item-vsep"></div>
             <div class="nm-item-text">
               <div class="nm-item-title">Appearance</div>
