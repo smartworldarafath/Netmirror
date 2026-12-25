@@ -14934,3 +14934,5 @@
       '}',
       'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active svg,',
       'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active span,',
+      'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active .nm-dock-icon,',
+      'html[data-nm-ui="nothing"] #nm-floating-dock .nm-dock-item.active .nm-dock-label {',
