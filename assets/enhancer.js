@@ -9775,19 +9775,19 @@
         const build = eng.seg(t, 0.5, 1.9);
         const br = Math.sin(t * 1.6) * eng.seg(t, 1.9, 2.4);
         const p = [eng.out(eng.seg(t, 0.5, 1.1)), eng.out(eng.seg(t, 0.95, 1.6)), eng.out(eng.seg(t, 1.35, 1.9))];
-      let ctrl = null;
-      try {
-        if (typeof AbortController === 'function') {
-          ctrl = new AbortController();
-          timerId = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 8000);
-        }
-      } catch (e) {}
-
-      const fetchOpts = {
-        method: 'POST',
-        credentials: 'same-origin',
-        cache: 'no-store',
-        headers: {
+        const b = bs * (0.9 + 0.1 * eng.out(build)) * (1 + 0.012 * br);
+        eng.drawN(img, glow, b, cy, 1, build * 0.8 + 0.2 * br, p, 0);
+        if (t > 2) sweep(b, cy, t);
+        curPr += (Math.max(0.04, targetPr) - curPr) * 0.08;
+        bar(curPr, t, eng.seg(t, 1.5, 2.1));
+        const ni = t > 1.7 ? Math.floor((t - 1.7) / 2.4) : -1;
+        if (ni >= 0 && ni !== ci && t1) {
+          const first = ci < 0;
+          ci = ni;
+          t1.classList.remove('show');
+          setTimeout(function () {
+            if (!alive || mode !== 'load' || ci < 0) return;
+            if (tw) tw.textContent = MSG[ci % MSG.length];
           'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
           'X-Requested-With': 'XMLHttpRequest'
         },
