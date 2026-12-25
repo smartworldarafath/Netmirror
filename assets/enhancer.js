@@ -10086,19 +10086,19 @@
         if (res && res.statusup === 'All Done') {
           stopBypassTimers();
           try { sessionStorage.removeItem('nm_bypass_autoretry_count'); } catch (e) {}
-    });
-  }
-
-  function renderCategoryGrid(containerId, list, emptyTitle, emptyDesc, isSaved) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    if (!list.length) {
-      container.innerHTML = `
-        <div class="nm-empty-state">
-          <div class="nm-empty-icon">${isSaved ? ICONS.saved : ICONS.likes}</div>
-          <div style="font-size:16px;font-weight:700;color:var(--nm-text);margin-bottom:6px;">${emptyTitle}</div>
-          <div style="font-size:13px;">${emptyDesc}</div>
-        </div>
+          updateLoaderProgress('Loading catalog...', 100);
+          getActiveOnlineOrigin();
+          if (window.NetMirrorNative && typeof window.NetMirrorNative.flushCookies === 'function') {
+            try { window.NetMirrorNative.flushCookies(); } catch (e) {}
+          }
+          let navDelay = 60;
+          if (loaderAnimControl && typeof loaderAnimControl.finish === 'function') {
+            loaderAnimControl.finish();
+            navDelay = 180;
+          }
+          setTimeout(function () {
+            window.location.replace(window.location.pathname + window.location.search);
+          }, navDelay);
       `;
       return;
     }
