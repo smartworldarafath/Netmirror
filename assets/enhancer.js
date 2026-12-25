@@ -14956,3 +14956,5 @@
       '  background-size: 100% 100%, 56px 56px !important;',
       '  border-top: 1px dotted rgba(255, 255, 255, 0.22) !important;',
       '}',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .modal-header,',
+      'html[data-nm-ui="nothing"] #exampleModalScrollable .modal-img {',
