@@ -13021,19 +13021,19 @@
       const playBtn = modal.querySelector('.model-btn-play, .model-btn-play2, .btn-play2');
       if (playBtn && playBtn.parentElement) {
         dlBtn = document.createElement('button');
+        dlBtn.type = 'button';
+        dlBtn.className = 'btn model-btn-download nm-injected-dl-btn';
+        dlBtn.innerHTML = '<span>Download</span>';
+        playBtn.parentElement.insertBefore(dlBtn, playBtn.nextSibling);
+      }
+    }
+    if (!dlBtn) return;
 
-  function syncOttPlatformClasses() {
-    if (!document.body) return;
-    const ott = (getCookieVal('ott') || 'nf').toLowerCase();
-    const isNonNf = !!ott && ott !== 'nf' && ott !== 'netflix';
-    document.body.classList.toggle('nm-ott-non-nf', isNonNf);
-  }
-
-  function cleanupStaleModalState(force) {
-    try {
-      const modal = document.getElementById('exampleModalScrollable');
-      const isShown = !!(modal && modal.classList.contains('show'));
-      if (force || !isShown) {
+    const isMovieDone = (dataType !== 't') && id && NMDownloads.isMovieDownloaded(id);
+    if (isMovieDone) {
+      dlBtn.style.setProperty('display', 'none', 'important');
+      dlBtn.dataset.nmJobId = '';
+      dlBtn.dataset.nmJobStatus = '';
         document.querySelectorAll('.modal-backdrop').forEach(function (bd) {
           try { bd.remove(); } catch (e) {}
         });
