@@ -386,3 +386,7 @@
           window.NetMirrorNative.openNativeSettings();
         } else if (typeof window.__NM_OPEN_SETTINGS__ === 'function') {
           window.__NM_OPEN_SETTINGS__();
+        }
+      } else if (target === 'search') {
+        var sBtn = document.querySelector('.btn-search, .search-btn, [data-bs-target="#search"], .nav-search');
+        if (sBtn) sBtn.click();
