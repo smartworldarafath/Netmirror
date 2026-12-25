@@ -6840,19 +6840,19 @@
     function drawN(img, glow, bs, cy, a, gl, p, gh) {
       const iw = img.naturalWidth, ih = img.naturalHeight;
       if (!iw || !ih) return;
-      mode: 'no-cors',
-      cache: 'no-store'
-    }).then(function () {
-      clearTimeout(tid);
-      finishProbe(true);
-    }).catch(function () {
-      clearTimeout(tid);
-      finishProbe(false);
-    });
-  }
-
-  function mountOfflineCanvasOverlay(opts) {
-    if (!document.body) return;
+      const L = iw * 0.342, R = iw * 0.646;
+      ctx.save();
+      ctx.translate(W / 2, cy);
+      ctx.scale(bs, bs);
+      ctx.translate(-iw / 2, -ih / 2);
+      if (glow) {
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = cl(gl) * a;
+        ctx.drawImage(glow, -iw * 0.12, -ih * 0.12, iw * 1.24, ih * 1.24);
+      }
+      ctx.globalCompositeOperation = 'lighten';
+      ctx.globalAlpha = a;
+      part(img, 0, 0, L + 2, ih * p[0]);
     const options = opts || {};
     let root = document.getElementById('nm-offline-anim-overlay');
     if (root) {
