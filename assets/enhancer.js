@@ -14858,3 +14858,5 @@
       'html[data-nm-ui="nothing"] .jw-time-time, html[data-nm-ui="nothing"] .ott-list > h2,',
       'html[data-nm-ui="nothing"] .ott-list > div:first-child {',
       '  font-family: var(--nt-dot-font) !important;',
+      '  text-transform: uppercase !important;',
+      '  letter-spacing: 0.06em !important;',
