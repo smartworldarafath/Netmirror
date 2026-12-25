@@ -9866,19 +9866,19 @@
       const staleLoader = document.getElementById('nm-seamless-loader');
       if (staleLoader) staleLoader.remove();
       try { sessionStorage.removeItem('nm_bypass_autoretry'); } catch (e) {}
-    const pop = document.createElement('div');
-    pop.id = 'nm-profile-pop';
-    pop.innerHTML = `
-      <div id="nm-profile-backdrop"></div>
-      <div id="nm-profile-card">
-        <button type="button" id="nm-profile-close" aria-label="Close">✕</button>
-        <div class="nm-app-icon-box" style="width:82px;height:82px;border-radius:20px;margin-bottom:16px;">
-          <img src="${NM_APP_ICON_URI}" alt="NetMirror" />
-        </div>
-        <div id="nm-profile-title">Netmirror Activated Successfully</div>
-        <div id="nm-profile-sub">✓ Active • v${NM_VERSION} (${NM_CHANNEL})</div>
-      </div>
-    `;
+      return;
+    }
+
+    const isUnverified = document.body && (
+      document.body.hasAttribute('data-addhash') ||
+      document.querySelector('.open-support') ||
+      document.querySelector('.info2')
+    );
+
+    if (!isUnverified) return;
+
+    if (document.documentElement) document.documentElement.classList.add('nm-loader-active');
+    if (!document.getElementById('nm-seamless-loader')) {
     document.body.appendChild(pop);
     document.getElementById('nm-profile-backdrop').addEventListener('click', closeProfilePopup);
     document.getElementById('nm-profile-close').addEventListener('click', closeProfilePopup);
