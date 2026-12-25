@@ -10878,19 +10878,19 @@
         </div>
         <div class="nm-tab-stage" id="nm-dl-stage"><div id="nm-downloads-list" class="nm-dl-list"></div></div>
       </div>
-        <div class="nm-card-group">
-          <div class="nm-item" id="nm-btn-sys-intensity">
-            <div class="nm-item-icon" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">${ICONS.blur}</div>
-            <div class="nm-item-vsep"></div>
-            <div class="nm-item-text">
-              <div class="nm-item-title">System Intensity</div>
-              <div class="nm-item-subtitle">Blur intensity, transparency &amp; Liquid Glass</div>
-            </div>
-            <div class="nm-chevron">${ICONS.chevRight}</div>
-          </div>
-        </div>
+    `;
+    document.body.appendChild(downloadsSub);
 
-        <div class="nm-section-title">Assistive</div>
+    // Subpage 3C: Download Settings (Wi-Fi & Mobile Data Policy)
+    const dlSettingsSub = document.createElement('div');
+    dlSettingsSub.id = 'nm-sub-dl-settings';
+    dlSettingsSub.className = 'nm-subpage';
+    dlSettingsSub.innerHTML = `
+      <div class="nm-sub-header">
+        <div class="nm-sub-left">
+          <button type="button" class="nm-sub-back" onclick="window.__NM_CLOSE_SUBPAGE__()">${ICONS.chevLeft}</button>
+          <div class="nm-sub-title">Download Settings</div>
+        </div>
         <div class="nm-card-group">
           <div class="nm-item" id="nm-btn-assistive">
             <div class="nm-item-icon" style="background: linear-gradient(135deg, #06b6d4, #2563eb);">${ICONS.gear}</div>
