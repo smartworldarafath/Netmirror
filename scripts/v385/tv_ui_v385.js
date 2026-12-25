@@ -418,3 +418,7 @@
     }
     var modal = document.getElementById('exampleModalScrollable');
     if (modal && modal.classList.contains('show')) {
+      return Array.from(modal.querySelectorAll('button, a, [data-post], .model-btn-play, .model-btn-download, .nm-modal-back, .ep-img, [tabindex]')).filter(isVisible);
+    }
+    return Array.from(document.querySelectorAll('#nm-tv-topbar button, a, button, [data-ott], [data-post], .tray-link, .card, [tabindex="0"]')).filter(isVisible);
+  }
