@@ -14945,3 +14945,5 @@
       '}',
       'html[data-nm-ui="nothing"] #nm-dock-ambient,',
       'html[data-nm-ui="nothing"] #nm-dock-bar,',
+      'html[data-nm-ui="nothing"] #nm-dock-top-ref { display: none !important; opacity: 0 !important; }',
+
