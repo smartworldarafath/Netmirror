@@ -4346,8 +4346,8 @@
       inset: 0;
       width: 100vw;
       height: 100vh;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-top: var(--nm-safe-top, env(safe-area-inset-top, 0px));
+      padding-bottom: var(--nm-safe-bottom, env(safe-area-inset-bottom, 0px));
       background: #000;
       overflow: hidden;
       z-index: 2147483647 !important;
@@ -4425,8 +4425,8 @@
       inset: 0;
       width: 100vw;
       height: 100vh;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-top: var(--nm-safe-top, env(safe-area-inset-top, 0px));
+      padding-bottom: var(--nm-safe-bottom, env(safe-area-inset-bottom, 0px));
       background: #000;
       overflow: hidden;
       z-index: 2147483646 !important;
@@ -6628,6 +6628,8 @@
       document.documentElement.classList.add('nm-ott-boot-ready');
     }
   } catch (e) {}
+  function __nmRecomputeSafeArea(){var top=0,bot=0;if(window.NetMirrorNative&&window.NetMirrorNative.getSafeAreaInsets){try{var r=window.NetMirrorNative.getSafeAreaInsets();if(typeof r==="string"){r=JSON.parse(r);}if(r&&typeof r.top==="number"){top=r.top;bot=r.bottom||0;}}catch(e){}}if(!top&&!bot&&window.visualViewport){top=Math.max(0,Math.round(window.screen.height-window.visualViewport.height));}var rs=document.documentElement.style;rs.setProperty("--nm-safe-top",(top||0)+"px");rs.setProperty("--nm-safe-bottom",(bot||0)+"px");}__nmRecomputeSafeArea();try{window.addEventListener("resize",__nmRecomputeSafeArea);}catch(e){}
+
   function mountStyleEl() {
     const target = document.head || document.documentElement;
     if (target && !target.contains(styleEl)) {
