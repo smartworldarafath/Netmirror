@@ -9915,6 +9915,17 @@
       retryBtn.onclick = function () {
         window.location.reload();
       };
+      const testBtn = document.createElement('button');
+      testBtn.type = 'button';
+      testBtn.id = 'nm-loader-test';
+      testBtn.style.cssText = 'display:none;margin-top:12px;padding:7px 14px;border:1px solid rgba(255,255,255,0.28);border-radius:999px;background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.9);font-size:12px;font-weight:600;cursor:pointer;';
+      testBtn.textContent = 'Test connection';
+      testBtn.onclick = function () {
+        if (window.__NM_TEST_CONNECTION__ && typeof window.__NM_TEST_CONNECTION__ === 'function') {
+          window.__NM_TEST_CONNECTION__();
+        }
+      };
+      ui.appendChild(testBtn);
 
       const updLoaderBtn = document.createElement('button');
       updLoaderBtn.type = 'button';
@@ -9975,7 +9986,7 @@
           mode: 'no-cors',
           credentials: 'include',
           cache: 'no-store'
-        }).catch(function () {});
+        }).then(function (r) { if (r && typeof r.status === 'number' && r.status > 0) { lastPollStatus = r.status; lastPollErr = null; lastDiagAt = Date.now(); } }).catch(function (e) { lastPollErr = (e && e.name === 'AbortError' ? 'timeout' : (e && e.message ? e.message : String(e))); lastPollStatus = null; lastDiagAt = Date.now(); });
       } catch (e) {}
       // Secondary hidden iframe (positioned inside viewport so WebView never freezes timers/loads)
       try {
@@ -9985,7 +9996,7 @@
           document.body.appendChild(activeIframe);
         }
         activeIframe.src = targetUrl;
-      } catch (e2) {}
+      } catch (e2) { lastPollErr = 'iframe: ' + (e2 && e2.message ? e2.message : String(e2)); lastDiagAt = Date.now(); }
     }
 
     triggerVerificationHit();
@@ -9997,6 +10008,10 @@
     let ticker = null;
     let inFlight = false;
     let stopped = false;
+    // --- diagnostics: remember the last real server outcome so the loader can surface it ---
+    let lastPollStatus = null;   // HTTP status of the last userver/verify2 response that reached the server
+    let lastPollErr = null;      // last fetch error message (opaque no-cors failures, timeouts, offline)
+    let lastDiagAt = 0;
 
     function updateLoaderProgress(statusMsg, pct) {
       const lbl = document.getElementById('nm-loader-text');
@@ -10015,7 +10030,7 @@
     function tickCounter() {
       if (stopped) return;
       const elapsedSec = Math.max(0, Math.floor((Date.now() - bypassStartTs) / 1000));
-      const pct = Math.min(96, Math.max(4, Math.round((elapsedSec / 36) * 100)));
+      const pct = elapsedSec >= 48 ? 96 : Math.min(96, Math.max(4, Math.round((elapsedSec / 36) * 100)));
       if (elapsedSec >= 1) {
         updateLoaderProgress('Activating session (' + elapsedSec + 's)...', pct);
       }
@@ -10040,9 +10055,12 @@
           setTimeout(function () { window.location.reload(); }, 400);
           return;
         }
-        updateLoaderProgress('Verification timed out. Tap Retry Connection.');
+        const nmDiagSuffix = lastPollStatus !== null ? ' Last response: HTTP ' + lastPollStatus + '.' : (lastPollErr ? ' Last error: ' + lastPollErr + '.' : '');
+        updateLoaderProgress('Verification timed out.' + nmDiagSuffix + ' Tap Retry or Test connection.');
         const rb = document.getElementById('nm-loader-retry');
         if (rb) rb.style.display = 'inline-block';
+        const tb = document.getElementById('nm-loader-test');
+        if (tb) tb.style.display = 'inline-block';
       }
     }
 
@@ -10073,6 +10091,7 @@
       fetch(cfg.verifyUrl, fetchOpts)
       .then(function (r) {
         if (timerId) clearTimeout(timerId);
+        if (typeof r.status === 'number' && r.status !== 0) { lastPollStatus = r.status; lastPollErr = null; lastDiagAt = Date.now(); }
         if (r.status === 429) {
           throw new Error('rate_limit');
         }
@@ -10117,6 +10136,10 @@
         if (timerId) clearTimeout(timerId);
         inFlight = false;
         if (stopped) return;
+        if (!(err && err.message === 'rate_limit')) {
+          lastPollErr = (err && err.name === 'AbortError') ? 'timeout (no response in 8s)' : (err && err.message ? err.message : String(err));
+          lastDiagAt = Date.now();
+        }
         if (err && err.message === 'rate_limit') {
           stopBypassTimers();
           updateLoaderProgress('Too many requests. Wait 1-2 minutes and tap Retry.');
@@ -10125,6 +10148,26 @@
         }
       });
     }
+
+    window.__NM_TEST_CONNECTION__ = function () {
+      const targetUrl = buildVerifyUrl();
+      updateLoaderProgress('Testing connection to ' + targetUrl.split('?')[0] + ' ...');
+      fetch(targetUrl, { method: 'GET', mode: 'no-cors', credentials: 'include', cache: 'no-store' })
+      .then(function (r) {
+        // no-cors opaque responses report status 0 in most WebViews; same-origin shows the real status
+        if (r && typeof r.status === 'number' && r.status > 0) {
+          lastPollStatus = r.status; lastPollErr = null; lastDiagAt = Date.now();
+          updateLoaderProgress('Connection test: HTTP ' + r.status + ' from userver. ' + (r.status === 429 ? 'Rate limited (429) - wait 1-2 min.' : (r.status >= 200 && r.status < 400 ? 'Server reachable.' : 'Server responded with HTTP ' + r.status + '.')) + ' Tap Retry.');
+        } else {
+          updateLoaderProgress('Connection test: request sent (opaque response - status hidden by no-cors). Server is reachable at network level. Tap Retry.');
+        }
+      })
+      .catch(function (e) {
+        lastPollErr = (e && e.name === 'AbortError') ? 'timeout' : (e && e.message ? e.message : String(e));
+        lastPollStatus = null; lastDiagAt = Date.now();
+        updateLoaderProgress('Connection test failed: ' + lastPollErr + '. Server unreachable - check your connection, then tap Retry.');
+      });
+    };
 
     tickCounter();
     ticker = setInterval(tickCounter, 1000);

@@ -31,6 +31,17 @@
     .line 2
     .line 3
     .line 4
+    invoke-static {p0}, Lcom/reactnativecommunity/webview/NMSettingsController;->isTv(Landroid/content/Context;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_tv
+
+    const/16 p1, 0xd
+
+    goto :goto_0
+
+    :cond_tv
     invoke-static {p0}, Lcom/reactnativecommunity/webview/PlayerOrientationHelper;->isTablet(Landroid/content/Context;)Z
 
     move-result p1

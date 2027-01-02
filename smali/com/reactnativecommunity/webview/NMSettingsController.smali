@@ -10380,6 +10380,64 @@
     return v0
 .end method
 
+.method public static isTv(Landroid/content/Context;)Z
+    .locals 3
+
+    sget-boolean v0, Lcom/reactnativecommunity/webview/NMSettingsController;->sIsTvMode:Z
+
+    const/4 v1, 0x1
+
+    if-eqz v0, :cond_tv_is_tv
+
+    return v1
+
+    :cond_tv_is_tv
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_tv_ctx
+
+    return v0
+
+    :cond_tv_ctx
+    const/4 v1, 0x1
+
+    const-string v2, "uimode"
+
+    :try_start_tv
+    invoke-virtual {p0, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/app/UiModeManager;
+
+    if-eqz p0, :cond_tv_not_tv
+
+    invoke-virtual {p0}, Landroid/app/UiModeManager;->getCurrentModeType()I
+
+    move-result p0
+    :try_end_tv
+    .catchall {:try_start_tv .. :try_end_tv} :catchall_tv
+
+    const/4 v2, 0x4
+
+    if-ne p0, v2, :cond_tv_not_tv
+
+    goto :goto_tv
+
+    :cond_tv_not_tv
+    const/4 v1, 0x0
+
+    :goto_tv
+    sput-boolean v1, Lcom/reactnativecommunity/webview/NMSettingsController;->sIsTvMode:Z
+
+    return v1
+
+    :catchall_tv
+    move-exception p0
+
+    return v0
+.end method
+
 .method private makeSliderLabelRow(Landroid/content/Context;Ljava/lang/String;Landroid/widget/TextView;)Landroid/widget/LinearLayout;
     .locals 4
 
